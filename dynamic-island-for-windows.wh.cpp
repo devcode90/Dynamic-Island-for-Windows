@@ -104,6 +104,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color sampling, reorganized settings, and addressed various UI/media edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Karaoke lyrics that follow the voice: LRCLIB's per-word timing when a song has it, otherwise a syllable-based estimate that learns the song's pace, so the wipe no longer runs behind on long words or crawls through pauses; also on the collapsed-island lyrics.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -1557,9 +1558,16 @@ struct FileTrayItem {
     PixelsRef icon;
 };
 
+struct LyricsWord {
+    uint32_t charStart = 0;  // index into LyricsLine::text where the word begins
+    int64_t startMs = 0;
+};
+
 struct LyricsLine {
     int64_t timeMs = -1;  // -1 for unsynced (plain) lines
     std::wstring text;
+    int64_t endMs = -1;              // when the singing of this line ends (LRCLIB lyricsfile), -1 = unknown
+    std::vector<LyricsWord> words;   // per-word start times (LRCLIB lyricsfile), empty = line timing only
 };
 
 // Immutable, shared lyric lines. Same read API as the vector it replaces, so
@@ -7501,6 +7509,207 @@ std::vector<LyricsLine> ParseSyncedLyrics(const std::wstring& text) {
     return lines;
 }
 
+// LRCLIB's "lyricsfile" field (YAML): every line has start_ms / end_ms and, for word-synced songs, each
+// word's start_ms. Only the shape LRCLIB emits is read: "- text:" items under "lines:", with an optional
+// "words:" list of "- text:" items inside. Returns no lines if the timing is incomplete.
+namespace LyricsFileYaml {
+
+// The file comes from the internet: bound what one response can make the parser hold.
+constexpr size_t kMaxLines = 5000;           // more = not a song: the LRC text is used instead
+constexpr size_t kMaxWordsPerLine = 300;     // more = that line keeps line timing only
+constexpr size_t kMaxWords = 40000;
+constexpr size_t kMaxWordLineChars = 1000;   // longer lines: line timing only (word search is O(n * word))
+constexpr size_t kMaxWordChars = 80;
+constexpr int64_t kMaxMs = 24LL * 3600 * 1000;  // times past a day are junk
+
+// Exactly four hex digits at v[at..at+3] (wcstoul would also take a sign, spaces or "0x").
+inline bool HexEscape(const std::wstring& v, size_t at, unsigned* code) {
+    if (at + 4 > v.size()) return false;
+    unsigned c = 0;
+    for (size_t k = at; k < at + 4; ++k) {
+        const wchar_t h = v[k];
+        const int d = (h >= L'0' && h <= L'9') ? h - L'0'
+                    : (h >= L'a' && h <= L'f') ? h - L'a' + 10
+                    : (h >= L'A' && h <= L'F') ? h - L'A' + 10 : -1;
+        if (d < 0) return false;
+        c = c * 16 + static_cast<unsigned>(d);
+    }
+    *code = c;
+    return true;
+}
+
+inline std::wstring Scalar(std::wstring v) {
+    while (!v.empty() && (v.back() == L' ' || v.back() == L'\r')) v.pop_back();
+    size_t b = 0;
+    while (b < v.size() && v[b] == L' ') ++b;
+    v.erase(0, b);
+    if (v.size() >= 2 && v.front() == L'\'' && v.back() == L'\'') {
+        std::wstring out;
+        for (size_t i = 1; i + 1 < v.size(); ++i) {
+            out += v[i];
+            if (v[i] == L'\'' && i + 2 < v.size() && v[i + 1] == L'\'') ++i;  // '' is one quote
+        }
+        return out;
+    }
+    if (v.size() >= 2 && v.front() == L'"' && v.back() == L'"') {
+        std::wstring out;
+        for (size_t i = 1; i + 1 < v.size(); ++i) {
+            if (v[i] != L'\\' || i + 2 >= v.size()) {
+                out += v[i];
+                continue;
+            }
+            const wchar_t e = v[++i];
+            unsigned code = 0;
+            if (e == L'n') out += L'\n';
+            else if (e == L't') out += L'\t';
+            else if (e == L'u' && i + 4 < v.size() && HexEscape(v, i + 1, &code)) {
+                if (code != 0) out += static_cast<wchar_t>(code);  // never an embedded NUL
+                i += 4;
+            } else out += e;  // \" \\ \/ and anything else: the character itself
+        }
+        return out;
+    }
+    return v;
+}
+
+// Lyric text is drawn on one line and cached one line per row: control characters become spaces.
+inline std::wstring LyricText(std::wstring v) {
+    v = Scalar(std::move(v));
+    for (wchar_t& c : v) {
+        if (c < 0x20 || c == 0x7F) c = L' ';
+    }
+    return v;
+}
+
+inline bool KeyValue(const std::wstring& content, const wchar_t* key, std::wstring* value) {
+    const size_t n = wcslen(key);
+    if (content.compare(0, n, key) != 0 || content.size() < n + 1 || content[n] != L':') return false;
+    *value = content.substr(n + 1);
+    return true;
+}
+
+}  // namespace LyricsFileYaml
+
+std::vector<LyricsLine> ParseLyricsFile(const std::wstring& yaml) {
+    using namespace LyricsFileYaml;
+    std::vector<LyricsLine> lines;
+    std::vector<std::vector<std::wstring>> wordTexts;  // per line, parallel to lines[i].words
+    std::vector<char> dropWords;                        // per line: too many words, use line timing
+    size_t totalWords = 0;
+    bool inLines = false;
+    bool inWords = false;
+    int lineIndent = -1;
+    size_t start = 0;
+    while (start < yaml.size()) {
+        size_t end = yaml.find(L'\n', start);
+        if (end == std::wstring::npos) end = yaml.size();
+        std::wstring raw = yaml.substr(start, end - start);
+        start = end + 1;
+        if (!raw.empty() && raw.back() == L'\r') raw.pop_back();
+        size_t indentN = 0;
+        while (indentN < raw.size() && raw[indentN] == L' ') ++indentN;
+        if (indentN == raw.size()) continue;
+        const int indent = static_cast<int>(indentN);
+        std::wstring content = raw.substr(indentN);
+        std::wstring value;
+
+        if (indent == 0 && content.rfind(L"- ", 0) != 0) {  // a top-level key
+            inLines = content == L"lines:";
+            inWords = false;
+            continue;
+        }
+        if (!inLines) continue;
+
+        const bool item = content.rfind(L"- ", 0) == 0;
+        if (item) content.erase(0, 2);
+        if (item && (lineIndent < 0 || indent == lineIndent)) {
+            if (lines.size() >= kMaxLines) return {};
+            lineIndent = indent;
+            lines.emplace_back();
+            wordTexts.emplace_back();
+            dropWords.push_back(0);
+            inWords = false;
+            if (KeyValue(content, L"text", &value)) lines.back().text = LyricText(value);
+            continue;
+        }
+        if (lines.empty()) continue;
+        LyricsLine& line = lines.back();
+        if (item) {  // deeper list item: a word
+            if (!inWords) continue;
+            if (dropWords.back() || line.words.size() >= kMaxWordsPerLine || totalWords >= kMaxWords) {
+                // Too many: this line keeps line timing only. Its remaining word fields are skipped.
+                dropWords.back() = 1;
+                line.words.clear();
+                wordTexts.back().clear();
+                continue;
+            }
+            ++totalWords;
+            line.words.emplace_back();
+            line.words.back().startMs = -1;
+            wordTexts.back().push_back(KeyValue(content, L"text", &value) ? LyricText(value) :std::wstring());
+            continue;
+        }
+        const bool wordField = inWords && (!line.words.empty() || dropWords.back()) && indent > lineIndent + 2;
+        if (wordField && dropWords.back()) continue;
+        if (KeyValue(content, L"start_ms", &value)) {
+            const int64_t ms = static_cast<int64_t>(wcstoll(value.c_str(), nullptr, 10));
+            if (wordField) line.words.back().startMs = ms;
+            else line.timeMs = ms;
+        } else if (!wordField && KeyValue(content, L"end_ms", &value)) {
+            line.endMs = static_cast<int64_t>(wcstoll(value.c_str(), nullptr, 10));
+        } else if (!wordField && KeyValue(content, L"text", &value)) {
+            line.text = LyricText(value);
+        } else if (content == L"words:") {
+            inWords = true;
+        }
+    }
+
+    // Validate, place each word in its line's text, and drop unusable word lists.
+    for (size_t i = 0; i < lines.size(); ++i) {
+        LyricsLine& line = lines[i];
+        if (line.timeMs < 0 || line.timeMs > kMaxMs) return {};  // not a synced file
+        if (line.endMs <= line.timeMs || line.endMs > kMaxMs) line.endMs = -1;
+        bool wordsOk = !line.words.empty() && !dropWords[i] && line.text.size() <= kMaxWordLineChars &&
+                       wordTexts[i].size() == line.words.size();
+        size_t pos = 0;
+        int64_t prevMs = line.timeMs - 1;
+        for (size_t w = 0; w < line.words.size() && wordsOk; ++w) {
+            std::wstring t = wordTexts[i][w];
+            while (!t.empty() && t.back() == L' ') t.pop_back();
+            while (!t.empty() && t.front() == L' ') t.erase(t.begin());
+            const size_t at = (t.empty() || t.size() > kMaxWordChars) ? std::wstring::npos : line.text.find(t, pos);
+            if (at == std::wstring::npos || line.words[w].startMs < prevMs || line.words[w].startMs < 0 ||
+                line.words[w].startMs > kMaxMs) {
+                wordsOk = false;
+                break;
+            }
+            line.words[w].charStart = static_cast<uint32_t>(at);
+            pos = at + t.size();
+            prevMs = line.words[w].startMs;
+        }
+        if (!wordsOk) line.words.clear();
+        if (!line.words.empty()) line.words.front().charStart = 0;  // leading quote / punctuation
+    }
+    std::stable_sort(lines.begin(), lines.end(),
+                     [](const LyricsLine& a, const LyricsLine& b) { return a.timeMs < b.timeMs; });
+
+    // The file has no empty lines for instrumental breaks: add one where a long gap follows a line, so
+    // the views show the note glyph there, as with LRC lyrics.
+    constexpr int64_t kBreakGapMs = 5000;
+    std::vector<LyricsLine> out;
+    out.reserve(lines.size() * 2);
+    for (size_t i = 0; i < lines.size(); ++i) {
+        out.push_back(std::move(lines[i]));
+        const int64_t endMs = out.back().endMs;
+        if (endMs > 0 && i + 1 < lines.size() && lines[i + 1].timeMs - endMs > kBreakGapMs) {
+            LyricsLine gap;
+            gap.timeMs = endMs + 800;
+            out.push_back(std::move(gap));
+        }
+    }
+    return out;
+}
+
 std::vector<LyricsLine> ParsePlainLyrics(const std::wstring& text) {
     std::vector<LyricsLine> lines;
     size_t start = 0;
@@ -7779,7 +7988,7 @@ std::wstring SingleLine(std::wstring s) {
 }
 
 // File layout (UTF-8):
-//   DIWLC 1            <- magic + format version (anything else = miss + delete)
+//   DIWLC 2            <- magic + format version (anything else = miss + delete)
 //   saved=<unix>       <- (PeekHeader relies on saved/status being lines 2 and 3)
 //   status=found|notfound
 //   synced=1|0
@@ -7788,10 +7997,11 @@ std::wstring SingleLine(std::wstring s) {
 //   fkey=<normalized artist|title|album|dur>
 //   title=... / artist=...   (informational only)
 //   ---
-//   body: synced -> "<timeMs>\t<text>\n" per line, plain -> "<text>\n" per line
+//   body: synced -> "<timeMs>\t<endMs>\t<words>\t<text>\n" per line, plain -> "<text>\n" per line
+//         <words> = "<startMs>:<charStart>,..." (empty without word timing). Version 1 had no endMs/words.
 std::string SerializeEntry(const Entry& e, const std::wstring& title, const std::wstring& artist) {
     std::string out;
-    out += "DIWLC 1\n";
+    out += "DIWLC 2\n";
     out += "saved=" + std::to_string(e.savedAt) + "\n";
     out += (e.status == Status::Found) ? "status=found\n" : "status=notfound\n";
     out += e.synced ? "synced=1\n" : "synced=0\n";
@@ -7807,6 +8017,15 @@ std::string SerializeEntry(const Entry& e, const std::wstring& title, const std:
         for (const LyricsLine& line : e.lines) {
             if (e.synced) {
                 body += std::to_wstring(line.timeMs);
+                body += L'\t';
+                body += std::to_wstring(line.endMs);
+                body += L'\t';
+                for (size_t w = 0; w < line.words.size(); ++w) {
+                    if (w) body += L',';
+                    body += std::to_wstring(line.words[w].startMs);
+                    body += L':';
+                    body += std::to_wstring(line.words[w].charStart);
+                }
                 body += L'\t';
             }
             body += SingleLine(line.text);
@@ -7834,7 +8053,7 @@ bool ParseEntry(const std::string& data, Entry* out) {
     };
 
     std::string line;
-    if (!nextLine(&line) || line != "DIWLC 1") return false;
+    if (!nextLine(&line) || line != "DIWLC 2") return false;
 
     Entry e;
     bool haveSaved = false, haveStatus = false, haveLoose = false, haveFull = false, headerEnded = false;
@@ -7879,10 +8098,39 @@ bool ParseEntry(const std::string& data, Entry* out) {
 
             LyricsLine ll;
             if (e.synced) {
-                const size_t tab = row.find(L'\t');
-                if (tab == std::wstring::npos || tab == 0) return false;  // corrupt row
-                ll.timeMs = static_cast<int64_t>(wcstoll(row.c_str(), nullptr, 10));
-                ll.text = row.substr(tab + 1);
+                const size_t tab1 = row.find(L'\t');
+                const size_t tab2 = tab1 == std::wstring::npos ? tab1 : row.find(L'\t', tab1 + 1);
+                const size_t tab3 = tab2 == std::wstring::npos ? tab2 : row.find(L'\t', tab2 + 1);
+                if (tab1 == 0 || tab3 == std::wstring::npos) return false;  // corrupt row
+                // Another process can write these files: keep times where the timing math can't
+                // overflow, and word lists in the shape ParseLyricsFile makes (else drop them).
+                constexpr int64_t kMaxCachedMs = 1000000000000000LL;  // ~31,000 years
+                ll.timeMs = std::clamp<int64_t>(wcstoll(row.c_str(), nullptr, 10), -kMaxCachedMs, kMaxCachedMs);
+                ll.endMs = static_cast<int64_t>(wcstoll(row.c_str() + tab1 + 1, nullptr, 10));
+                if (ll.endMs <= ll.timeMs || ll.endMs > kMaxCachedMs) ll.endMs = -1;
+                ll.text = row.substr(tab3 + 1);
+                const std::wstring words = row.substr(tab2 + 1, tab3 - tab2 - 1);
+                bool wordsOk = true;
+                for (size_t at = 0; at < words.size();) {
+                    size_t comma = words.find(L',', at);
+                    if (comma == std::wstring::npos) comma = words.size();
+                    const std::wstring item = words.substr(at, comma - at);
+                    const size_t colon = item.find(L':');
+                    if (colon == std::wstring::npos) return false;
+                    LyricsWord w;
+                    w.startMs = static_cast<int64_t>(wcstoll(item.c_str(), nullptr, 10));
+                    const unsigned long ch = wcstoul(item.c_str() + colon + 1, nullptr, 10);
+                    if (ch > ll.text.size()) return false;
+                    w.charStart = static_cast<uint32_t>(ch);
+                    if (w.startMs < 0 || w.startMs > kMaxCachedMs ||
+                        (!ll.words.empty() && (w.charStart < ll.words.back().charStart ||
+                                               w.startMs < ll.words.back().startMs))) {
+                        wordsOk = false;
+                    }
+                    ll.words.push_back(w);
+                    at = comma + 1;
+                }
+                if (!wordsOk) ll.words.clear();
             } else {
                 ll.timeMs = -1;
                 ll.text = row;
@@ -8042,7 +8290,7 @@ bool PeekHeader(const std::wstring& path, int64_t* savedAt, bool* found) {
     if (!ok || got < 24) return false;
     buf[got] = '\0';
 
-    static const char kMagicLine[] = "DIWLC 1\n";
+    static const char kMagicLine[] = "DIWLC 2\n";
     if (strncmp(buf, kMagicLine, sizeof(kMagicLine) - 1) != 0) return false;
     const char* p = buf + sizeof(kMagicLine) - 1;
     if (strncmp(p, "saved=", 6) != 0) return false;
@@ -8391,14 +8639,27 @@ void ConsiderLyricsBody(const std::string& body, const std::wstring& wantTitle,
     for (const std::string& c : candidates) {
         if (c.find("\"instrumental\":true") != std::string::npos) continue;
 
-        std::string syncedRaw, plainRaw, nameRaw, artistRaw;
+        std::string syncedRaw, plainRaw, nameRaw, artistRaw, fileRaw;
         const bool hasSynced = ExtractJsonStringField(c, "syncedLyrics", &syncedRaw) && !syncedRaw.empty();
         const bool hasPlain = ExtractJsonStringField(c, "plainLyrics", &plainRaw) && !plainRaw.empty();
         if (!hasSynced && !hasPlain) continue;
 
         std::vector<LyricsLine> lines;
         bool synced = false;
-        if (hasSynced) {
+        bool wordSynced = false;
+        // The lyricsfile carries line end times and, for many songs, each word's start: that is what
+        // keeps the karaoke wipe on the voice. Prefer it over the LRC text when it parses.
+        if (ExtractJsonStringField(c, "lyricsfile", &fileRaw) && !fileRaw.empty()) {
+            lines = ParseLyricsFile(JsonStringUnescape(fileRaw));
+            synced = !lines.empty();
+            for (const LyricsLine& l : lines) {
+                if (!l.words.empty()) {
+                    wordSynced = true;
+                    break;
+                }
+            }
+        }
+        if (!synced && hasSynced) {
             lines = ParseSyncedLyrics(JsonStringUnescape(syncedRaw));
             synced = !lines.empty();
         }
@@ -8429,6 +8690,7 @@ void ConsiderLyricsBody(const std::string& body, const std::wstring& wantTitle,
         }
         if (durDiff >= 0) score += durDiff <= 2 ? 40 : (durDiff <= 5 ? 25 : 5);
         if (synced) score += 20;
+        if (wordSynced) score += 15;
 
         if (!best->found || score > best->score) {
             best->found = true;
@@ -12968,6 +13230,254 @@ bool CollapsedLyricsActive(const SharedState& state, const Settings& settings) {
     return settings.collapsedLyrics && settings.media && state.media.available;
 }
 
+// ── Karaoke timing ───────────────────────────────────────────────────────────
+// LRC lyrics carry one timestamp per line, so where the singer is inside a line
+// has to be estimated. Filling the line evenly by width until the next line
+// starts runs behind on long words and crawls through every pause. Instead:
+//  - the line is split into syllables (vowel groups; one per CJK character) and
+//    every syllable gets the same time, the last one a bit more (held notes);
+//  - the song's own pace (seconds per syllable) is learned from the lines that
+//    are followed closely by the next one;
+//  - the wipe is done once that pace says the line has been sung, so a pause or
+//    an instrumental after a line no longer drags it out.
+namespace KaraokeTiming {
+
+struct Unit {
+    uint32_t letterBegin = 0;  // first character the wipe crosses for this syllable
+    uint32_t letterEnd = 0;    // one past its last letter
+    uint32_t end = 0;          // one past trailing spaces / punctuation, lit with it
+    float weight = 1.0f;
+};
+
+constexpr float kLastSyllableWeight = 1.6f;
+constexpr double kDefaultPaceSec = 0.30;
+constexpr double kMinPaceSec = 0.12;
+constexpr double kMaxPaceSec = 0.65;
+
+inline bool IsCjkLike(wchar_t c) {
+    return (c >= 0x3040 && c <= 0x30FF) || (c >= 0x3400 && c <= 0x9FFF) ||
+           (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0xF900 && c <= 0xFAFF);
+}
+
+inline bool IsWordChar(wchar_t c) {
+    return iswalnum(c) || c == L'\'' || c == 0x2019 || (c >= 0xD800 && c <= 0xDFFF);
+}
+
+inline bool IsVowel(wchar_t c) {
+    c = static_cast<wchar_t>(towlower(c));
+    switch (c) {
+        case L'a': case L'e': case L'i': case L'o': case L'u': case L'y':
+        // Cyrillic а е ё и о у ы э ю я
+        case 0x430: case 0x435: case 0x451: case 0x438: case 0x43E:
+        case 0x443: case 0x44B: case 0x44D: case 0x44E: case 0x44F:
+            return true;
+        default:
+            break;
+    }
+    // Latin-1 accented vowels (à-æ, è-ï, ò-ö, ù-ý, ÿ).
+    return (c >= 0xE0 && c <= 0xE6) || (c >= 0xE8 && c <= 0xEF) || (c >= 0xF2 && c <= 0xF6) ||
+           (c >= 0xF9 && c <= 0xFD) || c == 0xFF;
+}
+
+// Splits one word [begin, end) into syllables and appends them.
+inline void AddWordUnits(const std::wstring& text, uint32_t begin, uint32_t end, std::vector<Unit>* out) {
+    // Vowel groups: [start, stop) pairs.
+    std::vector<std::pair<uint32_t, uint32_t>> groups;
+    for (uint32_t i = begin; i < end;) {
+        if (IsVowel(text[i])) {
+            uint32_t j = i;
+            while (j < end && IsVowel(text[j])) ++j;
+            groups.emplace_back(i, j);
+            i = j;
+        } else {
+            ++i;
+        }
+    }
+    // Silent final 'e' ("make", "time"), but not "-le" ("little") or "-ee".
+    if (groups.size() > 1 && end - begin > 2) {
+        const auto& last = groups.back();
+        const wchar_t le = static_cast<wchar_t>(towlower(text[end - 1]));
+        if (last.first == end - 1 && last.second == end && le == L'e' &&
+            towlower(text[end - 2]) != L'l' && !IsVowel(text[end - 2])) {
+            groups.pop_back();
+        }
+    }
+    if (groups.size() <= 1) {
+        Unit u;
+        u.letterBegin = begin;
+        u.letterEnd = end;
+        u.end = end;
+        out->push_back(u);
+        return;
+    }
+    uint32_t start = begin;
+    for (size_t g = 1; g < groups.size(); ++g) {
+        // Split the consonants between two vowel groups in the middle ("lo|ner", "bet|ter").
+        const uint32_t prevStop = groups[g - 1].second;
+        const uint32_t consonants = groups[g].first - prevStop;
+        const uint32_t cut = prevStop + consonants / 2;
+        Unit u;
+        u.letterBegin = start;
+        u.letterEnd = cut;
+        u.end = cut;
+        out->push_back(u);
+        start = cut;
+    }
+    Unit u;
+    u.letterBegin = start;
+    u.letterEnd = end;
+    u.end = end;
+    out->push_back(u);
+}
+
+inline std::vector<Unit> Units(const std::wstring& text) {
+    std::vector<Unit> units;
+    const uint32_t n = static_cast<uint32_t>(text.size());
+    uint32_t i = 0;
+    while (i < n) {
+        if (!IsWordChar(text[i])) {
+            if (!units.empty()) units.back().end = i + 1;  // spaces / punctuation ride along
+            ++i;
+            continue;
+        }
+        if (IsCjkLike(text[i])) {
+            Unit u;
+            u.letterBegin = i;
+            u.letterEnd = i + 1;
+            u.end = i + 1;
+            units.push_back(u);
+            ++i;
+            continue;
+        }
+        uint32_t j = i;
+        while (j < n && IsWordChar(text[j]) && !IsCjkLike(text[j])) ++j;
+        AddWordUnits(text, i, j, &units);
+        i = j;
+    }
+    if (!units.empty()) {
+        units.front().letterBegin = 0;  // leading punctuation ("…", quotes) lights at once
+        units.back().weight = kLastSyllableWeight;
+    }
+    return units;
+}
+
+inline float TotalWeight(const std::vector<Unit>& units) {
+    float w = 0.0f;
+    for (const auto& u : units) w += u.weight;
+    return w;
+}
+
+// Seconds per syllable for this song, from lines that run straight into the next.
+inline double SongPace(const std::vector<LyricsLine>& lines) {
+    std::vector<double> rates;
+    for (size_t i = 0; i + 1 < lines.size(); ++i) {
+        if (lines[i].text.empty() || lines[i].timeMs < 0) continue;
+        const int64_t span = lines[i + 1].timeMs - lines[i].timeMs;
+        if (span <= 0 || span > 15000) continue;
+        const float w = TotalWeight(Units(lines[i].text));
+        if (w < 2.0f) continue;
+        rates.push_back(span / 1000.0 / w);
+    }
+    if (rates.size() < 4) return kDefaultPaceSec;
+    // Lines followed by a pause give inflated rates, so take a lower quantile.
+    const size_t k = rates.size() * 2 / 5;
+    std::nth_element(rates.begin(), rates.begin() + k, rates.end());
+    return std::clamp(rates[k], kMinPaceSec, kMaxPaceSec);
+}
+
+// How many characters of `text` are sung at posMs (0..text.size(), fractional), estimated from the
+// line's start, the next line's start and the song's pace.
+inline double LitCharsEstimate(const std::wstring& text, int64_t startMs, int64_t nextMs, double paceSec,
+                               int64_t posMs) {
+    const double len = static_cast<double>(text.size());
+    if (text.empty()) return 0.0;
+    const std::vector<Unit> units = Units(text);
+    const double elapsed = (posMs - startMs) / 1000.0;
+    if (units.empty()) {
+        const double span = nextMs > startMs ? (nextMs - startMs) / 1000.0 : 2.0;
+        return len * std::clamp(elapsed / span, 0.0, 1.0);
+    }
+    if (elapsed <= 0.0) return 0.0;
+    const double weight = TotalWeight(units);
+    double sung = weight * paceSec;
+    if (nextMs > startMs) {
+        const double cap = std::max(0.2, (nextMs - startMs) / 1000.0 - 0.08);
+        sung = std::min(sung, cap);  // a fast line is squeezed into the time it has
+    }
+    if (elapsed >= sung) return len;
+    const double target = elapsed / sung * weight;
+    double acc = 0.0;
+    for (const auto& u : units) {
+        if (target < acc + u.weight) {
+            const double f = (target - acc) / u.weight;
+            return u.letterBegin + f * (u.letterEnd - u.letterBegin);
+        }
+        acc += u.weight;
+    }
+    return len;
+}
+
+// Syllables in text[begin, end) (at least 1).
+inline float SyllablesIn(const std::wstring& text, uint32_t begin, uint32_t end) {
+    float n = 0.0f;
+    for (const Unit& u : Units(text.substr(begin, end - begin))) n += u.weight > 1.0f ? 1.0f : u.weight;
+    return std::max(1.0f, n);
+}
+
+// Sung characters of `line` at posMs. Uses, in order: LRCLIB word timings (exact), the line's end time
+// (syllables spread over the real sung span), or the pace estimate. nextMs = the next line's start.
+inline double LitChars(const LyricsLine& line, int64_t nextMs, double paceSec, int64_t posMs) {
+    const std::wstring& text = line.text;
+    if (text.empty()) return 0.0;
+    const int64_t startMs = line.timeMs;
+    const auto& words = line.words;
+    if (!words.empty()) {
+        if (posMs < words.front().startMs) return 0.0;
+        size_t k = 0;
+        while (k + 1 < words.size() && words[k + 1].startMs <= posMs) ++k;
+        const uint32_t begin = std::min<uint32_t>(words[k].charStart, static_cast<uint32_t>(text.size()));
+        // Clamped to [begin, size]: word starts that go backwards (a tampered cache file) must not wrap.
+        const uint32_t wordEnd = std::max(begin, k + 1 < words.size()
+            ? std::min<uint32_t>(words[k + 1].charStart, static_cast<uint32_t>(text.size()))
+            : static_cast<uint32_t>(text.size()));
+        uint32_t letterEnd = wordEnd;
+        while (letterEnd > begin && !IsWordChar(text[letterEnd - 1])) --letterEnd;  // trailing space / punctuation
+        int64_t until = k + 1 < words.size() ? words[k + 1].startMs
+                        : line.endMs > words[k].startMs ? line.endMs
+                        : std::min<int64_t>(nextMs > words[k].startMs ? nextMs : INT64_MAX, words[k].startMs + 1200);
+        // A pause between two words must not stretch the first one out.
+        const int64_t longest = 300 + static_cast<int64_t>(SyllablesIn(text, begin, letterEnd) * 550.0f);
+        until = std::min(until, words[k].startMs + longest);
+        const int64_t span = until - words[k].startMs;
+        const double f = span > 0 ? std::clamp((posMs - words[k].startMs) / static_cast<double>(span), 0.0, 1.0) : 1.0;
+        if (f >= 1.0) return k + 1 < words.size() ? wordEnd : static_cast<double>(text.size());
+        return begin + f * (letterEnd - begin);
+    }
+    if (line.endMs > startMs) {
+        // Real sung span known: spread the syllables over exactly that (a huge pace means "use the cap").
+        return LitCharsEstimate(text, startMs, line.endMs + 80, 1e9, posMs);
+    }
+    return LitCharsEstimate(text, startMs, nextMs, paceSec, posMs);
+}
+
+// x offset (layout coordinates) of the wipe edge for `litChars` in a single-line,
+// leading-aligned layout of the same text.
+inline float LitCharsToX(IDWriteTextLayout* layout, double litChars, UINT32 len, float fullWidth) {
+    if (!layout || len == 0 || litChars >= len) return fullWidth;
+    if (!(litChars > 0.0)) return 0.0f;  // also NaN
+    const UINT32 i = static_cast<UINT32>(litChars);
+    FLOAT px = 0.0f;
+    FLOAT py = 0.0f;
+    DWRITE_HIT_TEST_METRICS m{};
+    if (FAILED(layout->HitTestTextPosition(i, FALSE, &px, &py, &m)) || m.length == 0) {
+        return fullWidth * static_cast<float>(litChars / len);
+    }
+    const double within = (static_cast<double>(i) - m.textPosition + (litChars - i)) / m.length;
+    return m.left + m.width * static_cast<float>(std::clamp(within, 0.0, 1.0));
+}
+
+}  // namespace KaraokeTiming
+
 // One pre-built lyric line. Built once when the line changes, then reused every
 // frame, so animating it costs a DrawTextLayout and nothing else.
 struct CollapsedLyricLine {
@@ -16079,6 +16589,7 @@ class Renderer {
                 float activeBlend = 0.0f;
                 float glowPulse = 0.0f;
                 float karaokeProgress = -1.0f;  // -1 = not the karaoke-wiped line right now
+                double karaokeLitChars = 0.0;   // sung characters of `toDraw` (KaraokeTiming)
                 if (idx == lyricsHighlightIndex_) {
                     const double sinceBecameActive = now - lyricsHighlightFadeStartTime_;
                     const float fadeT = Clamp(static_cast<float>(sinceBecameActive) / kHighlightFadeDurationSec, 0.0f, 1.0f);
@@ -16105,10 +16616,13 @@ class Renderer {
                         } else if (state.media.endTicks > 0) {
                             lineEndMs = state.media.endTicks / 10000;
                         }
-                        const int64_t span = lineEndMs - lineStartMs;
-                        karaokeProgress = span > 0
-                            ? Clamp(static_cast<float>(posMs - lineStartMs) / static_cast<float>(span), 0.0f, 1.0f)
-                            : 1.0f;
+                        if (line.empty()) {
+                            karaokeLitChars = toDrawLen;  // the note glyph: nothing to sing
+                        } else {
+                            karaokeLitChars = KaraokeTiming::LitChars(state.lyrics.lines[idx], lineEndMs,
+                                                                      KaraokePace(state), posMs);
+                        }
+                        karaokeProgress = static_cast<float>(karaokeLitChars / toDrawLen);
                     }
                 } else if (idx == lyricsHighlightPrevIndex_) {
                     if (instantHighlightSwitch) {
@@ -16160,7 +16674,14 @@ class Renderer {
                             (drawFormat == lyricsActiveFitTextFormat_.Get())
                                 ? availableWidth * 0.96f
                                 : std::min(textWidth, availableWidth);
-                        const float wipeX = activeLineRect.left + karaokeProgress * renderedTextWidth;
+                        // measureLayout is the same text on one line in the active face, so its
+                        // hit-test gives the sung fraction of the width at any fitted size.
+                        const float sungFraction = (measureLayout && textWidth > 0.0f)
+                            ? Clamp(KaraokeTiming::LitCharsToX(measureLayout.Get(), karaokeLitChars,
+                                                               toDrawLen, textWidth) / textWidth,
+                                    0.0f, 1.0f)
+                            : karaokeProgress;
+                        const float wipeX = activeLineRect.left + sungFraction * renderedTextWidth;
 
                         if (settings.karaokeLetterGlow) {
                             DrawKaraokeLetterPop(toDraw, toDrawLen, drawFormat, activeLineRect,
@@ -17488,7 +18009,7 @@ class Renderer {
                     const float textRight = waveRect.left - 10.0f;
                     DrawCollapsedLyrics(state,
                                         D2D1::RectF(textLeft, rect.top + 4.0f, textRight, rect.bottom - 4.0f),
-                                        now, lyricsAlpha);
+                                        now, lyricsAlpha, settings.karaokeLyrics);
                 }
             }
 
@@ -18209,6 +18730,20 @@ class Renderer {
     }
 
     // Builds the cached layout for one lyric line.
+    // The song's singing pace, worked out once per set of lyrics (they are immutable
+    // and shared, so the vector's address identifies them).
+    double KaraokePace(const SharedState& state) {
+        const auto& lines = state.lyrics.lines.vec();
+        const int64_t lastMs = lines.empty() ? -1 : lines.back().timeMs;
+        if (&lines != karaokePaceKey_ || lines.size() != karaokePaceSize_ || lastMs != karaokePaceLastMs_) {
+            karaokePaceKey_ = &lines;
+            karaokePaceSize_ = lines.size();
+            karaokePaceLastMs_ = lastMs;
+            karaokePace_ = KaraokeTiming::SongPace(lines);
+        }
+        return karaokePace_;
+    }
+
     void BuildCollapsedLyricLine(CollapsedLyricLine& out, const std::wstring& text,
                                  IDWriteTextFormat* fmt) {
         out.text = text;
@@ -18231,7 +18766,8 @@ class Renderer {
 
     // Draws the current synced lyric line inside `area`. When the line changes,
     // the old one slides up and fades out while the new one rises in from below.
-    void DrawCollapsedLyrics(const SharedState& state, D2D1_RECT_F area, double now, float alpha) {
+    void DrawCollapsedLyrics(const SharedState& state, D2D1_RECT_F area, double now, float alpha,
+                             bool karaoke) {
         g_lastLyricsViewTime.store(now, std::memory_order_relaxed);
         IDWriteTextFormat* fmt = textFormat_.Get();
         if (!fmt || !dwriteFactory_ || alpha <= 0.01f) {
@@ -18349,7 +18885,27 @@ class Renderer {
             float x = area.left + (availW - c.width) * 0.5f;  // centred when it fits
             const float overflow = c.width - availW;
             float titleCycle = 0.0f;  // > 0 only when the title is scrolling as a marquee
-            if (overflow > 0.0f) {
+
+            // Karaoke: where the sung part ends, in layout coordinates (-1 = no wipe).
+            float wipeLocal = -1.0f;
+            if (karaoke && !c.isTitle && showIdx >= 0 && !lines[showIdx].text.empty() &&
+                c.text == lines[showIdx].text) {
+                const int64_t startMs = lines[showIdx].timeMs;
+                int64_t endMs = startMs + 4000;
+                if (showIdx + 1 < static_cast<int>(lines.size())) {
+                    endMs = lines[showIdx + 1].timeMs;
+                } else if (state.media.endTicks > 0) {
+                    endMs = state.media.endTicks / 10000;
+                }
+                const double lit = KaraokeTiming::LitChars(lines[showIdx], endMs, KaraokePace(state), posMs);
+                wipeLocal = KaraokeTiming::LitCharsToX(c.layout.Get(), lit,
+                                                       static_cast<UINT32>(c.text.size()), c.width);
+            }
+
+            if (overflow > 0.0f && wipeLocal >= 0.0f) {
+                // Long lyric: keep the wipe edge in view, a little right of centre.
+                x = area.left - Clamp(wipeLocal - availW * 0.62f, 0.0f, overflow);
+            } else if (overflow > 0.0f) {
                 if (c.isTitle) {
                     // Long title: scroll it in a loop, like the other marquees.
                     titleCycle = c.width + 38.0f;
@@ -18371,9 +18927,29 @@ class Renderer {
                 }
             }
             const float y = cy - c.height * 0.5f + (1.0f - e) * kSlidePx;
-            textBrush_->SetOpacity(alpha * e * (c.isTitle ? 0.90f : 0.97f));
-            target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
-                                    D2D1_DRAW_TEXT_OPTIONS_NONE);
+            const float lineOpacity = alpha * e * (c.isTitle ? 0.90f : 0.97f);
+            if (wipeLocal >= 0.0f) {
+                // Unsung part dimmed, sung part at full strength.
+                constexpr float kUnsungOpacity = 0.42f;
+                textBrush_->SetOpacity(lineOpacity * kUnsungOpacity);
+                target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
+                                        D2D1_DRAW_TEXT_OPTIONS_NONE);
+                if (wipeLocal > 0.0f) {
+                    const D2D1_RECT_F sung = D2D1::RectF(area.left, area.top,
+                                                         std::min(area.right, x + wipeLocal), area.bottom);
+                    if (sung.right > sung.left) {
+                        target_->PushAxisAlignedClip(sung, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+                        textBrush_->SetOpacity(lineOpacity);
+                        target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
+                                                D2D1_DRAW_TEXT_OPTIONS_NONE);
+                        target_->PopAxisAlignedClip();
+                    }
+                }
+            } else {
+                textBrush_->SetOpacity(lineOpacity);
+                target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
+                                        D2D1_DRAW_TEXT_OPTIONS_NONE);
+            }
             if (titleCycle > 0.0f) {
                 target_->DrawTextLayout(D2D1::Point2F(x + titleCycle, y), c.layout.Get(),
                                         textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
@@ -22083,6 +22659,10 @@ class Renderer {
     // ── Collapsed lyrics state ───────────────────────────────────────────────
     CollapsedLyricLine collapsedLyricCur_;
     CollapsedLyricLine collapsedLyricPrev_;
+    const void* karaokePaceKey_ = nullptr;
+    size_t karaokePaceSize_ = 0;
+    int64_t karaokePaceLastMs_ = -1;
+    double karaokePace_ = KaraokeTiming::kDefaultPaceSec;
     int collapsedLyricIdx_ = -2;            // -2 = nothing built yet (forces a snap)
     std::wstring collapsedLyricTitle_;
     std::wstring collapsedLyricArtist_;
