@@ -6,7 +6,7 @@
 // @author          Himanshu
 // @github          https://github.com/devcode90
 // @include         windhawk.exe
-// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm
+// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lws2_32
 // @license         MIT
 // ==/WindhawkMod==
 
@@ -37,6 +37,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 | **Game Overlay** | Real-time FPS, CPU, GPU, RAM and disk, sized to whichever metrics you enable. | ![Gamebar](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/gamebar-v2.png) |
 | **Idle View** | A minimal dashboard with your battery status, digital clock, and sleek pagination dots. | ![Idle](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/idle-v2.png) |
 | **Camera Privacy** | Shows a green dot when an app is actively using your webcam. | ![Camera](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/camera-detected-v2.png) |
+| **Bluetooth Devices** | Every connected Bluetooth device with its battery, any brand. Samsung Galaxy Buds add battery for each bud and the case, noise control, a 9-band equalizer and Find. | |
 | **Mic Privacy** | Shows an orange dot when an app is actively using your microphone. | ![Mic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/mic-detected-v2.png) |
 
 ---
@@ -52,6 +53,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 - **Real Blur & Acrylic Backdrop:** Optionally paint genuine Windows blur or frosted acrylic behind the island so your desktop shows through it, exactly like the system's own surfaces. Requires Windows' **Transparency effects** to be turned on (see Usage & Settings below).
 - **Translucent Backgrounds:** Hex colors accept an alpha channel (`#RRGGBBAA`), so you can make the island see-through while keeping text and icons perfectly crisp.
 - **Your Language:** The island's own labels follow your Windows display language across 12 languages, or you can pick one explicitly.
+- **Bluetooth Devices Tab:** Every connected Bluetooth device (earbuds, headphones, speakers, mice, keyboards, controllers, any brand) in one list, with the battery level Windows reports for each. Earbuds show one number for the pair, since that is all Windows knows. **Samsung Galaxy Buds** (Buds2 and later) get more: battery for each bud and the case, and a click opens noise control (ANC / Ambient / Off) and Find my buds, and **EQ** opens an equalizer with the 9-band curve of every preset (Balanced, Bass boost, Smooth, Dynamic, Clear, Treble boost) read from the buds themselves; drag a point up or down to set that band, which saves your curve as Custom. Close Galaxy Buds Client first; only one app can talk to the buds at a time.
 - **File Tray:** Drag any file onto the island to park it on a shelf, then click to open it. You can now drag files back out into any folder or app, and remove them one by one. The island itself only references files, it never copies or moves them.
 - **Lyrics on the Collapsed Island:** Switch on "Show lyrics on collapsed island" from the right-click menu and the pill widens to show the current line as it's sung, sliding in with every new line. When there are no synced lyrics it shows the song title instead.
 - **Song Recognition (Shazam):** Identify any track playing on your desktop in seconds — the island listens to your system audio and displays the song title, artist, and cover art with zero API keys required.
@@ -63,8 +65,9 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 
 ## ⚙️ Usage & Settings
 
-- **Hover & Scroll:** Hover over the island to seamlessly expand it. Use your mouse scroll wheel to swipe between the Media, Calendar, Weather, Hardware Monitor, File Tray, and Lyrics tabs.
+- **Hover & Scroll:** Hover over the island to seamlessly expand it. Use your mouse scroll wheel to swipe between the Media, Calendar, Weather, Hardware Monitor, File Tray, Bluetooth and Lyrics tabs.
 - **File Tray:** Enable the File Tray module, then drag files onto the island. It jumps to the shelf to confirm the drop. Click a row to open that file, drag a row out to drop the file into any folder or app, or press the small ✕ on a row to remove just that file. The bin button in the header clears the whole shelf.
+- **Bluetooth Devices & Galaxy Buds:** Scroll to the **Bluetooth** tab to see what's connected and its battery (turn the tab off under Modules > **Bluetooth devices tab**). With Samsung Galaxy Buds connected to the PC, their row shows **L / R / Case**; click it for battery rings, **ANC / Ambient / Off** (while you wear them), **Find** and **EQ**. On the Equalizer, pick a preset or drag a point to make your own curve, saved on the buds as Custom. Click **‹** to go back. Close Galaxy Buds Client first, since only one app can talk to the buds; turn the controls off under Modules > **Earbud details and controls**.
 - **Lyrics on the Collapsed Island:** Right-click the island and tick "Show lyrics on collapsed island". This choice is remembered across restarts. Long lines pan across as they are sung.
 - **Cross-Source Media Switching:** If multiple apps are playing media at the same time, you can smoothly swap between their active playback controls directly from the island without opening the apps.
 - **Quick Lookup:** Enable "Quick Lookup (hotkey)" under Modules, then press the hotkey (default **Ctrl+Alt+Space**, changeable in the **Shortcuts** tab) to open the search box. Type a word or phrase and press Enter. Up/Down picks a row and Esc closes it. With an empty box it suggests your clipboard text and your recent lookups. Results come from Wiktionary and Wikipedia, with dictionaryapi.dev as a backup. Nothing is sent anywhere until you press Enter, and recent lookups are kept in memory only.
@@ -107,6 +110,8 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: System-wide mic mute (Ctrl+Alt+M, the right-click menu or a click on the mic dot) that mutes every microphone at once, with a red crossed-out mic while an app uses the muted mic.
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Bluetooth devices tab (every connected device with its battery, any brand) and Samsung Galaxy Buds controls: battery for each bud and the case, noise control, Find, and a 9-band equalizer with the presets' curves read from the buds and draggable custom curves.
+- **[Galaxy Buds Client](https://github.com/timschneeb/GalaxyBudsClient)**: its public protocol notes were the reference for the Galaxy Buds controls (independent implementation, no code copied).
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -405,6 +410,12 @@ We love community contributions! To ensure high-quality updates, please follow t
   - BluetoothIndicator: true
     $name: Bluetooth connect/disconnect indicator
     $description: Shows a card with the device name, category icon, and battery level (if available) when a Bluetooth device connects or disconnects.
+  - BluetoothTab: true
+    $name: Bluetooth devices tab
+    $description: Adds a tab to the expanded island listing every connected Bluetooth device (earbuds, headphones, speakers, mice, keyboards, controllers, any brand) with the battery level Windows reports for it. Earbuds show one number for the pair, because that is all Windows knows. Batteries are re-read every two minutes, and right away while the tab is on screen.
+  - BluetoothDrivers: true
+    $name: Earbud details and controls (where supported)
+    $description: For earbuds Island knows how to talk to, the Bluetooth tab shows the battery of each bud and the case, and a click on the device opens controls such as noise cancelling. Turn off to only ever show what Windows reports. Close the maker's own PC app (for example Galaxy Buds Client) first; only one app can talk to the buds at a time.
   - BluetoothShowBattery: true
     $name: Show Bluetooth battery level
     $description: Reads battery level over BLE GATT when the device supports it. Not all classic Bluetooth devices report battery this way — when unavailable, only a Connected/Disconnected label is shown.
@@ -641,6 +652,13 @@ We love community contributions! To ensure high-quality updates, please follow t
 #define _UNICODE
 #endif
 
+// Bluetooth sockets (Galaxy Buds driver). Windhawk's own header already pulled in windows.h, which
+// winsock2.h warns about; with WIN32_LEAN_AND_MEAN nothing of the old winsock.h is in the way.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-W#warnings"
+#include <winsock2.h>
+#include <ws2bth.h>
+#pragma clang diagnostic pop
 #include <windows.h>
 #include <unknwn.h>
 #include <dwmapi.h>
@@ -686,6 +704,7 @@ We love community contributions! To ensure high-quality updates, please follow t
 #include <unordered_map>
 #include <utility>
 #include <vector>
+#include <deque>
 #include <set>
 #include <winrt/base.h>
 #include <winrt/Windows.Foundation.h>
@@ -1292,6 +1311,8 @@ struct Settings {
     int micMutedDotMode = 1;  // 0 never, 1 only while an app uses the mic, 2 always while muted
     bool bluetoothIndicator = true;
     bool bluetoothShowBattery = true;
+    bool bluetoothTab = true;          // Modules.BluetoothTab: the Bluetooth devices tab
+    bool bluetoothDrivers = true;      // Modules.BluetoothDrivers: per-brand details and controls
     D2D1_COLOR_F privacyDotsMicHex = D2D1::ColorF(1.0f, 0.584f, 0.0f, 1.0f); // #FF9500
     D2D1_COLOR_F privacyDotsCamHex = D2D1::ColorF(0.133f, 0.776f, 0.239f, 1.0f); // #10B981
     float tintOpacity = 0.72f;
@@ -1517,6 +1538,234 @@ struct DeviceSnapshot {
     std::wstring deviceName;  // e.g. "USB Drive" or "Bluetooth Device"
     bool isBluetoothLike = false;
     double expiresAt = 0.0;
+};
+
+// ==BudsCore begin==
+// Samsung Galaxy Buds control protocol (Buds2 and later over RFCOMM). The protocol facts (framing,
+// message ids, byte offsets) follow the public notes of the Galaxy Buds Client project (GPL-3); this is an
+// independent implementation. Pure code, unit-tested by mod/test/run.mjs (buds_core_test.cpp).
+namespace BudsCore {
+
+constexpr uint8_t kStatusUpdated = 96;    // battery, placement, charging
+constexpr uint8_t kExtendedStatus = 97;   // sent on connect: battery, placement, EQ, touch, noise
+constexpr uint8_t kNoiseUpdate = 119;     // the buds changed noise control themselves
+constexpr uint8_t kSetNoise = 120;        // 0 off, 1 noise cancelling, 2 ambient
+constexpr uint8_t kSetEq = 134;           // 0..5 presets
+constexpr uint8_t kManagerInfo = 136;     // "hello" the phone app sends after the first status
+constexpr uint8_t kFindStart = 160;
+constexpr uint8_t kFindStop = 161;
+constexpr uint8_t kEqData = 105;          // request (empty) and reply: every preset's curve + the custom one
+constexpr uint8_t kSetCustomEq = 137;     // [9, nine signed gains]; applies while Custom (EQ 7) is selected
+constexpr uint8_t kEqCustom = 7;          // EQ value meaning "Custom"
+constexpr int kEqBands = 9;               // 63, 125, 250, 500, 1k, 2k, 4k, 8k, 16k Hz
+constexpr int kEqMaxGain = 10;            // the phone app's range is -10 .. +10
+
+// CRC-16/XMODEM: polynomial 0x1021, initial value 0, not reflected. Table built from the polynomial.
+inline uint16_t Crc16(const uint8_t* data, size_t len) {
+    static const auto table = [] {
+        std::array<uint16_t, 256> t{};
+        for (int i = 0; i < 256; ++i) {
+            uint16_t c = uint16_t(i << 8);
+            for (int b = 0; b < 8; ++b) c = (c & 0x8000) ? uint16_t((c << 1) ^ 0x1021) : uint16_t(c << 1);
+            t[size_t(i)] = c;
+        }
+        return t;
+    }();
+    uint16_t crc = 0;
+    for (size_t i = 0; i < len; ++i) crc = uint16_t((crc << 8) ^ table[((crc >> 8) ^ data[i]) & 0xFF]);
+    return crc;
+}
+
+// 0xFD, header (u16 LE, bits 0-9 = length of id + payload + crc), id, payload, crc (LE), 0xDD.
+inline std::vector<uint8_t> Frame(uint8_t id, const std::vector<uint8_t>& payload) {
+    std::vector<uint8_t> body;
+    body.reserve(payload.size() + 1);
+    body.push_back(id);
+    body.insert(body.end(), payload.begin(), payload.end());
+    const uint16_t crc = Crc16(body.data(), body.size());
+    const uint16_t len = uint16_t(body.size() + 2);
+    std::vector<uint8_t> out = {0xFD, uint8_t(len & 0xFF), uint8_t((len >> 8) & 0x03)};
+    out.insert(out.end(), body.begin(), body.end());
+    out.push_back(uint8_t(crc & 0xFF));
+    out.push_back(uint8_t(crc >> 8));
+    out.push_back(0xDD);
+    return out;
+}
+
+// Splits the byte stream into messages; checksum-valid ones go to sink(id, payload, size). Bytes before a
+// frame start, frames with a wrong end byte and frames with a bad checksum are skipped.
+class Parser {
+   public:
+    template <typename Sink>
+    void Feed(const uint8_t* data, size_t len, Sink&& sink) {
+        buf_.insert(buf_.end(), data, data + len);
+        for (;;) {
+            size_t start = 0;
+            while (start < buf_.size() && buf_[start] != 0xFD) ++start;
+            if (start) buf_.erase(buf_.begin(), buf_.begin() + std::ptrdiff_t(start));
+            if (buf_.size() < 4) break;
+            const size_t n = size_t(buf_[1] | (buf_[2] << 8)) & 0x3FF;
+            if (n < 3) { buf_.erase(buf_.begin()); ++dropped_; continue; }
+            const size_t total = 3 + n + 1;
+            if (buf_.size() < total) {
+                // A stray 0xFD can look like the start of a long frame and hold up real messages behind it:
+                // if a complete, valid frame already starts further along, the stray byte was garbage.
+                const size_t next = NextValidFrame(1);
+                if (next == 0) break;
+                buf_.erase(buf_.begin(), buf_.begin() + std::ptrdiff_t(next));
+                ++dropped_;
+                continue;
+            }
+            if (buf_[total - 1] != 0xDD) { buf_.erase(buf_.begin()); ++dropped_; continue; }
+            const uint16_t crc = uint16_t(buf_[3 + n - 2] | (buf_[3 + n - 1] << 8));
+            if (Crc16(buf_.data() + 3, n - 2) == crc) {
+                sink(buf_[3], buf_.data() + 4, n - 3);
+            } else {
+                ++dropped_;
+            }
+            buf_.erase(buf_.begin(), buf_.begin() + std::ptrdiff_t(total));
+        }
+        if (buf_.size() > 4096) buf_.clear();  // never grows without bound on garbage
+    }
+    size_t Dropped() const { return dropped_; }
+
+   private:
+    // Offset of the first complete frame with a valid end byte and checksum at or after `from`, or 0.
+    size_t NextValidFrame(size_t from) const {
+        for (size_t k = from; k + 4 <= buf_.size(); ++k) {
+            if (buf_[k] != 0xFD) continue;
+            const size_t n = size_t(buf_[k + 1] | (buf_[k + 2] << 8)) & 0x3FF;
+            const size_t total = 3 + n + 1;
+            if (n < 3 || k + total > buf_.size() || buf_[k + total - 1] != 0xDD) continue;
+            const uint16_t crc = uint16_t(buf_[k + 3 + n - 2] | (buf_[k + 3 + n - 1] << 8));
+            if (Crc16(buf_.data() + k + 3, n - 2) == crc) return k;
+        }
+        return 0;
+    }
+
+    std::vector<uint8_t> buf_;
+    size_t dropped_ = 0;
+};
+
+// Placement: 0 disconnected, 1 in ear, 2 out of ear, 3 in case, 4 in closed case.
+inline bool InCase(int placement) { return placement == 3 || placement == 4; }
+
+// The EQ reply: band gains for the presets (EQ value 1..5; 0 "Balanced" is flat) and the custom curve.
+struct EqTable {
+    bool valid = false;
+    std::array<std::array<int8_t, kEqBands>, 6> preset{};  // [EQ value 0..5]
+    std::array<int8_t, kEqBands> custom{};
+};
+
+// Reply layout: preset count P (custom included), band count B, (P-1) rows of B signed gains for EQ values
+// 1..P-1, then the custom row. Only 9-band replies are used.
+inline bool ParseEqTable(const uint8_t* p, size_t n, EqTable* out) {
+    if (n < 2) return false;
+    const size_t presets = p[0], bands = p[1];
+    if (bands != size_t(kEqBands) || presets < 2 || presets > 6 || n < 2 + presets * bands) return false;
+    EqTable t;
+    for (size_t row = 0; row + 1 < presets; ++row) {
+        for (size_t b = 0; b < bands; ++b) t.preset[row + 1][b] = int8_t(p[2 + row * bands + b]);
+    }
+    for (size_t b = 0; b < bands; ++b) t.custom[b] = int8_t(p[2 + (presets - 1) * bands + b]);
+    t.valid = true;
+    *out = t;
+    return true;
+}
+
+inline std::vector<uint8_t> CustomEqPayload(const std::array<int8_t, kEqBands>& gains) {
+    std::vector<uint8_t> out = {uint8_t(kEqBands)};
+    for (int8_t g : gains) {
+        const int c = g < -kEqMaxGain ? -kEqMaxGain : g > kEqMaxGain ? kEqMaxGain : g;
+        out.push_back(uint8_t(int8_t(c)));
+    }
+    return out;
+}
+
+struct Reading {
+    int left = -1, right = -1, caseLevel = -1;  // battery %, -1 = unknown
+    int placementLeft = -1, placementRight = -1;
+    uint8_t charging = 0;                      // bit 0 left, bit 1 right, bit 2 case
+    int noise = -1;                            // 0 off, 1 noise cancelling, 2 ambient, 3 adaptive
+    int eq = -1;
+    int touchEnabled = -1;
+};
+
+inline bool Same(const Reading& a, const Reading& b) {
+    return a.left == b.left && a.right == b.right && a.caseLevel == b.caseLevel &&
+           a.placementLeft == b.placementLeft && a.placementRight == b.placementRight &&
+           a.charging == b.charging && a.noise == b.noise && a.eq == b.eq && a.touchEnabled == b.touchEnabled;
+}
+
+// Applies one message. True if anything shown changed.
+inline bool Apply(uint8_t id, const uint8_t* p, size_t n, Reading* r) {
+    const Reading before = *r;
+    const auto level = [](uint8_t v) { return v <= 100 ? int(v) : -1; };
+    if (id == kExtendedStatus && n >= 8) {
+        r->left = level(p[2]);
+        r->right = level(p[3]);
+        r->placementLeft = p[6] >> 4;
+        r->placementRight = p[6] & 0x0F;
+        r->caseLevel = level(p[7]);
+        if (n > 9) r->eq = p[9];
+        if (n > 10) r->touchEnabled = (p[10] & 0x80) ? 1 : 0;
+        if (n > 12) r->noise = p[12];
+    } else if (id == kStatusUpdated && n >= 7) {
+        r->left = level(p[1]);
+        r->right = level(p[2]);
+        r->placementLeft = p[5] >> 4;
+        r->placementRight = p[5] & 0x0F;
+        r->caseLevel = level(p[6]);
+        if (n > 7) r->charging = uint8_t(((p[7] & 0x10) ? 1 : 0) | ((p[7] & 0x04) ? 2 : 0) | ((p[7] & 0x01) ? 4 : 0));
+    } else if (id == kNoiseUpdate && n >= 1) {
+        r->noise = p[0];
+    } else {
+        return false;
+    }
+    // With both buds out, the buds can't see the case: they report it as 0%.
+    if (r->caseLevel == 0 && !InCase(r->placementLeft) && !InCase(r->placementRight)) r->caseLevel = -1;
+    return !Same(before, *r);
+}
+
+}  // namespace BudsCore
+// ==BudsCore end==
+
+// What a brand driver (Samsung Galaxy Buds, …) knows beyond Windows' one battery number. Filled by the
+// driver through BtSetDetail(); `valid` stays false for devices no driver speaks to.
+enum class BtCommand { Noise, Eq, Find, TouchLock, EqBand };  // EqBand value: band << 8 | (uint8_t)gain
+
+struct BluetoothDeviceDetail {
+    bool valid = false;
+    int left = -1, right = -1, caseLevel = -1;   // battery %, -1 = unknown
+    uint8_t charging = 0;                        // bit 0 left, bit 1 right, bit 2 case
+    int placementLeft = -1, placementRight = -1; // 1 in ear, 2 out, 3 / 4 in the case
+    int noise = -1;                              // 0 off, 1 noise cancelling, 2 ambient; -1 = not offered now
+    uint8_t noiseModes = 0;                      // bit per mode the device accepts
+    int eq = -1;                                 // the current EQ value (one of eqValues); -1 = not offered
+    std::vector<int> eqValues;                   // the EQ choices in display order
+    std::vector<std::wstring> eqNames;           // same order
+    std::vector<std::array<int8_t, 9>> eqCurves; // same order: 9 band gains, -10 .. +10; empty until known
+    bool hasFind = false, finding = false;
+    bool hasTouchLock = false, touchLocked = false;
+    std::wstring status;                         // e.g. "In use by another app"
+};
+
+// Low battery on the Bluetooth tab (#FF3B30).
+inline D2D1_COLOR_F BtLowColor() {
+    return D2D1::ColorF(1.0f, 0.231f, 0.188f, 1.0f);
+}
+
+// One connected Bluetooth device on the Bluetooth tab (any brand). Dual-mode devices can show up
+// under a classic and a BLE id with the same name; they are listed once.
+struct BluetoothListedDevice {
+    std::wstring name;
+    BluetoothDeviceCategory category = BluetoothDeviceCategory::Generic;
+    int battery = -1;                // what Windows reports; -1 = unknown
+    int misses = 0;                  // battery reads that found nothing (slows the retries)
+    std::vector<std::wstring> ids;
+    std::wstring driver;             // the brand driver handling it, empty = Windows' number only
+    BluetoothDeviceDetail detail;
+    uint64_t address = 0;            // classic Bluetooth address (from its "Bluetooth#…-aa:bb:…" id), 0 = none
 };
 
 struct BluetoothDeviceSnapshot {
@@ -1746,6 +1995,7 @@ struct SharedState {
     TimerSnapshot timer;
     DeviceSnapshot device;
     BluetoothDeviceSnapshot bluetoothDevice;
+    std::vector<BluetoothListedDevice> bluetoothDevices;  // the Bluetooth tab, in connection order
     DoNotDisturbSnapshot doNotDisturb;
     MicMuteSnapshot micMute;
     BatterySnapshot battery;
@@ -1921,6 +2171,44 @@ std::atomic<double> g_lastLyricsViewTime = 0.0;
 std::mutex g_bluetoothBatteryCacheMutex;
 std::unordered_map<std::wstring, int> g_bluetoothBatteryCache;  // Bluetooth device Id -> last known battery percent (-1 = never learned)
 std::atomic<uint64_t> g_bluetoothConnectGeneration = 0;
+// Bluetooth tab: the Bluetooth thread re-reads batteries when g_btNextPoll is due; the tab, while
+// on screen, stamps g_btTabSeenAt so the numbers it shows are at most 30 s old.
+std::atomic<double> g_btNextPoll{0.0};
+std::atomic<double> g_btTabSeenAt{0.0};
+// Bluetooth tab clicks (render thread only): which device's detail page is open, and what the last frame
+// drew where, in content units (relative to the tab, unscaled, like MediaContentFromClient).
+enum class BtHitKind { OpenDevice, Back, Command, OpenEq, EqBand };
+struct BtHitRect {
+    D2D1_RECT_F r{};
+    BtHitKind kind = BtHitKind::OpenDevice;
+    BtCommand command = BtCommand::Noise;
+    int value = 0;
+    std::wstring device;
+};
+std::wstring g_btOpenDevice;
+bool g_btEqOpen = false;  // the open device shows its Equalizer page
+// Dragging an EQ point (window thread): the held band, its live gain and the column it lives in.
+struct BtEqDrag {
+    bool active = false;
+    int band = -1;
+    int gain = 0;
+    std::wstring device;
+    D2D1_RECT_F column{};
+    // Mouse y -> content y, fixed at the press: the island doesn't move while a point is held, and the
+    // shared content mapping goes stale when nothing repaints.
+    float clientY = 0.0f, contentY = 0.0f, slope = 1.0f;
+};
+BtEqDrag g_btEqDrag;
+// After the release the curve keeps the dragged value until the buds' update shows it (at most 2 s),
+// so the point doesn't jump back for a moment.
+struct BtEqPending {
+    int band = -1;
+    int gain = 0;
+    double until = 0.0;
+    std::wstring device;
+};
+BtEqPending g_btEqPending;
+std::vector<BtHitRect> g_btHits;
 std::atomic<bool> g_isDnDActive = false;
 void* g_wnfDndSubscription = nullptr;
 
@@ -2089,6 +2377,7 @@ int ActiveTabCount(const Settings& settings) {
     if (settings.weather) ++count;
     if (settings.hardwareMonitorModule) ++count;
     if (settings.fileTrayModule) ++count;
+    if (settings.bluetoothTab) ++count;
     if (settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed)) ++count;
     return count;
 }
@@ -2125,6 +2414,15 @@ int FileTrayTabIndex(const Settings& settings) {
     }
     return 2 + (settings.weather ? 1 : 0) + (settings.hardwareMonitorModule ? 1 : 0) +
            MediaTabIndex(settings);
+}
+
+// The Bluetooth tab comes right after the File Tray (and before Lyrics when Lyrics is last).
+int BluetoothTabIndex(const Settings& settings) {
+    if (!settings.bluetoothTab) {
+        return -1;
+    }
+    return 2 + (settings.weather ? 1 : 0) + (settings.hardwareMonitorModule ? 1 : 0) +
+           (settings.fileTrayModule ? 1 : 0) + MediaTabIndex(settings);
 }
 
 // Moves the dashboard one tab (+1 = next, -1 = previous). Clamped at both ends:
@@ -2275,6 +2573,8 @@ const wchar_t* Loc(const wchar_t* english) {
         {L"Off", {nullptr, L"Désactivé", L"Desactivado", L"Aus", L"Desligado", L"Disattivo", L"Выкл", L"Kapalı", L"बंद", L"关", L"オフ", L"꺼짐"}},
         {L"Microphone", {nullptr, L"Micro", L"Micrófono", L"Mikrofon", L"Microfone", L"Microfono", L"Микрофон", L"Mikrofon", L"माइक्रोफ़ोन", L"麦克风", L"マイク", L"마이크"}},
         {L"No microphone found", {nullptr, L"Aucun micro trouvé", L"No hay micrófono", L"Kein Mikrofon gefunden", L"Nenhum microfone encontrado", L"Nessun microfono trovato", L"Микрофон не найден", L"Mikrofon bulunamadı", L"कोई माइक्रोफ़ोन नहीं मिला", L"未找到麦克风", L"マイクが見つかりません", L"마이크를 찾을 수 없음"}},
+        {L"device", {nullptr, L"appareil", L"dispositivo", L"Gerät", L"dispositivo", L"dispositivo", L"устройство", L"cihaz", L"डिवाइस", L"设备", L"デバイス", L"장치"}},
+        {L"devices", {nullptr, L"appareils", L"dispositivos", L"Geräte", L"dispositivos", L"dispositivi", L"устройств", L"cihaz", L"डिवाइस", L"设备", L"デバイス", L"장치"}},
         {L"Do Not Disturb", {nullptr, L"Ne pas déranger", L"No molestar", L"Nicht stören", L"Não perturbe", L"Non disturbare", L"Не беспокоить", L"Rahatsız Etme", L"परेशान न करें", L"专注助手", L"応答不可", L"방해 금지"}},
         {L"Focus", {nullptr, L"Concentration", L"Concentración", L"Fokus", L"Foco", L"Concentrazione", L"Фокус", L"Odak", L"फ़ोकस", L"专注", L"集中", L"집중"}},
         {L"Break", {nullptr, L"Pause", L"Descanso", L"Pause", L"Pausa", L"Pausa", L"Перерыв", L"Mola", L"विराम", L"休息", L"休憩", L"휴식"}},
@@ -3339,6 +3639,8 @@ void LoadSettings() {
 
     next.bluetoothIndicator = Wh_GetIntSetting(L"Modules.BluetoothIndicator") != 0;
     next.bluetoothShowBattery = Wh_GetIntSetting(L"Modules.BluetoothShowBattery") != 0;
+    next.bluetoothTab = Wh_GetIntSetting(L"Modules.BluetoothTab") != 0;
+    next.bluetoothDrivers = Wh_GetIntSetting(L"Modules.BluetoothDrivers") != 0;
     next.doNotDisturbIndicator = Wh_GetIntSetting(L"Modules.DoNotDisturbIndicator") != 0;
     next.notificationRespectDnD = Wh_GetIntSetting(L"Modules.NotificationRespectDnD") != 0;
 
@@ -6295,6 +6597,385 @@ DWORD WINAPI NotificationThreadProc(void*) {
 }
 #endif
 
+// ── Bluetooth tab: the connected list and brand drivers ───────────────────────
+std::mutex g_btListMutex;
+std::vector<BluetoothListedDevice> g_btList;  // watcher callbacks, the Bluetooth thread, drivers
+
+void PublishBluetoothList() {
+    std::vector<BluetoothListedDevice> copy;
+    {
+        std::lock_guard lock(g_btListMutex);
+        copy = g_btList;
+    }
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.bluetoothDevices = std::move(copy);
+    }
+    g_layoutDirty = true;
+    if (HWND hwnd = g_hwnd) PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+}
+
+// A brand driver recognises devices by name and turns UI commands into its own protocol. `command`
+// runs on the window thread, so it must only queue the work. Drivers register before the Bluetooth
+// thread starts and the list never changes afterwards.
+struct BluetoothDriver {
+    const wchar_t* name;
+    bool (*matches)(const std::wstring& deviceName);
+    void (*command)(const std::wstring& deviceName, BtCommand command, int value);
+};
+std::vector<BluetoothDriver> g_btDrivers;
+
+const BluetoothDriver* BtDriverFor(const std::wstring& deviceName) {
+    if (!GetSettingsCopy().bluetoothDrivers) return nullptr;
+    for (const BluetoothDriver& d : g_btDrivers) {
+        if (d.matches(deviceName)) return &d;
+    }
+    return nullptr;
+}
+
+// Drivers report what they read (per-bud battery, noise mode, …) for a device by name.
+void BtSetDetail(const std::wstring& deviceName, const BluetoothDeviceDetail& detail) {
+    {
+        std::lock_guard lock(g_btListMutex);
+        for (BluetoothListedDevice& d : g_btList) {
+            if (d.name == deviceName) d.detail = detail;
+        }
+    }
+    PublishBluetoothList();
+}
+
+// Window thread: a chip on a device's detail page.
+void BtSendCommand(const std::wstring& deviceName, BtCommand command, int value) {
+    if (const BluetoothDriver* driver = BtDriverFor(deviceName)) driver->command(deviceName, command, value);
+}
+
+// Window thread: a click on the Bluetooth tab, in content units. True if it hit something.
+bool HandleBluetoothTabClick(float x, float y) {
+    for (const BtHitRect& h : g_btHits) {
+        if (x < h.r.left || x > h.r.right || y < h.r.top || y > h.r.bottom) continue;
+        switch (h.kind) {
+            case BtHitKind::OpenDevice:
+                g_btOpenDevice = h.device;
+                g_btEqOpen = false;
+                break;
+            case BtHitKind::Back:
+                if (g_btEqOpen) g_btEqOpen = false;
+                else g_btOpenDevice.clear();
+                break;
+            case BtHitKind::OpenEq:
+                g_btEqOpen = true;
+                break;
+            case BtHitKind::EqBand: {
+                // The click's height sets the band: top +10, middle 0, bottom -10.
+                const float span = std::max(1.0f, h.r.bottom - h.r.top);
+                const int gain = std::clamp(static_cast<int>(std::lround(10.0 - (y - h.r.top) / span * 20.0)), -10, 10);
+                BtSendCommand(h.device, BtCommand::EqBand, (h.value << 8) | (gain & 0xFF));
+                break;
+            }
+            case BtHitKind::Command:
+                BtSendCommand(h.device, h.command, h.value);
+                break;
+        }
+        g_layoutDirty = true;
+        return true;
+    }
+    return false;
+}
+
+// EQ point drag. Height in the column sets the gain: top +10, middle 0, bottom -10.
+int BtEqGainAt(const D2D1_RECT_F& column, float y) {
+    const float span = std::max(1.0f, column.bottom - column.top);
+    return std::clamp(static_cast<int>(std::lround(10.0 - (y - column.top) / span * 20.0)), -10, 10);
+}
+
+// Window thread: a press on an EQ band (content units) starts a drag. True if it did.
+bool BtEqDragBegin(float x, float y) {
+    for (const BtHitRect& h : g_btHits) {
+        if (h.kind != BtHitKind::EqBand) continue;
+        if (x < h.r.left || x > h.r.right || y < h.r.top - 8.0f || y > h.r.bottom + 8.0f) continue;
+        g_btEqDrag.active = true;
+        g_btEqDrag.band = h.value;
+        g_btEqDrag.column = h.r;
+        g_btEqDrag.device = h.device;
+        g_btEqDrag.gain = BtEqGainAt(h.r, y);
+        g_layoutDirty = true;
+        return true;
+    }
+    return false;
+}
+
+void BtEqDragMove(int clientY) {
+    const float y = g_btEqDrag.contentY + (static_cast<float>(clientY) - g_btEqDrag.clientY) * g_btEqDrag.slope;
+    const int gain = BtEqGainAt(g_btEqDrag.column, y);
+    if (gain != g_btEqDrag.gain) {
+        g_btEqDrag.gain = gain;
+        g_layoutDirty = true;
+    }
+}
+
+// commit: the button was released (send it); otherwise the drag was cancelled (capture lost).
+void BtEqDragEnd(bool commit) {
+    if (!g_btEqDrag.active) return;
+    g_btEqDrag.active = false;
+    if (commit) {
+        BtSendCommand(g_btEqDrag.device, BtCommand::EqBand, (g_btEqDrag.band << 8) | (g_btEqDrag.gain & 0xFF));
+        g_btEqPending.band = g_btEqDrag.band;
+        g_btEqPending.gain = g_btEqDrag.gain;
+        g_btEqPending.device = g_btEqDrag.device;
+        g_btEqPending.until = NowSeconds() + 2.0;
+    }
+    g_layoutDirty = true;
+}
+
+// ── Driver: Samsung Galaxy Buds (Buds2 and later; older Buds+/Live/Pro over standard serial) ──────────
+// While a matching device is connected to this PC, keeps its control channel open: per-bud and case
+// battery, in-ear state, noise control, EQ; commands are queued from the window thread. Only one app can
+// hold the channel, so with Galaxy Buds Client open this says "In use by another app" and retries later.
+namespace GalaxyBuds {
+
+constexpr const wchar_t* kDriverName = L"Galaxy Buds";
+const GUID kService = {0x2e73a4ad, 0x332d, 0x41fc, {0x90, 0xe2, 0x16, 0xbe, 0xf0, 0x65, 0x23, 0xf2}};
+const GUID kSerialService = {0x00001101, 0x0000, 0x1000, {0x80, 0x00, 0x00, 0x80, 0x5f, 0x9b, 0x34, 0xfb}};
+// The phone app's EQ choices, by EQ value (6 is unused).
+struct Preset {
+    int value;
+    const wchar_t* name;
+};
+const Preset kPresets[] = {{0, L"Balanced"}, {1, L"Bass boost"}, {2, L"Smooth"}, {3, L"Dynamic"},
+                           {4, L"Clear"},    {5, L"Treble boost"}, {7, L"Custom"}};
+
+struct Command {
+    std::wstring device;
+    BtCommand command;
+    int value;
+};
+std::mutex g_commandMutex;
+std::deque<Command> g_commands;
+std::atomic<SOCKET> g_socket{INVALID_SOCKET};  // closed by StopThreads to cut a blocking connect short
+HANDLE g_thread = nullptr;
+
+// Samsung's names ("Galaxy Buds3 Pro", or renamed like "Alex's Buds3 Pro"), not other brands' "Buds".
+bool Matches(const std::wstring& deviceName) {
+    std::wstring lower = deviceName;
+    for (wchar_t& c : lower) c = towlower(c);
+    for (const wchar_t* m : {L"galaxy buds", L"buds3", L"buds2", L"buds fe", L"buds pro", L"buds live", L"buds+"}) {
+        if (lower.find(m) != std::wstring::npos) return true;
+    }
+    return false;
+}
+
+void QueueCommand(const std::wstring& deviceName, BtCommand command, int value) {
+    {
+        std::lock_guard lock(g_commandMutex);
+        if (g_commands.size() < 16) g_commands.push_back({deviceName, command, value});
+    }
+}
+
+BluetoothDeviceDetail DetailFrom(const BudsCore::Reading& r, const BudsCore::EqTable& eq, bool finding) {
+    BluetoothDeviceDetail d;
+    d.valid = true;
+    d.left = r.left;
+    d.right = r.right;
+    d.caseLevel = r.caseLevel;
+    d.charging = r.charging;
+    d.placementLeft = r.placementLeft;
+    d.placementRight = r.placementRight;
+    const bool inCase = BudsCore::InCase(r.placementLeft) && BudsCore::InCase(r.placementRight);
+    // In the case the buds report "off" and ignore changes, so noise control only shows while worn.
+    if (r.noise >= 0 && !inCase) {
+        d.noise = r.noise;
+        d.noiseModes = 0b111;
+    }
+    if (r.eq >= 0) {
+        d.eq = r.eq;
+        for (const Preset& p : kPresets) {
+            d.eqValues.push_back(p.value);
+            d.eqNames.push_back(p.name);
+            if (eq.valid) d.eqCurves.push_back(p.value == BudsCore::kEqCustom ? eq.custom : eq.preset[size_t(p.value)]);
+        }
+    }
+    d.hasFind = true;
+    d.finding = finding;
+    return d;
+}
+
+// Status only (not connected yet): the row keeps Windows' number, the page explains.
+void PublishStatus(const std::wstring& device, const std::wstring& status) {
+    BluetoothDeviceDetail d;
+    d.status = status;
+    BtSetDetail(device, d);
+}
+
+void CloseSocket() {
+    const SOCKET s = g_socket.exchange(INVALID_SOCKET);
+    if (s != INVALID_SOCKET) closesocket(s);
+}
+
+// Talks to one device until it goes away, the setting is turned off, or the mod stops.
+// Returns how long to wait before trying again (ms).
+DWORD Session(const std::wstring& device, uint64_t address) {
+    int lastError = 0;
+    SOCKET s = INVALID_SOCKET;
+    for (const GUID* service : {&kService, &kSerialService}) {
+        SOCKET t = socket(AF_BTH, SOCK_STREAM, BTHPROTO_RFCOMM);
+        if (t == INVALID_SOCKET) return 60000;
+        g_socket = t;
+        SOCKADDR_BTH addr = {};
+        addr.addressFamily = AF_BTH;
+        addr.btAddr = address;
+        addr.serviceClassId = *service;
+        addr.port = 0;  // the channel is looked up by service class
+        if (connect(t, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0) {
+            s = t;
+            break;
+        }
+        lastError = WSAGetLastError();
+        CloseSocket();
+        if (WaitForSingleObject(g_stopEvent, 0) == WAIT_OBJECT_0) return 0;
+    }
+    if (s == INVALID_SOCKET) {
+        Wh_Log(L"Galaxy Buds: can't open the control channel of %s (error %d).", device.c_str(), lastError);
+        PublishStatus(device, lastError == WSAECONNREFUSED ? L"In use by another app" : L"Can't reach the buds");
+        return lastError == WSAECONNREFUSED ? 15000 : 30000;
+    }
+    Wh_Log(L"Galaxy Buds: connected to %s.", device.c_str());
+    DWORD timeout = 500;
+    setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<const char*>(&timeout), sizeof(timeout));
+
+    BudsCore::Parser parser;
+    BudsCore::Reading reading;
+    BudsCore::EqTable eqTable;
+    bool greeted = false, finding = false, haveReading = false;
+    const auto sendFrame = [&](uint8_t id, const std::vector<uint8_t>& payload) {
+        const std::vector<uint8_t> f = BudsCore::Frame(id, payload);
+        return send(s, reinterpret_cast<const char*>(f.data()), int(f.size()), 0) == int(f.size());
+    };
+    const auto publish = [&] { if (haveReading) BtSetDetail(device, DetailFrom(reading, eqTable, finding)); };
+
+    for (;;) {
+        if (WaitForSingleObject(g_stopEvent, 0) == WAIT_OBJECT_0) break;
+        const Settings settings = GetSettingsCopy();
+        if (!settings.bluetoothTab || !settings.bluetoothDrivers) break;
+        bool stillListed = false;
+        {
+            std::lock_guard lock(g_btListMutex);
+            for (const BluetoothListedDevice& d : g_btList) stillListed |= d.name == device;
+        }
+        if (!stillListed) break;
+
+        // Commands from the detail page. The buds apply them without confirming, so the page shows the
+        // new state right away; a later status message corrects it if the buds didn't take it.
+        std::deque<Command> commands;
+        {
+            std::lock_guard lock(g_commandMutex);
+            commands.swap(g_commands);
+        }
+        bool changed = false, customChanged = false;
+        for (const Command& c : commands) {
+            if (c.device != device || !greeted) continue;
+            if (c.command == BtCommand::Noise && c.value >= 0 && c.value <= 2) {
+                changed |= sendFrame(BudsCore::kSetNoise, {uint8_t(c.value)}) && (reading.noise = c.value, true);
+            } else if (c.command == BtCommand::Eq && ((c.value >= 0 && c.value <= 5) || c.value == BudsCore::kEqCustom)) {
+                changed |= sendFrame(BudsCore::kSetEq, {uint8_t(c.value)}) && (reading.eq = c.value, true);
+            } else if (c.command == BtCommand::Find) {
+                finding = c.value != 0;
+                changed |= sendFrame(finding ? BudsCore::kFindStart : BudsCore::kFindStop, {});
+            } else if (c.command == BtCommand::EqBand && eqTable.valid) {
+                // Editing a band starts from the curve on screen and turns it into the custom one.
+                const int band = (c.value >> 8) & 0xFF;
+                if (band < BudsCore::kEqBands) {
+                    if (reading.eq >= 0 && reading.eq <= 5) eqTable.custom = eqTable.preset[size_t(reading.eq)];
+                    eqTable.custom[size_t(band)] = int8_t(c.value & 0xFF);
+                    reading.eq = BudsCore::kEqCustom;
+                    customChanged = true;
+                }
+            }
+        }
+        // Several clicks in one pass go out as one update: the curve first, then "use Custom".
+        if (customChanged) {
+            changed |= sendFrame(BudsCore::kSetCustomEq, BudsCore::CustomEqPayload(eqTable.custom)) &&
+                       sendFrame(BudsCore::kSetEq, {BudsCore::kEqCustom});
+        }
+        if (changed) publish();
+
+        uint8_t buf[1024];
+        const int got = recv(s, reinterpret_cast<char*>(buf), sizeof(buf), 0);
+        if (got == 0) break;
+        if (got < 0) {
+            if (WSAGetLastError() == WSAETIMEDOUT) continue;
+            break;
+        }
+        bool updated = false;
+        parser.Feed(buf, size_t(got), [&](uint8_t id, const uint8_t* payload, size_t n) {
+            if (BudsCore::Apply(id, payload, n, &reading)) updated = true;
+            if (id == BudsCore::kEqData && BudsCore::ParseEqTable(payload, n, &eqTable)) updated = true;
+            if (id == BudsCore::kStatusUpdated) haveReading = true;
+            if (id == BudsCore::kExtendedStatus) {
+                haveReading = true;
+                updated = true;
+                if (!greeted) {
+                    greeted = sendFrame(BudsCore::kManagerInfo, {1, 1, 34});  // as the phone app does
+                    if (greeted) sendFrame(BudsCore::kEqData, {});            // every preset's curve + custom
+                }
+            }
+        });
+        if (updated) publish();
+    }
+    if (finding) sendFrame(BudsCore::kFindStop, {});
+    CloseSocket();
+    Wh_Log(L"Galaxy Buds: disconnected from %s.", device.c_str());
+    BtSetDetail(device, BluetoothDeviceDetail());  // back to Windows' number (no-op if it left the list)
+    return 3000;
+}
+
+DWORD WINAPI ThreadProc(void*) {
+    WSADATA wsa;
+    if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) return 0;
+    DWORD wait = 1000;
+    while (WaitForSingleObject(g_stopEvent, wait) == WAIT_TIMEOUT) {
+        wait = 2000;
+        const Settings settings = GetSettingsCopy();
+        // Attach to (or let go of) matching devices whenever the setting changes, not only when a device
+        // first appears: buds already listed when the setting is turned on must get the driver too.
+        bool relabeled = false;
+        {
+            std::lock_guard lock(g_btListMutex);
+            for (BluetoothListedDevice& d : g_btList) {
+                const bool want = settings.bluetoothTab && settings.bluetoothDrivers && Matches(d.name);
+                if (want && d.driver.empty()) {
+                    d.driver = kDriverName;
+                    relabeled = true;
+                } else if (!want && d.driver == kDriverName) {
+                    d.driver.clear();
+                    d.detail = BluetoothDeviceDetail();
+                    relabeled = true;
+                }
+            }
+        }
+        if (relabeled) PublishBluetoothList();
+        if (!settings.bluetoothTab || !settings.bluetoothDrivers) continue;
+        std::wstring device;
+        uint64_t address = 0;
+        {
+            std::lock_guard lock(g_btListMutex);
+            for (const BluetoothListedDevice& d : g_btList) {
+                if (d.driver == kDriverName && d.address) {
+                    device = d.name;
+                    address = d.address;
+                    break;
+                }
+            }
+        }
+        if (device.empty()) continue;
+        wait = Session(device, address);
+    }
+    CloseSocket();
+    WSACleanup();
+    return 0;
+}
+
+}  // namespace GalaxyBuds
+
 #if DYNAMIC_ISLAND_HAS_BLUETOOTH_WATCHER
 
 BluetoothDeviceCategory ClassifyBluetoothDevice(
@@ -6414,16 +7095,16 @@ static const GUID kGuidDevClassBluetooth = {
 static const DEVPROPKEY PKEY_Bluetooth_Battery = {
     {0x104ea319, 0x6ee2, 0x4701, {0xbd, 0x47, 0x8d, 0xdb, 0xf4, 0x25, 0xbb, 0xe5}}, 2};
 
-int TryReadClassicBluetoothBatteryPercent(uint64_t address) {
+int TryReadClassicBluetoothBatteryPercent(uint64_t address, bool log = true) {
     if (!address) {
-        Wh_Log(L"BT battery: no address to search for.");
+        if (log) Wh_Log(L"BT battery: no address to search for.");
         return -1;
     }
 
     wchar_t addrHex[16] = {};
     swprintf_s(addrHex, L"%012llX", static_cast<unsigned long long>(address));
     const std::wstring addrLower = ToLowerCopy(addrHex);
-    Wh_Log(L"BT battery: searching devnodes for address %s", addrLower.c_str());
+    if (log) Wh_Log(L"BT battery: searching devnodes for address %s", addrLower.c_str());
 
     // Enumerate everything the Bluetooth bus driver (BTHENUM) exposes,
     // regardless of which device setup class it landed in. This is broader
@@ -6434,10 +7115,10 @@ int TryReadClassicBluetoothBatteryPercent(uint64_t address) {
         nullptr, nullptr, nullptr);
 
     if (deviceInfoSet == INVALID_HANDLE_VALUE) {
-        Wh_Log(L"BT battery: SetupDiGetClassDevsExW(BTHENUM) failed (0x%lx), falling back to class GUID.", GetLastError());
+        if (log) Wh_Log(L"BT battery: SetupDiGetClassDevsExW(BTHENUM) failed (0x%lx), falling back to class GUID.", GetLastError());
         deviceInfoSet = SetupDiGetClassDevsW(&kGuidDevClassBluetooth, nullptr, nullptr, DIGCF_PRESENT);
         if (deviceInfoSet == INVALID_HANDLE_VALUE) {
-            Wh_Log(L"BT battery: fallback enumeration also failed.");
+            if (log) Wh_Log(L"BT battery: fallback enumeration also failed.");
             return -1;
         }
     }
@@ -6459,32 +7140,32 @@ int TryReadClassicBluetoothBatteryPercent(uint64_t address) {
         }
 
         ++matchedCount;
-        Wh_Log(L"BT battery: matched devnode %s", instanceId);
+        if (log) Wh_Log(L"BT battery: matched devnode %s", instanceId);
 
         DEVPROPTYPE propType = 0;
         BYTE battery = 0;
         DWORD required = 0;
         if (SetupDiGetDevicePropertyW(deviceInfoSet, &devInfoData, &PKEY_Bluetooth_Battery,
                                       &propType, &battery, sizeof(battery), &required, 0)) {
-            Wh_Log(L"BT battery: property present on this devnode, type=%lu value=%u", propType, battery);
+            if (log) Wh_Log(L"BT battery: property present on this devnode, type=%lu value=%u", propType, battery);
             if (propType == DEVPROP_TYPE_BYTE && battery != 0xFF) {
                 result = ClampInt(static_cast<int>(battery), 0, 100);
                 break;
             }
         } else {
-            Wh_Log(L"BT battery: PKEY_Bluetooth_Battery not set on this devnode yet (error 0x%lx).", GetLastError());
+            if (log) Wh_Log(L"BT battery: PKEY_Bluetooth_Battery not set on this devnode yet (error 0x%lx).", GetLastError());
         }
     }
 
     if (matchedCount == 0) {
-        Wh_Log(L"BT battery: no devnode instance ID contained address %s.", addrLower.c_str());
+        if (log) Wh_Log(L"BT battery: no devnode instance ID contained address %s.", addrLower.c_str());
     }
 
     SetupDiDestroyDeviceInfoList(deviceInfoSet);
     return result;
 }
 
-int TryReadBluetoothBatteryPercent(winrt::hstring const& deviceId) {
+int TryReadBluetoothBatteryPercent(winrt::hstring const& deviceId, bool log = true) {
     int result = -1;
 
     // Try the classic per-devnode battery property first — this is what
@@ -6495,7 +7176,7 @@ int TryReadBluetoothBatteryPercent(winrt::hstring const& deviceId) {
         using winrt::Windows::Devices::Bluetooth::BluetoothDevice;
         auto classicDevice = BluetoothDevice::FromIdAsync(deviceId).get();
         if (classicDevice) {
-            result = TryReadClassicBluetoothBatteryPercent(classicDevice.BluetoothAddress());
+            result = TryReadClassicBluetoothBatteryPercent(classicDevice.BluetoothAddress(), log);
         }
     } catch (...) {
         // Not resolvable as a classic BluetoothDevice (BLE-only peripheral) — fall through.
@@ -6522,6 +7203,91 @@ int GetLastKnownBluetoothBatteryPercent(const std::wstring& deviceId) {
     std::lock_guard lock(g_bluetoothBatteryCacheMutex);
     auto it = g_bluetoothBatteryCache.find(deviceId);
     return it != g_bluetoothBatteryCache.end() ? it->second : -1;
+}
+
+// "Bluetooth#Bluetooth00:11:22:33:44:55-a0:56:2c:8a:c6:5c" -> 0xa0562c8ac65c (classic ids only).
+uint64_t ClassicAddressFromId(const std::wstring& id) {
+    if (_wcsnicmp(id.c_str(), L"Bluetooth#", 10) != 0) return 0;
+    const size_t dash = id.find_last_of(L'-');
+    if (dash == std::wstring::npos || id.size() - dash - 1 != 17) return 0;
+    uint64_t addr = 0;
+    for (size_t i = dash + 1; i < id.size(); ++i) {
+        const wchar_t c = id[i];
+        if (c == L':') continue;
+        const int v = iswdigit(c) ? c - L'0' : (c >= L'a' && c <= L'f') ? c - L'a' + 10 : (c >= L'A' && c <= L'F') ? c - L'A' + 10 : -1;
+        if (v < 0) return 0;
+        addr = (addr << 4) | uint64_t(v);
+    }
+    return addr;
+}
+
+void BtListAdd(const std::wstring& id, const std::wstring& name, BluetoothDeviceCategory category) {
+    {
+        std::lock_guard lock(g_btListMutex);
+        auto it = std::find_if(g_btList.begin(), g_btList.end(), [&](const BluetoothListedDevice& d) {
+            return _wcsicmp(d.name.c_str(), name.c_str()) == 0;
+        });
+        if (it == g_btList.end()) {
+            BluetoothListedDevice d;
+            d.name = name;
+            d.category = category;
+            d.battery = GetLastKnownBluetoothBatteryPercent(id);
+            g_btList.push_back(std::move(d));
+            it = g_btList.end() - 1;
+        }
+        if (std::find(it->ids.begin(), it->ids.end(), id) == it->ids.end()) it->ids.push_back(id);
+        if (it->category == BluetoothDeviceCategory::Generic) it->category = category;
+        it->misses = 0;
+        if (const BluetoothDriver* driver = BtDriverFor(name)) it->driver = driver->name;
+        if (const uint64_t addr = ClassicAddressFromId(id)) it->address = addr;
+    }
+    // Windows usually fills in the battery a moment after the connection.
+    g_btNextPoll = std::min(g_btNextPoll.load(), NowSeconds() + 3.0);
+    PublishBluetoothList();
+}
+
+void BtListRemove(const std::wstring& id) {
+    {
+        std::lock_guard lock(g_btListMutex);
+        for (BluetoothListedDevice& d : g_btList) {
+            d.ids.erase(std::remove(d.ids.begin(), d.ids.end(), id), d.ids.end());
+        }
+        g_btList.erase(std::remove_if(g_btList.begin(), g_btList.end(),
+                                      [](const BluetoothListedDevice& d) { return d.ids.empty(); }),
+                       g_btList.end());
+    }
+    PublishBluetoothList();
+}
+
+// Bluetooth thread: re-reads every listed device's battery. Returns true if one is still unknown
+// and worth another quick try (a device that never reports one stops being retried quickly).
+bool PollBluetoothBatteries() {
+    std::vector<std::pair<std::wstring, std::vector<std::wstring>>> work;
+    {
+        std::lock_guard lock(g_btListMutex);
+        for (const BluetoothListedDevice& d : g_btList) work.emplace_back(d.name, d.ids);
+    }
+    for (const auto& [name, ids] : work) {
+        int battery = -1;
+        for (const std::wstring& id : ids) {
+            battery = TryReadBluetoothBatteryPercent(winrt::hstring(id), false);
+            if (battery >= 0) break;
+        }
+        std::lock_guard lock(g_btListMutex);
+        for (BluetoothListedDevice& d : g_btList) {
+            if (d.name != name) continue;
+            if (battery >= 0) {
+                d.battery = battery;
+                d.misses = 0;
+            } else {
+                ++d.misses;  // keeps the last known value
+            }
+        }
+    }
+    PublishBluetoothList();
+    std::lock_guard lock(g_btListMutex);
+    return std::any_of(g_btList.begin(), g_btList.end(),
+                       [](const BluetoothListedDevice& d) { return d.battery < 0 && d.misses < 3; });
 }
 
 // Small per-device cache so a Removed event (which only carries an Id, not
@@ -6552,6 +7318,7 @@ void HandleBluetoothConnected(
         std::lock_guard lock(cacheMutex);
         cache[std::wstring(info.Id().c_str())] = BluetoothTrackedDevice{name, category};
     }
+    BtListAdd(std::wstring(info.Id().c_str()), name, category);
 
     if (!g_settings.bluetoothIndicator) {
         return;
@@ -6614,6 +7381,7 @@ void HandleBluetoothDisconnected(
     std::unordered_map<std::wstring, BluetoothTrackedDevice>& cache,
     std::mutex& cacheMutex) {
     ++g_bluetoothConnectGeneration;  // cancel any pending battery retry for the old connection
+    BtListRemove(std::wstring(id.c_str()));
 
     // Re-read the default output once (event-driven, no polling).
     g_volumeEndpointStale = true;
@@ -6694,9 +7462,12 @@ DWORD WINAPI BluetoothThreadProc(void*) {
                 if (!*enumDone) {
                     std::wstring name = info.Name().c_str();
                     if (!name.empty()) {
-                        std::lock_guard lock(cacheMutex);
-                        deviceCache[std::wstring(info.Id().c_str())] =
-                            BluetoothTrackedDevice{name, ClassifyBluetoothDevice(info)};
+                        const BluetoothDeviceCategory category = ClassifyBluetoothDevice(info);
+                        {
+                            std::lock_guard lock(cacheMutex);
+                            deviceCache[std::wstring(info.Id().c_str())] = BluetoothTrackedDevice{name, category};
+                        }
+                        BtListAdd(std::wstring(info.Id().c_str()), name, category);  // already connected
                     }
                     return;
                 }
@@ -6724,9 +7495,21 @@ DWORD WINAPI BluetoothThreadProc(void*) {
         L"BLE");
 
     // DeviceWatcher does its work via WinRT callbacks on background threads;
-    // this thread just needs to stay alive to keep the watchers rooted
-    // until shutdown is signaled.
+    // this thread keeps the watchers rooted until shutdown is signaled, and
+    // re-reads batteries for the Bluetooth tab: every 2 minutes, every 15 s while
+    // a new device hasn't reported one yet, and within 30 s while the tab is on
+    // screen. Nothing at all while the tab (or battery display) is turned off.
+    double lastPoll = 0.0;
     while (WaitForSingleObject(g_stopEvent, 1000) == WAIT_TIMEOUT) {
+        const Settings settings = GetSettingsCopy();
+        if (!settings.bluetoothTab || !settings.bluetoothShowBattery) continue;
+        const double now = NowSeconds();
+        const bool tabOnScreen = now - g_btTabSeenAt.load(std::memory_order_relaxed) < 2.0;
+        if (now >= g_btNextPoll.load() || (tabOnScreen && now - lastPoll > 30.0)) {
+            lastPoll = now;
+            const bool retrySoon = PollBluetoothBatteries();
+            g_btNextPoll = NowSeconds() + (retrySoon ? 15.0 : 120.0);
+        }
     }
 
     for (auto& watcher : watchers) {
@@ -15912,6 +16695,558 @@ class Renderer {
         mutedBrush_->SetOpacity(0.75f);
     }
 
+    // Bluetooth tab: every connected device with the battery Windows reports, in the File Tray's row style.
+    void DrawBluetoothDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, float scale) {
+        if (settings.bluetoothShowBattery) g_btTabSeenAt.store(NowSeconds(), std::memory_order_relaxed);
+        g_btHits.clear();
+        // Hit rects are kept in content units: relative to the tab and unscaled.
+        const auto content = [&](D2D1_RECT_F r) {
+            return D2D1::RectF((r.left - rect.left) / scale, (r.top - rect.top) / scale,
+                               (r.right - rect.left) / scale, (r.bottom - rect.top) / scale);
+        };
+        if (!g_btOpenDevice.empty()) {
+            for (const BluetoothListedDevice& dev : state.bluetoothDevices) {
+                if (dev.name == g_btOpenDevice && !dev.driver.empty() && settings.bluetoothDrivers) {
+                    if (g_btEqOpen && dev.detail.eq >= 0) DrawBudsEqPage(dev, rect, scale, content);
+                    else DrawBluetoothDetail(dev, rect, scale, content);
+                    return;
+                }
+            }
+            g_btOpenDevice.clear();  // disconnected meanwhile: back to the list
+            g_btEqOpen = false;
+        }
+        const float padX = FileTrayLayout::kPadX * scale;
+        const D2D1_RECT_F headerRect = D2D1::RectF(rect.left + padX, rect.top + 18.0f * scale,
+                                                   rect.right - padX, rect.top + 38.0f * scale);
+        textBrush_->SetOpacity(0.96f);
+        if (boldTextFormat_) {
+            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            const wchar_t* title = Loc(L"Bluetooth");
+            target_->DrawTextW(title, static_cast<UINT32>(wcslen(title)), boldTextFormat_.Get(),
+                               headerRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        }
+
+        const auto& devices = state.bluetoothDevices;
+        if (!devices.empty() && smallTextFormat_) {
+            wchar_t countBuf[48] = {};
+            swprintf_s(countBuf, L"%zu %s", devices.size(), Loc(devices.size() == 1 ? L"device" : L"devices"));
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+            mutedBrush_->SetOpacity(0.75f);
+            target_->DrawTextW(countBuf, static_cast<UINT32>(wcslen(countBuf)), smallTextFormat_.Get(), headerRect,
+                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        }
+
+        const float listTop = rect.top + FileTrayLayout::kListTop * scale;
+        const float listBottom = rect.bottom - FileTrayLayout::kListBottomInset * scale;
+        if (devices.empty()) {
+            if (textFormat_) {
+                textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                const wchar_t* hint = Loc(L"No devices");
+                mutedBrush_->SetOpacity(0.80f);
+                target_->DrawTextW(hint, static_cast<UINT32>(wcslen(hint)), textFormat_.Get(),
+                                   D2D1::RectF(rect.left + padX, listTop, rect.right - padX, listBottom),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+                textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+            mutedBrush_->SetOpacity(0.75f);
+            return;
+        }
+
+        const float rowH = FileTrayLayout::kRowHeight * scale;
+        const float rowGap = FileTrayLayout::kRowGap * scale;
+        const int capacity = FileTrayLayout::VisibleRowCapacity((rect.bottom - rect.top) / scale);
+        int drawn = 0;
+        for (const BluetoothListedDevice& dev : devices) {
+            if (drawn >= capacity) break;
+            const float rowTop = listTop + drawn * (rowH + rowGap);
+            const D2D1_RECT_F row = D2D1::RectF(rect.left + padX, rowTop, rect.right - padX, rowTop + rowH);
+            DrawCard(row, 9.0f * scale, false);
+            DrawBluetoothCategoryIcon(D2D1::RectF(row.left + 6.0f * scale, row.top, row.left + 30.0f * scale, row.bottom),
+                                      dev.category);
+            const bool openable = !dev.driver.empty() && settings.bluetoothDrivers;
+            if (openable) {
+                BtHitRect hit;
+                hit.r = content(row);
+                hit.kind = BtHitKind::OpenDevice;
+                hit.device = dev.name;
+                g_btHits.push_back(std::move(hit));
+            }
+
+            if (dev.detail.valid && settings.bluetoothShowBattery) {
+                // A driver knows each bud and the case: "L 80  R 75  ⌂ 40", then a chevron.
+                std::wstring parts;
+                const auto add = [&](const wchar_t* tag, int v) {
+                    if (v < 0) return;
+                    if (!parts.empty()) parts += L"   ";
+                    parts += std::wstring(tag) + L" " + std::to_wstring(v) + L"%";
+                };
+                add(L"L", dev.detail.left);
+                add(L"R", dev.detail.right);
+                add(L"Case", dev.detail.caseLevel);
+                const float detailW = 150.0f * scale;
+                const D2D1_RECT_F nameRect = D2D1::RectF(row.left + 34.0f * scale, row.top,
+                                                          row.right - detailW - 6.0f * scale, row.bottom);
+                if (smallTextFormat_) {
+                    smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                    textBrush_->SetOpacity(0.94f);
+                    target_->DrawTextW(dev.name.c_str(), static_cast<UINT32>(dev.name.size()), smallTextFormat_.Get(),
+                                       nameRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                    smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                    textBrush_->SetOpacity(0.90f);
+                    target_->DrawTextW(parts.c_str(), static_cast<UINT32>(parts.size()), smallTextFormat_.Get(),
+                                       D2D1::RectF(row.right - detailW, row.top, row.right - 22.0f * scale, row.bottom),
+                                       textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                    mutedBrush_->SetOpacity(0.70f);
+                    target_->DrawTextW(L"›", 1, smallTextFormat_.Get(),
+                                       D2D1::RectF(row.right - 20.0f * scale, row.top, row.right - 8.0f * scale, row.bottom),
+                                       mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                    smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                    smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+                }
+                ++drawn;
+                continue;
+            }
+
+            const bool hasBattery = settings.bluetoothShowBattery && dev.battery >= 0;
+            const float rightW = (hasBattery ? 74.0f : 80.0f) * scale;
+            const D2D1_RECT_F nameRect = D2D1::RectF(row.left + 34.0f * scale, row.top,
+                                                      row.right - rightW - 6.0f * scale, row.bottom);
+            if (smallTextFormat_) {
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                textBrush_->SetOpacity(0.94f);
+                target_->DrawTextW(dev.name.c_str(), static_cast<UINT32>(dev.name.size()), smallTextFormat_.Get(),
+                                   nameRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            }
+
+            const float cy = (row.top + row.bottom) * 0.5f;
+            if (hasBattery) {
+                // A small battery: body, nub and a fill that turns red at 20% or below.
+                const bool low = dev.battery <= 20;
+                const float bw = 20.0f * scale, bh = 10.0f * scale;
+                const float bx = row.right - 10.0f * scale - bw - 2.0f * scale;
+                const D2D1_RECT_F body = D2D1::RectF(bx, cy - bh * 0.5f, bx + bw, cy + bh * 0.5f);
+                ComPtr<ID2D1SolidColorBrush> outline;
+                target_->CreateSolidColorBrush(WithAlpha(material_.textPrimary, 0.55f), &outline);
+                ComPtr<ID2D1SolidColorBrush> fill;
+                target_->CreateSolidColorBrush(low ? BtLowColor() : WithAlpha(material_.textPrimary, 0.85f), &fill);
+                if (outline && fill) {
+                    target_->DrawRoundedRectangle(D2D1::RoundedRect(body, 2.5f * scale, 2.5f * scale), outline.Get(), 1.0f);
+                    target_->FillRectangle(D2D1::RectF(body.right + 1.0f * scale, cy - 2.5f * scale,
+                                                       body.right + 2.5f * scale, cy + 2.5f * scale), outline.Get());
+                    const float inner = (bw - 4.0f * scale) * Clamp(dev.battery / 100.0f, 0.0f, 1.0f);
+                    if (inner > 0.5f) {
+                        target_->FillRoundedRectangle(
+                            D2D1::RoundedRect(D2D1::RectF(body.left + 2.0f * scale, body.top + 2.0f * scale,
+                                                          body.left + 2.0f * scale + inner, body.bottom - 2.0f * scale),
+                                              1.2f * scale, 1.2f * scale),
+                            fill.Get());
+                    }
+                }
+                wchar_t pct[16] = {};
+                swprintf_s(pct, L"%d%%", dev.battery);
+                if (smallTextFormat_) {
+                    smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                    textBrush_->SetOpacity(0.92f);
+                    target_->DrawTextW(pct, static_cast<UINT32>(wcslen(pct)), smallTextFormat_.Get(),
+                                       D2D1::RectF(row.right - rightW, row.top, bx - 6.0f * scale, row.bottom),
+                                       textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                    smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                }
+            } else if (smallTextFormat_) {
+                const wchar_t* label = Loc(L"Connected");
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                mutedBrush_->SetOpacity(0.70f);
+                target_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), smallTextFormat_.Get(),
+                                   D2D1::RectF(row.right - rightW, row.top, row.right - 10.0f * scale, row.bottom),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+            if (smallTextFormat_) smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            ++drawn;
+        }
+
+        if (static_cast<int>(devices.size()) > capacity && smallTextFormat_) {
+            wchar_t moreBuf[32] = {};
+            swprintf_s(moreBuf, L"+%d", static_cast<int>(devices.size()) - capacity);
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+            mutedBrush_->SetOpacity(0.65f);
+            target_->DrawTextW(moreBuf, static_cast<UINT32>(wcslen(moreBuf)), smallTextFormat_.Get(),
+                               D2D1::RectF(rect.left + padX, listBottom - 12.0f * scale, rect.right - padX, listBottom),
+                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        }
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
+    // A pill-shaped button on the Bluetooth detail page; `on` = the current choice.
+    void DrawBtChip(D2D1_RECT_F r, const std::wstring& label, bool on, float scale) {
+        ComPtr<ID2D1SolidColorBrush> bg;
+        target_->CreateSolidColorBrush(on ? WithAlpha(material_.accent, 0.85f * settingsOpacity_)
+                                          : WithAlpha(material_.raised, material_.raised.a * settingsOpacity_), &bg);
+        const float rad = (r.bottom - r.top) * 0.5f;
+        if (bg) target_->FillRoundedRectangle(D2D1::RoundedRect(r, rad, rad), bg.Get());
+        if (!smallTextFormat_) return;
+        smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+        textBrush_->SetOpacity(on ? 1.0f : 0.88f);
+        target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()), smallTextFormat_.Get(),
+                           D2D1::RectF(r.left + 4.0f * scale, r.top, r.right - 4.0f * scale, r.bottom), textBrush_.Get(),
+                           D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+    }
+
+    // Where the buds are, for the line beside the title.
+    static std::wstring BudsWhere(const BluetoothDeviceDetail& d) {
+        const auto ear = [](int p) { return p == 1; };
+        const auto cased = [](int p) { return p == 3 || p == 4; };
+        if (ear(d.placementLeft) && ear(d.placementRight)) return L"Both in ears";
+        if (cased(d.placementLeft) && cased(d.placementRight)) return L"In the case";
+        if (ear(d.placementLeft)) return L"Left in ear";
+        if (ear(d.placementRight)) return L"Right in ear";
+        return std::wstring();
+    }
+
+    // A battery ring: faint full circle, then a round-capped arc for the level, clockwise from the top.
+    void DrawRing(D2D1_POINT_2F c, float r, float stroke, int pct, D2D1_COLOR_F color) {
+        ComPtr<ID2D1SolidColorBrush> track, fill;
+        target_->CreateSolidColorBrush(WithAlpha(material_.textPrimary, 0.12f), &track);
+        target_->CreateSolidColorBrush(color, &fill);
+        if (track) target_->DrawEllipse(D2D1::Ellipse(c, r, r), track.Get(), stroke);
+        if (!fill || pct <= 0) return;
+        if (pct >= 100) {
+            target_->DrawEllipse(D2D1::Ellipse(c, r, r), fill.Get(), stroke);
+            return;
+        }
+        if (!btRoundCap_ && d2dFactory_) {
+            d2dFactory_->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                                                       D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+                                           nullptr, 0, &btRoundCap_);
+        }
+        const float a = 6.2831853f * static_cast<float>(pct) / 100.0f;
+        ComPtr<ID2D1PathGeometry> path;
+        ComPtr<ID2D1GeometrySink> sink;
+        if (!d2dFactory_ || FAILED(d2dFactory_->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) return;
+        sink->BeginFigure(D2D1::Point2F(c.x, c.y - r), D2D1_FIGURE_BEGIN_HOLLOW);
+        sink->AddArc(D2D1::ArcSegment(D2D1::Point2F(c.x + r * std::sin(a), c.y - r * std::cos(a)), D2D1::SizeF(r, r), 0.0f,
+                                      D2D1_SWEEP_DIRECTION_CLOCKWISE, a > 3.14159265f ? D2D1_ARC_SIZE_LARGE : D2D1_ARC_SIZE_SMALL));
+        sink->EndFigure(D2D1_FIGURE_END_OPEN);
+        sink->Close();
+        target_->DrawGeometry(path.Get(), fill.Get(), stroke, btRoundCap_.Get());
+    }
+
+    // "‹  Title" on the left (the back button), a muted note on the right.
+    template <typename ContentFn>
+    void DrawBtHeader(const std::wstring& title, const std::wstring& note, D2D1_RECT_F rect, float scale,
+                      const ContentFn& content) {
+        const float padX = 24.0f * scale;
+        const D2D1_RECT_F header = D2D1::RectF(rect.left + padX, rect.top + 16.0f * scale, rect.right - 28.0f * scale,
+                                               rect.top + 36.0f * scale);
+        const float split = header.left + 0.62f * (header.right - header.left);
+        BtHitRect back;
+        back.r = content(D2D1::RectF(header.left - 10.0f * scale, header.top - 8.0f * scale, split, header.bottom + 6.0f * scale));
+        back.kind = BtHitKind::Back;
+        g_btHits.push_back(std::move(back));
+        if (boldTextFormat_) {
+            const std::wstring text = L"‹  " + title;
+            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            textBrush_->SetOpacity(0.96f);
+            target_->DrawTextW(text.c_str(), static_cast<UINT32>(text.size()), boldTextFormat_.Get(),
+                               D2D1::RectF(header.left, header.top, split, header.bottom), textBrush_.Get(),
+                               D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        }
+        if (!note.empty() && smallTextFormat_) {
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+            mutedBrush_->SetOpacity(0.78f);
+            target_->DrawTextW(note.c_str(), static_cast<UINT32>(note.size()), smallTextFormat_.Get(),
+                               D2D1::RectF(split, header.top + 2.0f * scale, header.right, header.bottom), mutedBrush_.Get(),
+                               D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        }
+    }
+
+    // A device a brand driver speaks to: battery rings for each bud and the case, noise control as one
+    // segmented control, then Find and the way into the Equalizer.
+    template <typename ContentFn>
+    void DrawBluetoothDetail(const BluetoothListedDevice& dev, D2D1_RECT_F rect, float scale, const ContentFn& content) {
+        const BluetoothDeviceDetail& d = dev.detail;
+        DrawBtHeader(dev.name, d.status.empty() ? BudsWhere(d) : d.status, rect, scale, content);
+        const float padX = 24.0f * scale;
+        const D2D1_COLOR_F green = D2D1::ColorF(0.19f, 0.83f, 0.38f, 1.0f);
+
+        // Rings.
+        const float ringR = 23.0f * scale, stroke = 5.0f * scale, pitch = 2.0f * ringR + 16.0f * scale;
+        const float cy = rect.top + 58.0f * scale + ringR;
+        const struct { const wchar_t* label; int value; bool charging; } rings[3] = {
+            {L"Left", d.left, (d.charging & 1) != 0},
+            {L"Right", d.right, (d.charging & 2) != 0},
+            {L"Case", d.caseLevel, (d.charging & 4) != 0},
+        };
+        for (int i = 0; i < 3; ++i) {
+            const D2D1_POINT_2F c = D2D1::Point2F(rect.left + padX + stroke + ringR + i * pitch, cy);
+            const int v = rings[i].value;
+            DrawRing(c, ringR, stroke, v < 0 ? 0 : v, v >= 0 && v <= 20 && !rings[i].charging ? BtLowColor() : green);
+            const std::wstring value = v >= 0 ? std::to_wstring(v) : L"—";
+            if (textFormat_) {
+                textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                textBrush_->SetOpacity(0.96f);
+                target_->DrawTextW(value.c_str(), static_cast<UINT32>(value.size()), textFormat_.Get(),
+                                   D2D1::RectF(c.x - ringR, c.y - ringR, c.x + ringR, c.y + ringR), textBrush_.Get(),
+                                   D2D1_DRAW_TEXT_OPTIONS_NONE);
+                textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+                textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+            if (smallTextFormat_) {
+                const std::wstring label = std::wstring(rings[i].label) + (rings[i].charging ? L" ⚡" : L"");
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                mutedBrush_->SetOpacity(0.78f);
+                target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()), smallTextFormat_.Get(),
+                                   D2D1::RectF(c.x - ringR - 8.0f * scale, cy + ringR + 7.0f * scale, c.x + ringR + 8.0f * scale,
+                                               cy + ringR + 22.0f * scale),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+        }
+
+        // Right column: noise control, then Find and EQ.
+        const float colLeft = rect.left + padX + 3.0f * pitch + 2.0f * scale;
+        const float colRight = rect.right - 28.0f * scale;
+        const float top = rect.top + 54.0f * scale;
+        if (smallTextFormat_) {
+            mutedBrush_->SetOpacity(0.78f);
+            const wchar_t* label = L"Noise control";
+            target_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), smallTextFormat_.Get(),
+                               D2D1::RectF(colLeft + 2.0f * scale, top, colRight, top + 16.0f * scale), mutedBrush_.Get(),
+                               D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        }
+        const D2D1_RECT_F track = D2D1::RectF(colLeft, top + 19.0f * scale, colRight, top + 47.0f * scale);
+        if (d.noise >= 0) {
+            ComPtr<ID2D1SolidColorBrush> trackBrush, onBrush;
+            target_->CreateSolidColorBrush(WithAlpha(material_.raised, material_.raised.a * settingsOpacity_), &trackBrush);
+            target_->CreateSolidColorBrush(WithAlpha(material_.accent, 0.9f * settingsOpacity_), &onBrush);
+            const float tr = (track.bottom - track.top) * 0.5f;
+            if (trackBrush) target_->FillRoundedRectangle(D2D1::RoundedRect(track, tr, tr), trackBrush.Get());
+            const struct { const wchar_t* label; int mode; float weight; } modes[3] = {
+                {L"ANC", 1, 0.9f}, {L"Ambient", 2, 1.3f}, {L"Off", 0, 0.8f}};
+            const float inner = 3.0f * scale;
+            const float totalW = (track.right - track.left) - 2.0f * inner;
+            float x = track.left + inner;
+            for (const auto& m : modes) {
+                const float w = totalW * m.weight / 3.0f;
+                const D2D1_RECT_F seg = D2D1::RectF(x, track.top + inner, x + w, track.bottom - inner);
+                const bool on = d.noise == m.mode;
+                if (on && onBrush) {
+                    const float sr = (seg.bottom - seg.top) * 0.5f;
+                    target_->FillRoundedRectangle(D2D1::RoundedRect(seg, sr, sr), onBrush.Get());
+                }
+                if (smallTextFormat_) {
+                    smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                    smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                    textBrush_->SetOpacity(on ? 1.0f : 0.80f);
+                    target_->DrawTextW(m.label, static_cast<UINT32>(wcslen(m.label)), smallTextFormat_.Get(), seg,
+                                       textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                    smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+                    smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+                }
+                if (d.noiseModes & (1u << m.mode)) {
+                    BtHitRect hit;
+                    hit.r = content(seg);
+                    hit.kind = BtHitKind::Command;
+                    hit.command = BtCommand::Noise;
+                    hit.value = m.mode;
+                    hit.device = dev.name;
+                    g_btHits.push_back(std::move(hit));
+                }
+                x += w;
+            }
+        } else if (smallTextFormat_) {
+            const wchar_t* hint = L"Wear the buds to change it";
+            smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            mutedBrush_->SetOpacity(0.70f);
+            target_->DrawTextW(hint, static_cast<UINT32>(wcslen(hint)), smallTextFormat_.Get(),
+                               D2D1::RectF(track.left + 2.0f * scale, track.top, track.right, track.bottom), mutedBrush_.Get(),
+                               D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        }
+
+        // Find + EQ.
+        const float rowTop = track.bottom + 8.0f * scale, rowBottom = rowTop + 26.0f * scale;
+        float x = colLeft;
+        if (d.hasFind) {
+            const D2D1_RECT_F r = D2D1::RectF(x, rowTop, x + 54.0f * scale, rowBottom);
+            DrawBtChip(r, d.finding ? L"Stop" : L"Find", d.finding, scale);
+            BtHitRect hit;
+            hit.r = content(r);
+            hit.kind = BtHitKind::Command;
+            hit.command = BtCommand::Find;
+            hit.value = d.finding ? 0 : 1;
+            hit.device = dev.name;
+            g_btHits.push_back(std::move(hit));
+            x = r.right + 6.0f * scale;
+        }
+        if (d.eq >= 0) {
+            std::wstring name = L"EQ";
+            for (size_t i = 0; i < d.eqValues.size() && i < d.eqNames.size(); ++i) {
+                if (d.eqValues[i] == d.eq) name = L"EQ: " + d.eqNames[i];
+            }
+            const D2D1_RECT_F r = D2D1::RectF(x, rowTop, colRight, rowBottom);
+            DrawBtChip(r, name + L"  ›", false, scale);
+            BtHitRect hit;
+            hit.r = content(r);
+            hit.kind = BtHitKind::OpenEq;
+            hit.device = dev.name;
+            g_btHits.push_back(std::move(hit));
+        }
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
+    // Equalizer: the 9-band curve of the current choice, and the choices below it. A click in a band's
+    // column sets that band (top +10, bottom -10) and turns the curve into the custom one.
+    template <typename ContentFn>
+    void DrawBudsEqPage(const BluetoothListedDevice& dev, D2D1_RECT_F rect, float scale, const ContentFn& content) {
+        const BluetoothDeviceDetail& d = dev.detail;
+        size_t current = d.eqValues.size();
+        for (size_t i = 0; i < d.eqValues.size(); ++i) {
+            if (d.eqValues[i] == d.eq) current = i;
+        }
+        const std::wstring currentName = current < d.eqNames.size() ? d.eqNames[current] : std::wstring();
+        DrawBtHeader(L"Equalizer", currentName, rect, scale, content);
+        const bool known = current < d.eqCurves.size();
+        std::array<int8_t, 9> curve{};
+        if (known) curve = d.eqCurves[current];
+        bool custom = d.eq == 7;
+        // While a point is held it follows the mouse; just after the release it keeps the new value until
+        // the buds' update arrives with it.
+        int liveBand = -1;
+        if (known && g_btEqDrag.active && g_btEqDrag.device == dev.name && g_btEqDrag.band >= 0 && g_btEqDrag.band < 9) {
+            liveBand = g_btEqDrag.band;
+            curve[size_t(liveBand)] = int8_t(g_btEqDrag.gain);
+            custom = true;
+        } else if (known && g_btEqPending.band >= 0 && g_btEqPending.band < 9 && g_btEqPending.device == dev.name) {
+            if (NowSeconds() > g_btEqPending.until || (custom && curve[size_t(g_btEqPending.band)] == g_btEqPending.gain)) {
+                g_btEqPending.band = -1;
+            } else {
+                curve[size_t(g_btEqPending.band)] = int8_t(g_btEqPending.gain);
+                custom = true;
+            }
+        }
+
+        // Graph.
+        const float gl = rect.left + 30.0f * scale, gr = rect.right - 34.0f * scale;
+        const float gt = rect.top + 44.0f * scale, gb = rect.top + 106.0f * scale;
+        const auto bx = [&](int i) { return gl + (gr - gl) * static_cast<float>(i) / 8.0f; };
+        const auto gy = [&](int g) { return gt + (gb - gt) * static_cast<float>(10 - g) / 20.0f; };
+        ComPtr<ID2D1SolidColorBrush> guide, zero, line;
+        target_->CreateSolidColorBrush(WithAlpha(material_.textPrimary, 0.07f), &guide);
+        target_->CreateSolidColorBrush(WithAlpha(material_.textPrimary, 0.18f), &zero);
+        target_->CreateSolidColorBrush(WithAlpha(material_.accent, settingsOpacity_), &line);
+        if (guide) {
+            for (int i = 0; i < 9; ++i) target_->DrawLine(D2D1::Point2F(bx(i), gt), D2D1::Point2F(bx(i), gb), guide.Get(), 1.0f);
+        }
+        if (zero) target_->DrawLine(D2D1::Point2F(gl - 8.0f * scale, gy(0)), D2D1::Point2F(gr + 8.0f * scale, gy(0)), zero.Get(), 1.0f);
+        if (line && d2dFactory_) {
+            ComPtr<ID2D1PathGeometry> path;
+            ComPtr<ID2D1GeometrySink> sink;
+            if (SUCCEEDED(d2dFactory_->CreatePathGeometry(&path)) && SUCCEEDED(path->Open(&sink))) {
+                sink->BeginFigure(D2D1::Point2F(bx(0), gy(curve[0])), D2D1_FIGURE_BEGIN_HOLLOW);
+                for (int i = 1; i < 9; ++i) sink->AddLine(D2D1::Point2F(bx(i), gy(curve[size_t(i)])));
+                sink->EndFigure(D2D1_FIGURE_END_OPEN);
+                sink->Close();
+                if (!btRoundCap_) {
+                    d2dFactory_->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                                                               D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+                                                   nullptr, 0, &btRoundCap_);
+                }
+                target_->DrawGeometry(path.Get(), line.Get(), 2.2f * scale, btRoundCap_.Get());
+            }
+            for (int i = 0; i < 9; ++i) {
+                const D2D1_POINT_2F pt = D2D1::Point2F(bx(i), gy(curve[size_t(i)]));
+                if (i == liveBand) {
+                    target_->FillEllipse(D2D1::Ellipse(pt, 6.5f * scale, 6.5f * scale), line.Get());
+                } else if (custom) {
+                    ComPtr<ID2D1SolidColorBrush> hole;
+                    target_->CreateSolidColorBrush(material_.raisedStrong, &hole);
+                    if (hole) target_->FillEllipse(D2D1::Ellipse(pt, 4.5f * scale, 4.5f * scale), hole.Get());
+                    target_->DrawEllipse(D2D1::Ellipse(pt, 4.5f * scale, 4.5f * scale), line.Get(), 1.8f * scale);
+                } else {
+                    target_->FillEllipse(D2D1::Ellipse(pt, 3.0f * scale, 3.0f * scale), line.Get());
+                }
+            }
+            // The held point's value in a small bubble above it (below it near the top).
+            if (liveBand >= 0 && smallTextFormat_) {
+                const int g = curve[size_t(liveBand)];
+                const std::wstring label = (g > 0 ? L"+" : L"") + std::to_wstring(g);
+                const D2D1_POINT_2F pt = D2D1::Point2F(bx(liveBand), gy(g));
+                const float bw = 30.0f * scale, bh = 17.0f * scale;
+                const float by = pt.y - 11.0f * scale - bh < rect.top + 38.0f * scale ? pt.y + 11.0f * scale : pt.y - 11.0f * scale - bh;
+                const D2D1_RECT_F bubble = D2D1::RectF(pt.x - bw * 0.5f, by, pt.x + bw * 0.5f, by + bh);
+                ComPtr<ID2D1SolidColorBrush> bubbleBrush;
+                target_->CreateSolidColorBrush(WithAlpha(material_.accent, settingsOpacity_), &bubbleBrush);
+                if (bubbleBrush) target_->FillRoundedRectangle(D2D1::RoundedRect(bubble, bh * 0.5f, bh * 0.5f), bubbleBrush.Get());
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                textBrush_->SetOpacity(1.0f);
+                target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()), smallTextFormat_.Get(), bubble,
+                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+        }
+        static const wchar_t* const kBands[9] = {L"63", L"125", L"250", L"500", L"1k", L"2k", L"4k", L"8k", L"16k"};
+        const float colW = (gr - gl) / 8.0f;
+        for (int i = 0; i < 9; ++i) {
+            if (smallTextFormat_) {
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                mutedBrush_->SetOpacity(0.72f);
+                target_->DrawTextW(kBands[i], static_cast<UINT32>(wcslen(kBands[i])), smallTextFormat_.Get(),
+                                   D2D1::RectF(bx(i) - colW * 0.5f, gb + 3.0f * scale, bx(i) + colW * 0.5f, gb + 17.0f * scale),
+                                   mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            }
+            if (known) {
+                BtHitRect hit;
+                hit.r = content(D2D1::RectF(bx(i) - colW * 0.5f, gt, bx(i) + colW * 0.5f, gb));
+                hit.kind = BtHitKind::EqBand;
+                hit.value = i;
+                hit.device = dev.name;
+                g_btHits.push_back(std::move(hit));
+            }
+        }
+
+        // Choices, in two rows.
+        const float chipH = 22.0f * scale, gap = 5.0f * scale;
+        float x = rect.left + 24.0f * scale;
+        float y = gb + 21.0f * scale;
+        const float right = rect.right - 28.0f * scale;
+        for (size_t i = 0; i < d.eqValues.size() && i < d.eqNames.size(); ++i) {
+            const float w = (16.0f + 6.4f * static_cast<float>(d.eqNames[i].size())) * scale;
+            if (x + w > right) {
+                x = rect.left + 24.0f * scale;
+                y += chipH + gap;
+            }
+            const D2D1_RECT_F r = D2D1::RectF(x, y, x + w, y + chipH);
+            DrawBtChip(r, d.eqNames[i], d.eqValues[i] == d.eq, scale);
+            BtHitRect hit;
+            hit.r = content(r);
+            hit.kind = BtHitKind::Command;
+            hit.command = BtCommand::Eq;
+            hit.value = d.eqValues[i];
+            hit.device = dev.name;
+            g_btHits.push_back(std::move(hit));
+            x += w + gap;
+        }
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
     // Load colour is *semantic*, not decorative: the accent while a component is
     // comfortable, amber under pressure, red when saturated. The previous design
     // assigned a fixed rainbow colour per metric, which carried no information
@@ -16973,6 +18308,7 @@ class Renderer {
             if (settings.weather) activeTabs.push_back(1);
             if (settings.hardwareMonitorModule) activeTabs.push_back(2);
             if (settings.fileTrayModule) activeTabs.push_back(4);
+            if (settings.bluetoothTab) activeTabs.push_back(6);
 
             int maxTabs = static_cast<int>(activeTabs.size());
             int tabIdx = NormalizedTabIndex(settings);
@@ -16993,6 +18329,7 @@ class Renderer {
                 else if (activeTabId == 1) DrawWeatherDashboard(state, fullRect, settings, now, scale, hasWeather, wIcon, wText);
                 else if (activeTabId == 2) DrawHardwareMonitorDashboard(state, fullRect, settings, scale);
                 else if (activeTabId == 4) DrawFileTrayDashboard(state, fullRect, settings, scale);
+                else if (activeTabId == 6) DrawBluetoothDashboard(state, fullRect, settings, scale);
             });
 
             DrawTabPagination(fullRect, maxTabs);
@@ -17545,6 +18882,7 @@ class Renderer {
             if (settings.weather) activeTabs.push_back(2);
             if (settings.hardwareMonitorModule) activeTabs.push_back(3);
             if (settings.fileTrayModule) activeTabs.push_back(4);
+            if (settings.bluetoothTab) activeTabs.push_back(6);
             if (settings.lyrics && !lyricsFirst) activeTabs.push_back(5);  // Lyrics (last)
 
             // Same settings object as the list above, so the index can't be
@@ -17794,6 +19132,8 @@ class Renderer {
                 DrawHardwareMonitorDashboard(state, rect, settings, 1.0f);
             } else if (activeTabId == 4) {
                 DrawFileTrayDashboard(state, rect, settings, 1.0f);
+            } else if (activeTabId == 6) {
+                DrawBluetoothDashboard(state, rect, settings, 1.0f);
             } else if (activeTabId == 5) {
                 // Laid out at the final expanded size and pinned to the top, so growing
                 // the island only reveals the lyrics instead of sliding them around.
@@ -22477,6 +23817,7 @@ class Renderer {
     ComPtr<IDWriteTextFormat> clockFormat_;
     ComPtr<IDWriteTextFormat> iconFormat_;
     ComPtr<IDWriteTextFormat> micOffFormat_;  // the collapsed island's red muted-mic glyph
+    ComPtr<ID2D1StrokeStyle> btRoundCap_;        // round ends for the buds' battery rings and EQ curve
     ComPtr<IDWriteTextFormat> mediaPlayIconFormat_;
     ComPtr<IDWriteTextFormat> mediaNavIconFormat_;
     bool usingFluentIcons_ = true;
@@ -24278,6 +25619,20 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     return 0;  // handled on button-up by HandleLookupClick
                 }
 
+                // Bluetooth Equalizer: pressing on a band grabs its point; it follows the mouse until release.
+                if (g_settings.bluetoothTab && g_btEqOpen && NormalizedTabIndex(g_settings) == BluetoothTabIndex(g_settings)) {
+                    const MediaContentPoint bcp = MediaContentFromClient(xPos, yPos);
+                    if (bcp.valid && BtEqDragBegin(bcp.x, bcp.y)) {
+                        const MediaContentPoint below = MediaContentFromClient(xPos, yPos + 100);
+                        g_btEqDrag.clientY = static_cast<float>(yPos);
+                        g_btEqDrag.contentY = bcp.y;
+                        g_btEqDrag.slope = below.valid ? (below.y - bcp.y) / 100.0f : 1.0f;
+                        s_trayPressActive = false;
+                        SetCapture(hwnd);
+                        return 0;
+                    }
+                }
+
                 // File Tray: remember a press on a row so moving the mouse picks it up
                 // for dragging, while a plain click still opens it.
                 s_trayPressActive = false;
@@ -24344,6 +25699,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             tme.dwFlags = TME_LEAVE;
             tme.hwndTrack = hwnd;
             TrackMouseEvent(&tme);
+
+            if (g_btEqDrag.active) {
+                BtEqDragMove(GET_Y_LPARAM(lParam));
+                return 0;
+            }
 
             const int xPos = GET_X_LPARAM(lParam);
             const int yPos = GET_Y_LPARAM(lParam);
@@ -24478,6 +25838,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_CAPTURECHANGED:
             if (reinterpret_cast<HWND>(lParam) != hwnd) {
+                BtEqDragEnd(false);  // a drag that lost the mouse is dropped, not sent
                 if (g_scrubbing.exchange(false)) {
                     g_layoutDirty = true;
                 }
@@ -24492,6 +25853,12 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_LBUTTONUP:
             {
+                if (g_btEqDrag.active) {
+                    BtEqDragEnd(true);  // before ReleaseCapture, whose WM_CAPTURECHANGED would cancel it
+                    ReleaseCapture();
+                    s_touchStartTime = 0;
+                    return 0;
+                }
                 if (g_scrubbing.load()) {
                     g_scrubbing = false;
                     ReleaseCapture();
@@ -24608,6 +25975,13 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 const int currentTab = NormalizedTabIndex(g_settings);
 
                 const MediaContentPoint cp = MediaContentFromClient(xPos, yPos);
+
+                // Bluetooth tab: a device a driver speaks to opens its detail page; there, the
+                // back arrow returns and the chips send commands (noise control, find, …).
+                if (g_settings.bluetoothTab && currentTab == BluetoothTabIndex(g_settings) && cp.valid &&
+                    HandleBluetoothTabClick(cp.x, cp.y)) {
+                    return 0;
+                }
 
                 // File Tray: the bin clears the shelf, the cut button removes one file,
                 // and a plain click on a row opens it with its default app. (Dragging a
@@ -26073,7 +27447,11 @@ bool StartThreads() {
 #if DYNAMIC_ISLAND_HAS_USER_NOTIFICATION_LISTENER
     g_notificationThread = CreateThread(nullptr, 0, NotificationThreadProc, nullptr, 0, nullptr);
 #endif
+    if (g_btDrivers.empty()) {
+        g_btDrivers.push_back({GalaxyBuds::kDriverName, GalaxyBuds::Matches, GalaxyBuds::QueueCommand});
+    }
     g_bluetoothThread = CreateThread(nullptr, 0, BluetoothThreadProc, nullptr, 0, nullptr);
+    GalaxyBuds::g_thread = CreateThread(nullptr, 0, GalaxyBuds::ThreadProc, nullptr, 0, nullptr);
     SubscribeDndNotification();
 
     return true;
@@ -26091,7 +27469,9 @@ void StopThreads() {
         SetEvent(g_stopEvent);
     }
 
-    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread};
+    GalaxyBuds::CloseSocket();  // cuts a blocking Bluetooth connect / receive short
+
+    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread, GalaxyBuds::g_thread};
     for (HANDLE handle : handles) {
         if (handle) {
             WaitForSingleObject(handle, 3000);
@@ -26110,6 +27490,7 @@ void StopThreads() {
     g_mouseThread = nullptr;
     g_mouseThreadId = 0;
     g_bluetoothThread = nullptr;
+    GalaxyBuds::g_thread = nullptr;
 
     if (g_stopEvent) {
         CloseHandle(g_stopEvent);
