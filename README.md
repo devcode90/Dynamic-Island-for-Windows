@@ -75,6 +75,7 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 - 🔕 **Do Not Disturb Integration:** Respects Windows notification panel Do Not Disturb mode and displays a status alert when toggled.
 - 🎙️ **Mic Mute:** Press `Ctrl+Alt+M` (or right-click the island, or click the mic dot) to mute every microphone at once, for all apps. If an app uses the mic while it's muted, a red crossed-out mic shows on the island.
 - 🎧 **Bluetooth Devices Tab & Galaxy Buds:** A tab with every connected Bluetooth device and its battery, any brand. Samsung Galaxy Buds also get battery for each bud and the case, ANC / Ambient / Off, Find, and a 9-band equalizer with draggable custom curves.
+- 📲 **Island Drop (phone ⇄ PC):** Pair an Android phone once with a QR code, then send files, text and the clipboard both ways over any internet connection, end-to-end encrypted through your own free Cloudflare relay. Includes a native Android app and a web app, delivery status on the phone, the phone's battery on the island and Ring my phone. Off by default; the relay and the Android app are at [island-drop](https://github.com/youraverageguy-123/island-drop).
 
 **Core Features:**
 
@@ -148,6 +149,7 @@ Found a bug? Have a cool feature idea? We want to hear from you! Please drop an 
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: System-wide mic mute (Ctrl+Alt+M, the right-click menu or a click on the mic dot) that mutes every microphone at once, with a red crossed-out mic while an app uses the muted mic.
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Bluetooth devices tab (every connected device with its battery, any brand) and Samsung Galaxy Buds controls: battery for each bud and the case, noise control, Find, and a 9-band equalizer with the presets' curves read from the buds and draggable custom curves.
 - **[Galaxy Buds Client](https://github.com/timschneeb/GalaxyBudsClient)**: its public protocol notes were the reference for the Galaxy Buds controls (independent implementation, no code copied).
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Island Drop: files, text and the clipboard both ways between the PC and an Android phone over any internet connection, end-to-end encrypted through your own free Cloudflare relay, with QR pairing, a native Android app and a web app ([island-drop](https://github.com/youraverageguy-123/island-drop)), the Send to phone drop zone, clipboard sync (Ctrl+Alt+P), a sent-and-received history with delivery status, one-tap APK installs, the phone's battery on the island and Ring my phone.
 
 ---
 

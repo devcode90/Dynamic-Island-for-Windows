@@ -6,7 +6,7 @@
 // @author          Himanshu
 // @github          https://github.com/devcode90
 // @include         windhawk.exe
-// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lws2_32
+// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lbcrypt -lcrypt32 -lws2_32
 // @license         MIT
 // ==/WindhawkMod==
 
@@ -55,6 +55,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 - **Your Language:** The island's own labels follow your Windows display language across 12 languages, or you can pick one explicitly.
 - **Bluetooth Devices Tab:** Every connected Bluetooth device (earbuds, headphones, speakers, mice, keyboards, controllers, any brand) in one list, with the battery level Windows reports for each. Earbuds show one number for the pair, since that is all Windows knows. **Samsung Galaxy Buds** (Buds2 and later) get more: battery for each bud and the case, and a click opens noise control (ANC / Ambient / Off) and Find my buds, and **EQ** opens an equalizer with the 9-band curve of every preset (Balanced, Bass boost, Smooth, Dynamic, Clear, Treble boost) read from the buds themselves; drag a point up or down to set that band, which saves your curve as Custom. Close Galaxy Buds Client first; only one app can talk to the buds at a time.
 - **File Tray:** Drag any file onto the island to park it on a shelf, then click to open it. You can now drag files back out into any folder or app, and remove them one by one. The island itself only references files, it never copies or moves them.
+- **Island Drop (phone ⇄ PC):** Pair your Android phone once with a QR code, then share any file to "Island" from the phone's share sheet and it lands on the PC (Downloads\Island by default, plus the File Tray). Drop a file on the "Send to phone" half of the island, or right-click a File Tray item, to send it back. Works over any internet connection through your own free Cloudflare relay, and everything is end-to-end encrypted: the relay only ever stores ciphertext and deletes it within 24 hours. With the Island app on the phone, the phone's battery shows on the expanded clock (with a pill when it's plugged in, unplugged, full or low), and **Ring my phone** makes a lost phone ring loudly, even on silent.
 - **Lyrics on the Collapsed Island:** Switch on "Show lyrics on collapsed island" from the right-click menu and the pill widens to show the current line as it's sung, sliding in with every new line. When there are no synced lyrics it shows the song title instead.
 - **Song Recognition (Shazam):** Identify any track playing on your desktop in seconds — the island listens to your system audio and displays the song title, artist, and cover art with zero API keys required.
 - **Quick Lookup:** Once enabled under Modules, press **Ctrl+Alt+Space** to open a search box right on the island. Type a word or phrase, press Enter, and get a definition or a short summary. Your clipboard text and recent searches are one click away.
@@ -70,6 +71,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 - **Bluetooth Devices & Galaxy Buds:** Scroll to the **Bluetooth** tab to see what's connected and its battery (turn the tab off under Modules > **Bluetooth devices tab**). With Samsung Galaxy Buds connected to the PC, their row shows **L / R / Case**; click it for battery rings, **ANC / Ambient / Off** (while you wear them), **Find** and **EQ**. On the Equalizer, pick a preset or drag a point to make your own curve, saved on the buds as Custom. Click **‹** to go back. Close Galaxy Buds Client first, since only one app can talk to the buds; turn the controls off under Modules > **Earbud details and controls**.
 - **Lyrics on the Collapsed Island:** Right-click the island and tick "Show lyrics on collapsed island". This choice is remembered across restarts. Long lines pan across as they are sung.
 - **Cross-Source Media Switching:** If multiple apps are playing media at the same time, you can smoothly swap between their active playback controls directly from the island without opening the apps.
+- **Island Drop:** Deploy the relay once and install the Android app (both at [Island Drop](https://github.com/youraverageguy-123/island-drop)), paste its URL into **Island Drop relay URL** under Modules and turn **Island Drop** on. Then right-click the island > **Island Drop** > **Pair phone…**, scan the code with the phone's camera, open it in Chrome and install the app. Received files show a pill with **Open** and **Show**; text and links from the phone are copied to the clipboard (and go to the File Tray). Press **Ctrl+Alt+P** (or right-click the island > Island Drop > **Send clipboard to phone**) to send what you copied, text or files copied in File Explorer, to the phone, where text lands on its clipboard. To send, drop files on the **Send to phone** half of the island (it splits while you drag) or right-click a File Tray row > **Send to phone**. On the phone, turn on **Notifications** in Island (under Receiving): files from the PC then pop up with **Save** and **Decline**. To choose where phone files land on the PC, right-click the island > **Island Drop** > **Choose save folder…**, or turn on **Ask where to save each file**. Lost your phone? Right-click the island > **Island Drop** > **Ring my phone**: it rings at alarm volume for up to a minute, even on silent; stop it from the phone, by clicking the pill, or from the same menu.
 - **Quick Lookup:** Enable "Quick Lookup (hotkey)" under Modules, then press the hotkey (default **Ctrl+Alt+Space**, changeable in the **Shortcuts** tab) to open the search box. Type a word or phrase and press Enter. Up/Down picks a row and Esc closes it. With an empty box it suggests your clipboard text and your recent lookups. Results come from Wiktionary and Wikipedia, with dictionaryapi.dev as a backup. Nothing is sent anywhere until you press Enter, and recent lookups are kept in memory only.
 - **Right-Click Menu:** Right-click the island to access Theme presets, Transparency settings, collapsed-island lyrics, and to pin the island open.
 - **⚠️ Right-click choices are per-session:** The right-click menu is a quick way to try things out, not a place to configure the mod. **Theme**, **shape style** (Pill / Notch / Windows 11) and **pin open** are all re-applied from your Windhawk settings whenever the mod restarts — so a reboot, a mod update, or toggling the mod off and on will discard them. Anything you want to keep, set in the **Mod Settings** tab instead. (Transparency and Expand-on-hover do persist, but the settings tab is still the reliable place for them.)
@@ -112,6 +114,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: System-wide mic mute (Ctrl+Alt+M, the right-click menu or a click on the mic dot) that mutes every microphone at once, with a red crossed-out mic while an app uses the muted mic.
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Bluetooth devices tab (every connected device with its battery, any brand) and Samsung Galaxy Buds controls: battery for each bud and the case, noise control, Find, and a 9-band equalizer with the presets' curves read from the buds and draggable custom curves.
 - **[Galaxy Buds Client](https://github.com/timschneeb/GalaxyBudsClient)**: its public protocol notes were the reference for the Galaxy Buds controls (independent implementation, no code copied).
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Island Drop: files, text and the clipboard both ways between the PC and an Android phone over any internet connection, end-to-end encrypted through your own free Cloudflare relay, with QR pairing, a native Android app and a web app ([island-drop](https://github.com/youraverageguy-123/island-drop)), the Send to phone drop zone, clipboard sync (Ctrl+Alt+P), a sent-and-received history with delivery status, one-tap APK installs, the phone's battery on the island and Ring my phone.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -549,6 +552,24 @@ We love community contributions! To ensure high-quality updates, please follow t
   - FileTrayPersist: true
     $name: File Tray remembers items (disk)
     $description: Keeps the tray's contents across restarts, in the mod's storage folder. Only file paths and pasted text snippets are stored, never copies of your files. Turn off to stop all disk reads and writes and delete the saved list.
+  - IslandDrop: false
+    $name: Island Drop (send files to and from your phone)
+    $description: "Pair your phone once (right-click the island > Pair phone...), then share files from the phone's share sheet to the PC, and drop files on the 'Send to phone' half of the island to send them back. Works over any internet connection through your own Cloudflare relay; files are end-to-end encrypted, the relay only sees ciphertext."
+  - IslandDropWorkerUrl: ""
+    $name: Island Drop relay URL
+    $description: "The address of your deployed relay, for example https://island-drop.yourname.workers.dev (see https://github.com/youraverageguy-123/island-drop). Changing it means pairing the phone again."
+  - IslandDropSaveFolder: ""
+    $name: Island Drop save folder
+    $description: "Where files from the phone are saved, as a full folder path. Leave empty for your Downloads folder (an Island subfolder). Easier: right-click the island > Island Drop > Choose save folder..., which picks a folder with the normal Windows dialog and takes priority over this field."
+  - IslandDropAskWhere: false
+    $name: Island Drop asks where to save each file
+    $description: Shows a Save dialog for every file from the phone, with its name filled in, so you choose the folder (and name) each time. Cancel keeps it in the save folder. Also switchable from the right-click menu under Island Drop.
+  - IslandDropPhoneBattery: true
+    $name: Island Drop shows your phone's battery
+    $description: With the Island app on the phone, its battery shows in the corner of the expanded clock, and a short pill says when the phone is plugged in, unplugged, fully charged or low (20% and 10%). Right-click the island > Island Drop > Ring my phone works either way.
+  - IslandDropAddToTray: true
+    $name: Island Drop puts received files on the File Tray
+    $description: Also adds every file from the phone to the File Tray shelf, ready to drag somewhere. Turn off if you only want them in the save folder. Shared text and links always go to the tray.
   - MediaExpandBlocklist: ""
     $name: Ignore media from these apps
     $description: 'Comma-separated app or site names that should not put the island into media mode (and never auto-expand on track change). Matched loosely against the media source, AUMID and title — .exe suffixes are optional. Examples: firefox, chrome.exe, youtube, tiktok.'
@@ -627,6 +648,18 @@ We love community contributions! To ensure high-quality updates, please follow t
   - SongIdKey: "R"
     $name: Song recognition hotkey key
     $description: 'A single A-Z or 0-9 key, Space, or F1-F12. Falls back to R if blank or invalid. Press the hotkey again while listening to cancel.'
+  - SendClipboardModifiers: ctrl_alt
+    $name: Send clipboard to phone hotkey modifiers
+    $description: Island Drop. Modifier keys combined with the key below.
+    $options:
+      - ctrl_alt: Ctrl + Alt
+      - ctrl_shift: Ctrl + Shift
+      - alt_shift: Alt + Shift
+      - win_alt: Win + Alt
+      - ctrl_alt_shift: Ctrl + Alt + Shift
+  - SendClipboardKey: "P"
+    $name: Send clipboard to phone hotkey key
+    $description: 'Island Drop: sends what you copied (text, or files copied in File Explorer) to your phone, where text lands on its clipboard. A single A-Z or 0-9 key; leave empty to turn the hotkey off.'
   - MicMuteModifiers: ctrl_alt
     $name: Mute microphone hotkey modifiers
     $description: Modifier keys combined with the key below.
@@ -684,6 +717,8 @@ We love community contributions! To ensure high-quality updates, please follow t
 #include <wrl/client.h>
 #include <uiautomation.h>
 #include <winhttp.h>
+#include <bcrypt.h>
+#include <wincrypt.h>
 #include <pdh.h>
 #include <pdhmsg.h>
 
@@ -706,6 +741,11 @@ We love community contributions! To ensure high-quality updates, please follow t
 #include <vector>
 #include <deque>
 #include <set>
+#include <climits>
+#include <cctype>
+#include <cstdio>
+#include <cstdlib>
+#include <functional>
 #include <winrt/base.h>
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
@@ -735,6 +775,1741 @@ We love community contributions! To ensure high-quality updates, please follow t
 using Microsoft::WRL::ComPtr;
 using namespace std::chrono_literals;
 
+// ==IslandDropCore begin==
+// ── Island Drop core ─────────────────────────────────────────────────────────
+// PC <-> phone file transfer through a Cloudflare relay (see PROTOCOL.md in the
+// Island Drop repository). Everything in this block is self-contained (no mod
+// globals), so it can be compiled into a standalone test harness that runs the
+// real protocol against a local relay. The mod glue lives in namespace IslandDrop.
+//
+// Crypto: BCrypt AES-256-GCM / HMAC-SHA256 / SHA-256. Network: WinHTTP.
+// QR encoder: byte mode, ECC level M, after Project Nayuki's QR Code generator
+// (MIT License, Copyright (c) Project Nayuki, https://www.nayuki.io/page/qr-code-generator-library).
+namespace IslandDropCore {
+
+using Bytes = std::vector<uint8_t>;
+
+constexpr size_t kChunk = 8u * 1024u * 1024u;
+constexpr size_t kTag = 16;
+constexpr size_t kNonce = 12;
+
+// ── encoding helpers ─────────────────────────────────────────────────────────
+inline std::string B64u(const uint8_t* data, size_t len) {
+    static const char* kAlpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    std::string out;
+    out.reserve((len + 2) / 3 * 4);
+    size_t i = 0;
+    for (; i + 2 < len; i += 3) {
+        const uint32_t v = (uint32_t(data[i]) << 16) | (uint32_t(data[i + 1]) << 8) | data[i + 2];
+        out.push_back(kAlpha[(v >> 18) & 63]);
+        out.push_back(kAlpha[(v >> 12) & 63]);
+        out.push_back(kAlpha[(v >> 6) & 63]);
+        out.push_back(kAlpha[v & 63]);
+    }
+    if (len - i == 1) {
+        const uint32_t v = uint32_t(data[i]) << 16;
+        out.push_back(kAlpha[(v >> 18) & 63]);
+        out.push_back(kAlpha[(v >> 12) & 63]);
+    } else if (len - i == 2) {
+        const uint32_t v = (uint32_t(data[i]) << 16) | (uint32_t(data[i + 1]) << 8);
+        out.push_back(kAlpha[(v >> 18) & 63]);
+        out.push_back(kAlpha[(v >> 12) & 63]);
+        out.push_back(kAlpha[(v >> 6) & 63]);
+    }
+    return out;
+}
+inline std::string B64u(const Bytes& b) { return B64u(b.data(), b.size()); }
+
+inline bool UnB64u(std::string_view text, Bytes* out) {
+    out->clear();
+    uint32_t acc = 0;
+    int bits = 0;
+    for (char c : text) {
+        int v;
+        if (c >= 'A' && c <= 'Z') v = c - 'A';
+        else if (c >= 'a' && c <= 'z') v = c - 'a' + 26;
+        else if (c >= '0' && c <= '9') v = c - '0' + 52;
+        else if (c == '-' || c == '+') v = 62;
+        else if (c == '_' || c == '/') v = 63;
+        else if (c == '=') break;
+        else return false;
+        acc = (acc << 6) | uint32_t(v);
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            out->push_back(uint8_t((acc >> bits) & 0xFF));
+        }
+    }
+    return true;
+}
+
+inline std::string Hex(const uint8_t* data, size_t len) {
+    static const char* kHex = "0123456789abcdef";
+    std::string out;
+    out.reserve(len * 2);
+    for (size_t i = 0; i < len; ++i) {
+        out.push_back(kHex[data[i] >> 4]);
+        out.push_back(kHex[data[i] & 15]);
+    }
+    return out;
+}
+
+// Ids chosen by the relay (msgId: a UUID) end up in URL paths and in a local file name, so only
+// plain [A-Za-z0-9_-] ids are accepted: no "..", slashes, ':' streams, NULs or query characters.
+inline bool IsSafeId(std::string_view id) {
+    if (id.empty() || id.size() > 64) return false;
+    for (char c : id) {
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_')) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Relay JSON numbers -> uint64 without the undefined behaviour of casting huge/negative doubles.
+inline uint64_t ClampToU64(double v, uint64_t fallback) {
+    if (!(v >= 0.0)) return fallback;  // negative or NaN
+    if (v >= 9.0e15) return uint64_t(9.0e15);
+    return uint64_t(v);
+}
+
+inline std::string ToUtf8(const std::wstring& w) {
+    if (w.empty()) return std::string();
+    const int n = WideCharToMultiByte(CP_UTF8, 0, w.data(), int(w.size()), nullptr, 0, nullptr, nullptr);
+    std::string s(size_t(n > 0 ? n : 0), '\0');
+    if (n > 0) WideCharToMultiByte(CP_UTF8, 0, w.data(), int(w.size()), s.data(), n, nullptr, nullptr);
+    return s;
+}
+
+inline std::wstring FromUtf8(const std::string& s) {
+    if (s.empty()) return std::wstring();
+    const int n = MultiByteToWideChar(CP_UTF8, 0, s.data(), int(s.size()), nullptr, 0);
+    std::wstring w(size_t(n > 0 ? n : 0), L'\0');
+    if (n > 0) MultiByteToWideChar(CP_UTF8, 0, s.data(), int(s.size()), w.data(), n);
+    return w;
+}
+
+// ── crypto ───────────────────────────────────────────────────────────────────
+inline bool RandomBytes(uint8_t* out, size_t len) {
+    return BCRYPT_SUCCESS(BCryptGenRandom(nullptr, out, ULONG(len), BCRYPT_USE_SYSTEM_PREFERRED_RNG));
+}
+
+inline Bytes RandomBytes(size_t len) {
+    Bytes b(len);
+    if (!RandomBytes(b.data(), len)) b.clear();
+    return b;
+}
+
+// SHA-256 (key == nullptr) or HMAC-SHA256.
+inline Bytes Sha256Impl(const uint8_t* key, size_t keyLen, const void* data, size_t len) {
+    Bytes out;
+    BCRYPT_ALG_HANDLE alg = nullptr;
+    if (!BCRYPT_SUCCESS(BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, nullptr,
+                                                    key ? BCRYPT_ALG_HANDLE_HMAC_FLAG : 0))) {
+        return out;
+    }
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    if (BCRYPT_SUCCESS(BCryptCreateHash(alg, &hash, nullptr, 0, const_cast<PUCHAR>(key), ULONG(keyLen), 0))) {
+        Bytes digest(32);
+        if (BCRYPT_SUCCESS(BCryptHashData(hash, PUCHAR(const_cast<void*>(data)), ULONG(len), 0)) &&
+            BCRYPT_SUCCESS(BCryptFinishHash(hash, digest.data(), ULONG(digest.size()), 0))) {
+            out = std::move(digest);
+        }
+        BCryptDestroyHash(hash);
+    }
+    BCryptCloseAlgorithmProvider(alg, 0);
+    return out;
+}
+
+inline Bytes Sha256(const void* data, size_t len) { return Sha256Impl(nullptr, 0, data, len); }
+inline Bytes HmacSha256(const Bytes& key, std::string_view msg) {
+    return Sha256Impl(key.data(), key.size(), msg.data(), msg.size());
+}
+
+// AES-256-GCM with a fixed key. Output/input format: ciphertext || 16-byte tag.
+class Aes256Gcm {
+   public:
+    Aes256Gcm() = default;
+    Aes256Gcm(const Aes256Gcm&) = delete;
+    Aes256Gcm& operator=(const Aes256Gcm&) = delete;
+    ~Aes256Gcm() { Reset(); }
+
+    bool SetKey(const Bytes& key) {
+        Reset();
+        if (key.size() != 32) return false;
+        if (!BCRYPT_SUCCESS(BCryptOpenAlgorithmProvider(&alg_, BCRYPT_AES_ALGORITHM, nullptr, 0))) return false;
+        if (!BCRYPT_SUCCESS(BCryptSetProperty(alg_, BCRYPT_CHAINING_MODE, PUCHAR(BCRYPT_CHAIN_MODE_GCM),
+                                              sizeof(BCRYPT_CHAIN_MODE_GCM), 0)) ||
+            !BCRYPT_SUCCESS(BCryptGenerateSymmetricKey(alg_, &key_, nullptr, 0, const_cast<PUCHAR>(key.data()),
+                                                       ULONG(key.size()), 0))) {
+            Reset();
+            return false;
+        }
+        return true;
+    }
+
+    bool Ready() const { return key_ != nullptr; }
+
+    bool Encrypt(const uint8_t* nonce, const uint8_t* aad, size_t aadLen, const uint8_t* in, size_t len,
+                 Bytes* out) const {
+        if (!key_) return false;
+        out->resize(len + kTag);
+        BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO info;
+        BCRYPT_INIT_AUTH_MODE_INFO(info);
+        info.pbNonce = const_cast<PUCHAR>(nonce);
+        info.cbNonce = kNonce;
+        info.pbAuthData = const_cast<PUCHAR>(aad);
+        info.cbAuthData = ULONG(aadLen);
+        info.pbTag = out->data() + len;
+        info.cbTag = kTag;
+        uint8_t dummy = 0;
+        ULONG written = 0;
+        const NTSTATUS st = BCryptEncrypt(key_, len ? const_cast<PUCHAR>(in) : &dummy, ULONG(len), &info, nullptr, 0,
+                                          len ? out->data() : &dummy, ULONG(len), &written, 0);
+        return BCRYPT_SUCCESS(st) && written == len;
+    }
+
+    // `in` holds ciphertext || tag.
+    bool Decrypt(const uint8_t* nonce, const uint8_t* aad, size_t aadLen, const uint8_t* in, size_t len,
+                 Bytes* out) const {
+        if (!key_ || len < kTag) return false;
+        const size_t ctLen = len - kTag;
+        out->resize(ctLen);
+        BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO info;
+        BCRYPT_INIT_AUTH_MODE_INFO(info);
+        info.pbNonce = const_cast<PUCHAR>(nonce);
+        info.cbNonce = kNonce;
+        info.pbAuthData = const_cast<PUCHAR>(aad);
+        info.cbAuthData = ULONG(aadLen);
+        info.pbTag = const_cast<PUCHAR>(in + ctLen);
+        info.cbTag = kTag;
+        uint8_t dummy = 0;
+        ULONG written = 0;
+        const NTSTATUS st = BCryptDecrypt(key_, ctLen ? const_cast<PUCHAR>(in) : &dummy, ULONG(ctLen), &info,
+                                          nullptr, 0, ctLen ? out->data() : &dummy, ULONG(ctLen), &written, 0);
+        return BCRYPT_SUCCESS(st) && written == ctLen;
+    }
+
+   private:
+    void Reset() {
+        if (key_) BCryptDestroyKey(key_);
+        if (alg_) BCryptCloseAlgorithmProvider(alg_, 0);
+        key_ = nullptr;
+        alg_ = nullptr;
+    }
+    BCRYPT_ALG_HANDLE alg_ = nullptr;
+    BCRYPT_KEY_HANDLE key_ = nullptr;
+};
+
+struct PairKeys {
+    std::string pairId;     // b64url, 22 chars
+    std::string secret;     // b64url, 43 chars
+    std::string authToken;  // b64url(HMAC(secret, "island-auth-v1"))
+    std::string authHash;   // hex(SHA-256(authToken))
+    Aes256Gcm aes;          // HMAC(secret, "island-enc-v1")
+
+    void Clear() {
+        pairId.clear();
+        secret.clear();
+        authToken.clear();
+        authHash.clear();
+        aes.SetKey(Bytes());  // releases the key
+    }
+};
+
+inline bool NewPairing(std::string* pairId, std::string* secret) {
+    const Bytes id = RandomBytes(16);
+    const Bytes sec = RandomBytes(32);
+    if (id.size() != 16 || sec.size() != 32) return false;
+    *pairId = B64u(id);
+    *secret = B64u(sec);
+    return true;
+}
+
+inline bool DeriveKeys(const std::string& pairId, const std::string& secret, PairKeys* keys) {
+    Bytes raw;
+    if (pairId.size() != 22 || !UnB64u(secret, &raw) || raw.size() != 32) return false;
+    const Bytes auth = HmacSha256(raw, "island-auth-v1");
+    const Bytes enc = HmacSha256(raw, "island-enc-v1");
+    if (auth.size() != 32 || enc.size() != 32) return false;
+    keys->pairId = pairId;
+    keys->secret = secret;
+    keys->authToken = B64u(auth);
+    const Bytes h = Sha256(keys->authToken.data(), keys->authToken.size());
+    keys->authHash = Hex(h.data(), h.size());
+    SecureZeroMemory(raw.data(), raw.size());
+    return keys->aes.SetKey(enc);
+}
+
+inline void BlockNonce(const uint8_t prefix[8], uint32_t index, uint8_t out[12]) {
+    memcpy(out, prefix, 8);
+    out[8] = uint8_t(index >> 24);
+    out[9] = uint8_t(index >> 16);
+    out[10] = uint8_t(index >> 8);
+    out[11] = uint8_t(index);
+}
+
+inline uint64_t BlockCount(uint64_t size) {
+    return size == 0 ? 1 : (size + kChunk - 1) / kChunk;
+}
+
+inline uint64_t CipherSize(uint64_t size) {
+    return size + BlockCount(size) * kTag;
+}
+
+// ── minimal JSON ─────────────────────────────────────────────────────────────
+struct Json {
+    enum class Type { Null, Bool, Number, String, Array, Object };
+    Type type = Type::Null;
+    bool b = false;
+    double num = 0;
+    std::string str;
+    std::vector<Json> arr;
+    std::vector<std::pair<std::string, Json>> obj;
+
+    const Json* Get(std::string_view key) const {
+        if (type != Type::Object) return nullptr;
+        for (const auto& kv : obj) {
+            if (kv.first == key) return &kv.second;
+        }
+        return nullptr;
+    }
+    std::string Str(std::string_view key) const {
+        const Json* v = Get(key);
+        return v && v->type == Type::String ? v->str : std::string();
+    }
+    double Num(std::string_view key, double fallback = -1) const {
+        const Json* v = Get(key);
+        return v && v->type == Type::Number ? v->num : fallback;
+    }
+};
+
+class JsonParser {
+   public:
+    explicit JsonParser(std::string_view text) : s_(text) {}
+
+    bool Parse(Json* out) {
+        if (!Value(out, 0)) return false;
+        Ws();
+        return i_ == s_.size();
+    }
+
+   private:
+    void Ws() {
+        while (i_ < s_.size() && (s_[i_] == ' ' || s_[i_] == '\t' || s_[i_] == '\n' || s_[i_] == '\r')) ++i_;
+    }
+
+    bool Lit(std::string_view word) {
+        if (s_.substr(i_, word.size()) != word) return false;
+        i_ += word.size();
+        return true;
+    }
+
+    static void PutUtf8(std::string* out, uint32_t cp) {
+        if (cp < 0x80) {
+            out->push_back(char(cp));
+        } else if (cp < 0x800) {
+            out->push_back(char(0xC0 | (cp >> 6)));
+            out->push_back(char(0x80 | (cp & 0x3F)));
+        } else if (cp < 0x10000) {
+            out->push_back(char(0xE0 | (cp >> 12)));
+            out->push_back(char(0x80 | ((cp >> 6) & 0x3F)));
+            out->push_back(char(0x80 | (cp & 0x3F)));
+        } else {
+            out->push_back(char(0xF0 | (cp >> 18)));
+            out->push_back(char(0x80 | ((cp >> 12) & 0x3F)));
+            out->push_back(char(0x80 | ((cp >> 6) & 0x3F)));
+            out->push_back(char(0x80 | (cp & 0x3F)));
+        }
+    }
+
+    bool Hex4(uint32_t* v) {
+        if (i_ + 4 > s_.size()) return false;
+        *v = 0;
+        for (int k = 0; k < 4; ++k) {
+            const char c = s_[i_++];
+            *v <<= 4;
+            if (c >= '0' && c <= '9') *v |= uint32_t(c - '0');
+            else if (c >= 'a' && c <= 'f') *v |= uint32_t(c - 'a' + 10);
+            else if (c >= 'A' && c <= 'F') *v |= uint32_t(c - 'A' + 10);
+            else return false;
+        }
+        return true;
+    }
+
+    bool String(std::string* out) {
+        if (i_ >= s_.size() || s_[i_] != '"') return false;
+        ++i_;
+        while (i_ < s_.size()) {
+            const char c = s_[i_++];
+            if (c == '"') return true;
+            if (c != '\\') {
+                out->push_back(c);
+                continue;
+            }
+            if (i_ >= s_.size()) return false;
+            const char e = s_[i_++];
+            switch (e) {
+                case '"': out->push_back('"'); break;
+                case '\\': out->push_back('\\'); break;
+                case '/': out->push_back('/'); break;
+                case 'b': out->push_back('\b'); break;
+                case 'f': out->push_back('\f'); break;
+                case 'n': out->push_back('\n'); break;
+                case 'r': out->push_back('\r'); break;
+                case 't': out->push_back('\t'); break;
+                case 'u': {
+                    uint32_t cp = 0;
+                    if (!Hex4(&cp)) return false;
+                    if (cp >= 0xD800 && cp <= 0xDBFF && i_ + 6 <= s_.size() && s_[i_] == '\\' && s_[i_ + 1] == 'u') {
+                        i_ += 2;
+                        uint32_t lo = 0;
+                        if (!Hex4(&lo)) return false;
+                        cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00);
+                    }
+                    PutUtf8(out, cp);
+                    break;
+                }
+                default:
+                    return false;
+            }
+        }
+        return false;
+    }
+
+    bool Value(Json* out, int depth) {
+        if (depth > 16) return false;
+        Ws();
+        if (i_ >= s_.size()) return false;
+        const char c = s_[i_];
+        if (c == '{') {
+            out->type = Json::Type::Object;
+            ++i_;
+            Ws();
+            if (i_ < s_.size() && s_[i_] == '}') { ++i_; return true; }
+            for (;;) {
+                Ws();
+                std::string key;
+                if (!String(&key)) return false;
+                Ws();
+                if (i_ >= s_.size() || s_[i_] != ':') return false;
+                ++i_;
+                Json v;
+                if (!Value(&v, depth + 1)) return false;
+                out->obj.emplace_back(std::move(key), std::move(v));
+                Ws();
+                if (i_ < s_.size() && s_[i_] == ',') { ++i_; continue; }
+                if (i_ < s_.size() && s_[i_] == '}') { ++i_; return true; }
+                return false;
+            }
+        }
+        if (c == '[') {
+            out->type = Json::Type::Array;
+            ++i_;
+            Ws();
+            if (i_ < s_.size() && s_[i_] == ']') { ++i_; return true; }
+            for (;;) {
+                Json v;
+                if (!Value(&v, depth + 1)) return false;
+                out->arr.push_back(std::move(v));
+                Ws();
+                if (i_ < s_.size() && s_[i_] == ',') { ++i_; continue; }
+                if (i_ < s_.size() && s_[i_] == ']') { ++i_; return true; }
+                return false;
+            }
+        }
+        if (c == '"') {
+            out->type = Json::Type::String;
+            return String(&out->str);
+        }
+        if (Lit("true")) { out->type = Json::Type::Bool; out->b = true; return true; }
+        if (Lit("false")) { out->type = Json::Type::Bool; out->b = false; return true; }
+        if (Lit("null")) { out->type = Json::Type::Null; return true; }
+        const size_t start = i_;
+        while (i_ < s_.size() && (strchr("+-0123456789.eE", s_[i_]) != nullptr)) ++i_;
+        if (i_ == start) return false;
+        out->type = Json::Type::Number;
+        out->num = strtod(std::string(s_.substr(start, i_ - start)).c_str(), nullptr);
+        return true;
+    }
+
+    std::string_view s_;
+    size_t i_ = 0;
+};
+
+inline bool ParseJson(std::string_view text, Json* out) {
+    *out = Json();
+    return JsonParser(text).Parse(out);
+}
+
+inline std::string JsonQuote(const std::string& s) {
+    std::string out = "\"";
+    for (unsigned char c : s) {
+        switch (c) {
+            case '"': out += "\\\""; break;
+            case '\\': out += "\\\\"; break;
+            case '\n': out += "\\n"; break;
+            case '\r': out += "\\r"; break;
+            case '\t': out += "\\t"; break;
+            default:
+                if (c < 0x20) {
+                    char buf[8];
+                    snprintf(buf, sizeof(buf), "\\u%04x", c);
+                    out += buf;
+                } else {
+                    out.push_back(char(c));
+                }
+        }
+    }
+    out.push_back('"');
+    return out;
+}
+
+// ── message metadata ─────────────────────────────────────────────────────────
+struct Meta {
+    std::string kind = "file";  // "file" | "text"
+    std::string name;           // UTF-8
+    std::string mime = "application/octet-stream";
+    uint64_t size = 0;
+    uint8_t noncePrefix[8] = {};
+    int64_t t = 0;              // sender's clock, Unix ms, when the message was created
+    bool stale = false;         // set by DecryptMeta: `t` is outside the accepted window
+};
+
+// PROTOCOL.md "Replay protection (receiver)".
+constexpr int64_t kMetaMaxAgeMs = 48ll * 3600 * 1000;
+constexpr int64_t kMetaMaxSkewMs = 6ll * 3600 * 1000;
+
+inline int64_t UnixMs() {
+    FILETIME ft;
+    GetSystemTimeAsFileTime(&ft);
+    const uint64_t t = (uint64_t(ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+    return int64_t((t - 116444736000000000ull) / 10000ull);
+}
+
+// Meta is bound to the receiving role ("pc" | "phone"), so it can't be bounced back to its sender.
+inline bool MetaAad(const char* to, std::string* aad) {
+    if (!to || (strcmp(to, "pc") != 0 && strcmp(to, "phone") != 0)) return false;
+    *aad = std::string("island-meta-v2:") + to;
+    return true;
+}
+
+// to: the receiving role.
+inline std::string EncryptMeta(const PairKeys& keys, const Meta& m, const char* to) {
+    std::string aad;
+    if (!MetaAad(to, &aad)) return std::string();
+    const std::string json = std::string("{\"v\":2,\"kind\":") + JsonQuote(m.kind) + ",\"name\":" + JsonQuote(m.name) +
+                             ",\"size\":" + std::to_string(m.size) + ",\"mime\":" + JsonQuote(m.mime) +
+                             ",\"noncePrefix\":" + JsonQuote(B64u(m.noncePrefix, 8)) +
+                             ",\"chunk\":" + std::to_string(kChunk) + ",\"t\":" + std::to_string(m.t) + "}";
+    uint8_t nonce[kNonce];
+    if (!RandomBytes(nonce, kNonce)) return std::string();
+    Bytes ct;
+    if (!keys.aes.Encrypt(nonce, reinterpret_cast<const uint8_t*>(aad.data()), aad.size(),
+                          reinterpret_cast<const uint8_t*>(json.data()), json.size(), &ct)) {
+        return std::string();
+    }
+    Bytes all(nonce, nonce + kNonce);
+    all.insert(all.end(), ct.begin(), ct.end());
+    return B64u(all);
+}
+
+// to: our own role. False if it isn't for us or is malformed. Sets m->stale when `t` is outside the
+// accepted window: callers then delete it without saving.
+inline bool DecryptMeta(const PairKeys& keys, const std::string& text, const char* to, Meta* m,
+                        int64_t now = UnixMs()) {
+    Bytes raw, plain;
+    std::string aad;
+    if (!MetaAad(to, &aad)) return false;
+    if (!UnB64u(text, &raw) || raw.size() < kNonce + kTag) return false;
+    if (!keys.aes.Decrypt(raw.data(), reinterpret_cast<const uint8_t*>(aad.data()), aad.size(),
+                          raw.data() + kNonce, raw.size() - kNonce, &plain)) {
+        return false;
+    }
+    Json j;
+    if (!ParseJson(std::string_view(reinterpret_cast<const char*>(plain.data()), plain.size()), &j)) return false;
+    const double size = j.Num("size");
+    if (j.Num("v") != 2 || j.Num("chunk") != double(kChunk) || size < 0 || size > 9.0e15) return false;
+    const Json* t = j.Get("t");
+    if (!t || t->type != Json::Type::Number || !(t->num >= -9007199254740991.0 && t->num <= 9007199254740991.0) ||
+        double(int64_t(t->num)) != t->num) {
+        return false;
+    }
+    Bytes prefix;
+    if (!UnB64u(j.Str("noncePrefix"), &prefix) || prefix.size() != 8) return false;
+    m->kind = j.Str("kind") == "text" ? "text" : "file";
+    m->name = j.Str("name");
+    m->mime = j.Str("mime");
+    m->size = uint64_t(size);
+    memcpy(m->noncePrefix, prefix.data(), 8);
+    m->t = int64_t(t->num);
+    m->stale = m->t < now - kMetaMaxAgeMs || m->t > now + kMetaMaxSkewMs;
+    return true;
+}
+
+// ── signals (PROTOCOL.md "Signals") ─────────────────────────────────────────
+// Small live messages over the WebSocket (phone battery, ring my phone). Never stored by the relay.
+constexpr int64_t kSignalMaxSkewMs = 120ll * 1000;
+
+inline bool SignalAad(const char* to, std::string* aad) {
+    if (!to || (strcmp(to, "pc") != 0 && strcmp(to, "phone") != 0)) return false;
+    *aad = std::string("island-signal-v1:") + to;
+    return true;
+}
+
+// fields: extra JSON members, e.g. "\"ringing\":true" (may be empty). to: the receiving role. "" on failure.
+inline std::string EncryptSignal(const PairKeys& keys, const std::string& kind, const std::string& fields,
+                                 const char* to, int64_t now = UnixMs()) {
+    std::string aad;
+    if (!SignalAad(to, &aad)) return std::string();
+    uint8_t n[12];
+    uint8_t nonce[kNonce];
+    if (!RandomBytes(n, sizeof(n)) || !RandomBytes(nonce, kNonce)) return std::string();
+    const std::string json = std::string("{\"v\":1,\"kind\":") + JsonQuote(kind) + ",\"t\":" + std::to_string(now) +
+                             ",\"n\":" + JsonQuote(B64u(n, sizeof(n))) + (fields.empty() ? "" : "," + fields) + "}";
+    Bytes ct;
+    if (!keys.aes.Encrypt(nonce, reinterpret_cast<const uint8_t*>(aad.data()), aad.size(),
+                          reinterpret_cast<const uint8_t*>(json.data()), json.size(), &ct)) {
+        return std::string();
+    }
+    Bytes all(nonce, nonce + kNonce);
+    all.insert(all.end(), ct.begin(), ct.end());
+    return B64u(all);
+}
+
+// to: our own role. False if it isn't for us, is malformed or is more than 2 min off our clock.
+// `out` gets the whole body, `kind` and `id` (its "n", for the caller's replay check) too.
+inline bool DecryptSignal(const PairKeys& keys, const std::string& text, const char* to, Json* out,
+                          std::string* kind, std::string* id, int64_t now = UnixMs()) {
+    std::string aad;
+    Bytes raw, plain;
+    if (!SignalAad(to, &aad) || text.size() > 4096) return false;
+    if (!UnB64u(text, &raw) || raw.size() < kNonce + kTag) return false;
+    if (!keys.aes.Decrypt(raw.data(), reinterpret_cast<const uint8_t*>(aad.data()), aad.size(),
+                          raw.data() + kNonce, raw.size() - kNonce, &plain)) {
+        return false;
+    }
+    Json j;
+    if (!ParseJson(std::string_view(reinterpret_cast<const char*>(plain.data()), plain.size()), &j)) return false;
+    const Json* k = j.Get("kind");
+    const Json* t = j.Get("t");
+    const Json* n = j.Get("n");
+    if (j.Num("v") != 1 || !k || k->type != Json::Type::String || k->str.empty() || k->str.size() > 32) return false;
+    if (!t || t->type != Json::Type::Number || !(t->num >= -9007199254740991.0 && t->num <= 9007199254740991.0) ||
+        double(int64_t(t->num)) != t->num) {
+        return false;
+    }
+    if (!n || n->type != Json::Type::String || n->str.size() != 16) return false;
+    for (char c : n->str) {
+        if (!isalnum(static_cast<unsigned char>(c)) && c != '-' && c != '_') return false;
+    }
+    const int64_t at = int64_t(t->num);
+    if (at < now - kSignalMaxSkewMs || at > now + kSignalMaxSkewMs) return false;
+    *kind = k->str;
+    *id = n->str;
+    *out = std::move(j);
+    return true;
+}
+
+// Signal ids ("n") seen in the last 5 minutes, so a relay can't replay one. Memory only. Not thread-safe.
+class SignalSeen {
+   public:
+    // True if `id` is new (and remembers it), false for a replay.
+    bool Add(const std::string& id, int64_t now = UnixMs()) {
+        entries_.erase(std::remove_if(entries_.begin(), entries_.end(),
+                                      [&](const std::pair<std::string, int64_t>& e) { return e.second < now - kKeepMs; }),
+                       entries_.end());
+        for (const auto& e : entries_) {
+            if (e.first == id) return false;
+        }
+        if (entries_.size() >= 512) entries_.erase(entries_.begin());
+        entries_.emplace_back(id, now);
+        return true;
+    }
+
+   private:
+    static constexpr int64_t kKeepMs = 5ll * 60 * 1000;
+    std::vector<std::pair<std::string, int64_t>> entries_;
+};
+
+// noncePrefixes of messages this receiver finished or discarded, so a relay re-serving one is caught
+// (PROTOCOL.md "Replay protection"). Not secret. Persisted as text: "IDR1\n" then "<hex prefix> <ms>\n".
+// An entry is kept until 48 h past max(time seen, meta.t): as long as a replay's `t` isn't stale, its
+// entry is still here.
+class ReplayList {
+   public:
+    static constexpr size_t kMaxEntries = 4096;
+
+    // Forgets what is in memory and reads `path` (an empty path = memory only).
+    void Load(const std::wstring& path, int64_t now = UnixMs()) {
+        path_ = path;
+        entries_.clear();
+        if (path_.empty()) return;
+        HANDLE h = CreateFileW(path_.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+        if (h == INVALID_HANDLE_VALUE) return;
+        std::string text(512 * 1024, '\0');
+        DWORD got = 0;
+        const BOOL ok = ReadFile(h, text.data(), DWORD(text.size()), &got, nullptr);
+        CloseHandle(h);
+        if (!ok) return;
+        text.resize(got);
+        if (text.compare(0, 5, "IDR1\n") != 0) return;
+        size_t pos = 5;
+        while (pos < text.size()) {
+            size_t nl = text.find('\n', pos);
+            if (nl == std::string::npos) nl = text.size();
+            const std::string line = text.substr(pos, nl - pos);
+            pos = nl + 1;
+            Entry e;
+            if (line.size() < 18 || line[16] != ' ' || !UnHex(line.data(), e.prefix)) continue;
+            char* end = nullptr;
+            e.at = strtoll(line.c_str() + 17, &end, 10);
+            if (end == line.c_str() + 17 || *end != '\0') continue;
+            entries_.push_back(e);
+        }
+        Trim(now);
+    }
+
+    bool Contains(const uint8_t prefix[8]) const {
+        for (const Entry& e : entries_) {
+            if (memcmp(e.prefix, prefix, 8) == 0) return true;
+        }
+        return false;
+    }
+
+    // Remembers a message (t = its meta.t) and saves the list. False if the save failed.
+    bool Add(const uint8_t prefix[8], int64_t t, int64_t now = UnixMs()) {
+        const int64_t at = std::max(now, t);
+        bool found = false;
+        for (Entry& e : entries_) {
+            if (memcmp(e.prefix, prefix, 8) == 0) {
+                e.at = std::max(e.at, at);
+                found = true;
+            }
+        }
+        if (!found) {
+            Entry e;
+            memcpy(e.prefix, prefix, 8);
+            e.at = at;
+            entries_.push_back(e);
+        }
+        Trim(now);
+        return Save();
+    }
+
+    // Forgets everything and deletes the file (unpair).
+    void Clear() {
+        entries_.clear();
+        if (!path_.empty()) DeleteFileW(path_.c_str());
+    }
+
+    size_t Size() const { return entries_.size(); }
+
+   private:
+    struct Entry {
+        uint8_t prefix[8] = {};
+        int64_t at = 0;
+    };
+
+    static bool UnHex(const char* s, uint8_t out[8]) {
+        for (int i = 0; i < 16; ++i) {
+            const char c = s[i];
+            const int v = (c >= '0' && c <= '9') ? c - '0' : (c >= 'a' && c <= 'f') ? c - 'a' + 10 : -1;
+            if (v < 0) return false;
+            if (i % 2 == 0) out[i / 2] = uint8_t(v << 4);
+            else out[i / 2] = uint8_t(out[i / 2] | v);
+        }
+        return true;
+    }
+
+    // Drops expired entries, then the oldest ones above kMaxEntries.
+    void Trim(int64_t now) {
+        entries_.erase(std::remove_if(entries_.begin(), entries_.end(),
+                                      [&](const Entry& e) { return e.at < now - kMetaMaxAgeMs; }),
+                       entries_.end());
+        if (entries_.size() > kMaxEntries) {
+            std::sort(entries_.begin(), entries_.end(), [](const Entry& a, const Entry& b) { return a.at > b.at; });
+            entries_.resize(kMaxEntries);
+        }
+    }
+
+    bool Save() const {
+        if (path_.empty()) return true;
+        std::string text = "IDR1\n";
+        for (const Entry& e : entries_) text += Hex(e.prefix, 8) + " " + std::to_string(e.at) + "\n";
+        const std::wstring tmp = path_ + L".tmp";
+        HANDLE h = CreateFileW(tmp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (h == INVALID_HANDLE_VALUE) return false;
+        DWORD written = 0;
+        const BOOL ok = WriteFile(h, text.data(), DWORD(text.size()), &written, nullptr) && written == text.size() &&
+                        FlushFileBuffers(h);
+        CloseHandle(h);
+        if (!ok || !MoveFileExW(tmp.c_str(), path_.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+            DeleteFileW(tmp.c_str());
+            return false;
+        }
+        return true;
+    }
+
+    std::vector<Entry> entries_;
+    std::wstring path_;
+};
+
+// Decrypts a ciphertext stream block by block (PROTOCOL.md "Body").
+class BlockDecryptor {
+   public:
+    BlockDecryptor(const PairKeys& keys, const Meta& meta) : keys_(keys), meta_(meta) {
+        blocks_ = BlockCount(meta.size);
+        buf_.reserve(kChunk + kTag);
+    }
+
+    // Feeds ciphertext. Calls sink(plain, len) for each finished block. False = reject the message.
+    bool Feed(const uint8_t* data, size_t len, const std::function<bool(const uint8_t*, size_t)>& sink) {
+        while (len > 0) {
+            if (index_ >= blocks_) return false;  // trailing data
+            const size_t want = ExpectLen(index_);
+            const size_t take = std::min(len, want - buf_.size());
+            buf_.insert(buf_.end(), data, data + take);
+            data += take;
+            len -= take;
+            if (buf_.size() == want) {
+                uint8_t nonce[kNonce];
+                BlockNonce(meta_.noncePrefix, uint32_t(index_), nonce);
+                const uint8_t aad = index_ == blocks_ - 1 ? 1 : 0;
+                if (!keys_.aes.Decrypt(nonce, &aad, 1, buf_.data(), buf_.size(), &plain_)) return false;
+                produced_ += plain_.size();
+                ++index_;
+                buf_.clear();
+                if (!sink(plain_.data(), plain_.size())) return false;
+            }
+        }
+        return true;
+    }
+
+    bool Finished() const { return index_ == blocks_ && buf_.empty() && produced_ == meta_.size; }
+
+    // Index of the next block to decrypt.
+    uint64_t Next() const { return index_; }
+
+    // A download broke off mid-block: forget the partial ciphertext so a retry of the same part
+    // starts that block from its first byte again.
+    void DropPartial() { buf_.clear(); }
+
+    // Resume: blocks before `index` were already decrypted and saved (all full CHUNK blocks).
+    void StartAt(uint64_t index) {
+        index_ = std::min(index, blocks_ - 1);
+        produced_ = index_ * kChunk;
+        buf_.clear();
+    }
+
+   private:
+    size_t ExpectLen(uint64_t i) const {
+        return size_t(i < blocks_ - 1 ? kChunk + kTag : meta_.size - (blocks_ - 1) * kChunk + kTag);
+    }
+    const PairKeys& keys_;
+    Meta meta_;
+    uint64_t blocks_ = 1;
+    uint64_t index_ = 0;
+    uint64_t produced_ = 0;
+    Bytes buf_;
+    Bytes plain_;
+};
+
+// ── URL + HTTP (WinHTTP, synchronous) ────────────────────────────────────────
+struct Endpoint {
+    bool https = true;
+    std::wstring host;
+    INTERNET_PORT port = INTERNET_DEFAULT_HTTPS_PORT;
+    std::wstring basePath;  // without trailing slash, usually empty
+};
+
+inline bool ParseEndpoint(std::wstring url, Endpoint* out) {
+    const size_t a = url.find_first_not_of(L" \t\r\n\"'");
+    if (a == std::wstring::npos) return false;
+    url = url.substr(a, url.find_last_not_of(L" \t\r\n\"'") - a + 1);
+    if (url.find(L"://") == std::wstring::npos) url = L"https://" + url;
+    URL_COMPONENTS uc = {};
+    uc.dwStructSize = sizeof(uc);
+    wchar_t host[256] = {};
+    wchar_t path[1024] = {};
+    uc.lpszHostName = host;
+    uc.dwHostNameLength = ARRAYSIZE(host);
+    uc.lpszUrlPath = path;
+    uc.dwUrlPathLength = ARRAYSIZE(path);
+    if (!WinHttpCrackUrl(url.c_str(), DWORD(url.size()), 0, &uc) || host[0] == 0) return false;
+    if (uc.nScheme != INTERNET_SCHEME_HTTPS && uc.nScheme != INTERNET_SCHEME_HTTP) return false;
+    if (uc.nScheme == INTERNET_SCHEME_HTTP) {
+        // Plain http would expose the auth token and the traffic pattern: only for a local test relay.
+        const std::wstring h = host;
+        const auto endsWith = [&](const wchar_t* suffix) {
+            const size_t n = wcslen(suffix);
+            return h.size() >= n && _wcsicmp(h.c_str() + h.size() - n, suffix) == 0;
+        };
+        if (!(_wcsicmp(h.c_str(), L"localhost") == 0 || endsWith(L".localhost") || h == L"127.0.0.1" ||
+              h == L"::1" || h == L"[::1]")) {
+            return false;
+        }
+    }
+    out->https = uc.nScheme == INTERNET_SCHEME_HTTPS;
+    out->host = host;
+    out->port = uc.nPort;
+    std::wstring p = path;
+    while (!p.empty() && p.back() == L'/') p.pop_back();
+    out->basePath = p;
+    return true;
+}
+
+inline std::wstring EndpointString(const Endpoint& e) {
+    std::wstring s = (e.https ? L"https://" : L"http://") + e.host;
+    if ((e.https && e.port != 443) || (!e.https && e.port != 80)) s += L":" + std::to_wstring(e.port);
+    return s + e.basePath;
+}
+
+struct HttpResult {
+    bool ok = false;     // transport worked and the body was read completely
+    DWORD status = 0;
+    std::string body;    // collected only when no sink is used (capped at 1 MB)
+    std::string error;
+};
+
+// Writes one HINTERNET into a slot that another thread may close to cancel.
+class HandleSlot {
+   public:
+    // False (and nothing stored) when Cancel() already ran: the caller must close `h` and give up,
+    // otherwise a cancel that landed just before Set() would be lost and the call could block.
+    bool Set(HINTERNET h) {
+        std::lock_guard lock(m_);
+        if (cancelled_) return false;
+        h_ = h;
+        return true;
+    }
+    // Owner: detach and close (if nobody cancelled it first).
+    void Release() {
+        HINTERNET h;
+        {
+            std::lock_guard lock(m_);
+            h = h_;
+            h_ = nullptr;
+        }
+        if (h) WinHttpCloseHandle(h);
+    }
+    // Any thread: abort the pending call.
+    void Cancel() {
+        HINTERNET h;
+        {
+            std::lock_guard lock(m_);
+            h = h_;
+            h_ = nullptr;
+            cancelled_ = true;
+        }
+        if (h) WinHttpCloseHandle(h);
+    }
+    bool Cancelled() {
+        std::lock_guard lock(m_);
+        return cancelled_;
+    }
+    void ResetCancel() {
+        std::lock_guard lock(m_);
+        cancelled_ = false;
+    }
+
+   private:
+    std::mutex m_;
+    HINTERNET h_ = nullptr;
+    bool cancelled_ = false;
+};
+
+class HttpClient {
+   public:
+    HttpClient() = default;
+    HttpClient(const HttpClient&) = delete;
+    HttpClient& operator=(const HttpClient&) = delete;
+    ~HttpClient() { Close(); }
+
+    bool Open(const Endpoint& ep) {
+        Close();
+        ep_ = ep;
+        session_ = WinHttpOpen(L"IslandDrop/1.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
+                               WINHTTP_NO_PROXY_BYPASS, 0);
+        if (!session_) {
+            session_ = WinHttpOpen(L"IslandDrop/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME,
+                                   WINHTTP_NO_PROXY_BYPASS, 0);
+        }
+        if (!session_) return false;
+        WinHttpSetTimeouts(session_, 15000, 15000, 120000, 120000);
+        return true;
+    }
+
+    void Close() {
+        if (session_) WinHttpCloseHandle(session_);
+        session_ = nullptr;
+    }
+
+    void SetToken(const std::string& token) { token_ = token; }
+    const std::string& token() const { return token_; }
+    const Endpoint& endpoint() const { return ep_; }
+
+    // Retry back-off that a Cancel() cuts short (so shutdown never waits on it). False = cancelled.
+    bool Pause(DWORD ms) {
+        for (DWORD waited = 0; waited < ms; waited += 50) {
+            if (active_.Cancelled()) return false;
+            Sleep(std::min<DWORD>(50, ms - waited));
+        }
+        return !active_.Cancelled();
+    }
+    HINTERNET session() const { return session_; }
+
+    // Cancels the request in flight (from any thread).
+    void Cancel() { active_.Cancel(); }
+    bool Cancelled() { return active_.Cancelled(); }
+    void ResetCancel() { active_.ResetCancel(); }
+
+    HttpResult Request(const wchar_t* method, const std::string& path, const char* contentType,
+                       const void* body, size_t bodyLen,
+                       const std::function<bool(const uint8_t*, size_t)>& sink = nullptr) {
+        HttpResult r;
+        if (!session_) { r.error = "no session"; return r; }
+        if (active_.Cancelled()) { r.error = "cancelled"; return r; }
+        HINTERNET connect = WinHttpConnect(session_, ep_.host.c_str(), ep_.port, 0);
+        if (!connect) { r.error = "connect " + std::to_string(GetLastError()); return r; }
+        const std::wstring fullPath = ep_.basePath + FromUtf8(path);
+        HINTERNET req = WinHttpOpenRequest(connect, method, fullPath.c_str(), nullptr, WINHTTP_NO_REFERER,
+                                           WINHTTP_DEFAULT_ACCEPT_TYPES, ep_.https ? WINHTTP_FLAG_SECURE : 0);
+        if (!req) {
+            r.error = "open " + std::to_string(GetLastError());
+            WinHttpCloseHandle(connect);
+            return r;
+        }
+        if (!active_.Set(req)) {
+            r.error = "cancelled";
+            WinHttpCloseHandle(req);
+            WinHttpCloseHandle(connect);
+            return r;
+        }
+
+        std::wstring headers;
+        if (!token_.empty()) headers += L"Authorization: Bearer " + FromUtf8(token_) + L"\r\n";
+        if (contentType) headers += L"Content-Type: " + FromUtf8(contentType) + L"\r\n";
+
+        const BOOL sent = WinHttpSendRequest(req, headers.empty() ? WINHTTP_NO_ADDITIONAL_HEADERS : headers.c_str(),
+                                             headers.empty() ? 0 : DWORD(-1L), const_cast<void*>(body), DWORD(bodyLen),
+                                             DWORD(bodyLen), 0);
+        if (!sent || !WinHttpReceiveResponse(req, nullptr)) {
+            r.error = active_.Cancelled() ? "cancelled" : "send " + std::to_string(GetLastError());
+            active_.Release();
+            WinHttpCloseHandle(connect);
+            return r;
+        }
+
+        DWORD status = 0;
+        DWORD statusSize = sizeof(status);
+        WinHttpQueryHeaders(req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX,
+                            &status, &statusSize, WINHTTP_NO_HEADER_INDEX);
+        r.status = status;
+
+        const bool toSink = sink && status == 200;
+        std::vector<uint8_t> buf(256 * 1024);
+        bool readOk = true;
+        for (;;) {
+            DWORD avail = 0;
+            if (!WinHttpQueryDataAvailable(req, &avail)) { readOk = false; break; }
+            if (avail == 0) break;
+            DWORD got = 0;
+            if (!WinHttpReadData(req, buf.data(), std::min<DWORD>(avail, DWORD(buf.size())), &got)) {
+                readOk = false;
+                break;
+            }
+            if (got == 0) break;
+            if (toSink) {
+                if (!sink(buf.data(), got)) { readOk = false; r.error = "rejected"; break; }
+            } else if (r.body.size() < 1024 * 1024) {
+                r.body.append(reinterpret_cast<const char*>(buf.data()), got);
+            }
+        }
+        if (!readOk && r.error.empty()) r.error = active_.Cancelled() ? "cancelled" : "read " + std::to_string(GetLastError());
+        r.ok = readOk;
+        active_.Release();
+        WinHttpCloseHandle(connect);
+        return r;
+    }
+
+   private:
+    Endpoint ep_;
+    HINTERNET session_ = nullptr;
+    std::string token_;
+    HandleSlot active_;
+};
+
+// ── WebSocket (WinHTTP) ──────────────────────────────────────────────────────
+class WebSocketClient {
+   public:
+    // Blocking connect. True when upgraded.
+    bool Connect(HINTERNET session, const Endpoint& ep, const std::string& path, const std::string& token) {
+        Abort();
+        {
+            std::lock_guard lock(m_);
+            if (stopped_) return false;
+            cancelled_ = false;
+        }
+        HINTERNET connect = WinHttpConnect(session, ep.host.c_str(), ep.port, 0);
+        if (!connect) return false;
+        const std::wstring fullPath = ep.basePath + FromUtf8(path);
+        HINTERNET req = WinHttpOpenRequest(connect, L"GET", fullPath.c_str(), nullptr, WINHTTP_NO_REFERER,
+                                           WINHTTP_DEFAULT_ACCEPT_TYPES, ep.https ? WINHTTP_FLAG_SECURE : 0);
+        bool ok = false;
+        if (req && WinHttpSetOption(req, WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET, nullptr, 0)) {
+            pendingUpgrade_.Set(req);
+            bool abortedEarly;
+            {
+                // An Abort() that ran before Set() could not close `req`; it did set cancelled_.
+                std::lock_guard lock(m_);
+                abortedEarly = cancelled_;
+            }
+            const std::wstring headers = L"Authorization: Bearer " + FromUtf8(token) + L"\r\n";
+            if (!abortedEarly &&
+                WinHttpSendRequest(req, headers.c_str(), DWORD(-1L), WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+                WinHttpReceiveResponse(req, nullptr)) {
+                DWORD status = 0;
+                DWORD size = sizeof(status);
+                WinHttpQueryHeaders(req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+                                    WINHTTP_HEADER_NAME_BY_INDEX, &status, &size, WINHTTP_NO_HEADER_INDEX);
+                lastStatus_ = status;
+                if (status == 101) {
+                    HINTERNET ws = WinHttpWebSocketCompleteUpgrade(req, 0);
+                    if (ws) {
+                        std::lock_guard lock(m_);
+                        if (!cancelled_) {
+                            ws_ = ws;
+                            ok = true;
+                        } else {
+                            WinHttpCloseHandle(ws);
+                        }
+                    }
+                }
+            }
+            pendingUpgrade_.Release();
+        } else if (req) {
+            WinHttpCloseHandle(req);
+        }
+        WinHttpCloseHandle(connect);
+        return ok;
+    }
+
+    DWORD LastStatus() const { return lastStatus_; }
+
+    // Blocking. Returns false when the socket closed or failed.
+    bool ReceiveText(std::string* out) {
+        out->clear();
+        HINTERNET ws = Handle();
+        if (!ws) return false;
+        char buf[4096];
+        for (;;) {
+            DWORD read = 0;
+            WINHTTP_WEB_SOCKET_BUFFER_TYPE type;
+            if (WinHttpWebSocketReceive(ws, buf, sizeof(buf), &read, &type) != NO_ERROR) return false;
+            if (type == WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE) return false;
+            if (out->size() < 64 * 1024) out->append(buf, read);
+            if (type == WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE || type == WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE) {
+                return true;
+            }
+        }
+    }
+
+    bool SendText(const std::string& text) {
+        std::lock_guard lock(m_);
+        if (!ws_) return false;
+        return WinHttpWebSocketSend(ws_, WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE,
+                                    const_cast<char*>(text.data()), DWORD(text.size())) == NO_ERROR;
+    }
+
+    // Any thread: close the socket so a blocked ReceiveText returns.
+    void Abort() {
+        HINTERNET ws;
+        {
+            std::lock_guard lock(m_);
+            ws = ws_;
+            ws_ = nullptr;
+            cancelled_ = true;
+        }
+        pendingUpgrade_.Cancel();
+        pendingUpgrade_.ResetCancel();
+        if (ws) WinHttpCloseHandle(ws);
+    }
+
+    // Shutdown: Abort() for good, so a Connect() racing with it can never leave a socket open.
+    void Stop() {
+        {
+            std::lock_guard lock(m_);
+            stopped_ = true;
+        }
+        Abort();
+    }
+
+    bool Connected() {
+        std::lock_guard lock(m_);
+        return ws_ != nullptr;
+    }
+
+   private:
+    HINTERNET Handle() {
+        std::lock_guard lock(m_);
+        return ws_;
+    }
+    std::mutex m_;
+    HINTERNET ws_ = nullptr;
+    bool cancelled_ = false;
+    bool stopped_ = false;
+    DWORD lastStatus_ = 0;
+    HandleSlot pendingUpgrade_;
+};
+
+// ── protocol client ──────────────────────────────────────────────────────────
+struct InboxItem {
+    std::string id;
+    std::string meta;
+    uint64_t size = 0;
+    uint64_t parts = 1;
+    uint64_t received = 0;  // < parts while the sender is still uploading
+};
+
+class RelayClient {
+   public:
+    bool Open(const Endpoint& ep, const PairKeys* keys) {
+        keys_ = keys;
+        if (!http_.Open(ep)) return false;
+        http_.SetToken(keys ? keys->authToken : std::string());
+        return true;
+    }
+
+    HttpClient& http() { return http_; }
+
+    // 200 = ok, 409 = pairId already taken by another key, 0 = network.
+    DWORD Register() {
+        const std::string body = "{\"pairId\":" + JsonQuote(keys_->pairId) + ",\"authHash\":" + JsonQuote(keys_->authHash) + "}";
+        // Same client (so http().Cancel() reaches this call too), sent without the Authorization header.
+        const std::string token = http_.token();
+        http_.SetToken(std::string());
+        const HttpResult r = http_.Request(L"POST", "/api/register", "application/json", body.data(), body.size());
+        http_.SetToken(token);
+        return r.ok ? r.status : 0;
+    }
+
+    // Returns HTTP status (0 = network error).
+    DWORD Inbox(const char* role, std::vector<InboxItem>* items) {
+        items->clear();
+        const HttpResult r = http_.Request(L"GET", Base() + "/inbox?for=" + role, nullptr, nullptr, 0);
+        if (!r.ok) return 0;
+        if (r.status != 200) return r.status;
+        Json j;
+        if (!ParseJson(r.body, &j)) return 0;
+        const Json* arr = j.Get("items");
+        if (!arr || arr->type != Json::Type::Array) return 0;
+        for (const Json& it : arr->arr) {
+            InboxItem item;
+            item.id = it.Str("id");
+            item.meta = it.Str("meta");
+            // Informational only: transfers are sized from the authenticated metadata, never from these.
+            item.size = ClampToU64(it.Num("size", 0), 0);
+            const double parts = it.Num("parts", 1);
+            item.parts = std::max<uint64_t>(1, ClampToU64(parts, 1));
+            item.received = ClampToU64(it.Num("received", parts), 0);
+            if (IsSafeId(item.id)) items->push_back(std::move(item));
+        }
+        return 200;
+    }
+
+    // Streams one message part by part (PROTOCOL.md v2): parts can still be uploading, the relay
+    // holds each request up to 25 s for the next one. sink gets plaintext; progress(partsDone, parts);
+    // waiting(true) while the sender hasn't caught up. Deletes the message on the relay when done.
+    // Returns 200 = ok, 1 = cryptographic failure (drop it), 2 = sender stopped, 3 = gone/cancelled,
+    // 401 = unpaired, 0 = network / cancelled locally.
+    DWORD Download(const InboxItem& item, const Meta& meta,
+                   const std::function<bool(const uint8_t*, size_t)>& sink,
+                   const std::function<void(uint64_t, uint64_t)>& progress,
+                   const std::function<void(bool)>& waiting = nullptr, uint64_t firstPart = 1) {
+        if (!IsSafeId(item.id)) return 3;
+        BlockDecryptor dec(*keys_, meta);
+        const uint64_t parts = BlockCount(meta.size);
+        firstPart = std::clamp<uint64_t>(firstPart, 1, parts);
+        dec.StartAt(firstPart - 1);
+        // Acks free relay storage; each costs a storage write, so they're batched every 4 parts, but
+        // everything before `n` is always acked while waiting (the sender may be blocked on a full
+        // buffer) and right after resuming.
+        uint64_t acked = 0;
+        bool lastWaited = true;
+        for (uint64_t n = firstPart; n <= parts; ++n) {
+            int failures = 0;
+            for (;;) {
+                if (http_.Cancelled()) return 0;
+                const uint64_t ack = (n - 1 > acked && (n - 1 - acked >= 4 || lastWaited)) ? n - 1 : 0;
+                std::string path = Base() + "/part/" + item.id + "?n=" + std::to_string(n) + "&wait=1";
+                if (ack) path += "&ack=" + std::to_string(ack);
+                bool sinkOk = true;
+                bool cryptoFail = false;
+                const HttpResult r = http_.Request(L"GET", path, nullptr, nullptr, 0,
+                                                   [&](const uint8_t* d, size_t len) {
+                                                       const bool ok = dec.Feed(d, len, [&](const uint8_t* p, size_t pl) {
+                                                           sinkOk = sink(p, pl);
+                                                           return sinkOk;
+                                                       });
+                                                       if (!ok && sinkOk) cryptoFail = true;
+                                                       return ok;
+                                                   });
+                if (cryptoFail) return 1;
+                if (!sinkOk) return 0;
+                if (r.ok && ack) acked = ack;
+                lastWaited = r.ok && r.status == 204;
+                // Part n is block n-1. If the body broke off (or came up short) before that block was
+                // complete, retry the part from its first byte: keeping the half block would make the
+                // retry (or the next part) fail authentication and the whole message be discarded.
+                const bool blockDone = dec.Next() >= n;
+                if (r.status == 200 && !blockDone) dec.DropPartial();
+                if (r.status == 200 && blockDone) {
+                    if (waiting) waiting(false);
+                    if (progress) progress(n, parts);
+                    break;
+                }
+                if (r.ok && r.status == 204) {
+                    if (waiting) waiting(true);
+                    continue;
+                }
+                if (r.ok && r.status == 401) return 401;
+                if (r.ok && r.status == 404) return 3;
+                if (r.ok && r.status == 410) return 2;
+                if (++failures > 6) return 0;
+                if (!http_.Pause(DWORD(1000 * failures))) return 0;
+            }
+        }
+        if (!dec.Finished()) return 1;
+        Delete(item.id);
+        return 200;
+    }
+
+    bool Delete(const std::string& msgId) {
+        const HttpResult r = http_.Request(L"DELETE", Base() + "/file/" + msgId, nullptr, nullptr, 0);
+        return r.ok && (r.status == 200 || r.status == 404);
+    }
+
+    bool Unpair() {
+        const HttpResult r = http_.Request(L"DELETE", Base(), nullptr, nullptr, 0);
+        return r.ok && (r.status == 200 || r.status == 401);
+    }
+
+    // Encrypts and uploads. read(offset, buf, len) fills plaintext. Parts wait while the relay's buffer
+    // is full (the receiver hasn't caught up); waiting(true) reports that. Returns "" on success.
+    std::string Send(const char* to, Meta meta,
+                     const std::function<bool(uint64_t, uint8_t*, size_t)>& read,
+                     const std::function<void(uint64_t done, uint64_t total)>& progress,
+                     const std::function<bool()>& cancelled,
+                     const std::function<void(bool)>& waiting = nullptr) {
+        if (!RandomBytes(meta.noncePrefix, 8)) return "random";
+        meta.t = UnixMs();
+        const std::string encMeta = EncryptMeta(*keys_, meta, to);
+        if (encMeta.empty()) return "encrypt";
+        const uint64_t total = CipherSize(meta.size);
+        const std::string body = "{\"meta\":" + JsonQuote(encMeta) + ",\"size\":" + std::to_string(total) + "}";
+        HttpResult r = http_.Request(L"POST", Base() + "/send?to=" + to, "application/json", body.data(), body.size());
+        if (!r.ok) return "network";
+        if (r.status == 401) return "unpaired";
+        if (r.status == 413) return "too large";
+        if (r.status != 200) return "server " + std::to_string(r.status);
+        Json j;
+        if (!ParseJson(r.body, &j)) return "bad reply";
+        const std::string msgId = j.Str("msgId");
+        if (!IsSafeId(msgId)) return "bad reply";
+
+        const uint64_t blocks = BlockCount(meta.size);
+        Bytes plain;
+        Bytes cipher;
+        uint64_t done = 0;
+        auto abandon = [&](const std::string& why) {
+            Delete(msgId);
+            return why;
+        };
+        for (uint64_t i = 0; i < blocks; ++i) {
+            if (cancelled && cancelled()) return abandon("cancelled");
+            const uint64_t off = i * kChunk;
+            const size_t len = size_t(std::min<uint64_t>(kChunk, meta.size - off));
+            plain.resize(len);
+            if (len && !read(off, plain.data(), len)) return abandon("read");
+            uint8_t nonce[kNonce];
+            BlockNonce(meta.noncePrefix, uint32_t(i), nonce);
+            const uint8_t aad = i == blocks - 1 ? 1 : 0;
+            if (!keys_->aes.Encrypt(nonce, &aad, 1, plain.data(), len, &cipher)) return abandon("encrypt");
+
+            int failures = 0;
+            ULONGLONG lastProgress = GetTickCount64();
+            for (;;) {
+                if (cancelled && cancelled()) return abandon("cancelled");
+                r = http_.Request(L"PUT", Base() + "/part/" + msgId + "?n=" + std::to_string(i + 1),
+                                  "application/octet-stream", cipher.data(), cipher.size());
+                if (r.ok && r.status == 200) break;
+                if (r.ok && r.status == 429) {
+                    // Relay full: the receiver has to download some first. The relay already waited 25 s.
+                    if (waiting) waiting(true);
+                    if (GetTickCount64() - lastProgress > 15ull * 60 * 1000) return abandon("receiver not downloading");
+                    continue;
+                }
+                if (r.ok && r.status == 401) return "unpaired";
+                if (r.ok && r.status == 404) return "cancelled by the receiver";
+                if (r.ok && r.status >= 400 && r.status < 500) return abandon("server " + std::to_string(r.status));
+                if (++failures > 6) return abandon("upload failed");
+                if (!http_.Pause(DWORD(1500 * failures))) return "cancelled";
+            }
+            if (waiting) waiting(false);
+            done += cipher.size();
+            if (progress) progress(done, total);
+        }
+        return std::string();
+    }
+    std::string Base() const { return "/api/p/" + keys_->pairId; }
+
+    static std::string UrlEncode(const std::string& s) {
+        static const char* kHex = "0123456789ABCDEF";
+        std::string out;
+        for (unsigned char c : s) {
+            if (isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') {
+                out.push_back(char(c));
+            } else {
+                out.push_back('%');
+                out.push_back(kHex[c >> 4]);
+                out.push_back(kHex[c & 15]);
+            }
+        }
+        return out;
+    }
+
+   private:
+    const PairKeys* keys_ = nullptr;
+    HttpClient http_;
+};
+
+// ── QR code (byte mode, ECC M) ───────────────────────────────────────────────
+struct QrCode {
+    int size = 0;
+    std::vector<uint8_t> modules;  // size*size, row-major, 1 = dark
+    bool Dark(int x, int y) const { return modules[size_t(y) * size + x] != 0; }
+};
+
+namespace qr_detail {
+
+constexpr int kMaxVersion = 20;
+// ECC level M rows from Nayuki's tables (index 0 unused).
+constexpr int8_t kEccPerBlockM[kMaxVersion + 1] = {
+    -1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26};
+constexpr int8_t kBlocksM[kMaxVersion + 1] = {
+    -1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16};
+constexpr int kFormatBitsM = 0;
+
+inline int RawDataModules(int ver) {
+    int result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+        const int numAlign = ver / 7 + 2;
+        result -= (25 * numAlign - 10) * numAlign - 55;
+        if (ver >= 7) result -= 36;
+    }
+    return result;
+}
+
+inline int DataCodewords(int ver) {
+    return RawDataModules(ver) / 8 - kEccPerBlockM[ver] * kBlocksM[ver];
+}
+
+inline uint8_t GfMul(uint8_t x, uint8_t y) {
+    int z = 0;
+    for (int i = 7; i >= 0; --i) {
+        z = (z << 1) ^ ((z >> 7) * 0x11D);
+        z ^= ((y >> i) & 1) * x;
+    }
+    return uint8_t(z);
+}
+
+inline std::vector<uint8_t> RsDivisor(int degree) {
+    std::vector<uint8_t> result(size_t(degree), 0);
+    result[size_t(degree - 1)] = 1;
+    uint8_t root = 1;
+    for (int i = 0; i < degree; ++i) {
+        for (size_t j = 0; j < result.size(); ++j) {
+            result[j] = GfMul(result[j], root);
+            if (j + 1 < result.size()) result[j] ^= result[j + 1];
+        }
+        root = GfMul(root, 0x02);
+    }
+    return result;
+}
+
+inline std::vector<uint8_t> RsRemainder(const std::vector<uint8_t>& data, const std::vector<uint8_t>& divisor) {
+    std::vector<uint8_t> result(divisor.size(), 0);
+    for (uint8_t b : data) {
+        const uint8_t factor = uint8_t(b ^ result[0]);
+        result.erase(result.begin());
+        result.push_back(0);
+        for (size_t i = 0; i < result.size(); ++i) result[i] ^= GfMul(divisor[i], factor);
+    }
+    return result;
+}
+
+class Builder {
+   public:
+    explicit Builder(int ver) : ver_(ver), size_(ver * 4 + 17),
+                                mod_(size_t(size_) * size_, 0), fn_(size_t(size_) * size_, 0) {}
+
+    void Set(int x, int y, bool dark) { mod_[size_t(y) * size_ + x] = dark ? 1 : 0; }
+    bool Get(int x, int y) const { return mod_[size_t(y) * size_ + x] != 0; }
+    void SetFn(int x, int y, bool dark) {
+        Set(x, y, dark);
+        fn_[size_t(y) * size_ + x] = 1;
+    }
+    bool IsFn(int x, int y) const { return fn_[size_t(y) * size_ + x] != 0; }
+
+    void DrawFunctionPatterns() {
+        for (int i = 0; i < size_; ++i) {
+            SetFn(6, i, i % 2 == 0);
+            SetFn(i, 6, i % 2 == 0);
+        }
+        Finder(3, 3);
+        Finder(size_ - 4, 3);
+        Finder(3, size_ - 4);
+        const std::vector<int> pos = AlignPositions();
+        const int n = int(pos.size());
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if ((i == 0 && j == 0) || (i == 0 && j == n - 1) || (i == n - 1 && j == 0)) continue;
+                Align(pos[size_t(i)], pos[size_t(j)]);
+            }
+        }
+        DrawFormat(0);
+        DrawVersion();
+    }
+
+    void DrawFormat(int mask) {
+        const int data = kFormatBitsM << 3 | mask;
+        int rem = data;
+        for (int i = 0; i < 10; ++i) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+        const int bits = (data << 10 | rem) ^ 0x5412;
+        auto bit = [&](int i) { return ((bits >> i) & 1) != 0; };
+        for (int i = 0; i <= 5; ++i) SetFn(8, i, bit(i));
+        SetFn(8, 7, bit(6));
+        SetFn(8, 8, bit(7));
+        SetFn(7, 8, bit(8));
+        for (int i = 9; i < 15; ++i) SetFn(14 - i, 8, bit(i));
+        for (int i = 0; i < 8; ++i) SetFn(size_ - 1 - i, 8, bit(i));
+        for (int i = 8; i < 15; ++i) SetFn(8, size_ - 15 + i, bit(i));
+        SetFn(8, size_ - 8, true);
+    }
+
+    void DrawCodewords(const std::vector<uint8_t>& data) {
+        size_t i = 0;
+        for (int right = size_ - 1; right >= 1; right -= 2) {
+            if (right == 6) right = 5;
+            for (int vert = 0; vert < size_; ++vert) {
+                for (int j = 0; j < 2; ++j) {
+                    const int x = right - j;
+                    const bool upward = ((right + 1) & 2) == 0;
+                    const int y = upward ? size_ - 1 - vert : vert;
+                    if (!IsFn(x, y) && i < data.size() * 8) {
+                        Set(x, y, ((data[i >> 3] >> (7 - (i & 7))) & 1) != 0);
+                        ++i;
+                    }
+                }
+            }
+        }
+    }
+
+    void ApplyMask(int mask) {
+        for (int y = 0; y < size_; ++y) {
+            for (int x = 0; x < size_; ++x) {
+                bool invert;
+                switch (mask) {
+                    case 0: invert = (x + y) % 2 == 0; break;
+                    case 1: invert = y % 2 == 0; break;
+                    case 2: invert = x % 3 == 0; break;
+                    case 3: invert = (x + y) % 3 == 0; break;
+                    case 4: invert = (x / 3 + y / 2) % 2 == 0; break;
+                    case 5: invert = x * y % 2 + x * y % 3 == 0; break;
+                    case 6: invert = (x * y % 2 + x * y % 3) % 2 == 0; break;
+                    default: invert = ((x + y) % 2 + x * y % 3) % 2 == 0; break;
+                }
+                if (invert && !IsFn(x, y)) Set(x, y, !Get(x, y));
+            }
+        }
+    }
+
+    // Spec penalty rules N1..N4 (any mask decodes; this only picks the cleanest one).
+    long Penalty() const {
+        long score = 0;
+        for (int pass = 0; pass < 2; ++pass) {
+            for (int a = 0; a < size_; ++a) {
+                int run = 0;
+                bool prev = false;
+                for (int b = 0; b < size_; ++b) {
+                    const bool c = pass == 0 ? Get(b, a) : Get(a, b);
+                    if (b > 0 && c == prev) {
+                        ++run;
+                        if (run == 5) score += 3;
+                        else if (run > 5) score += 1;
+                    } else {
+                        run = 1;
+                        prev = c;
+                    }
+                }
+                for (int b = 0; b + 6 < size_; ++b) {
+                    auto at = [&](int k) { return pass == 0 ? Get(b + k, a) : Get(a, b + k); };
+                    const bool core = at(0) && !at(1) && at(2) && at(3) && at(4) && !at(5) && at(6);
+                    if (!core) continue;
+                    auto light = [&](int from, int to) {
+                        for (int k = from; k < to; ++k) {
+                            if (k >= 0 && k < size_ && (pass == 0 ? Get(k, a) : Get(a, k))) return false;
+                        }
+                        return true;
+                    };
+                    if (light(b - 4, b) || light(b + 7, b + 11)) score += 40;
+                }
+            }
+        }
+        for (int y = 0; y + 1 < size_; ++y) {
+            for (int x = 0; x + 1 < size_; ++x) {
+                const bool c = Get(x, y);
+                if (c == Get(x + 1, y) && c == Get(x, y + 1) && c == Get(x + 1, y + 1)) score += 3;
+            }
+        }
+        long dark = 0;
+        for (uint8_t m : mod_) dark += m;
+        const long total = long(size_) * size_;
+        const long k = (std::labs(dark * 20 - total * 10) + total - 1) / total - 1;
+        score += std::max(0L, k) * 10;
+        return score;
+    }
+
+    QrCode Result() const {
+        QrCode q;
+        q.size = size_;
+        q.modules = mod_;
+        return q;
+    }
+
+   private:
+    void Finder(int x, int y) {
+        for (int dy = -4; dy <= 4; ++dy) {
+            for (int dx = -4; dx <= 4; ++dx) {
+                const int dist = std::max(std::abs(dx), std::abs(dy));
+                const int xx = x + dx, yy = y + dy;
+                if (xx >= 0 && xx < size_ && yy >= 0 && yy < size_) SetFn(xx, yy, dist != 2 && dist != 4);
+            }
+        }
+    }
+
+    void Align(int x, int y) {
+        for (int dy = -2; dy <= 2; ++dy) {
+            for (int dx = -2; dx <= 2; ++dx) SetFn(x + dx, y + dy, std::max(std::abs(dx), std::abs(dy)) != 1);
+        }
+    }
+
+    std::vector<int> AlignPositions() const {
+        if (ver_ == 1) return {};
+        const int numAlign = ver_ / 7 + 2;
+        const int step = (ver_ * 8 + numAlign * 3 + 5) / (numAlign * 4 - 4) * 2;
+        std::vector<int> result;
+        for (int i = 0, pos = size_ - 7; i < numAlign - 1; ++i, pos -= step) result.insert(result.begin(), pos);
+        result.insert(result.begin(), 6);
+        return result;
+    }
+
+    void DrawVersion() {
+        if (ver_ < 7) return;
+        int rem = ver_;
+        for (int i = 0; i < 12; ++i) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25);
+        const long bits = long(ver_) << 12 | rem;
+        for (int i = 0; i < 18; ++i) {
+            const bool bit = ((bits >> i) & 1) != 0;
+            const int a = size_ - 11 + i % 3;
+            const int b = i / 3;
+            SetFn(a, b, bit);
+            SetFn(b, a, bit);
+        }
+    }
+
+    int ver_;
+    int size_;
+    std::vector<uint8_t> mod_;
+    std::vector<uint8_t> fn_;
+};
+
+}  // namespace qr_detail
+
+inline bool EncodeQr(const std::string& text, QrCode* out) {
+    using namespace qr_detail;
+    int ver = 1;
+    for (; ver <= kMaxVersion; ++ver) {
+        const int countBits = ver <= 9 ? 8 : 16;
+        const long needBits = 4 + countBits + long(text.size()) * 8;
+        if (needBits <= long(DataCodewords(ver)) * 8 && text.size() < (size_t(1) << countBits)) break;
+    }
+    if (ver > kMaxVersion) return false;
+
+    // Data bits.
+    std::vector<bool> bits;
+    auto append = [&](uint32_t val, int len) {
+        for (int i = len - 1; i >= 0; --i) bits.push_back(((val >> i) & 1) != 0);
+    };
+    append(0x4, 4);
+    append(uint32_t(text.size()), ver <= 9 ? 8 : 16);
+    for (unsigned char c : text) append(c, 8);
+    const size_t capacity = size_t(DataCodewords(ver)) * 8;
+    append(0, int(std::min<size_t>(4, capacity - bits.size())));
+    append(0, int((8 - bits.size() % 8) % 8));
+    for (uint8_t pad = 0xEC; bits.size() < capacity; pad ^= 0xEC ^ 0x11) append(pad, 8);
+    std::vector<uint8_t> data(bits.size() / 8, 0);
+    for (size_t i = 0; i < bits.size(); ++i) data[i >> 3] |= uint8_t(bits[i] ? 1 : 0) << (7 - (i & 7));
+
+    // Error correction and interleaving.
+    const int numBlocks = kBlocksM[ver];
+    const int blockEccLen = kEccPerBlockM[ver];
+    const int rawCodewords = RawDataModules(ver) / 8;
+    const int numShortBlocks = numBlocks - rawCodewords % numBlocks;
+    const int shortBlockLen = rawCodewords / numBlocks;
+    const std::vector<uint8_t> rsDiv = RsDivisor(blockEccLen);
+    std::vector<std::vector<uint8_t>> blocks;
+    for (int i = 0, k = 0; i < numBlocks; ++i) {
+        const int len = shortBlockLen - blockEccLen + (i < numShortBlocks ? 0 : 1);
+        std::vector<uint8_t> dat(data.begin() + k, data.begin() + k + len);
+        k += len;
+        const std::vector<uint8_t> ecc = RsRemainder(dat, rsDiv);
+        if (i < numShortBlocks) dat.push_back(0);
+        dat.insert(dat.end(), ecc.begin(), ecc.end());
+        blocks.push_back(std::move(dat));
+    }
+    std::vector<uint8_t> all;
+    for (size_t i = 0; i < blocks[0].size(); ++i) {
+        for (size_t j = 0; j < blocks.size(); ++j) {
+            if (i != size_t(shortBlockLen - blockEccLen) || j >= size_t(numShortBlocks)) all.push_back(blocks[j][i]);
+        }
+    }
+
+    Builder b(ver);
+    b.DrawFunctionPatterns();
+    b.DrawCodewords(all);
+    int bestMask = 0;
+    long best = LONG_MAX;
+    for (int m = 0; m < 8; ++m) {
+        b.ApplyMask(m);
+        b.DrawFormat(m);
+        const long p = b.Penalty();
+        if (p < best) {
+            best = p;
+            bestMask = m;
+        }
+        b.ApplyMask(m);
+    }
+    b.ApplyMask(bestMask);
+    b.DrawFormat(bestMask);
+    *out = b.Result();
+    return true;
+}
+
+}  // namespace IslandDropCore
+// ==IslandDropCore end==
+
 namespace {
 
 constexpr wchar_t kWindowClass[] = L"Windhawk.DynamicIslandForWindows";
@@ -751,6 +2526,7 @@ constexpr int ID_HIDE_SHOW_HOTKEY = 1;
 constexpr int ID_LOOKUP_HOTKEY = 2;
 constexpr int ID_SONGID_HOTKEY = 3;
 constexpr int ID_MIC_MUTE_HOTKEY = 4;
+constexpr int ID_SEND_CLIP_HOTKEY = 5;
 constexpr float kRenderPadX = 28.0f;
 constexpr float kRenderPadY = 22.0f;
 constexpr UINT kClipboardImageThumbMaxDim = 160;  // longer-side cap for the clipboard image thumbnail
@@ -1084,6 +2860,8 @@ enum class IslandKind {
     Split,
     Lookup,
     SongId,
+    Drop,       // Island Drop transfer / result pill
+    DropPair,   // Island Drop pairing QR card
 };
 
 enum class BluetoothDeviceCategory {
@@ -1305,6 +3083,9 @@ struct Settings {
     int songIdSeconds = 8;
     UINT songIdModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
     UINT songIdVk = 'R';
+    // Island Drop: send the clipboard to the phone (0 = no hotkey).
+    UINT sendClipModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
+    UINT sendClipVk = 'P';
     // Mic mute hotkey (0 = no hotkey) and the red "muted" reminder dot.
     UINT micMuteModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
     UINT micMuteVk = 'M';
@@ -1389,6 +3170,14 @@ struct Settings {
     bool fileTrayPersist = true;   // Modules.FileTrayPersist
     bool fileTrayPager = true;     // Modules.FileTrayNavigation: show the < 1/4 > pager
     bool fileTrayScroll = false;   // Modules.FileTrayNavigation: wheel scrolling + scrollbar
+
+    // ── Island Drop ──────────────────────────────────────────────────────────
+    bool islandDrop = false;           // Modules.IslandDrop
+    std::wstring islandDropWorkerUrl;  // Modules.IslandDropWorkerUrl
+    std::wstring islandDropSaveFolder; // Modules.IslandDropSaveFolder (empty = Downloads + "Island")
+    bool islandDropAskWhere = false;   // Modules.IslandDropAskWhere: a Save dialog for every received file
+    bool islandDropAddToTray = true;   // Modules.IslandDropAddToTray: received files also go on the File Tray
+    bool phoneBattery = true;          // Modules.IslandDropPhoneBattery: the phone's battery chip and pills
 
     // ── Media auto-expand exclusions (#62) ───────────────────────────────────
     std::vector<std::wstring> mediaExpandBlocklist;
@@ -1822,6 +3611,15 @@ struct DoNotDisturbSnapshot {
     double expiresAt = 0.0;
 };
 
+// The paired phone, from Island Drop "status" / "ring-state" signals. battery < 0: never heard from it.
+struct PhoneSnapshot {
+    int battery = -1;
+    bool charging = false;
+    std::wstring name;
+    double at = 0.0;        // NowSeconds() when the last status arrived
+    bool ringing = false;   // the phone says it is ringing (Ring my phone)
+};
+
 // Microphone mute. `muted` mirrors the default microphone all the time; `active` /
 // `expiresAt` drive the short "Microphone On / Off" pill.
 struct MicMuteSnapshot {
@@ -1983,6 +3781,54 @@ struct SongIdSnapshot {
     PixelsRef cover;
 };
 
+// ── Island Drop UI state (written by the Island Drop threads, read by the renderer) ──
+enum class DropMode { Receiving, Received, Sending, Sent, Error, Info };
+
+struct DropSnapshot {
+    bool active = false;
+    DropMode mode = DropMode::Info;
+    std::wstring title;      // file name or message
+    std::wstring subtitle;   // "from phone · 2.4 MB"
+    std::wstring path;       // saved file (Received) -> Open / Show in folder
+    std::wstring link;       // shared link (Received text) -> Open link
+    float progress = 0.0f;   // 0..1 while Receiving / Sending
+    PixelsRef icon;
+    double expiresAt = 0.0;
+};
+
+struct DropPairSnapshot {
+    bool active = false;
+    int size = 0;                                            // QR modules per side
+    std::shared_ptr<const std::vector<uint8_t>> modules;     // size*size, 1 = dark
+    std::wstring status;                                     // "Waiting for your phone..."
+    double expiresAt = 0.0;
+};
+
+// Layout of the Island Drop pill, shared by DrawDrop and the click hit test.
+namespace DropLayout {
+    constexpr float kWidth = 360.0f;
+    constexpr float kHeight = 64.0f;
+    constexpr float kBtnW = 58.0f;
+    constexpr float kBtnH = 28.0f;
+    constexpr float kBtnGap = 6.0f;
+    constexpr float kPadR = 14.0f;
+    constexpr float kPairWidth = 264.0f;
+    constexpr float kPairHeight = 300.0f;
+
+    // Left edge of button i (0 = leftmost) in content space, for `count` buttons.
+    constexpr float BtnLeft(float width, int count, int i) {
+        return width - kPadR - float(count - i) * kBtnW - float(count - 1 - i) * kBtnGap;
+    }
+}
+
+// Where DrawDrop last painted (render thread only: DrawDrop writes, OverlayWndProc reads).
+struct DropHitGeometry {
+    D2D1_RECT_F rect = {};
+    float scale = 1.0f;
+    ULONGLONG stamp = 0;
+};
+DropHitGeometry g_dropHit;
+
 struct SharedState {
     MediaSnapshot media;
     SongIdSnapshot songId;
@@ -1998,6 +3844,7 @@ struct SharedState {
     std::vector<BluetoothListedDevice> bluetoothDevices;  // the Bluetooth tab, in connection order
     DoNotDisturbSnapshot doNotDisturb;
     MicMuteSnapshot micMute;
+    PhoneSnapshot phone;
     BatterySnapshot battery;
     ProgressSnapshot progress;
     SystemSnapshot system;
@@ -2010,6 +3857,8 @@ struct SharedState {
     std::array<float, kSpectrumBands> bands{};  // smoothed 0..1 magnitude per band (low -> high)
     bool muted = false;
     std::vector<FileTrayItem> fileTrayItems;
+    DropSnapshot drop;
+    DropPairSnapshot dropPair;
 };
 
 // The red "microphone muted" dot on the collapsed island. By default it only
@@ -2031,6 +3880,34 @@ struct MicDotHitGeometry {
     float x = 0.0f, y = 0.0f, r = 0.0f;
 };
 MicDotHitGeometry g_micDotHit;
+
+// Buttons on the Island Drop pill: Open + Show in folder for a saved file, Open for a link.
+int DropButtonCount(const DropSnapshot& d) {
+    if (d.mode != DropMode::Received) return 0;
+    if (!d.path.empty()) return 2;
+    if (!d.link.empty()) return 1;
+    return 0;
+}
+
+// Index of the pill button under a client point, or -1.
+int DropButtonAt(int clientX, int clientY, int count) {
+    const DropHitGeometry& g = g_dropHit;
+    if (count <= 0 || g.stamp == 0 || GetTickCount64() - g.stamp > 500) return -1;
+    const float cx = (g.rect.left + g.rect.right) * 0.5f;
+    const float cy = (g.rect.top + g.rect.bottom) * 0.5f;
+    const float scale = g.scale < 0.05f ? 1.0f : g.scale;
+    const float x = (float(clientX) - cx) / scale + cx - g.rect.left;
+    const float y = (float(clientY) - cy) / scale + cy - g.rect.top;
+    const float width = g.rect.right - g.rect.left;
+    const float height = g.rect.bottom - g.rect.top;
+    const float top = (height - DropLayout::kBtnH) * 0.5f;
+    if (y < top - 4.0f || y > top + DropLayout::kBtnH + 4.0f) return -1;
+    for (int i = 0; i < count; ++i) {
+        const float left = DropLayout::BtnLeft(width, count, i);
+        if (x >= left - 3.0f && x <= left + DropLayout::kBtnW + 3.0f) return i;
+    }
+    return -1;
+}
 
 struct SpringValue {
     float value = 0.0f;
@@ -2088,6 +3965,8 @@ SharedState g_state;
 std::atomic<uint64_t> g_artGenerationCounter = 0;
 
 HWND g_hwnd = nullptr;
+// Island Drop writes text from the phone to the clipboard; the Clipboard module skips that change.
+std::atomic<double> g_ignoreClipboardUntil{0.0};
 HANDLE g_stopEvent = nullptr;
 HANDLE g_settingsChangedEvent = nullptr;
 HANDLE g_renderThread = nullptr;
@@ -2138,6 +4017,30 @@ std::atomic<bool> g_fileTrayPagerOn{true};      // Modules.FileTrayNavigation: p
 std::atomic<bool> g_fileTrayWheelOn{false};     // Modules.FileTrayNavigation: wheel scroll + scrollbar
 std::atomic<bool> g_trayDragOver{false};      // a file drag from outside is hovering the island
 std::atomic<bool> g_trayInternalDrag{false};  // a drag that started from the tray itself is running
+
+// Island Drop. Each thread owns its auto-reset wake event; never share them, an auto-reset
+// event wakes only one waiter.
+HANDLE g_dropWakeEvent = nullptr;        // transfer thread: sync inbox / send queue / pairing
+HANDLE g_dropSocketEvent = nullptr;      // socket thread: (re)connect with the current pairing
+HANDLE g_dropTransferThread = nullptr;
+HANDLE g_dropSocketThread = nullptr;
+std::atomic<bool> g_dropReady{false};    // module on, relay URL set and a phone is paired
+std::atomic<int> g_dropZoneHover{0};     // split drop zone while dragging: 0 none, 1 tray, 2 phone
+void IslandDropWake();
+void IslandDropQueueSend(const std::vector<std::wstring>& paths);
+void IslandDropRequestPairing();
+void IslandDropRequestUnpair();
+void IslandDropDismissPairCard();
+std::wstring IslandDropSaveFolderLabel();
+bool IslandDropAskWhere();
+void IslandDropChooseFolder();
+void IslandDropToggleAskWhere();
+void IslandDropSendClipboard(HWND hwnd);
+void IslandDropRingPhone(HWND hwnd);
+void IslandDropStopRing();
+void IslandDropRingTimedOut();
+constexpr UINT_PTR kRingTimerId = 0x4952;  // "IR": no answer to Ring my phone
+std::wstring HotkeyLabel(UINT modifiers, UINT vk);
 std::atomic<int> g_tabEdgeBump{0};            // +1 / -1: wheel or swipe pushed past the last / first tab
 std::atomic<double> g_tabLastPaintAt{0.0};    // last time the tab view painted a moving frame
 std::atomic<bool> g_tabAnimating{false};      // a tab transition is in motion (render loop paces frames for it)
@@ -3348,7 +5251,6 @@ void NotifyKeyboardThreadSettingChanged();  // forward declaration; defined with
 
 void ApplyLookupHotkey();  // forward declaration; defined with Quick Lookup
 void ApplySongIdHotkey();  // forward declaration; defined with song recognition
-void ApplyMicMuteHotkey();  // likewise, defined with the mic mute
 
 UINT ParseHotkeyModifiers(const std::wstring& value) {
     UINT mods = MOD_CONTROL | MOD_ALT;
@@ -3387,6 +5289,8 @@ UINT ParseHotkeyKeyName(std::wstring text, UINT fallback) {
     }
     return fallback;
 }
+void ApplySendClipHotkey();  // forward declaration; defined with Quick Lookup's hotkey
+void ApplyMicMuteHotkey();  // likewise, defined with the mic mute
 
 void LoadSettings() {
     Settings next;
@@ -3604,6 +5508,35 @@ void LoadSettings() {
     next.songIdModifiers = ParseHotkeyModifiers(GetStringSettingCopy(L"Shortcuts.SongIdModifiers"));
     next.songIdVk = ParseHotkeyKeyName(GetStringSettingCopy(L"Shortcuts.SongIdKey"), 'R');
 
+    // ── Island Drop: send-clipboard hotkey ───────────────────────────────────
+    {
+        const std::wstring modStr = GetStringSettingCopy(L"Shortcuts.SendClipboardModifiers");
+        if (EqualsNoCase(modStr, L"ctrl_shift")) {
+            next.sendClipModifiers = MOD_CONTROL | MOD_SHIFT;
+        } else if (EqualsNoCase(modStr, L"alt_shift")) {
+            next.sendClipModifiers = MOD_ALT | MOD_SHIFT;
+        } else if (EqualsNoCase(modStr, L"win_alt")) {
+            next.sendClipModifiers = MOD_WIN | MOD_ALT;
+        } else if (EqualsNoCase(modStr, L"ctrl_alt_shift")) {
+            next.sendClipModifiers = MOD_CONTROL | MOD_ALT | MOD_SHIFT;
+        } else {
+            next.sendClipModifiers = MOD_CONTROL | MOD_ALT;
+        }
+        next.sendClipModifiers |= MOD_NOREPEAT;
+        // A single A-Z / 0-9 key; empty (or anything else) = no hotkey.
+        std::wstring keyStr = GetStringSettingCopy(L"Shortcuts.SendClipboardKey");
+        const size_t keyFirst = keyStr.find_first_not_of(L" \t\r\n\"'");
+        keyStr = keyFirst == std::wstring::npos ? std::wstring()
+                                                : keyStr.substr(keyFirst, keyStr.find_last_not_of(L" \t\r\n\"'") - keyFirst + 1);
+        next.sendClipVk = 0;
+        if (keyStr.size() == 1) {
+            const wchar_t ch = towupper(keyStr[0]);
+            if ((ch >= L'A' && ch <= L'Z') || (ch >= L'0' && ch <= L'9')) {
+                next.sendClipVk = static_cast<UINT>(ch);
+            }
+        }
+    }
+
     // ── Mic mute hotkey ──────────────────────────────────────────────────────
     {
         const std::wstring modStr = GetStringSettingCopy(L"Shortcuts.MicMuteModifiers");
@@ -3711,6 +5644,25 @@ void LoadSettings() {
         }
         g_fileTrayPagerOn.store(next.fileTrayPager, std::memory_order_relaxed);
         g_fileTrayWheelOn.store(next.fileTrayScroll, std::memory_order_relaxed);
+    }
+
+    // ── Island Drop ──────────────────────────────────────────────────────────
+    next.islandDrop = Wh_GetIntSetting(L"Modules.IslandDrop") != 0;
+    {
+        auto trimmed = [](std::wstring v) {
+            static const wchar_t kTrim[] = L" \t\r\n\"'";
+            const size_t a = v.find_first_not_of(kTrim);
+            if (a == std::wstring::npos) return std::wstring();
+            return v.substr(a, v.find_last_not_of(kTrim) - a + 1);
+        };
+        next.islandDropWorkerUrl = trimmed(GetStringSettingCopy(L"Modules.IslandDropWorkerUrl"));
+        while (!next.islandDropWorkerUrl.empty() && next.islandDropWorkerUrl.back() == L'/') {
+            next.islandDropWorkerUrl.pop_back();
+        }
+        next.islandDropSaveFolder = trimmed(GetStringSettingCopy(L"Modules.IslandDropSaveFolder"));
+        next.islandDropAskWhere = Wh_GetIntSetting(L"Modules.IslandDropAskWhere") != 0;
+        next.islandDropAddToTray = Wh_GetIntSetting(L"Modules.IslandDropAddToTray") != 0;
+        next.phoneBattery = Wh_GetIntSetting(L"Modules.IslandDropPhoneBattery") != 0;
     }
 
     // ── Media source exclusions (#62 / #114) ─────────────────────────────────
@@ -4061,10 +6013,14 @@ void LoadSettings() {
     bool hotkeySettingChanged = false;
     bool backdropChanged = false;
     bool capsLockChanged = false;
+    bool dropChanged = false;
     {
         std::lock_guard lock(g_settingsMutex);
         cityChanged = next.weatherCity != g_settings.weatherCity;
         capsLockChanged = next.capsLock != g_settings.capsLock;
+        dropChanged = next.islandDrop != g_settings.islandDrop ||
+                      next.islandDropWorkerUrl != g_settings.islandDropWorkerUrl ||
+                      next.islandDropSaveFolder != g_settings.islandDropSaveFolder;
         hotkeySettingChanged =
             next.hideShowHotkeyEnabled != g_settings.hideShowHotkeyEnabled ||
             next.hideShowModifiers != g_settings.hideShowModifiers ||
@@ -4075,8 +6031,11 @@ void LoadSettings() {
             next.songRecognition != g_settings.songRecognition ||
             next.songIdModifiers != g_settings.songIdModifiers ||
             next.songIdVk != g_settings.songIdVk ||
+            next.sendClipModifiers != g_settings.sendClipModifiers ||
+            next.sendClipVk != g_settings.sendClipVk ||
             next.micMuteModifiers != g_settings.micMuteModifiers ||
-            next.micMuteVk != g_settings.micMuteVk;
+            next.micMuteVk != g_settings.micMuteVk ||
+            next.islandDrop != g_settings.islandDrop;
         backdropChanged =
             next.backdropMaterial != g_settings.backdropMaterial ||
             std::fabs(next.backdropTint - g_settings.backdropTint) > 0.001f ||
@@ -4090,6 +6049,9 @@ void LoadSettings() {
     }
     // Installs or removes WH_KEYBOARD_LL to match. The keyboard thread would pick
     // this up on its next backstop tick anyway; this just makes it immediate.
+    if (dropChanged) {
+        IslandDropWake();
+    }
     if (capsLockChanged) {
         NotifyKeyboardThreadSettingChanged();
     }
@@ -4565,6 +6527,7 @@ void ApplyHideShowHotkey() {
     // re-registered and released in the same places (render thread only).
     ApplyLookupHotkey();
     ApplySongIdHotkey();
+    ApplySendClipHotkey();
     ApplyMicMuteHotkey();
     if (!g_hwnd) {
         return;
@@ -12984,6 +14947,30 @@ void ApplySongIdHotkey() {
     }
 }
 
+// Island Drop's "send clipboard to phone" hotkey: registered only while Island Drop is on.
+// Render thread only, like the others.
+bool g_sendClipHotkeyRegistered = false;
+
+void ApplySendClipHotkey() {
+    HWND hwnd = g_hwnd;
+    if (!hwnd) {
+        return;
+    }
+    if (g_sendClipHotkeyRegistered) {
+        UnregisterHotKey(hwnd, ID_SEND_CLIP_HOTKEY);
+        g_sendClipHotkeyRegistered = false;
+    }
+    const Settings settings = GetSettingsCopy();
+    if (!settings.islandDrop || settings.sendClipVk == 0) {
+        return;
+    }
+    if (RegisterHotKey(hwnd, ID_SEND_CLIP_HOTKEY, settings.sendClipModifiers, settings.sendClipVk)) {
+        g_sendClipHotkeyRegistered = true;
+    } else {
+        Wh_Log(L"Failed to register the send-clipboard hotkey (error %lu).", GetLastError());
+    }
+}
+
 // The mic mute hotkey. Render thread only, like the others.
 bool g_micMuteHotkeyRegistered = false;
 
@@ -13007,7 +14994,7 @@ void ApplyMicMuteHotkey() {
     }
 }
 
-// "Ctrl+Alt+M" for a menu label.
+// "Ctrl+Alt+P" for a menu label.
 std::wstring HotkeyLabel(UINT modifiers, UINT vk) {
     std::wstring s;
     if (modifiers & MOD_WIN) s += L"Win+";
@@ -13524,7 +15511,8 @@ void ShowMediaSourcePopup(HWND hwnd, POINT screenPoint) {
     ApplyMediaSourceMenuCommand(cmd, items);
 }
 
-void ShowContextMenu(HWND hwnd, POINT screenPoint) {
+// `trayPath` is the File Tray file under the cursor (empty if none), for "Send to phone".
+void ShowContextMenu(HWND hwnd, POINT screenPoint, const std::wstring& trayPath = std::wstring()) {
     bool timerActive = false;
     bool timerRunning = false;
     {
@@ -13534,8 +15522,23 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
     }
 
     HMENU menu = CreatePopupMenu();
+    if (!trayPath.empty() && g_dropReady.load()) {
+        const size_t slash = trayPath.find_last_of(L"\\/");
+        std::wstring name = slash == std::wstring::npos ? trayPath : trayPath.substr(slash + 1);
+        if (name.size() > 40) name = name.substr(0, 39) + L"…";
+        std::wstring label = L"Send “";
+        for (wchar_t c : name) {
+            if (c == L'&') label += L'&';  // menus treat & as an accelerator marker
+            label += c;
+        }
+        label += L"” to phone";
+        AppendMenuW(menu, MF_STRING, 72, label.c_str());
+        AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+    }
     AppendMenuW(menu, MF_STRING, 40, g_manuallyHidden.load() ? L"Show Island" : L"Hide Island");
     AppendMenuW(menu, MF_STRING, 1, L"Dismiss");
+    AppendMenuW(menu, MF_STRING | (g_settings.songRecognition ? 0 : (MF_GRAYED | MF_DISABLED)), 44,
+                L"Identify song");
     {
         const Settings hk = GetSettingsCopy();
         bool micMuted = false;
@@ -13547,8 +15550,6 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         if (hk.micMuteVk) label += L"\t" + HotkeyLabel(hk.micMuteModifiers, hk.micMuteVk);
         AppendMenuW(menu, MF_STRING | (micMuted ? MF_CHECKED : 0), 76, label.c_str());
     }
-    AppendMenuW(menu, MF_STRING | (g_settings.songRecognition ? 0 : (MF_GRAYED | MF_DISABLED)), 44,
-                L"Identify song");
 
     HMENU timerMenu = CreatePopupMenu();
     AppendMenuW(timerMenu, MF_STRING, 30, L"Start 25 min Focus");
@@ -13580,6 +15581,32 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         AppendMenuW(trayMenu, MF_STRING | (trayCount == 0 ? (MF_GRAYED | MF_DISABLED) : 0), 41,
                     clearLabel.c_str());
         AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(trayMenu), Loc(L"File Tray"));
+    }
+    {
+        const bool dropReady = g_dropReady.load();
+        HMENU dropMenu = CreatePopupMenu();
+        AppendMenuW(dropMenu, MF_STRING, 70, dropReady ? L"Show pairing code" : L"Pair phone…");
+        AppendMenuW(dropMenu, MF_STRING | (dropReady ? 0 : (MF_GRAYED | MF_DISABLED)), 71, L"Unpair phone");
+        AppendMenuW(dropMenu, MF_SEPARATOR, 0, nullptr);
+        {
+            const Settings hk = GetSettingsCopy();
+            std::wstring label = L"Send clipboard to phone";
+            if (hk.sendClipVk) label += L"\t" + HotkeyLabel(hk.sendClipModifiers, hk.sendClipVk);
+            AppendMenuW(dropMenu, MF_STRING | (dropReady ? 0 : (MF_GRAYED | MF_DISABLED)), 75, label.c_str());
+        }
+        {
+            bool ringing = false;
+            {
+                std::lock_guard lock(g_stateMutex);
+                ringing = g_state.phone.ringing;
+            }
+            AppendMenuW(dropMenu, MF_STRING | (dropReady ? 0 : (MF_GRAYED | MF_DISABLED)), ringing ? 78 : 77,
+                        ringing ? L"Stop ringing my phone" : L"Ring my phone");
+        }
+        const std::wstring folderLabel = L"Choose save folder…  (" + IslandDropSaveFolderLabel() + L")";
+        AppendMenuW(dropMenu, MF_STRING, 73, folderLabel.c_str());
+        AppendMenuW(dropMenu, MF_STRING | (IslandDropAskWhere() ? MF_CHECKED : 0), 74, L"Ask where to save each file");
+        AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(dropMenu), L"Island Drop");
     }
     AppendMenuW(menu, MF_STRING, 2, L"Pin expanded");
     AppendMenuW(menu, MF_STRING, 3, g_gameOverlayPinned.load() ? L"Hide game overlay" : L"Show game overlay");
@@ -13900,11 +15927,35 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         case 44:
             StartSongRecognition(hwnd);
             break;
+        case 42:
+            PasteIntoFileTray(hwnd);
+            break;
+        case 70:
+            IslandDropRequestPairing();
+            break;
+        case 71:
+            IslandDropRequestUnpair();
+            break;
+        case 72:
+            IslandDropQueueSend({trayPath});
+            break;
+        case 73:
+            IslandDropChooseFolder();
+            break;
+        case 74:
+            IslandDropToggleAskWhere();
+            break;
+        case 75:
+            IslandDropSendClipboard(hwnd);
+            break;
         case 76:
             ToggleMicMute();
             break;
-        case 42:
-            PasteIntoFileTray(hwnd);
+        case 77:
+            IslandDropRingPhone(hwnd);
+            break;
+        case 78:
+            IslandDropStopRing();
             break;
         case 41: {
             // Clear the File Tray. Only the island's references are dropped --
@@ -15204,6 +17255,12 @@ class Renderer {
             case IslandKind::SongId:
                 DrawSongId(state, unscaledRect, settings, now);
                 break;
+            case IslandKind::Drop:
+                DrawDrop(state, unscaledRect);
+                break;
+            case IslandKind::DropPair:
+                DrawDropPair(state, unscaledRect);
+                break;
             case IslandKind::Idle:
             default:
                 DrawIdleDashboard(state, unscaledRect, settings, now);
@@ -16497,8 +18554,232 @@ class Renderer {
     // File Tray (#33): a shelf for files dragged onto the island. Rows are built
     // from the shared DrawCard primitive so the shelf matches every other
     // dashboard, with the real Explorer icon for each file.
+    // ── Island Drop ─────────────────────────────────────────────────────────
+    // One line of text, ellipsized to `width`, vertically centred on `centerY`.
+    void DrawLine(const std::wstring& text, IDWriteTextFormat* fmt, float left, float width, float centerY,
+                  ID2D1SolidColorBrush* brush) {
+        if (text.empty() || !fmt || width < 8.0f) return;
+        DWRITE_TEXT_METRICS tm = {};
+        ComPtr<IDWriteTextLayout> layout = MakeLineLayout(text, fmt, width, &tm, true);
+        if (layout) {
+            target_->DrawTextLayout(D2D1::Point2F(left, centerY - tm.height * 0.5f), layout.Get(), brush,
+                                    D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        }
+    }
+
+    void DrawCenteredGlyph(const wchar_t* glyph, D2D1_RECT_F box, ID2D1Brush* brush) {
+        if (!iconFormat_) return;
+        iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+        target_->DrawTextW(glyph, static_cast<UINT32>(wcslen(glyph)), iconFormat_.Get(), box, brush,
+                           D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+    }
+
+    // Transfer progress / result pill.
+    void DrawDrop(const SharedState& state, D2D1_RECT_F rect) {
+        g_dropHit.rect = rect;
+        g_dropHit.scale = g_settings.sizeScale;
+        g_dropHit.stamp = GetTickCount64();
+
+        const float w = rect.right - rect.left;
+        const float h = rect.bottom - rect.top;
+        if (h < 34.0f || w < 170.0f) return;
+        const DropSnapshot& d = state.drop;
+        const bool inProgress = d.mode == DropMode::Receiving || d.mode == DropMode::Sending;
+        const float cy = (rect.top + rect.bottom) * 0.5f;
+
+        // Badge: the file's own icon when we have one, a glyph otherwise.
+        const float badgeSz = std::min(46.0f, h - 18.0f);
+        const D2D1_RECT_F badge = D2D1::RectF(rect.left + 12.0f, cy - badgeSz * 0.5f,
+                                              rect.left + 12.0f + badgeSz, cy + badgeSz * 0.5f);
+        const float br = badgeSz * 0.32f;
+        target_->FillRoundedRectangle(D2D1::RoundedRect(badge, br, br), raisedStrongBrush_.Get());
+        if (d.icon) {
+            DrawRoundedBitmapPixels(*d.icon, D2D1::RectF(badge.left + 5, badge.top + 5, badge.right - 5, badge.bottom - 5),
+                                    br * 0.6f, dropIconBitmap_, dropIconGeneration_, 1.0f);
+        } else {
+            const wchar_t* glyph = d.mode == DropMode::Receiving ? L""
+                                   : d.mode == DropMode::Sending ? L""
+                                   : d.mode == DropMode::Error   ? L""
+                                   : d.mode == DropMode::Info    ? L""
+                                                                 : L"";
+            textBrush_->SetOpacity(0.95f);
+            DrawCenteredGlyph(glyph, badge, textBrush_.Get());
+        }
+
+        // Corner dot: direction while moving, result afterwards.
+        D2D1_COLOR_F dotColor = material_.accent;
+        if (d.mode == DropMode::Received || d.mode == DropMode::Sent) dotColor = D2D1::ColorF(0.19f, 0.83f, 0.38f, 1.0f);
+        if (d.mode == DropMode::Error) dotColor = D2D1::ColorF(1.0f, 0.27f, 0.23f, 1.0f);
+        if (d.mode != DropMode::Info) {
+            if (ID2D1SolidColorBrush* dot = AcquireBrush(dotColor)) {
+                target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(badge.right - 3.0f, badge.bottom - 3.0f), 5.0f, 5.0f),
+                                     dot);
+            }
+        }
+
+        const int buttons = DropButtonCount(d);
+        const float tx = badge.right + 12.0f;
+        const float textRight = buttons ? rect.left + DropLayout::BtnLeft(w, buttons, 0) - 10.0f : rect.right - 16.0f;
+        const float lift = inProgress ? 4.0f : 0.0f;
+
+        textBrush_->SetOpacity(0.97f);
+        DrawLine(d.title, textFormat_.Get(), tx, textRight - tx, cy - 9.0f - lift, textBrush_.Get());
+        mutedBrush_->SetOpacity(0.78f);
+        DrawLine(d.subtitle, smallTextFormat_.Get(), tx, textRight - tx, cy + 9.0f - lift, mutedBrush_.Get());
+
+        if (inProgress) {
+            DrawAccentTrack(D2D1::RectF(tx, rect.bottom - 13.0f, rect.right - 18.0f, rect.bottom - 9.0f),
+                            Clamp(d.progress, 0.0f, 1.0f), 2.0f);
+        }
+
+        static const wchar_t* kTwo[] = {L"Open", L"Show"};
+        for (int i = 0; i < buttons; ++i) {
+            const float left = rect.left + DropLayout::BtnLeft(w, buttons, i);
+            const D2D1_RECT_F b = D2D1::RectF(left, cy - DropLayout::kBtnH * 0.5f, left + DropLayout::kBtnW,
+                                              cy + DropLayout::kBtnH * 0.5f);
+            ID2D1SolidColorBrush* fill = i == 0 ? AcquireBrush(WithAlpha(material_.accent, 0.24f))
+                                                : raisedStrongBrush_.Get();
+            if (fill) target_->FillRoundedRectangle(D2D1::RoundedRect(b, 10.0f, 10.0f), fill);
+            const wchar_t* label = Loc(buttons == 1 ? L"Open" : kTwo[i]);
+            if (boldTextFormat_) {
+                textBrush_->SetOpacity(0.96f);
+                target_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), boldTextFormat_.Get(), b,
+                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            }
+        }
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
+    // Pairing card: the QR on a white plate so any phone camera reads it, whatever the theme.
+    void DrawDropPair(const SharedState& state, D2D1_RECT_F rect) {
+        const DropPairSnapshot& c = state.dropPair;
+        const float w = rect.right - rect.left;
+        const float h = rect.bottom - rect.top;
+        if (!c.modules || c.size <= 0 || w < 120.0f || h < 120.0f) return;
+        const float alpha = SmoothStep01((h - 180.0f) / 90.0f);
+        if (alpha <= 0.01f) return;
+
+        ID2D1Layer* layer = alpha < 0.99f ? AcquireLayer() : nullptr;
+        if (layer) {
+            target_->PushLayer(D2D1::LayerParameters(rect, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                                      D2D1::IdentityMatrix(), alpha, nullptr,
+                                                      D2D1_LAYER_OPTIONS_NONE),
+                               layer);
+        }
+
+        const float cx = (rect.left + rect.right) * 0.5f;
+        if (boldTextFormat_) {
+            const wchar_t* title = Loc(L"Pair your phone");
+            textBrush_->SetOpacity(0.97f);
+            target_->DrawTextW(title, static_cast<UINT32>(wcslen(title)), boldTextFormat_.Get(),
+                               D2D1::RectF(rect.left + 10, rect.top + 12, rect.right - 10, rect.top + 32),
+                               textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        }
+
+        const float plate = std::min(208.0f, std::min(w - 40.0f, h - 92.0f));
+        const D2D1_RECT_F plateRect = D2D1::RectF(cx - plate * 0.5f, rect.top + 40.0f, cx + plate * 0.5f,
+                                                  rect.top + 40.0f + plate);
+        if (ID2D1SolidColorBrush* white = AcquireBrush(D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f))) {
+            target_->FillRoundedRectangle(D2D1::RoundedRect(plateRect, 14.0f, 14.0f), white);
+        }
+        const float module = plate / float(c.size + 8);  // 4-module quiet zone on each side
+        const float ox = plateRect.left + module * 4.0f;
+        const float oy = plateRect.top + module * 4.0f;
+        if (ID2D1SolidColorBrush* ink = AcquireBrush(D2D1::ColorF(0.0f, 0.0f, 0.0f, 1.0f))) {
+            const std::vector<uint8_t>& m = *c.modules;
+            for (int y = 0; y < c.size; ++y) {
+                int x = 0;
+                while (x < c.size) {
+                    if (!m[size_t(y) * c.size + x]) {
+                        ++x;
+                        continue;
+                    }
+                    const int start = x;
+                    while (x < c.size && m[size_t(y) * c.size + x]) ++x;
+                    // A hair of overlap so neighbouring runs never show anti-aliased seams.
+                    target_->FillRectangle(D2D1::RectF(ox + start * module, oy + y * module,
+                                                       ox + x * module + 0.35f, oy + (y + 1) * module + 0.35f),
+                                           ink);
+                }
+            }
+        }
+
+        if (smallTextFormat_) {
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            const wchar_t* caption = Loc(L"Scan with your phone's camera");
+            textBrush_->SetOpacity(0.9f);
+            target_->DrawTextW(caption, static_cast<UINT32>(wcslen(caption)), smallTextFormat_.Get(),
+                               D2D1::RectF(rect.left + 10, plateRect.bottom + 10, rect.right - 10, plateRect.bottom + 26),
+                               textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            mutedBrush_->SetOpacity(0.7f);
+            target_->DrawTextW(c.status.c_str(), static_cast<UINT32>(c.status.size()), smallTextFormat_.Get(),
+                               D2D1::RectF(rect.left + 10, plateRect.bottom + 28, rect.right - 10, plateRect.bottom + 44),
+                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        }
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+
+        if (layer) target_->PopLayer();
+    }
+
+    // While a file hovers over the island with a phone paired: "Add to tray" | "Send to phone".
+    void DrawDropZoneOverlay(D2D1_RECT_F rect, float scale) {
+        const int zone = g_dropZoneHover.load(std::memory_order_relaxed);
+        if (!g_trayDragOver.load(std::memory_order_relaxed) || zone == 0) return;
+
+        if (ID2D1SolidColorBrush* veil = AcquireBrush(WithAlpha(material_.base, 0.9f))) {
+            target_->FillRectangle(rect, veil);
+        }
+        const float pad = 14.0f * scale;
+        const float gap = 8.0f * scale;
+        const float mid = (rect.left + rect.right) * 0.5f;
+        const D2D1_RECT_F halves[2] = {
+            D2D1::RectF(rect.left + pad, rect.top + pad, mid - gap * 0.5f, rect.bottom - pad),
+            D2D1::RectF(mid + gap * 0.5f, rect.top + pad, rect.right - pad, rect.bottom - pad),
+        };
+        static const wchar_t* kGlyph[2] = {L"", L""};
+        static const wchar_t* kLabel[2] = {L"Add to tray", L"Send to phone"};
+        for (int i = 0; i < 2; ++i) {
+            const bool hot = zone == i + 1;
+            const D2D1_RECT_F& r = halves[i];
+            ID2D1SolidColorBrush* fill = hot ? AcquireBrush(WithAlpha(material_.accent, 0.20f)) : raisedBrush_.Get();
+            if (fill) target_->FillRoundedRectangle(D2D1::RoundedRect(r, 14.0f * scale, 14.0f * scale), fill);
+            if (hot) {
+                if (ID2D1SolidColorBrush* edge = AcquireBrush(WithAlpha(material_.accent, 0.85f))) {
+                    target_->DrawRoundedRectangle(D2D1::RoundedRect(r, 14.0f * scale, 14.0f * scale), edge, 1.5f);
+                }
+            }
+            const float rcx = (r.left + r.right) * 0.5f;
+            const float rcy = (r.top + r.bottom) * 0.5f;
+            ID2D1SolidColorBrush* ink = hot ? accentBrush_.Get() : mutedBrush_.Get();
+            ink->SetOpacity(hot ? 1.0f : 0.8f);
+            DrawCenteredGlyph(kGlyph[i], D2D1::RectF(rcx - 20, rcy - 30, rcx + 20, rcy + 2), ink);
+            if (boldTextFormat_) {
+                const wchar_t* label = Loc(kLabel[i]);
+                (hot ? textBrush_.Get() : mutedBrush_.Get())->SetOpacity(hot ? 0.98f : 0.8f);
+                target_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), boldTextFormat_.Get(),
+                                   D2D1::RectF(r.left + 4, rcy + 6, r.right - 4, rcy + 26),
+                                   hot ? textBrush_.Get() : mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            }
+        }
+        accentBrush_->SetOpacity(1.0f);
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
     void DrawFileTrayDashboard(const SharedState& state, D2D1_RECT_F rect,
                                const Settings& settings, float scale) {
+        DrawFileTrayDashboardBody(state, rect, settings, scale);
+        DrawDropZoneOverlay(rect, scale);
+    }
+
+    void DrawFileTrayDashboardBody(const SharedState& state, D2D1_RECT_F rect,
+                                   const Settings& settings, float scale) {
         const float padX = FileTrayLayout::kPadX * scale;
 
         // Header: title on the left, count chip on the right.
@@ -17986,6 +20267,75 @@ class Renderer {
         }
     }
 
+    // The paired phone's battery in the expanded clock's top-right corner: phone glyph, "78%", a bolt
+    // while charging. Dimmed when the last report is over 30 minutes old (phone offline).
+    void DrawPhoneChip(const SharedState& state, D2D1_RECT_F rect, float scale) {
+        IDWriteTextFormat* fmt = smallTextFormat_ ? smallTextFormat_.Get() : textFormat_.Get();
+        if (!fmt || !dwriteFactory_) return;
+        if (!chipIconFormat_) {
+            dwriteFactory_->CreateTextFormat(
+                usingFluentIcons_ ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets", nullptr,
+                DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
+                12.0f, L"", &chipIconFormat_);
+            if (chipIconFormat_) {
+                chipIconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                chipIconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                chipIconFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+            }
+        }
+        const PhoneSnapshot& ph = state.phone;
+        const std::wstring text = std::to_wstring(ph.battery) + L"%";
+        ComPtr<IDWriteTextLayout> layout;
+        if (FAILED(dwriteFactory_->CreateTextLayout(text.c_str(), static_cast<UINT32>(text.size()), fmt, 200.0f, 30.0f,
+                                                    &layout)) || !layout) {
+            return;
+        }
+        DWRITE_TEXT_METRICS tm = {};
+        layout->GetMetrics(&tm);
+
+        const bool stale = NowSeconds() - ph.at > 30 * 60.0;
+        const bool low = !ph.charging && ph.battery <= 20;
+        const float h = 22.0f * scale;
+        const float icon = 14.0f * scale;
+        const float pad = 8.0f * scale;
+        const float gap = 3.0f * scale;
+        const float w = pad + icon + gap + tm.width + (ph.charging ? gap + icon * 0.8f : 0.0f) + pad;
+        const float right = rect.right - 14.0f * scale;
+        const float top = rect.top + 12.0f * scale;
+        const D2D1_RECT_F chip = D2D1::RectF(right - w, top, right, top + h);
+        const float alpha = stale ? 0.45f : 1.0f;
+
+        ComPtr<ID2D1SolidColorBrush> bg;
+        target_->CreateSolidColorBrush(WithAlpha(material_.raised, material_.raised.a * settingsOpacity_ * alpha), &bg);
+        if (bg) target_->FillRoundedRectangle(D2D1::RoundedRect(chip, h * 0.5f, h * 0.5f), bg.Get());
+
+        float x = chip.left + pad;
+        const float cy = (chip.top + chip.bottom) * 0.5f;
+        textBrush_->SetOpacity(0.92f * alpha);
+        if (chipIconFormat_) {
+            const wchar_t* phone = L"\uE8EA";  // CellPhone
+            target_->DrawTextW(phone, 1, chipIconFormat_.Get(), D2D1::RectF(x, cy - icon * 0.5f, x + icon, cy + icon * 0.5f),
+                               textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        }
+        x += icon + gap;
+        ComPtr<ID2D1SolidColorBrush> lowBrush;
+        if (low) target_->CreateSolidColorBrush(WithAlpha(MicMutedColor(), alpha), &lowBrush);
+        target_->DrawTextLayout(D2D1::Point2F(x, cy - tm.height * 0.5f), layout.Get(),
+                                lowBrush ? lowBrush.Get() : textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        x += tm.width + gap;
+        if (ph.charging && chipIconFormat_) {
+            ComPtr<ID2D1SolidColorBrush> green;
+            target_->CreateSolidColorBrush(D2D1::ColorF(0.19f, 0.83f, 0.38f, alpha), &green);
+            const wchar_t* bolt = L"\uE945";  // LightningBolt
+            if (green) {
+                target_->DrawTextW(bolt, 1, chipIconFormat_.Get(),
+                                   D2D1::RectF(x, cy - icon * 0.5f, x + icon * 0.8f, cy + icon * 0.5f), green.Get(),
+                                   D2D1_DRAW_TEXT_OPTIONS_NONE);
+            }
+        }
+        textBrush_->SetOpacity(0.98f);
+    }
+
     void DrawTimeDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, double now, float scale, SYSTEMTIME& local) {
         (void)now;
 
@@ -18052,6 +20402,11 @@ class Renderer {
                                subRect, mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
         }
         textBrush_->SetOpacity(0.98f);
+
+        if (settings.islandDrop && settings.phoneBattery && state.phone.battery >= 0 &&
+            NowSeconds() - state.phone.at < 6 * 3600.0) {
+            DrawPhoneChip(state, rect, scale);
+        }
 
         const bool micActive = state.system.micActive && settings.privacyDots && settings.privacyDotsMic;
         const bool camActive = state.system.cameraActive && settings.privacyDots && settings.privacyDotsCam;
@@ -23817,6 +26172,7 @@ class Renderer {
     ComPtr<IDWriteTextFormat> clockFormat_;
     ComPtr<IDWriteTextFormat> iconFormat_;
     ComPtr<IDWriteTextFormat> micOffFormat_;  // the collapsed island's red muted-mic glyph
+    ComPtr<IDWriteTextFormat> chipIconFormat_;  // the phone battery chip's glyphs
     ComPtr<ID2D1StrokeStyle> btRoundCap_;        // round ends for the buds' battery rings and EQ curve
     ComPtr<IDWriteTextFormat> mediaPlayIconFormat_;
     ComPtr<IDWriteTextFormat> mediaNavIconFormat_;
@@ -23861,6 +26217,8 @@ class Renderer {
     uint64_t clipboardIconGeneration_ = 0;
     uint64_t clipboardImageGeneration_ = 0;
     ComPtr<ID2D1Bitmap> fileTrayIconBitmap_;
+    ComPtr<ID2D1Bitmap> dropIconBitmap_;
+    uint64_t dropIconGeneration_ = 0;
     uint64_t fileTrayIconGeneration_ = 0;
     ComPtr<ID2D1Bitmap> songIdCoverBitmap_;
     uint64_t songIdCoverGeneration_ = 0;
@@ -24107,6 +26465,14 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
             activity.width = state.micMute.missing ? 250.0f : 220.0f;
             activity.height = 42.0f;
             break;
+        case IslandKind::Drop:
+            activity.width = DropLayout::kWidth;
+            activity.height = DropLayout::kHeight;
+            break;
+        case IslandKind::DropPair:
+            activity.width = DropLayout::kPairWidth;
+            activity.height = DropLayout::kPairHeight;
+            break;
         case IslandKind::Lookup:
             // Width is fixed; the real height is measured per result by
             // Renderer::MeasureLookupCard in the render loop. This is only a seed.
@@ -24151,6 +26517,12 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
 
     if (settings.quickLookup && state.lookup.active && now < state.lookup.expiresAt) {
         activities.push_back(IslandKind::Lookup);
+    }
+    if (state.dropPair.active && now < state.dropPair.expiresAt) {
+        activities.push_back(IslandKind::DropPair);
+    }
+    if (state.drop.active && now < state.drop.expiresAt) {
+        activities.push_back(IslandKind::Drop);
     }
 
     if (settings.songRecognition && state.songId.active && now < state.songId.expiresAt) {
@@ -25109,6 +27481,1345 @@ bool ExtractDropText(IDataObject* data, std::wstring* out) {
 
 // Receives drags while they are still hovering, which is what lets the island
 // expand onto the File Tray *before* the drop.
+// ── Island Drop: mod glue ────────────────────────────────────────────────────
+// Two threads:
+//   transfer thread  pairing, inbox sync + downloads, the send queue, socket keepalive
+//   socket thread    holds the WebSocket to the relay; a push only wakes the transfer thread
+// The relay protocol itself lives in namespace IslandDropCore (top of the file).
+namespace IslandDrop {
+bool DropCopyToClipboard(const std::wstring& text);  // defined with the sending code
+bool SendSignal(const std::string& kind, const std::string& fields = std::string());  // with the socket code
+
+using namespace IslandDropCore;
+
+constexpr double kSafetySyncSeconds = 15.0 * 60.0;  // the socket is a hint; re-check now and then
+constexpr double kPingSeconds = 60.0;
+constexpr double kPongTimeoutSeconds = 150.0;
+constexpr double kPairCardSeconds = 180.0;
+
+struct Pairing {
+    std::string pairId;
+    std::string secret;
+    std::wstring url;  // relay URL the pair was registered on
+};
+
+// Everything the socket thread needs, published by the transfer thread.
+struct Session {
+    bool ok = false;
+    Endpoint ep;
+    std::string pairId;
+    std::string secret;
+};
+
+std::mutex g_mutex;                    // guards the fields below
+std::deque<std::wstring> g_sendQueue;
+std::deque<std::wstring> g_textQueue;  // clipboard texts to send to the phone
+bool g_pairRequested = false;
+bool g_unpairRequested = false;
+bool g_resumed = false;
+Session g_session;
+std::atomic<uint64_t> g_sessionGen{0};
+
+std::atomic<double> g_lastPong{0.0};
+WebSocketClient g_socket;
+RelayClient g_client;                  // used by the transfer thread only (Cancel() is thread-safe)
+
+// ── pairing store (DPAPI, per user) ──────────────────────────────────────────
+std::wstring StoreFile() {
+    wchar_t storage[MAX_PATH] = {};
+    if (!Wh_GetModStoragePath(storage, ARRAYSIZE(storage))) return std::wstring();
+    const std::wstring dir = std::wstring(storage) + L"\\islanddrop\\" + FileTrayStore::GetCurrentUserSid();
+    SHCreateDirectoryExW(nullptr, dir.c_str(), nullptr);
+    return dir + L"\\pair.bin";
+}
+
+bool LoadPairing(Pairing* out) {
+    const std::wstring file = StoreFile();
+    if (file.empty()) return false;
+    HANDLE h = CreateFileW(file.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    std::string blob(4096, '\0');
+    DWORD got = 0;
+    const BOOL read = ReadFile(h, blob.data(), DWORD(blob.size()), &got, nullptr);
+    CloseHandle(h);
+    if (!read || got == 0) return false;
+    DATA_BLOB in = {got, reinterpret_cast<BYTE*>(blob.data())};
+    DATA_BLOB plain = {};
+    if (!CryptUnprotectData(&in, nullptr, nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &plain)) {
+        return false;
+    }
+    std::string text(reinterpret_cast<const char*>(plain.pbData), plain.cbData);
+    SecureZeroMemory(plain.pbData, plain.cbData);
+    LocalFree(plain.pbData);
+
+    std::vector<std::string> lines;
+    size_t start = 0;
+    while (start <= text.size()) {
+        const size_t nl = text.find('\n', start);
+        lines.push_back(text.substr(start, (nl == std::string::npos ? text.size() : nl) - start));
+        if (nl == std::string::npos) break;
+        start = nl + 1;
+    }
+    SecureZeroMemory(text.data(), text.size());
+    if (lines.size() < 4 || lines[0] != "IDP1") return false;
+    out->url = FromUtf8(lines[1]);
+    out->pairId = lines[2];
+    out->secret = lines[3];
+    return out->pairId.size() == 22 && out->secret.size() == 43;
+}
+
+bool SavePairing(const Pairing& p) {
+    const std::wstring file = StoreFile();
+    if (file.empty()) return false;
+    std::string text = "IDP1\n" + ToUtf8(p.url) + "\n" + p.pairId + "\n" + p.secret + "\n";
+    DATA_BLOB in = {DWORD(text.size()), reinterpret_cast<BYTE*>(text.data())};
+    DATA_BLOB out = {};
+    const BOOL ok = CryptProtectData(&in, L"Island Drop pairing", nullptr, nullptr, nullptr,
+                                     CRYPTPROTECT_UI_FORBIDDEN, &out);
+    SecureZeroMemory(text.data(), text.size());
+    if (!ok) return false;
+    const std::string data(reinterpret_cast<const char*>(out.pbData), out.cbData);
+    LocalFree(out.pbData);
+    return LyricsCache::WriteFileAtomic(file, data);
+}
+
+void DeletePairing() {
+    const std::wstring file = StoreFile();
+    if (!file.empty()) DeleteFileW(file.c_str());
+}
+
+// Replay list (noncePrefixes already received), next to pair.bin. Transfer thread only.
+ReplayList g_seen;
+bool g_seenLoaded = false;
+
+ReplayList& Seen() {
+    if (!g_seenLoaded) {
+        g_seenLoaded = true;
+        const std::wstring file = StoreFile();
+        g_seen.Load(file.empty() ? file : file.substr(0, file.find_last_of(L'\\')) + L"\\seen.txt");
+    }
+    return g_seen;
+}
+
+// ── UI helpers ───────────────────────────────────────────────────────────────
+std::wstring FormatSize(uint64_t bytes) {
+    wchar_t buf[32];
+    if (bytes < 1024) swprintf_s(buf, L"%llu B", static_cast<unsigned long long>(bytes));
+    else if (bytes < 1024ull * 1024) swprintf_s(buf, L"%.0f KB", bytes / 1024.0);
+    else if (bytes < 1024ull * 1024 * 1024) swprintf_s(buf, L"%.1f MB", bytes / 1048576.0);
+    else swprintf_s(buf, L"%.2f GB", bytes / 1073741824.0);
+    return buf;
+}
+
+PixelsRef IconForPath(const std::wstring& path) {
+    PixelsRef icon;
+    SHFILEINFOW info = {};
+    const DWORD attrs = GetFileAttributesW(path.c_str());
+    const UINT flags = SHGFI_ICON | SHGFI_LARGEICON | (attrs == INVALID_FILE_ATTRIBUTES ? SHGFI_USEFILEATTRIBUTES : 0);
+    if (SHGetFileInfoW(path.c_str(), FILE_ATTRIBUTE_NORMAL, &info, sizeof(info), flags) && info.hIcon) {
+        icon = IconToPixelsRef(info.hIcon, 64);
+        DestroyIcon(info.hIcon);
+    }
+    return icon;
+}
+
+// Shows / updates the Island Drop pill. `nudge` bounces the island (first show of a result).
+void SetPill(DropMode mode, const std::wstring& title, const std::wstring& subtitle, double seconds,
+             float progress = 0.0f, const std::wstring& path = std::wstring(),
+             const std::wstring& link = std::wstring(), PixelsRef icon = PixelsRef(), bool nudge = true) {
+    {
+        std::lock_guard lock(g_stateMutex);
+        DropSnapshot& d = g_state.drop;
+        d.active = true;
+        d.mode = mode;
+        d.title = title;
+        d.subtitle = subtitle;
+        d.progress = progress;
+        d.path = path;
+        d.link = link;
+        d.icon = icon;
+        d.expiresAt = NowSeconds() + seconds;
+    }
+    g_layoutDirty = true;
+    if (nudge) TriggerNudge();
+}
+
+// progress < 0 keeps the current bar and only changes the text.
+void UpdateProgress(float progress, const std::wstring& subtitle) {
+    {
+        std::lock_guard lock(g_stateMutex);
+        if (progress >= 0.0f) g_state.drop.progress = progress;
+        g_state.drop.subtitle = subtitle;
+        g_state.drop.expiresAt = NowSeconds() + 30.0;
+    }
+    g_layoutDirty = true;
+}
+
+void ClosePairCard() {
+    std::lock_guard lock(g_stateMutex);
+    g_state.dropPair.active = false;
+}
+
+bool Stopping() {
+    return g_stopEvent && WaitForSingleObject(g_stopEvent, 0) == WAIT_OBJECT_0;
+}
+
+// Short-lived clients (pairing / re-registering) are announced here so Shutdown() can cancel their
+// blocking calls too: the unload only waits 3 s for this thread before the mod's code goes away.
+std::mutex g_auxMutex;
+RelayClient* g_auxClient = nullptr;
+
+class AuxClientScope {
+   public:
+    explicit AuxClientScope(RelayClient* c) {
+        {
+            std::lock_guard lock(g_auxMutex);
+            g_auxClient = c;
+        }
+        if (Stopping()) c->http().Cancel();  // Shutdown() may have looked before we registered
+    }
+    ~AuxClientScope() {
+        std::lock_guard lock(g_auxMutex);
+        g_auxClient = nullptr;
+    }
+    AuxClientScope(const AuxClientScope&) = delete;
+    AuxClientScope& operator=(const AuxClientScope&) = delete;
+};
+
+// ── files ────────────────────────────────────────────────────────────────────
+// A folder chosen from the right-click menu (Island Drop > Choose save folder…). It wins over the
+// setting, and is ignored while it is unavailable (a removed USB drive), so files are never lost.
+std::wstring PickedFolder() {
+    wchar_t buf[MAX_PATH * 2] = {};
+    Wh_GetStringValue(L"IslandDropFolder", buf, ARRAYSIZE(buf));
+    std::wstring folder = buf;
+    const DWORD attrs = folder.empty() ? INVALID_FILE_ATTRIBUTES : GetFileAttributesW(folder.c_str());
+    if (attrs == INVALID_FILE_ATTRIBUTES || !(attrs & FILE_ATTRIBUTE_DIRECTORY)) return std::wstring();
+    return folder;
+}
+
+// Ask where to save each file: the right-click toggle (-1 = not touched) wins over the setting.
+bool AskWhereToSave(const Settings& s) {
+    const int local = Wh_GetIntValue(L"IslandDropAskWhere", -1);
+    return local >= 0 ? local != 0 : s.islandDropAskWhere;
+}
+
+std::wstring AskSavePath(const std::wstring& folder, const std::wstring& name);  // below, with the dialogs
+
+std::wstring SaveFolder(const Settings& s) {
+    std::wstring folder = PickedFolder();
+    if (folder.empty() && !s.islandDropSaveFolder.empty()) {
+        wchar_t expanded[MAX_PATH * 2] = {};
+        if (ExpandEnvironmentStringsW(s.islandDropSaveFolder.c_str(), expanded, ARRAYSIZE(expanded))) {
+            folder = expanded;
+        }
+    }
+    if (folder.empty()) {
+        // FOLDERID_Downloads, spelled out so no extra import library is needed.
+        static const GUID kDownloads = {0x374DE290, 0x123F, 0x4565, {0x91, 0x64, 0x39, 0xC4, 0x92, 0x5E, 0x46, 0x7B}};
+        PWSTR known = nullptr;
+        if (SUCCEEDED(SHGetKnownFolderPath(kDownloads, 0, nullptr, &known)) && known) {
+            folder = std::wstring(known) + L"\\Island";
+        }
+        CoTaskMemFree(known);
+    }
+    while (!folder.empty() && (folder.back() == L'\\' || folder.back() == L'/')) folder.pop_back();
+    return folder;
+}
+
+// Turns a name chosen by the other device into a safe file name.
+std::wstring SanitizeName(std::wstring name) {
+    const size_t slash = name.find_last_of(L"\\/");
+    if (slash != std::wstring::npos) name = name.substr(slash + 1);
+    for (wchar_t& c : name) {
+        // Control and reserved characters, plus bidi overrides/isolates and marks that can make
+        // "photo‮gpj.exe" display as "photoexe.jpg".
+        if (c < 0x20 || c == 0x7F || wcschr(L"<>:\"/\\|?*", c) || c == 0x061C || c == 0x200E || c == 0x200F ||
+            (c >= 0x202A && c <= 0x202E) || (c >= 0x2066 && c <= 0x2069)) {
+            c = L'_';
+        }
+    }
+    while (!name.empty() && (name.back() == L'.' || name.back() == L' ')) name.pop_back();
+    while (!name.empty() && name.front() == L' ') name.erase(name.begin());
+    if (name.empty() || name == L"." || name == L"..") name = L"file";
+
+    // DOS device names, also with an extension or trailing spaces before it ("NUL .txt").
+    std::wstring stem = name.substr(0, name.find(L'.'));
+    while (!stem.empty() && stem.back() == L' ') stem.pop_back();
+    for (wchar_t& c : stem) c = towupper(c);
+    static const wchar_t* kReserved[] = {L"CON", L"PRN", L"AUX", L"NUL", L"CONIN$", L"CONOUT$", L"CLOCK$",
+                                         L"COM0", L"COM1", L"COM2", L"COM3", L"COM4", L"COM5", L"COM6", L"COM7",
+                                         L"COM8", L"COM9", L"COM¹", L"COM²", L"COM³",
+                                         L"LPT0", L"LPT1", L"LPT2", L"LPT3", L"LPT4", L"LPT5", L"LPT6", L"LPT7",
+                                         L"LPT8", L"LPT9", L"LPT¹", L"LPT²", L"LPT³"};
+    for (const wchar_t* r : kReserved) {
+        if (stem == r) {
+            name = L"_" + name;
+            break;
+        }
+    }
+
+    constexpr size_t kMax = 160;
+    if (name.size() > kMax) {
+        const size_t dot = name.find_last_of(L'.');
+        const std::wstring ext = (dot != std::wstring::npos && name.size() - dot <= 16) ? name.substr(dot) : L"";
+        name = name.substr(0, kMax - ext.size()) + ext;
+        while (!name.empty() && (name.back() == L'.' || name.back() == L' ')) name.pop_back();
+        if (name.empty()) name = L"file";
+    }
+
+    // Types Explorer parses just by showing the folder (icons / targets can point at a remote
+    // share and leak the user's NTLM hash), and which this mod itself reads for the result icon:
+    // keep the content but make it inert text.
+    std::wstring lower = name;
+    for (wchar_t& c : lower) c = towlower(c);
+    const size_t dot = lower.find_last_of(L'.');
+    const std::wstring ext = dot == std::wstring::npos ? std::wstring() : lower.substr(dot);
+    static const wchar_t* kInert[] = {L".lnk", L".url", L".scf", L".pif", L".library-ms", L".searchconnector-ms",
+                                      L".website", L".appref-ms"};
+    bool inert = lower == L"desktop.ini";
+    for (const wchar_t* e : kInert) inert = inert || ext == e;
+    if (inert) name += L".txt";
+    return name;
+}
+
+std::wstring UniquePath(const std::wstring& folder, const std::wstring& name) {
+    std::wstring path = folder + L"\\" + name;
+    if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) return path;
+    const size_t dot = name.find_last_of(L'.');
+    const std::wstring stem = (dot == std::wstring::npos || dot == 0) ? name : name.substr(0, dot);
+    const std::wstring ext = (dot == std::wstring::npos || dot == 0) ? L"" : name.substr(dot);
+    for (int i = 1; i < 10000; ++i) {
+        path = folder + L"\\" + stem + L" (" + std::to_wstring(i) + L")" + ext;
+        if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) return path;
+    }
+    return folder + L"\\" + stem + L" (" + std::to_wstring(GetTickCount64()) + L")" + ext;
+}
+
+// Mark-of-the-Web: received files came from outside this PC, so SmartScreen, Office Protected View
+// and script hosts treat them like a browser download. Best effort (FAT/exFAT have no streams).
+void MarkFromInternet(const std::wstring& path) {
+    const std::wstring stream = path + L":Zone.Identifier";
+    HANDLE h = CreateFileW(stream.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return;
+    static const char kZone[] = "[ZoneTransfer]\r\nZoneId=3\r\n";
+    DWORD written = 0;
+    WriteFile(h, kZone, DWORD(sizeof(kZone) - 1), &written, nullptr);
+    CloseHandle(h);
+}
+
+std::string MimeForName(const std::wstring& name) {
+    const size_t dot = name.find_last_of(L'.');
+    if (dot == std::wstring::npos) return "application/octet-stream";
+    std::wstring ext = name.substr(dot + 1);
+    for (wchar_t& c : ext) c = towlower(c);
+    static const std::pair<const wchar_t*, const char*> kTypes[] = {
+        {L"jpg", "image/jpeg"}, {L"jpeg", "image/jpeg"}, {L"png", "image/png"}, {L"gif", "image/gif"},
+        {L"webp", "image/webp"}, {L"heic", "image/heic"}, {L"bmp", "image/bmp"}, {L"svg", "image/svg+xml"},
+        {L"mp4", "video/mp4"}, {L"mov", "video/quicktime"}, {L"mkv", "video/x-matroska"}, {L"webm", "video/webm"},
+        {L"mp3", "audio/mpeg"}, {L"m4a", "audio/mp4"}, {L"wav", "audio/wav"}, {L"flac", "audio/flac"},
+        {L"pdf", "application/pdf"}, {L"txt", "text/plain"}, {L"md", "text/markdown"}, {L"csv", "text/csv"},
+        {L"zip", "application/zip"}, {L"apk", "application/vnd.android.package-archive"},
+        {L"docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+        {L"xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},
+        {L"pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"},
+    };
+    for (const auto& t : kTypes) {
+        if (ext == t.first) return t.second;
+    }
+    return "application/octet-stream";
+}
+
+bool IsHttpLink(const std::wstring& text) {
+    if (text.find_first_of(L" \t\r\n") != std::wstring::npos) return false;
+    return _wcsnicmp(text.c_str(), L"https://", 8) == 0 || _wcsnicmp(text.c_str(), L"http://", 7) == 0;
+}
+
+// ── session ──────────────────────────────────────────────────────────────────
+Session CurrentSession() {
+    std::lock_guard lock(g_mutex);
+    return g_session;
+}
+
+// Re-reads settings + the stored pairing. Reconnects the socket when anything changed.
+void RefreshSession(const Settings& s, PairKeys* keys, bool* changed) {
+    Session next;
+    Pairing p;
+    Endpoint ep;
+    if (s.islandDrop && !s.islandDropWorkerUrl.empty() && ParseEndpoint(s.islandDropWorkerUrl, &ep) &&
+        LoadPairing(&p) && p.url == s.islandDropWorkerUrl) {
+        next.ok = true;
+        next.ep = ep;
+        next.pairId = p.pairId;
+        next.secret = p.secret;
+    }
+
+    bool differs;
+    {
+        std::lock_guard lock(g_mutex);
+        differs = next.ok != g_session.ok || next.pairId != g_session.pairId || next.secret != g_session.secret ||
+                  (next.ok && EndpointString(next.ep) != EndpointString(g_session.ep));
+        if (differs) g_session = next;
+    }
+    *changed = differs;
+    if (!differs) return;
+
+    if (next.ok && DeriveKeys(next.pairId, next.secret, keys) && g_client.Open(next.ep, keys)) {
+        g_dropReady = true;
+    } else {
+        g_dropReady = false;
+        keys->Clear();
+    }
+    ++g_sessionGen;
+    g_socket.Abort();
+    if (g_dropSocketEvent) SetEvent(g_dropSocketEvent);
+}
+
+// ── pairing ──────────────────────────────────────────────────────────────────
+void ShowPairCard(const Endpoint& ep, const Pairing& p) {
+    const std::string link = ToUtf8(EndpointString(ep)) + "/p#" + p.pairId + "." + p.secret;
+    QrCode qr;
+    if (!EncodeQr(link, &qr)) {
+        SetPill(DropMode::Error, L"Couldn't draw the pairing code", L"The relay URL is too long", 6.0);
+        return;
+    }
+    {
+        std::lock_guard lock(g_stateMutex);
+        DropPairSnapshot& c = g_state.dropPair;
+        c.active = true;
+        c.size = qr.size;
+        c.modules = std::make_shared<const std::vector<uint8_t>>(std::move(qr.modules));
+        c.status = L"Waiting for your phone…";
+        c.expiresAt = NowSeconds() + kPairCardSeconds;
+        g_state.drop.active = false;
+    }
+    g_layoutDirty = true;
+    TriggerNudge();
+}
+
+void DoPairing(const Settings& s, PairKeys* keys) {
+    Endpoint ep;
+    if (!s.islandDrop) {
+        SetPill(DropMode::Info, L"Island Drop is off", L"Turn it on in the mod's settings first", 6.0);
+        return;
+    }
+    if (s.islandDropWorkerUrl.empty() || !ParseEndpoint(s.islandDropWorkerUrl, &ep)) {
+        SetPill(DropMode::Info, L"Set the relay URL first", L"Mod settings › Island Drop relay URL", 6.0);
+        return;
+    }
+
+    Pairing p;
+    const bool existing = LoadPairing(&p) && p.url == s.islandDropWorkerUrl;
+    for (int attempt = 0; attempt < 2; ++attempt) {
+        if (!existing || attempt > 0) {
+            if (!NewPairing(&p.pairId, &p.secret)) return;
+            p.url = s.islandDropWorkerUrl;
+        }
+        PairKeys k;
+        RelayClient c;
+        AuxClientScope cancellable(&c);
+        if (!DeriveKeys(p.pairId, p.secret, &k) || !c.Open(ep, &k)) return;
+        const DWORD st = c.Register();
+        if (st == 200) {
+            if (!SavePairing(p)) {
+                SetPill(DropMode::Error, L"Couldn't save the pairing", L"The mod's storage folder isn't writable", 6.0);
+                return;
+            }
+            bool changed = false;
+            RefreshSession(s, keys, &changed);
+            ShowPairCard(ep, p);
+            return;
+        }
+        if (st != 409) {
+            SetPill(DropMode::Error, L"Couldn't reach the relay",
+                    st == 0 ? L"Check the relay URL and your connection"
+                            : L"The relay answered " + std::to_wstring(st), 6.0);
+            return;
+        }
+        // 409: that pair id was registered with another key (e.g. the relay was reset). Start fresh.
+    }
+}
+
+void DoUnpair(const Settings& s, PairKeys* keys) {
+    const Session sess = CurrentSession();
+    if (sess.ok) g_client.Unpair();
+    DeletePairing();
+    Seen().Clear();
+    ClosePairCard();
+    bool changed = false;
+    RefreshSession(s, keys, &changed);
+    SetPill(DropMode::Info, L"Phone unpaired", L"Pair again any time from the right-click menu", 4.0);
+}
+
+// ── receiving ────────────────────────────────────────────────────────────────
+std::set<std::string> g_saved;              // saved locally, server delete still pending
+
+// Failed downloads back off: after 3 failures a message waits 10 minutes before the next try.
+struct FailureInfo {
+    int count = 0;
+    double last = 0.0;
+};
+std::unordered_map<std::string, FailureInfo> g_failures;
+
+void NoteFailure(const std::string& id) {
+    FailureInfo& f = g_failures[id];
+    ++f.count;
+    f.last = NowSeconds();
+}
+
+bool CoolingDown(const std::string& id) {
+    const auto it = g_failures.find(id);
+    if (it == g_failures.end() || it->second.count < 3) return false;
+    if (NowSeconds() - it->second.last > 600.0) {
+        it->second.count = 0;
+        return false;
+    }
+    return true;
+}
+
+void ReceiveOne(const Settings& s, const PairKeys& keys, const InboxItem& item) {
+    if (!IsSafeId(item.id)) return;  // relay-chosen: used in URLs and in the partial file's name
+    if (g_saved.count(item.id)) {
+        if (g_client.Delete(item.id)) g_saved.erase(item.id);
+        return;
+    }
+    if (CoolingDown(item.id)) return;
+
+    Meta meta;
+    if (!DecryptMeta(keys, item.meta, "pc", &meta)) {
+        Wh_Log(L"Island Drop: a message could not be decrypted; deleting it.");
+        g_client.Delete(item.id);
+        SetPill(DropMode::Error, L"Couldn't read something from the phone", L"It was encrypted with another key", 6.0);
+        return;
+    }
+    // Stale or already received (the relay re-serving an old message): drop it silently. A message
+    // only counts as received once it is saved, so a partial download still resumes.
+    if (meta.stale || Seen().Contains(meta.noncePrefix)) {
+        Wh_Log(L"Island Drop: dropping a %s message.", meta.stale ? L"stale" : L"replayed");
+        Seen().Add(meta.noncePrefix, meta.t);
+        if (g_client.Delete(item.id)) g_failures.erase(item.id);
+        return;
+    }
+
+    const std::wstring displayName = SanitizeName(FromUtf8(meta.name));
+
+    if (meta.kind == "text") {
+        std::string text;
+        const DWORD st = g_client.Download(item, meta, [&](const uint8_t* p, size_t n) {
+            if (text.size() + n > 1024 * 1024) return false;
+            text.append(reinterpret_cast<const char*>(p), n);
+            return true;
+        }, nullptr);
+        if (st != 200) {
+            if (st == 1) g_client.Delete(item.id);
+            NoteFailure(item.id);
+            return;
+        }
+        std::wstring w = FromUtf8(text);
+        AddTextToFileTray(w);
+        SaveFileTray();
+        Seen().Add(meta.noncePrefix, meta.t);
+        g_client.Delete(item.id);
+        SendSignal("received", "\"id\":" + JsonQuote(item.id));  // the phone's list says "Delivered"
+        const bool copied = DropCopyToClipboard(w);
+        const size_t a = w.find_first_not_of(L" \t\r\n");
+        w = a == std::wstring::npos ? std::wstring() : w.substr(a, w.find_last_not_of(L" \t\r\n") - a + 1);
+        const bool link = IsHttpLink(w);
+        std::wstring title = w.size() > 80 ? w.substr(0, 80) + L"…" : w;
+        for (wchar_t& c : title) {
+            if (c == L'\r' || c == L'\n' || c == L'\t') c = L' ';
+        }
+        SetPill(DropMode::Received, title.empty() ? L"Text" : title,
+                copied ? (link ? L"Link from phone · copied, paste anywhere" : L"Text from phone · copied, paste anywhere")
+                       : (link ? L"Link from phone · added to the File Tray" : L"Text from phone · added to the File Tray"),
+                8.0, 1.0f, std::wstring(), link ? w : std::wstring());
+        return;
+    }
+
+    const std::wstring folder = SaveFolder(s);
+    if (folder.empty() || (SHCreateDirectoryExW(nullptr, folder.c_str(), nullptr) != ERROR_SUCCESS &&
+                           GetLastError() != ERROR_ALREADY_EXISTS &&
+                           GetFileAttributesW(folder.c_str()) == INVALID_FILE_ATTRIBUTES)) {
+        SetPill(DropMode::Error, L"Couldn't create the save folder", folder, 6.0);
+        NoteFailure(item.id);
+        return;
+    }
+    const std::wstring partialDir = folder + L"\\.island-partial";
+    CreateDirectoryW(partialDir.c_str(), nullptr);
+    SetFileAttributesW(partialDir.c_str(), FILE_ATTRIBUTE_HIDDEN);
+    // Named after the id *and* the message's authenticated nonce prefix, so a resume can only ever
+    // continue the same message (a relay reusing an id for another message gets a fresh file).
+    const std::wstring partial = partialDir + L"\\" + FromUtf8(item.id) + L"-" +
+                                 FromUtf8(Hex(meta.noncePrefix, sizeof(meta.noncePrefix))) + L".part";
+    const std::wstring sizeText = FormatSize(meta.size);
+
+    // Big files stream through the relay, so there must be room for the whole thing up front.
+    ULARGE_INTEGER freeBytes = {};
+    if (GetDiskFreeSpaceExW(folder.c_str(), &freeBytes, nullptr, nullptr) &&
+        freeBytes.QuadPart < meta.size + 256ull * 1024 * 1024) {
+        SetPill(DropMode::Error, displayName, L"Not enough disk space · needs " + sizeText, 8.0);
+        NoteFailure(item.id);
+        return;
+    }
+
+    // Parts are deleted from the relay once confirmed, so an interrupted download resumes from the
+    // partial file instead of starting over.
+    HANDLE f = CreateFileW(partial.c_str(), GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (f == INVALID_HANDLE_VALUE) {
+        SetPill(DropMode::Error, L"Couldn't write to the save folder", folder, 6.0);
+        NoteFailure(item.id);
+        return;
+    }
+    const uint64_t parts = BlockCount(meta.size);
+    LARGE_INTEGER have = {};
+    GetFileSizeEx(f, &have);
+    const uint64_t doneParts = std::min<uint64_t>(uint64_t(have.QuadPart) / kChunk, parts - 1);
+    LARGE_INTEGER keep;
+    keep.QuadPart = LONGLONG(doneParts * kChunk);
+    SetFilePointerEx(f, keep, nullptr, FILE_BEGIN);
+    SetEndOfFile(f);
+
+    SetPill(DropMode::Receiving, displayName, L"from phone · " + sizeText, 30.0,
+            float(double(doneParts) / double(parts)));
+    double lastUi = 0.0;
+    const DWORD st = g_client.Download(item, meta, [&](const uint8_t* p, size_t n) {
+        DWORD written = 0;
+        return WriteFile(f, p, DWORD(n), &written, nullptr) && written == n;
+    }, [&](uint64_t done, uint64_t total) {
+        const double now = NowSeconds();
+        if (now - lastUi < 0.08 && done != total) return;
+        lastUi = now;
+        const float fraction = float(double(done) / double(std::max<uint64_t>(1, total)));
+        UpdateProgress(fraction, L"from phone · " + sizeText + L" · " +
+                                     std::to_wstring(int(fraction * 100.0f + 0.5f)) + L"%");
+    }, [&](bool waiting) {
+        // Called again every ~25 s while waiting, which also keeps the pill from expiring.
+        if (waiting) UpdateProgress(-1.0f, L"from phone · " + sizeText + L" · waiting for the phone…");
+    }, doneParts + 1);
+    CloseHandle(f);
+
+    if (st != 200) {
+        if (st == 1) {
+            DeleteFileW(partial.c_str());
+            Wh_Log(L"Island Drop: a file failed authentication; deleting it.");
+            g_client.Delete(item.id);
+            SetPill(DropMode::Error, displayName, L"Failed its integrity check and was discarded", 6.0);
+        } else if (st == 2 || st == 3) {
+            DeleteFileW(partial.c_str());
+            g_client.Delete(item.id);
+            SetPill(DropMode::Error, displayName,
+                    st == 2 ? L"The phone stopped sending" : L"Cancelled on the phone", 6.0);
+        } else if (st != 401 && !Stopping()) {
+            NoteFailure(item.id);  // keep the partial file: the next try resumes
+            SetPill(DropMode::Error, displayName, L"Connection lost · will resume", 6.0, 0.0f,
+                    std::wstring(), std::wstring(), PixelsRef(), false);
+        }
+        return;
+    }
+
+    // "Ask where to save": a Save dialog with the name filled in. Cancelled = keep it in the save folder.
+    std::wstring finalPath;
+    if (AskWhereToSave(s)) {
+        SetPill(DropMode::Received, displayName, L"from phone · choose where to save it", 30.0, 1.0f);
+        finalPath = AskSavePath(folder, displayName);
+    }
+    const bool userChose = !finalPath.empty();  // the dialog already asked before overwriting
+    if (!userChose) finalPath = UniquePath(folder, displayName);
+    if (!MoveFileExW(partial.c_str(), finalPath.c_str(),
+                     MOVEFILE_COPY_ALLOWED | (userChose ? MOVEFILE_REPLACE_EXISTING : 0))) {
+        DeleteFileW(partial.c_str());
+        NoteFailure(item.id);
+        SetPill(DropMode::Error, displayName, L"Couldn't move it into the save folder", 6.0);
+        return;
+    }
+    MarkFromInternet(finalPath);
+    Seen().Add(meta.noncePrefix, meta.t);
+    g_saved.insert(item.id);
+    if (g_client.Delete(item.id)) g_saved.erase(item.id);
+    g_failures.erase(item.id);
+    SendSignal("received", "\"id\":" + JsonQuote(item.id));  // the phone's list says "Delivered"
+
+    if (s.islandDropAddToTray) AddPathsToFileTray({finalPath});
+    const size_t slash = finalPath.find_last_of(L'\\');
+    SetPill(DropMode::Received, finalPath.substr(slash + 1), L"from phone · " + sizeText, 8.0, 1.0f,
+            finalPath, std::wstring(), IconForPath(finalPath));
+}
+
+DWORD SyncInbox(const Settings& s, const PairKeys& keys) {
+    std::vector<InboxItem> items;
+    const DWORD st = g_client.Inbox("pc", &items);
+    if (st != 200) return st;
+    for (const InboxItem& item : items) {
+        if (Stopping()) break;
+        ReceiveOne(s, keys, item);
+    }
+    return 200;
+}
+
+// ── sending ──────────────────────────────────────────────────────────────────
+void SendOne(const std::wstring& path) {
+    const size_t slash = path.find_last_of(L"\\/");
+    const std::wstring name = slash == std::wstring::npos ? path : path.substr(slash + 1);
+    const DWORD attrs = GetFileAttributesW(path.c_str());
+    if (attrs == INVALID_FILE_ATTRIBUTES) {
+        SetPill(DropMode::Error, name, L"That file no longer exists", 5.0);
+        return;
+    }
+    if (attrs & FILE_ATTRIBUTE_DIRECTORY) {
+        SetPill(DropMode::Error, name, L"Folders can't be sent yet · zip it first", 5.0);
+        return;
+    }
+    HANDLE f = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING,
+                           FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+    if (f == INVALID_HANDLE_VALUE) {
+        SetPill(DropMode::Error, name, L"Couldn't open the file", 5.0);
+        return;
+    }
+    LARGE_INTEGER size = {};
+    GetFileSizeEx(f, &size);
+
+    Meta meta;
+    meta.kind = "file";
+    meta.name = ToUtf8(name);
+    meta.mime = MimeForName(name);
+    meta.size = uint64_t(size.QuadPart);
+    const std::wstring sizeText = FormatSize(meta.size);
+    const PixelsRef icon = IconForPath(path);
+    SetPill(DropMode::Sending, name, L"to phone · " + sizeText, 30.0, 0.0f, std::wstring(), std::wstring(), icon);
+
+    const std::string err = g_client.Send("phone", meta, [&](uint64_t off, uint8_t* buf, size_t len) {
+        LARGE_INTEGER li;
+        li.QuadPart = LONGLONG(off);
+        if (!SetFilePointerEx(f, li, nullptr, FILE_BEGIN)) return false;
+        size_t done = 0;
+        while (done < len) {
+            DWORD got = 0;
+            if (!ReadFile(f, buf + done, DWORD(len - done), &got, nullptr) || got == 0) return false;
+            done += got;
+        }
+        return true;
+    }, [&](uint64_t done, uint64_t total) {
+        const float fraction = float(double(done) / double(std::max<uint64_t>(1, total)));
+        UpdateProgress(fraction, L"to phone · " + sizeText + L" · " +
+                                     std::to_wstring(int(fraction * 100.0f + 0.5f)) + L"%");
+    }, [] { return Stopping(); }, [&](bool waiting) {
+        if (waiting) UpdateProgress(-1.0f, L"to phone · " + sizeText + L" · open Island on your phone and tap Save");
+    });
+    CloseHandle(f);
+
+    if (err.empty()) {
+        SetPill(DropMode::Sent, name, L"Sent to phone · open Island on your phone", 5.0, 1.0f,
+                std::wstring(), std::wstring(), icon, false);
+    } else if (err != "cancelled") {
+        SetPill(DropMode::Error, name, L"Couldn't send: " + FromUtf8(err), 6.0, 0.0f,
+                std::wstring(), std::wstring(), icon);
+    }
+}
+
+// A text for the phone (it lands on the phone's clipboard).
+void SendTextOne(const std::wstring& text) {
+    const std::string utf8 = ToUtf8(text);
+    std::wstring title = text;
+    const size_t a = title.find_first_not_of(L" \t\r\n");
+    title = a == std::wstring::npos ? std::wstring() : title.substr(a);
+    if (title.size() > 60) title = title.substr(0, 60) + L"…";
+    for (wchar_t& c : title) {
+        if (c == L'\r' || c == L'\n' || c == L'\t') c = L' ';
+    }
+    Meta meta;
+    meta.kind = "text";
+    meta.name = "Text from PC.txt";
+    meta.mime = "text/plain";
+    meta.size = uint64_t(utf8.size());
+    SetPill(DropMode::Sending, title, L"to phone · text", 30.0, 0.0f);
+    const std::string err = g_client.Send("phone", meta, [&](uint64_t off, uint8_t* buf, size_t len) {
+        if (off > utf8.size() || len > utf8.size() - off) return false;
+        memcpy(buf, utf8.data() + off, len);
+        return true;
+    }, [](uint64_t, uint64_t) {}, [] { return Stopping(); }, [](bool) {});
+    if (err.empty()) {
+        SetPill(DropMode::Sent, title, L"Sent to phone · ready to paste there", 4.0, 1.0f,
+                std::wstring(), std::wstring(), PixelsRef(), false);
+    } else if (err != "cancelled") {
+        SetPill(DropMode::Error, title, L"Couldn't send: " + FromUtf8(err), 6.0);
+    }
+}
+
+// Text from the phone onto the PC's clipboard (ready to paste). The Clipboard module ignores this change.
+bool DropCopyToClipboard(const std::wstring& text) {
+    HWND hwnd = ::g_hwnd;
+    if (!hwnd || text.empty()) return false;
+    bool open = false;
+    for (int i = 0; i < 10 && !(open = OpenClipboard(hwnd)); i++) Sleep(20);   // another app may hold it
+    if (!open) return false;
+    bool ok = false;
+    const size_t bytes = (text.size() + 1) * sizeof(wchar_t);
+    if (HGLOBAL mem = GlobalAlloc(GMEM_MOVEABLE, bytes)) {
+        if (void* dst = GlobalLock(mem)) {
+            memcpy(dst, text.c_str(), bytes);
+            GlobalUnlock(mem);
+            g_ignoreClipboardUntil.store(NowSeconds() + 1.5);
+            if (EmptyClipboard() && SetClipboardData(CF_UNICODETEXT, mem)) ok = true;
+        }
+        if (!ok) GlobalFree(mem);
+    }
+    CloseClipboard();
+    return ok;
+}
+
+// ── signals: the phone's battery, ring my phone (PROTOCOL.md "Signals") ──────
+SignalSeen g_signalSeen;                 // socket thread only
+std::atomic<bool> g_ringPending{false};  // "ring" sent, no "ring-state" yet
+
+// Any thread. Encrypts and sends one signal to the phone over the live socket. False if not connected.
+bool SendSignal(const std::string& kind, const std::string& fields) {
+    if (!g_socket.Connected()) return false;
+    const Session sess = CurrentSession();
+    PairKeys keys;
+    if (!sess.ok || !DeriveKeys(sess.pairId, sess.secret, &keys)) return false;
+    const std::string data = EncryptSignal(keys, kind, fields, "phone");
+    return !data.empty() && g_socket.SendText("{\"type\":\"signal\",\"to\":\"phone\",\"data\":\"" + data + "\"}");
+}
+
+// A file going to or from the phone keeps its progress pill: battery news never replaces it.
+bool TransferPillUp() {
+    std::lock_guard lock(g_stateMutex);
+    const DropSnapshot& d = g_state.drop;
+    return d.active && NowSeconds() < d.expiresAt && (d.mode == DropMode::Receiving || d.mode == DropMode::Sending);
+}
+
+void OnPhoneStatus(const Json& j) {
+    const double b = j.Num("battery", -1);
+    if (!(b >= 0 && b <= 100)) return;
+    const int battery = int(b);
+    const Json* c = j.Get("charging");
+    const bool charging = c && c->type == Json::Type::Bool && c->b;
+    std::wstring name;
+    for (wchar_t ch : FromUtf8(j.Str("name"))) {
+        if (ch >= 0x20 && ch != 0x7F && name.size() < 40) name += ch;
+    }
+    if (name.empty()) name = L"Phone";
+
+    PhoneSnapshot prev;
+    {
+        std::lock_guard lock(g_stateMutex);
+        prev = g_state.phone;
+        g_state.phone.battery = battery;
+        g_state.phone.charging = charging;
+        g_state.phone.name = name;
+        g_state.phone.at = NowSeconds();
+    }
+    g_layoutDirty = true;
+    if (HWND hwnd = ::g_hwnd) PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+
+    // The first report since the mod started only sets the baseline.
+    if (!GetSettingsCopy().phoneBattery || prev.battery < 0 || TransferPillUp()) return;
+    const std::wstring line = name + L" · " + std::to_wstring(battery) + L"%";
+    if (charging && !prev.charging) {
+        SetPill(DropMode::Info, L"Phone charging", line, 4.0);
+    } else if (!charging && prev.charging) {
+        SetPill(DropMode::Info, L"Phone unplugged", line, 4.0);
+    } else if (charging && battery >= 100 && prev.battery < 100) {
+        SetPill(DropMode::Info, L"Phone fully charged", name, 5.0);
+    } else if (!charging && ((battery <= 10 && prev.battery > 10) || (battery <= 20 && prev.battery > 20))) {
+        SetPill(DropMode::Info, L"Phone battery low", line, 6.0);
+    }
+}
+
+void OnRingState(const Json& j) {
+    const Json* r = j.Get("ringing");
+    const bool ringing = r && r->type == Json::Type::Bool && r->b;
+    g_ringPending = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.phone.ringing = ringing;
+    }
+    if (ringing) {
+        SetPill(DropMode::Info, L"Ringing your phone…", L"Click here to stop it", 60.0);
+    } else {
+        SetPill(DropMode::Info, L"Your phone stopped ringing", std::wstring(), 3.0, 0.0f, std::wstring(),
+                std::wstring(), PixelsRef(), false);
+    }
+}
+
+// Socket thread: one {"type":"signal"} frame from the relay.
+void HandleSignal(const PairKeys& keys, const std::string& data) {
+    Json j;
+    std::string kind, id;
+    if (!DecryptSignal(keys, data, "pc", &j, &kind, &id) || !g_signalSeen.Add(id)) return;
+    if (kind == "status") {
+        OnPhoneStatus(j);
+    } else if (kind == "ring-state") {
+        OnRingState(j);
+    }
+}
+
+// ── threads ──────────────────────────────────────────────────────────────────
+DWORD WINAPI TransferThreadProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    PairKeys keys;
+    double nextSync = 0.0;
+    double nextPing = 0.0;
+    int syncBackoff = 0;
+
+    for (;;) {
+        const double now = NowSeconds();
+        double wait = std::min(nextSync, nextPing) - now;
+        wait = Clamp(float(wait), 0.0f, float(kSafetySyncSeconds));
+        HANDLE waits[2] = {g_stopEvent, g_dropWakeEvent};
+        const DWORD r = WaitForMultipleObjects(2, waits, FALSE, DWORD(wait * 1000.0));
+        if (r == WAIT_OBJECT_0) break;
+        const bool woken = (r == WAIT_OBJECT_0 + 1);
+
+        const Settings s = GetSettingsCopy();
+        bool changed = false;
+        RefreshSession(s, &keys, &changed);
+
+        bool pair = false, unpair = false, resumed = false;
+        std::deque<std::wstring> sends;
+        std::deque<std::wstring> texts;
+        {
+            std::lock_guard lock(g_mutex);
+            pair = std::exchange(g_pairRequested, false);
+            unpair = std::exchange(g_unpairRequested, false);
+            resumed = std::exchange(g_resumed, false);
+            if (g_dropReady) {
+                sends.swap(g_sendQueue);
+                texts.swap(g_textQueue);
+            }
+        }
+
+        if (unpair) {
+            DoUnpair(s, &keys);
+            continue;
+        }
+        if (pair) {
+            const Session sess = CurrentSession();
+            Pairing p;
+            if (sess.ok && LoadPairing(&p)) {
+                ShowPairCard(sess.ep, p);  // already paired: show the same code again
+            } else {
+                DoPairing(s, &keys);
+            }
+        }
+        if (resumed) g_socket.Abort();  // after sleep the old connection is usually dead
+        if (!g_dropReady) {
+            std::lock_guard lock(g_mutex);
+            if (!g_sendQueue.empty() || !g_textQueue.empty()) {
+                g_sendQueue.clear();
+                g_textQueue.clear();
+                SetPill(DropMode::Info, L"Pair your phone first", L"Right-click the island › Island Drop › Pair phone", 5.0);
+            }
+            nextSync = nextPing = NowSeconds() + kSafetySyncSeconds;
+            continue;
+        }
+
+        if (woken || changed || NowSeconds() >= nextSync) {
+            const DWORD st = SyncInbox(s, keys);
+            if (st == 401) {
+                // The relay forgot us (reset or unpaired elsewhere): register the same key again.
+                RelayClient c;
+                AuxClientScope cancellable(&c);
+                if (c.Open(CurrentSession().ep, &keys)) c.Register();
+            }
+            syncBackoff = st == 200 ? 0 : std::min(syncBackoff + 1, 6);
+            nextSync = NowSeconds() + (st == 200 ? kSafetySyncSeconds : double(5 << syncBackoff));
+        }
+
+        while (!sends.empty() && !Stopping()) {
+            SendOne(sends.front());
+            sends.pop_front();
+        }
+        while (!texts.empty() && !Stopping()) {
+            SendTextOne(texts.front());
+            texts.pop_front();
+        }
+
+        if (g_socket.Connected()) {
+            if (NowSeconds() - g_lastPong.load() > kPongTimeoutSeconds) {
+                g_socket.Abort();  // half-open connection: reconnect
+            } else if (NowSeconds() >= nextPing) {
+                g_socket.SendText("ping");
+            }
+        }
+        if (NowSeconds() >= nextPing) nextPing = NowSeconds() + kPingSeconds;
+    }
+
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+DWORD WINAPI SocketThreadProc(void*) {
+    DWORD backoff = 1000;
+    for (;;) {
+        const Session sess = CurrentSession();
+        const uint64_t gen = g_sessionGen.load();
+        if (!sess.ok) {
+            HANDLE waits[2] = {g_stopEvent, g_dropSocketEvent};
+            if (WaitForMultipleObjects(2, waits, FALSE, INFINITE) == WAIT_OBJECT_0) break;
+            continue;
+        }
+
+        PairKeys keys;
+        HttpClient http;
+        bool connected = false;
+        if (DeriveKeys(sess.pairId, sess.secret, &keys) && http.Open(sess.ep) &&
+            g_socket.Connect(http.session(), sess.ep, "/api/p/" + sess.pairId + "/ws?for=pc", keys.authToken)) {
+            if (g_sessionGen.load() != gen) {
+                g_socket.Abort();
+            } else {
+                connected = true;
+                backoff = 1000;
+                g_lastPong = NowSeconds();
+                IslandDropWake();  // re-check the inbox after (re)connecting
+                SendSignal("status-request");  // the phone answers with its battery
+                std::string msg;
+                while (g_socket.ReceiveText(&msg)) {
+                    if (msg == "pong") {
+                        g_lastPong = NowSeconds();
+                        continue;
+                    }
+                    Json j;
+                    if (!ParseJson(msg, &j)) continue;
+                    const std::string type = j.Str("type");
+                    if (type == "new") {
+                        IslandDropWake();
+                    } else if (type == "paired") {
+                        ClosePairCard();
+                        SetPill(DropMode::Info, L"Phone paired", L"Share any file to “Island” on your phone", 6.0);
+                    } else if (type == "signal") {
+                        HandleSignal(keys, j.Str("data"));
+                    } else if (type == "signal-sent") {
+                        // Nobody on the phone side got the ring: say so now instead of after the timeout.
+                        if (j.Num("delivered", 1) == 0 && g_ringPending.exchange(false)) {
+                            SetPill(DropMode::Error, L"Your phone isn't connected",
+                                    L"Ringing needs the Island app running on the phone, online", 6.0);
+                        }
+                    }
+                }
+                g_socket.Abort();
+            }
+        } else if (g_socket.LastStatus() == 401) {
+            IslandDropWake();  // transfer thread re-registers
+        }
+
+        if (Stopping()) break;
+        HANDLE waits[2] = {g_stopEvent, g_dropSocketEvent};
+        if (WaitForMultipleObjects(2, waits, FALSE, connected ? 500 : backoff) == WAIT_OBJECT_0) break;
+        if (!connected) backoff = std::min<DWORD>(backoff * 2, 60000);
+    }
+    return 0;
+}
+
+// ── save / folder dialogs ────────────────────────────────────────────────────
+// File dialogs need an STA thread; the transfer thread is MTA and the menu runs on the island's window
+// thread, which must keep pumping. So each dialog gets its own thread, closed on unload.
+const CLSID kClsidFileOpenDialog = {0xDC1C5A9C, 0xE88A, 0x4DDE, {0xA5, 0xA1, 0x60, 0xF8, 0x2A, 0x20, 0xAE, 0xF7}};
+const CLSID kClsidFileSaveDialog = {0xC0B4E2F3, 0xBA21, 0x4773, {0x8D, 0xBA, 0x33, 0x5E, 0xC9, 0x46, 0xEB, 0x8B}};
+
+std::mutex g_dialogMutex;
+HANDLE g_saveDialogThread = nullptr;     // the transfer thread waits on it
+HANDLE g_folderDialogThread = nullptr;   // started from the menu, not waited on
+std::atomic<bool> g_dialogsClosing{false};
+
+struct SaveDialogJob {
+    std::wstring folder;
+    std::wstring name;
+    std::wstring result;
+};
+
+DWORD WINAPI SaveDialogProc(void* param) {
+    auto* job = static_cast<SaveDialogJob*>(param);
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+    {
+        ComPtr<IFileSaveDialog> dlg;
+        if (!g_dialogsClosing &&
+            SUCCEEDED(CoCreateInstance(kClsidFileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) {
+            dlg->SetTitle(L"Save the file from your phone");
+            // The name box expands %VARIABLES% when Save is pressed ("%APPDATA%.exe" would land outside
+            // the folder shown), so the phone's name is offered without them.
+            std::replace(job->name.begin(), job->name.end(), L'%', L'_');
+            dlg->SetFileName(job->name.c_str());
+            const size_t dot = job->name.find_last_of(L'.');
+            if (dot != std::wstring::npos && dot + 1 < job->name.size()) dlg->SetDefaultExtension(job->name.c_str() + dot + 1);
+            ComPtr<IShellItem> start;
+            if (SUCCEEDED(SHCreateItemFromParsingName(job->folder.c_str(), nullptr, IID_PPV_ARGS(&start)))) {
+                dlg->SetFolder(start.Get());
+            }
+            DWORD opts = 0;
+            dlg->GetOptions(&opts);
+            dlg->SetOptions(opts | FOS_FORCEFILESYSTEM | FOS_OVERWRITEPROMPT | FOS_NOREADONLYRETURN | FOS_PATHMUSTEXIST);
+            ComPtr<IShellItem> item;
+            PWSTR path = nullptr;
+            if (dlg->Show(nullptr) == S_OK && SUCCEEDED(dlg->GetResult(&item)) &&
+                SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path)) && path) {
+                job->result = path;
+            }
+            CoTaskMemFree(path);
+        }
+    }
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// Asks where to save `name` (starting in `folder`). Empty = cancelled. Blocks the calling thread.
+std::wstring AskSavePath(const std::wstring& folder, const std::wstring& name) {
+    SaveDialogJob job{folder, name, std::wstring()};
+    HANDLE t = nullptr;
+    {
+        std::lock_guard lock(g_dialogMutex);
+        if (g_dialogsClosing) return std::wstring();
+        t = CreateThread(nullptr, 0, SaveDialogProc, &job, 0, nullptr);
+        g_saveDialogThread = t;
+    }
+    if (!t) return std::wstring();
+    WaitForSingleObject(t, INFINITE);
+    {
+        std::lock_guard lock(g_dialogMutex);
+        g_saveDialogThread = nullptr;
+    }
+    CloseHandle(t);
+    return job.result;
+}
+
+DWORD WINAPI FolderDialogProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+    {
+        ComPtr<IFileOpenDialog> dlg;
+        if (!g_dialogsClosing &&
+            SUCCEEDED(CoCreateInstance(kClsidFileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) {
+            dlg->SetTitle(L"Where should files from your phone go?");
+            dlg->SetOkButtonLabel(L"Save files here");
+            ComPtr<IShellItem> start;
+            const std::wstring current = SaveFolder(GetSettingsCopy());
+            if (!current.empty() && SUCCEEDED(SHCreateItemFromParsingName(current.c_str(), nullptr, IID_PPV_ARGS(&start)))) {
+                dlg->SetFolder(start.Get());
+            }
+            DWORD opts = 0;
+            dlg->GetOptions(&opts);
+            dlg->SetOptions(opts | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
+            ComPtr<IShellItem> item;
+            PWSTR path = nullptr;
+            if (dlg->Show(nullptr) == S_OK && SUCCEEDED(dlg->GetResult(&item)) &&
+                SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path)) && path) {
+                Wh_SetStringValue(L"IslandDropFolder", path);
+                SetPill(DropMode::Info, L"Files from your phone go to", path, 5.0);
+            }
+            CoTaskMemFree(path);
+        }
+    }
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+void ChooseFolder() {
+    std::lock_guard lock(g_dialogMutex);
+    if (g_dialogsClosing) return;
+    if (g_folderDialogThread) {
+        if (WaitForSingleObject(g_folderDialogThread, 0) == WAIT_TIMEOUT) return;  // already open
+        CloseHandle(g_folderDialogThread);
+    }
+    g_folderDialogThread = CreateThread(nullptr, 0, FolderDialogProc, nullptr, 0, nullptr);
+}
+
+BOOL CALLBACK CloseThreadWindow(HWND hwnd, LPARAM) {
+    PostMessageW(hwnd, WM_CLOSE, 0, 0);
+    return TRUE;
+}
+
+// Closes any open save / folder dialog (as if cancelled) and waits for its thread.
+void CloseDialogs() {
+    g_dialogsClosing = true;
+    HANDLE threads[2] = {};
+    {
+        std::lock_guard lock(g_dialogMutex);
+        // AskSavePath closes its handle as soon as the dialog thread ends, which can be while we are
+        // still waiting on it here: wait on a copy of our own, so a closed (or reused) handle is never
+        // waited on, nor its thread's windows sent WM_CLOSE.
+        if (g_saveDialogThread &&
+            !DuplicateHandle(GetCurrentProcess(), g_saveDialogThread, GetCurrentProcess(), &threads[0], 0,
+                             FALSE, DUPLICATE_SAME_ACCESS)) {
+            threads[0] = nullptr;
+        }
+        threads[1] = g_folderDialogThread;
+        g_folderDialogThread = nullptr;
+    }
+    for (HANDLE t : threads) {
+        if (!t) continue;
+        const DWORD id = GetThreadId(t);
+        for (int i = 0; i < 50 && WaitForSingleObject(t, 100) == WAIT_TIMEOUT; ++i) {
+            EnumThreadWindows(id, CloseThreadWindow, 0);
+        }
+        CloseHandle(t);
+    }
+}
+
+void Shutdown() {
+    CloseDialogs();
+    g_socket.Stop();
+    g_client.http().Cancel();
+    std::lock_guard lock(g_auxMutex);
+    if (g_auxClient) g_auxClient->http().Cancel();
+}
+
+}  // namespace IslandDrop
+
+std::wstring IslandDropSaveFolderLabel() {
+    std::wstring folder = IslandDrop::SaveFolder(GetSettingsCopy());
+    if (folder.size() > 42) folder = L"…" + folder.substr(folder.size() - 41);
+    return folder;
+}
+
+bool IslandDropAskWhere() {
+    return IslandDrop::AskWhereToSave(GetSettingsCopy());
+}
+
+void IslandDropChooseFolder() {
+    IslandDrop::ChooseFolder();
+}
+
+void IslandDropToggleAskWhere() {
+    Wh_SetIntValue(L"IslandDropAskWhere", IslandDropAskWhere() ? 0 : 1);
+}
+
+void IslandDropWake() {
+    if (g_dropWakeEvent) SetEvent(g_dropWakeEvent);
+}
+
+// Hotkey / menu: files copied in File Explorer are sent as files, otherwise the copied text.
+void IslandDropSendClipboard(HWND hwnd) {
+    if (!GetSettingsCopy().islandDrop) {
+        IslandDrop::SetPill(DropMode::Info, L"Island Drop is off", L"Turn it on in the mod's settings first", 5.0);
+        return;
+    }
+    std::vector<std::wstring> paths;
+    std::wstring text;
+    bool open = false;
+    for (int i = 0; i < 10 && !(open = OpenClipboard(hwnd)); i++) Sleep(20);
+    if (open) {
+        if (HANDLE dropData = GetClipboardData(CF_HDROP)) {
+            HDROP drop = static_cast<HDROP>(dropData);
+            const UINT n = DragQueryFileW(drop, 0xFFFFFFFF, nullptr, 0);
+            for (UINT i = 0; i < n && i < 100; i++) {
+                const UINT len = DragQueryFileW(drop, i, nullptr, 0);
+                if (len == 0 || len > 32767) continue;
+                std::wstring path(len + 1, L'\0');
+                path.resize(DragQueryFileW(drop, i, path.data(), len + 1));
+                if (!path.empty()) paths.push_back(std::move(path));
+            }
+        } else if (HANDLE data = GetClipboardData(CF_UNICODETEXT)) {
+            if (auto* locked = static_cast<const wchar_t*>(GlobalLock(data))) {
+                text.assign(locked, wcsnlen(locked, GlobalSize(data) / sizeof(wchar_t)));
+                GlobalUnlock(data);
+            }
+        }
+        CloseClipboard();
+    }
+    if (!paths.empty()) {
+        IslandDropQueueSend(paths);
+        return;
+    }
+    if (text.find_first_not_of(L" \t\r\n") == std::wstring::npos) {
+        IslandDrop::SetPill(DropMode::Info, L"Nothing to send", L"Copy some text or files first", 4.0);
+        return;
+    }
+    if (IslandDrop::ToUtf8(text).size() > 1024 * 1024) {
+        IslandDrop::SetPill(DropMode::Error, L"Too much text for the clipboard",
+                            L"Over 1 MB · save it as a file and drop that on the island", 6.0);
+        return;
+    }
+    {
+        std::lock_guard lock(IslandDrop::g_mutex);
+        IslandDrop::g_textQueue.push_back(std::move(text));
+    }
+    IslandDropWake();
+}
+
+void IslandDropQueueSend(const std::vector<std::wstring>& paths) {
+    if (paths.empty()) return;
+    {
+        std::lock_guard lock(IslandDrop::g_mutex);
+        for (const std::wstring& p : paths) IslandDrop::g_sendQueue.push_back(p);
+    }
+    IslandDropWake();
+}
+
+void IslandDropRequestPairing() {
+    {
+        std::lock_guard lock(IslandDrop::g_mutex);
+        IslandDrop::g_pairRequested = true;
+    }
+    IslandDropWake();
+}
+
+void IslandDropRequestUnpair() {
+    {
+        std::lock_guard lock(IslandDrop::g_mutex);
+        IslandDrop::g_unpairRequested = true;
+    }
+    IslandDropWake();
+}
+
+void IslandDropDismissPairCard() {
+    IslandDrop::ClosePairCard();
+    g_layoutDirty = true;
+}
+
+// Right-click > Island Drop > Ring my phone. Window thread (it owns the no-answer timer).
+void IslandDropRingPhone(HWND hwnd) {
+    if (!g_dropReady.load()) {
+        IslandDrop::SetPill(DropMode::Info, L"Pair your phone first", L"Right-click the island › Island Drop › Pair phone", 5.0);
+        return;
+    }
+    IslandDrop::g_ringPending = true;
+    if (!IslandDrop::SendSignal("ring")) {
+        IslandDrop::g_ringPending = false;
+        IslandDrop::SetPill(DropMode::Error, L"Not connected to the relay", L"Check the internet connection and try again", 5.0);
+        return;
+    }
+    IslandDrop::SetPill(DropMode::Sending, L"Ringing your phone…", L"Waiting for the phone", 8.0);
+    SetTimer(hwnd, kRingTimerId, 8000, nullptr);
+}
+
+void IslandDropStopRing() {
+    IslandDrop::g_ringPending = false;
+    IslandDrop::SendSignal("ring-stop");
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.phone.ringing = false;  // the phone confirms with ring-state
+    }
+}
+
+// WM_TIMER: the phone never said it was ringing.
+void IslandDropRingTimedOut() {
+    if (IslandDrop::g_ringPending.exchange(false)) {
+        IslandDrop::SetPill(DropMode::Error, L"Your phone didn't answer",
+                            L"Ringing needs the Island app (not the web app) and the phone online", 6.0);
+    }
+}
+
+void IslandDropOnResume() {
+    {
+        std::lock_guard lock(IslandDrop::g_mutex);
+        IslandDrop::g_resumed = true;
+    }
+    IslandDropWake();
+}
+
+// Split drop zone: which half of the island the cursor is over while a file drag hovers.
+// 0 = no split (no phone paired), 1 = "Add to tray", 2 = "Send to phone".
+int UpdateDropZone(POINTL pt) {
+    int zone = 0;
+    if (g_dropReady.load() && g_hwnd && g_pillClientRect.valid) {
+        POINT p = {pt.x, pt.y};
+        ScreenToClient(g_hwnd, &p);
+        const float mid = (g_pillClientRect.left + g_pillClientRect.right) * 0.5f;
+        zone = float(p.x) < mid ? 1 : 2;
+    }
+    if (g_dropZoneHover.exchange(zone) != zone) g_layoutDirty = true;
+    return zone;
+}
+
 class TrayDropTarget final : public IDropTarget {
    public:
     STDMETHODIMP QueryInterface(REFIID riid, void** ppv) override {
@@ -25128,7 +28839,7 @@ class TrayDropTarget final : public IDropTarget {
         return static_cast<ULONG>(r);
     }
 
-    STDMETHODIMP DragEnter(IDataObject* data, DWORD, POINTL, DWORD* effect) override {
+    STDMETHODIMP DragEnter(IDataObject* data, DWORD, POINTL pt, DWORD* effect) override {
         accept_ = false;
         realFiles_ = false;
         if (!g_trayInternalDrag.load() && TrayModuleEnabled() && data) {
@@ -25144,6 +28855,7 @@ class TrayDropTarget final : public IDropTarget {
             g_trayDragOver = true;
             g_clickExpanded = true;
             g_layoutDirty = true;
+            UpdateDropZone(pt);
             TriggerNudge();
         }
         if (effect) {
@@ -25152,9 +28864,12 @@ class TrayDropTarget final : public IDropTarget {
         return S_OK;
     }
 
-    STDMETHODIMP DragOver(DWORD, POINTL, DWORD* effect) override {
+    STDMETHODIMP DragOver(DWORD, POINTL pt, DWORD* effect) override {
         if (accept_ && tab_ >= 0) {
             g_idleTab = tab_;  // stay on the tray while the island expands
+        }
+        if (accept_) {
+            UpdateDropZone(pt);
         }
         if (effect) {
             *effect = accept_ ? PickEffect(*effect) : DROPEFFECT_NONE;
@@ -25166,11 +28881,12 @@ class TrayDropTarget final : public IDropTarget {
         accept_ = false;
         realFiles_ = false;
         g_trayDragOver = false;
+        g_dropZoneHover = 0;
         g_layoutDirty = true;
         return S_OK;
     }
 
-    STDMETHODIMP Drop(IDataObject* data, DWORD, POINTL, DWORD* effect) override {
+    STDMETHODIMP Drop(IDataObject* data, DWORD, POINTL pt, DWORD* effect) override {
         std::vector<std::wstring> paths;
         std::wstring text;
         bool gotFiles = false;
@@ -25187,10 +28903,15 @@ class TrayDropTarget final : public IDropTarget {
             }
         }
         accept_ = false;
+        const int zone = gotFiles ? UpdateDropZone(pt) : 0;
+        g_dropZoneHover = 0;
 
         if (gotFiles || gotText) {
             if (gotFiles) {
                 AddPathsToFileTray(paths);
+                if (zone == 2) {
+                    IslandDropQueueSend(paths);  // "Send to phone" half: also kept in the tray
+                }
             } else {
                 AddTextToFileTray(text);
                 SaveFileTray();
@@ -25495,13 +29216,14 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     std::lock_guard lock(g_stateMutex);
                     g_state.weather.lastUpdated = 0.0;
                 }
+                IslandDropOnResume();
                 TriggerNudge();
             }
             return TRUE;
         }
 
         case WM_CLIPBOARDUPDATE:
-            if (g_settings.clipboard) {
+            if (g_settings.clipboard && NowSeconds() >= g_ignoreClipboardUntil.load()) {
                 CaptureClipboard(hwnd);
             }
             return 0;
@@ -25569,6 +29291,22 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 if (g_scrubbing.load()) {
                     SetCursor(LoadCursorW(nullptr, IDC_HAND));
                     return TRUE;
+                }
+                {
+                    POINT dp;
+                    GetCursorPos(&dp);
+                    ScreenToClient(hwnd, &dp);
+                    int dropButtons = 0;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        if (g_state.drop.active && NowSeconds() < g_state.drop.expiresAt) {
+                            dropButtons = DropButtonCount(g_state.drop);
+                        }
+                    }
+                    if (DropButtonAt(dp.x, dp.y, dropButtons) >= 0) {
+                        SetCursor(LoadCursorW(nullptr, IDC_HAND));
+                        return TRUE;
+                    }
                 }
 
                 POINT pt;
@@ -25919,6 +29657,13 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     kinds = ChooseActivities(g_state, g_settings, NowSeconds());
                 }
 
+                // Song recognition card: open the track when found, otherwise dismiss / cancel.
+                if (!kinds.empty() && kinds[0] == IslandKind::SongId) {
+                    HandleSongIdClick();
+                    TriggerNudge();
+                    return 0;
+                }
+
                 // The mic dot on a single collapsed pill: a click mutes or unmutes the microphone.
                 if (kinds.size() <= 1 && g_micDotHit.r > 0.0f) {
                     const float dx = static_cast<float>(xPos) - g_micDotHit.x;
@@ -25929,10 +29674,45 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     }
                 }
 
-                // Song recognition card: open the track when found, otherwise dismiss / cancel.
-                if (!kinds.empty() && kinds[0] == IslandKind::SongId) {
-                    HandleSongIdClick();
-                    TriggerNudge();
+                // Island Drop: the pairing card closes on click; the result pill has Open / Show buttons.
+                if (!kinds.empty() && kinds[0] == IslandKind::DropPair) {
+                    IslandDropDismissPairCard();
+                    return 0;
+                }
+                if (!kinds.empty() && kinds[0] == IslandKind::Drop &&
+                    !(kinds.size() > 1 && g_pillClientRect.valid &&
+                      xPos > (g_pillClientRect.left + (g_pillClientRect.right - g_pillClientRect.left) * 0.5f))) {
+                    DropSnapshot drop;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        drop = g_state.drop;
+                    }
+                    const int count = DropButtonCount(drop);
+                    const int button = DropButtonAt(xPos, yPos, count);
+                    if (count == 2 && button == 0) {
+                        ShellExecuteW(nullptr, L"open", drop.path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+                    } else if (count == 2 && button == 1) {
+                        if (PIDLIST_ABSOLUTE pidl = ILCreateFromPathW(drop.path.c_str())) {
+                            SHOpenFolderAndSelectItems(pidl, 0, nullptr, 0);
+                            ILFree(pidl);
+                        }
+                    } else if (count == 1 && button == 0) {
+                        ShellExecuteW(nullptr, L"open", drop.link.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+                    } else if (drop.mode == DropMode::Receiving || drop.mode == DropMode::Sending) {
+                        return 0;  // keep the progress pill up
+                    }
+                    bool phoneRinging = false;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        phoneRinging = g_state.phone.ringing;
+                    }
+                    if (phoneRinging) IslandDropStopRing();  // "Ringing your phone… Click here to stop it"
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        g_state.drop.active = false;
+                    }
+                    g_clickExpanded = false;
+                    g_layoutDirty = true;
                     return 0;
                 }
 
@@ -26225,8 +30005,20 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_RBUTTONUP: {
             POINT pt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+            // A right-click on a File Tray row offers "Send to phone" for that file.
+            std::wstring trayPath;
+            if (g_settings.fileTrayModule && NormalizedTabIndex(g_settings) == FileTrayTabIndex(g_settings)) {
+                const MediaContentPoint tcp = MediaContentFromClient(pt.x, pt.y);
+                std::lock_guard lock(g_stateMutex);
+                const int count = static_cast<int>(g_state.fileTrayItems.size());
+                const int row = FileTrayRowAtContentPoint(tcp, count);
+                if (row >= 0) {
+                    const FileTrayItem& item = g_state.fileTrayItems[static_cast<size_t>(count - 1 - row)];
+                    if (!item.isText) trayPath = item.path;
+                }
+            }
             ClientToScreen(hwnd, &pt);
-            ShowContextMenu(hwnd, pt);
+            ShowContextMenu(hwnd, pt, trayPath);
             return 0;
         }
 
@@ -26237,17 +30029,29 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             return 0;
         }
 
+        case WM_TIMER:
+            if (wParam == kRingTimerId) {
+                KillTimer(hwnd, kRingTimerId);
+                IslandDropRingTimedOut();
+                return 0;
+            }
+            break;
+
         case WM_HOTKEY: {
             if (wParam == ID_LOOKUP_HOTKEY) {
                 StartQuickLookup(hwnd);
                 return 0;
             }
-            if (wParam == ID_MIC_MUTE_HOTKEY) {
-                ToggleMicMute();
-                return 0;
-            }
             if (wParam == ID_SONGID_HOTKEY) {
                 StartSongRecognition(hwnd);
+                return 0;
+            }
+            if (wParam == ID_SEND_CLIP_HOTKEY) {
+                IslandDropSendClipboard(hwnd);
+                return 0;
+            }
+            if (wParam == ID_MIC_MUTE_HOTKEY) {
+                ToggleMicMute();
                 return 0;
             }
             if (wParam == ID_HIDE_SHOW_HOTKEY) {
@@ -26738,6 +30542,8 @@ DWORD WINAPI RenderThreadProc(void*) {
                                  primary.kind == IslandKind::MicMute ||
                                  primary.kind == IslandKind::Lookup ||
                                  primary.kind == IslandKind::SongId ||
+                                 primary.kind == IslandKind::Drop ||
+                                 primary.kind == IslandKind::DropPair ||
                                  recentTrackChange);
 
         const bool unhideGraceActive = (now < g_hotkeyUnhideUntil.load());
@@ -26900,6 +30706,9 @@ DWORD WINAPI RenderThreadProc(void*) {
             secondary.reset();  // no split layout next to the recognition card
         }
 
+        if (primary.kind == IslandKind::DropPair) {
+            secondary.reset();  // the pairing card stands alone
+        }
         if (primary.kind == IslandKind::Lookup) {
             secondary.reset();  // the panel stands alone (see HandleLookupClick)
             if (primary.width > 1.0f) {
@@ -27452,6 +31261,13 @@ bool StartThreads() {
     }
     g_bluetoothThread = CreateThread(nullptr, 0, BluetoothThreadProc, nullptr, 0, nullptr);
     GalaxyBuds::g_thread = CreateThread(nullptr, 0, GalaxyBuds::ThreadProc, nullptr, 0, nullptr);
+    g_dropWakeEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    g_dropSocketEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    IslandDrop::g_dialogsClosing = false;  // a previous StopThreads closed the dialogs for good
+    if (g_dropWakeEvent && g_dropSocketEvent) {
+        g_dropTransferThread = CreateThread(nullptr, 0, IslandDrop::TransferThreadProc, nullptr, 0, nullptr);
+        g_dropSocketThread = CreateThread(nullptr, 0, IslandDrop::SocketThreadProc, nullptr, 0, nullptr);
+    }
     SubscribeDndNotification();
 
     return true;
@@ -27468,10 +31284,10 @@ void StopThreads() {
     if (g_stopEvent) {
         SetEvent(g_stopEvent);
     }
-
+    IslandDrop::Shutdown();  // unblocks the WebSocket receive and any transfer in flight
     GalaxyBuds::CloseSocket();  // cuts a blocking Bluetooth connect / receive short
 
-    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread, GalaxyBuds::g_thread};
+    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread, g_dropTransferThread, g_dropSocketThread, GalaxyBuds::g_thread};
     for (HANDLE handle : handles) {
         if (handle) {
             WaitForSingleObject(handle, 3000);
@@ -27491,7 +31307,18 @@ void StopThreads() {
     g_mouseThreadId = 0;
     g_bluetoothThread = nullptr;
     GalaxyBuds::g_thread = nullptr;
+    g_dropTransferThread = nullptr;
+    g_dropSocketThread = nullptr;
+    g_dropReady = false;
 
+    if (g_dropWakeEvent) {
+        CloseHandle(g_dropWakeEvent);
+        g_dropWakeEvent = nullptr;
+    }
+    if (g_dropSocketEvent) {
+        CloseHandle(g_dropSocketEvent);
+        g_dropSocketEvent = nullptr;
+    }
     if (g_stopEvent) {
         CloseHandle(g_stopEvent);
         g_stopEvent = nullptr;
