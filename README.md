@@ -73,6 +73,7 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 - 🎵 **Smooth Media Controls:** Fully overhauled media controls directly from the island. No more lag or bugs—just fluid, instant playback control alongside live album art.
 - 🖼️ **Image Clipboard Thumbnails:** Instantly preview a thumbnail of any image you copy to your clipboard. It's highly optimized and adds zero load to your system.
 - 🔕 **Do Not Disturb Integration:** Respects Windows notification panel Do Not Disturb mode and displays a status alert when toggled.
+- 🎧 **Bluetooth Devices Tab & Galaxy Buds:** A tab with every connected Bluetooth device and its battery, any brand. Samsung Galaxy Buds also get battery for each bud and the case, ANC / Ambient / Off, Find, and a 9-band equalizer with draggable custom curves.
 
 **Core Features:**
 
@@ -143,6 +144,8 @@ Found a bug? Have a cool feature idea? We want to hear from you! Please drop an 
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color extraction, reorganized settings into logical categories, and fixed various UI, media, and theme edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Bluetooth devices tab (every connected device with its battery, any brand) and Samsung Galaxy Buds controls: battery for each bud and the case, noise control, Find, and a 9-band equalizer with the presets' curves read from the buds and draggable custom curves.
+- **[Galaxy Buds Client](https://github.com/timschneeb/GalaxyBudsClient)**: its public protocol notes were the reference for the Galaxy Buds controls (independent implementation, no code copied).
 
 ---
 
