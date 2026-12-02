@@ -226,6 +226,11 @@ We love community contributions! To ensure high-quality updates, please follow t
   - UnhideOnHover: true
     $name: Unhide on hover
     $description: Allow the hidden island to reappear when you hover your mouse over it.
+  - HiddenApps: [""]
+    $name: Hide in these apps
+    $description: >-
+      Hides the island while one of these apps is focused. Use the exe name,
+      like chrome.exe or RainbowSix.exe (Task Manager > properties shows it).
   $name: Behavior & Visibility
 - Animations:
   - TargetFPS: auto
@@ -2883,6 +2888,112 @@ bool IsForegroundFullscreen(HWND targetHwnd) {
     return false;
 }
 
+// Hide in these apps
+// separate from g_settings so the render loop doesn't have to copy the whole struct
+std::mutex g_hiddenAppsMutex;
+std::vector<std::wstring> g_hiddenApps;
+std::atomic<bool> g_foregroundAppHidden = false;
+
+std::wstring NormalizeAppName(std::wstring s) {
+    auto isSpaceOrQuote = [](wchar_t c) { return c == L' ' || c == L'\t' || c == L'"' || c == L'\''; };
+    while (!s.empty() && isSpaceOrQuote(s.front())) s.erase(s.begin());
+    while (!s.empty() && isSpaceOrQuote(s.back())) s.pop_back();
+    for (auto& c : s) c = static_cast<wchar_t>(towlower(c));
+    for (auto& c : s) if (c == L'/') c = L'\\';
+    return s;
+}
+
+// "Rainbow Six.exe" -> "rainbowsix"
+std::wstring AppMatchKey(const std::wstring& name) {
+    std::wstring key;
+    for (wchar_t c : name) if (c != L' ') key.push_back(c);
+    if (key.size() > 4 && key.compare(key.size() - 4, 4, L".exe") == 0) key.resize(key.size() - 4);
+    return key;
+}
+
+void LoadHiddenAppsSetting() {
+    std::vector<std::wstring> apps;
+    // skip blank rows instead of stopping at the first one
+    for (int i = 0; i < 128; i++) {
+        PCWSTR value = Wh_GetStringSetting(L"Behavior.HiddenApps[%d]", i);
+        std::wstring name = NormalizeAppName(value ? value : L"");
+        Wh_FreeStringSetting(value);
+        if (!name.empty()) apps.push_back(std::move(name));
+    }
+    std::lock_guard lock(g_hiddenAppsMutex);
+    g_hiddenApps = std::move(apps);
+}
+
+bool IsForegroundAppHidden(HWND targetHwnd) {
+    static HWND s_lastFg = nullptr;
+    static DWORD s_lastPid = 0;
+    static std::wstring s_lastPath;
+    static std::wstring s_lastTitleKey;
+
+    {
+        std::lock_guard lock(g_hiddenAppsMutex);
+        if (g_hiddenApps.empty()) return false;
+    }
+
+    HWND fg = GetForegroundWindow();
+    if (!fg || fg == targetHwnd) return false;
+    DWORD pid = 0;
+    GetWindowThreadProcessId(fg, &pid);
+    if (!pid || pid == GetCurrentProcessId()) return false;
+
+    if (fg != s_lastFg || pid != s_lastPid) {
+        s_lastFg = fg;
+        s_lastPid = pid;
+        s_lastPath.clear();
+        HANDLE h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+        if (h) {
+            wchar_t path[MAX_PATH * 2] = {};
+            DWORD n = static_cast<DWORD>(std::size(path));
+            if (QueryFullProcessImageNameW(h, 0, path, &n)) {
+                s_lastPath = NormalizeAppName(path);
+            }
+            CloseHandle(h);
+        }
+        // some anti-cheats (BattlEye etc) block OpenProcess, fall back to the title
+        wchar_t title[256] = {};
+        GetWindowTextW(fg, title, static_cast<int>(std::size(title)));
+        s_lastTitleKey.clear();
+        for (const wchar_t* c = title; *c; ++c) {
+            if (*c != L' ') s_lastTitleKey.push_back(static_cast<wchar_t>(towlower(*c)));
+        }
+    }
+
+    std::lock_guard lock(g_hiddenAppsMutex);
+    if (s_lastPath.empty()) {
+        if (s_lastTitleKey.empty()) return false;
+        for (const auto& app : g_hiddenApps) {
+            if (app.find(L'\\') != std::wstring::npos) continue;
+            const std::wstring key = AppMatchKey(app);
+            if (key.size() >= 4 && s_lastTitleKey.find(key) != std::wstring::npos) return true;
+        }
+        return false;
+    }
+
+    const size_t slash = s_lastPath.find_last_of(L'\\');
+    const std::wstring file = slash == std::wstring::npos ? s_lastPath : s_lastPath.substr(slash + 1);
+    const std::wstring stem = AppMatchKey(file);
+    for (const auto& app : g_hiddenApps) {
+        if (app.find(L'\\') != std::wstring::npos) {
+            if (app == s_lastPath) return true;
+        } else if (AppMatchKey(app) == stem) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool ShouldSuppressForForeground(HWND targetHwnd) {
+    const bool appHidden = IsForegroundAppHidden(targetHwnd);
+    g_foregroundAppHidden.store(appHidden, std::memory_order_relaxed);
+    if (appHidden) return true;
+    return g_settings.autoHideFullscreen && IsForegroundFullscreen(targetHwnd);
+}
+
 struct MonitorEnumData {
     std::vector<HMONITOR> monitors;
 };
@@ -3595,6 +3706,7 @@ void LoadSettings() {
 
     next.borderMergedMode = Wh_GetIntSetting(L"Appearance.BorderMergedMode") != 0;
     next.autoHideFullscreen = Wh_GetIntSetting(L"Behavior.AutoHideFullscreen") != 0;
+    LoadHiddenAppsSetting();
     next.hardwareMonitorModule = Wh_GetIntSetting(L"Modules.HardwareMonitorModule") != 0;
     const std::wstring borderModeStr = GetStringSettingCopy(L"Themes.ContourBorderMode");
     if (EqualsNoCase(borderModeStr, L"borderless")) {
@@ -24661,8 +24773,7 @@ DWORD WINAPI RenderThreadProc(void*) {
                 setHighResTimer(false);
                 if (parkedForFullscreen) {
                     MsgWaitForMultipleObjects(1, &g_stopEvent, FALSE, 1500, QS_ALLINPUT);
-                    const bool stillFullscreen =
-                        g_settings.autoHideFullscreen && IsForegroundFullscreen(hwnd);
+                    const bool stillFullscreen = ShouldSuppressForForeground(hwnd);
                     g_isFullscreen.store(stillFullscreen, std::memory_order_relaxed);
                     if (!stillFullscreen) {
                         g_fullscreenOverrideVisible = false;
@@ -24934,7 +25045,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         static bool isFullscreen = false;
         static double lastFullscreenCheck = -1.0;  // -1.0 guarantees the very first iteration checks
         if (now - lastFullscreenCheck > 0.5) {
-            const bool newFullscreen = g_settings.autoHideFullscreen && IsForegroundFullscreen(hwnd);
+            const bool newFullscreen = ShouldSuppressForForeground(hwnd);
             if (isFullscreen && !newFullscreen) {
                 // Fullscreen ended — re-arm so the next fullscreen session
                 // hides again even if the hotkey was used to reveal the
@@ -25068,7 +25179,11 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         const bool fullscreenSuppressed =
             isFullscreen && !g_fullscreenOverrideVisible.load(std::memory_order_relaxed);
-        if ((isHidden || fullscreenSuppressed) && !privacyActive && !pinned && !isHoverExpanded && !isTransientAlert) {
+        // in hidden apps, don't let alerts or the mic/cam dots bring it back
+        const bool appListSuppressed =
+            fullscreenSuppressed && g_foregroundAppHidden.load(std::memory_order_relaxed);
+        if ((isHidden || fullscreenSuppressed) && (!privacyActive || appListSuppressed) &&
+            !pinned && !isHoverExpanded && (!isTransientAlert || appListSuppressed)) {
             primary.width = 0.0f;
             primary.height = 0.0f;
             secondary.reset();
@@ -25445,8 +25560,9 @@ DWORD WINAPI RenderThreadProc(void*) {
         // Only parks once the collapse animation has actually settled at 0,
         // so the shrink still animates before we cut over to OS-hidden.
         const bool wantsAutoHiddenPark =
-            !g_manuallyHidden.load() && !pinned && !isHoverExpanded && !isTransientAlert &&
-            !privacyActive && (isHidden || fullscreenSuppressed) &&
+            !g_manuallyHidden.load() && !pinned && !isHoverExpanded &&
+            (!isTransientAlert || appListSuppressed) &&
+            (!privacyActive || appListSuppressed) && (isHidden || fullscreenSuppressed) &&
             widthSpring.value < 0.5f && heightSpring.value < 0.5f &&
             std::fabs(widthSpring.velocity) < 0.5f && std::fabs(heightSpring.velocity) < 0.5f;
 
