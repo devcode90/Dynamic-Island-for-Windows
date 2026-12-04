@@ -54,6 +54,44 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/camera-detected-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/mic-detected-v2.png" width="200" /> |
 
+### Mic Mute
+
+<p align="center">
+  <img src="previews/mic-mute.png" alt="Mic mute" width="420" />
+</p>
+
+### Bluetooth Devices & Galaxy Buds
+
+| Every Device | Galaxy Buds | Equalizer |
+| :---: | :---: | :---: |
+| <img src="previews/bluetooth-tab.png" alt="Bluetooth devices tab" width="280" /> | <img src="previews/galaxy-buds.png" alt="Galaxy Buds" width="280" /> | <img src="previews/galaxy-buds-eq.png" alt="Galaxy Buds equalizer" width="280" /> |
+
+### Island Drop (phone ⇄ PC)
+
+| Send to Phone | Pair Once | Phone Battery |
+| :---: | :---: | :---: |
+| <img src="previews/island-drop-sending.png" alt="Sending a file to the phone" width="300" /> | <img src="previews/island-drop-pair.png" alt="Pairing QR code" width="240" /> | <img src="previews/phone-battery.png" alt="The phone's battery" width="280" /> |
+
+### Transfers, Clipboard & File Tray
+
+| Transfers | Clipboard | File Tray |
+| :---: | :---: | :---: |
+| <img src="previews/transfers.png" alt="Transfers" width="280" /> | <img src="previews/clipboard-tab.png" alt="Clipboard tab" width="280" /> | <img src="previews/file-tray.png" alt="File Tray" width="280" /> |
+
+### Living Sky & Air Quality
+
+| Weather | Air Quality |
+| :---: | :---: |
+| <img src="previews/weather-sky.png" alt="Living sky weather" width="360" /> | <img src="previews/air-quality.png" alt="Air quality" width="360" /> |
+
+### Pills
+
+| To Phone | From Phone | Bluetooth | Low Battery |
+| :---: | :---: | :---: | :---: |
+| <img src="previews/clipboard-to-phone.png" alt="Clipboard to phone" width="220" /> | <img src="previews/island-drop-received.png" alt="Received from phone" width="220" /> | <img src="previews/bluetooth-pill.png" alt="Galaxy Buds connected" width="220" /> | <img src="previews/bluetooth-low.png" alt="Low battery" width="220" /> |
+
+<sub>Drawn by the mod's own renderer from sample data.</sub>
+
 ---
 
 ## ✨ What it does
@@ -73,6 +111,15 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 - 🎵 **Smooth Media Controls:** Fully overhauled media controls directly from the island. No more lag or bugs—just fluid, instant playback control alongside live album art.
 - 🖼️ **Image Clipboard Thumbnails:** Instantly preview a thumbnail of any image you copy to your clipboard. It's highly optimized and adds zero load to your system.
 - 🔕 **Do Not Disturb Integration:** Respects Windows notification panel Do Not Disturb mode and displays a status alert when toggled.
+- 🎙️ **Mic Mute:** Press `Ctrl+Alt+M` (or right-click the island, or click the mic dot) to mute every microphone at once, for all apps. If an app uses the mic while it's muted, a red crossed-out mic shows on the island.
+- 🎧 **Bluetooth Devices Tab & Galaxy Buds:** A tab with every connected Bluetooth device and its battery, any brand. Samsung Galaxy Buds also get battery for each bud and the case, ANC / Ambient / Off, Find, and a 9-band equalizer with draggable custom curves.
+- 📲 **Island Drop (phone ⇄ PC):** Pair an Android phone once with a QR code, then send files, text and the clipboard both ways over any internet connection, end-to-end encrypted through your own free Cloudflare relay. Includes a native Android app and a web app, delivery status on the phone, the phone's battery on the island and Ring my phone. Off by default; the relay and the Android app are at [island-drop](https://github.com/youraverageguy-123/island-drop).
+- 📥 **Transfers:** What is downloading, uploading or copying right now (browsers, download managers, torrents, Steam, the Store, File Explorer) with speed, progress and time left, without admin rights. Pause a download manager or torrent client from the island, and find finished downloads in a history.
+- 📋 **Clipboard Tab:** Everything you copied today (text, pictures, files), kept encrypted with your Windows account and cleared at midnight. Click a row to copy it again; Ctrl+click to pick several and send them to your phone with Island Drop.
+- 🗂️ **File Tray Sending:** Paste a screenshot to park it as a PNG, Ctrl+click to pick files, and send them (or all of them) to your phone.
+- 🌤️ **Living Sky & Air Quality:** The weather card draws a sky for the real conditions (sun, moon phase, clouds, rain, mist) with the next hours, and an Air Quality tab shows the India, US or EU index, each pollutant and the last 24 hours (Open-Meteo).
+- 🔋 **Bluetooth Low-Battery Alerts:** A pill at 20% and 10%, with each Galaxy Bud and the case on the connect pill.
+- ✂️ **To Phone & Copy:** Anything you copy offers **To phone** on its pill, and a file from the phone gets **Copy · Open · Show**.
 
 **Core Features:**
 
@@ -143,6 +190,11 @@ Found a bug? Have a cool feature idea? We want to hear from you! Please drop an 
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color extraction, reorganized settings into logical categories, and fixed various UI, media, and theme edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: System-wide mic mute (Ctrl+Alt+M, the right-click menu or a click on the mic dot) that mutes every microphone at once, with a red crossed-out mic while an app uses the muted mic.
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Bluetooth devices tab (every connected device with its battery, any brand) and Samsung Galaxy Buds controls: battery for each bud and the case, noise control, Find, and a 9-band equalizer with the presets' curves read from the buds and draggable custom curves.
+- **[Galaxy Buds Client](https://github.com/timschneeb/GalaxyBudsClient)**: its public protocol notes were the reference for the Galaxy Buds controls (independent implementation, no code copied).
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Island Drop: files, text and the clipboard both ways between the PC and an Android phone over any internet connection, end-to-end encrypted through your own free Cloudflare relay, with QR pairing, a native Android app and a web app ([island-drop](https://github.com/youraverageguy-123/island-drop)), the Send to phone drop zone, clipboard sync (Ctrl+Alt+P), a sent-and-received history with delivery status, one-tap APK installs, the phone's battery on the island and Ring my phone.
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Transfers (downloads, uploads and copies from browsers, download managers, torrents, Steam, the Store and File Explorer, with pause and a history of finished downloads), the Clipboard tab, File Tray sending and pasted screenshots, the living-sky weather card and the Air Quality tab, Bluetooth low-battery alerts with each bud on the pill, To phone on the clipboard pill, Copy for files from the phone, and the README pictures.
 
 ---
 
