@@ -38,12 +38,14 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 | **Idle View** | A minimal dashboard with your battery status, digital clock, and sleek pagination dots. | ![Idle](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/idle-v2.png) |
 | **Camera Privacy** | Shows a green dot when an app is actively using your webcam. | ![Camera](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/camera-detected-v2.png) |
 | **Mic Privacy** | Shows an orange dot when an app is actively using your microphone. | ![Mic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/mic-detected-v2.png) |
+| **Mic Mute** | **Ctrl+Alt+M** mutes every microphone at once; the island says so, and the mic dot turns red while an app uses the muted mic. | ![Mic mute](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/mic-mute.png) |
 
 ---
 
 ## ✨ Core Features
 
 - **Hardware Privacy Indicators:** A pulsing orange dot appears when your microphone is active, and a green dot when your camera is in use. Rate-limited polling ensures absolutely no CPU drain.
+- **Mic Mute:** Press **Ctrl+Alt+M** to mute or unmute every microphone on the PC at once, for all apps. If an app uses the mic while it's muted, the orange mic dot becomes a red crossed-out mic, so a muted call is obvious at a glance.
 - **High-Res Clipboard & Notifications:** Instantly see what you copied or your latest Windows notifications, featuring crisp, high-fidelity 64px app icons extracted directly from system executables.
 - **360Hz+ Dynamic Fluid Animations:** Ultra-smooth resizing and splitting with native support for high refresh rate monitors (up to 360Hz/500Hz+) and zero idle CPU drain.
 - **Eight Curated Themes:** Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum and a light Porcelain, all switchable from the right-click menu's Theme submenu — or dial in your exact hex colors.
@@ -72,6 +74,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 - **Windhawk Settings:** Visit the Mod Settings tab to change the island's Position, Size Scale, Refresh Rate (Target FPS), Animation Style (Smooth/Default/Bouncy/Snappy), Animation Speed, and toggle specific modules. You can also perfectly align the island using the `Offset X` and `Offset Y` settings, and select exactly which monitor the island should appear on (including a "Follow Mouse" mode!).
 - **Blur & Acrylic need Transparency effects:** Windows does not enable this by default on every PC, and the Blur and Acrylic backdrop will not show without it (you will only see a flat tint instead). Turn it on in **Settings > Personalization > Colors > Transparency effects** (on Windows 11 you can also find it under **Settings > Accessibility > Visual effects > Transparency effects**). Also make sure **Battery saver** is off, because it disables these effects too. Then pick a material under **Mod Settings > Themes > Backdrop material**; the change applies live, no restart needed.
 - **Notifications:** Windows must allow apps to read notifications: turn on **Settings > Privacy & security > Notifications > "Let apps access your notifications"**. Without that permission Windows denies the listener and the module stays silent. Nothing needs to be added to the process inclusion list; the island runs in its own process and reads notifications from there. Note: notifications from command-line consoles and terminal hosts (PowerShell, cmd.exe, conhost) are filtered out by default to avoid toast spam from terminal scripts and build jobs.
+- **Mic Mute:** Press **Ctrl+Alt+M** (changeable in the **Shortcuts** tab), click the mic dot on the collapsed island, or right-click the island > **Mute microphone**. It mutes every microphone, not just the default one. The island stays clean while the mic is muted and idle; only when an app is using the muted mic does the orange dot turn red. Muting from the keyboard's mic key, Teams or Windows Settings shows up on the island too. To keep a red reminder up whenever the mic is muted (or never show it), change **Red dot while the microphone is muted** under **Privacy Indicators**.
 - **Quick Hide/Show:** Right-click the island and choose "Hide Island" to collapse it completely — CPU usage drops to ~0% while hidden since the mod fully parks its render thread. Bring it back instantly with the configurable hotkey (default **Ctrl+Alt+D**, changeable in the **Shortcuts** settings tab). Because a hidden island can't be right-clicked, the hotkey is the *only* way back once hidden — if you turn the hotkey off while hidden, re-enable it (or disable the mod) from Windhawk's settings.
 
 ---
@@ -104,6 +107,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color sampling, reorganized settings, and addressed various UI/media edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: System-wide mic mute (Ctrl+Alt+M, the right-click menu or a click on the mic dot) that mutes every microphone at once, with a red crossed-out mic while an app uses the muted mic.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -369,6 +373,13 @@ We love community contributions! To ensure high-quality updates, please follow t
   - PrivacyDotsCamHex: "#34C759"
     $name: Camera dot color
     $description: Custom hex color for camera privacy indicator.
+  - MicMutedDotMode: in_use
+    $name: Red dot while the microphone is muted
+    $description: 'By default the island stays clean: the orange mic dot just turns red while an app is using a muted microphone (say, a call you muted), so you can tell at a glance. Click the dot to unmute. "Always while muted" keeps a red dot up as a reminder whenever the mic is muted.'
+    $options:
+      - in_use: Only while an app is using the mic
+      - always: Always while muted
+      - never: Never
   $name: Privacy Indicators
 - Modules:
   - Media: true
@@ -606,6 +617,18 @@ We love community contributions! To ensure high-quality updates, please follow t
   - SongIdKey: "R"
     $name: Song recognition hotkey key
     $description: 'A single A-Z or 0-9 key, Space, or F1-F12. Falls back to R if blank or invalid. Press the hotkey again while listening to cancel.'
+  - MicMuteModifiers: ctrl_alt
+    $name: Mute microphone hotkey modifiers
+    $description: Modifier keys combined with the key below.
+    $options:
+      - ctrl_alt: Ctrl + Alt
+      - ctrl_shift: Ctrl + Shift
+      - alt_shift: Alt + Shift
+      - win_alt: Win + Alt
+      - ctrl_alt_shift: Ctrl + Alt + Shift
+  - MicMuteKey: "M"
+    $name: Mute microphone hotkey key
+    $description: 'Mutes or unmutes every microphone on the PC, for all apps at once. A single A-Z or 0-9 key; leave empty to turn the hotkey off (the right-click menu item and the red mic icon still work).'
   $name: Shortcuts & Hotkeys
 */
 // ==/WindhawkModSettings==
@@ -709,6 +732,7 @@ constexpr UINT WM_APP_APPLY_BACKDROP = WM_APP + 0x448;
 constexpr int ID_HIDE_SHOW_HOTKEY = 1;
 constexpr int ID_LOOKUP_HOTKEY = 2;
 constexpr int ID_SONGID_HOTKEY = 3;
+constexpr int ID_MIC_MUTE_HOTKEY = 4;
 constexpr float kRenderPadX = 28.0f;
 constexpr float kRenderPadY = 22.0f;
 constexpr UINT kClipboardImageThumbMaxDim = 160;  // longer-side cap for the clipboard image thumbnail
@@ -1038,6 +1062,7 @@ enum class IslandKind {
     Bluetooth,
     Timer,
     DoNotDisturb,
+    MicMute,    // "Microphone On / Off" pill
     Split,
     Lookup,
     SongId,
@@ -1262,6 +1287,10 @@ struct Settings {
     int songIdSeconds = 8;
     UINT songIdModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
     UINT songIdVk = 'R';
+    // Mic mute hotkey (0 = no hotkey) and the red "muted" reminder dot.
+    UINT micMuteModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
+    UINT micMuteVk = 'M';
+    int micMutedDotMode = 1;  // 0 never, 1 only while an app uses the mic, 2 always while muted
     bool bluetoothIndicator = true;
     bool bluetoothShowBattery = true;
     D2D1_COLOR_F privacyDotsMicHex = D2D1::ColorF(1.0f, 0.584f, 0.0f, 1.0f); // #FF9500
@@ -1545,6 +1574,15 @@ struct DoNotDisturbSnapshot {
     double expiresAt = 0.0;
 };
 
+// Microphone mute. `muted` mirrors the default microphone all the time; `active` /
+// `expiresAt` drive the short "Microphone On / Off" pill.
+struct MicMuteSnapshot {
+    bool muted = false;
+    bool active = false;
+    bool missing = false;  // the pill says no microphone was found
+    double expiresAt = 0.0;
+};
+
 // One file parked on the island's shelf (#33). Kept deliberately small: the
 // tray holds references, never copies of the files themselves.
 struct FileTrayItem {
@@ -1710,6 +1748,7 @@ struct SharedState {
     DeviceSnapshot device;
     BluetoothDeviceSnapshot bluetoothDevice;
     DoNotDisturbSnapshot doNotDisturb;
+    MicMuteSnapshot micMute;
     BatterySnapshot battery;
     ProgressSnapshot progress;
     SystemSnapshot system;
@@ -1723,6 +1762,26 @@ struct SharedState {
     bool muted = false;
     std::vector<FileTrayItem> fileTrayItems;
 };
+
+// The red "microphone muted" dot on the collapsed island. By default it only
+// replaces the orange in-use dot (an app is using the muted mic), so a muted,
+// idle microphone leaves the island clean.
+inline bool MicMutedDotVisible(const SharedState& state, const Settings& settings) {
+    if (!state.micMute.muted) return false;
+    if (settings.micMutedDotMode == 2) return true;
+    return settings.micMutedDotMode == 1 && state.system.micActive;
+}
+
+inline D2D1_COLOR_F MicMutedColor() {
+    return D2D1::ColorF(1.0f, 0.231f, 0.188f, 1.0f);  // #FF3B30
+}
+
+// Where the mic dot was last drawn, in client pixels (r == 0: not drawn). Render
+// thread only: written by DrawPrivacyDots, read by the click handler.
+struct MicDotHitGeometry {
+    float x = 0.0f, y = 0.0f, r = 0.0f;
+};
+MicDotHitGeometry g_micDotHit;
 
 struct SpringValue {
     float value = 0.0f;
@@ -1803,6 +1862,7 @@ std::atomic<int> g_lyricsEffectiveOffsetBtMs{0};      // Bluetooth output: setti
 // Set when the default render endpoint must be re-read. Declared up here (not next to
 // VolumeNotifyClient) so the Bluetooth watcher, which comes earlier in the file, can set it.
 std::atomic<bool> g_volumeEndpointStale{true};
+std::atomic<bool> g_micEndpointStale{true};  // default microphone needs (re)binding
 std::atomic<bool> g_layoutDirty = true;
 std::atomic<bool> g_clickExpanded = false;
 std::atomic<int> g_pressedMediaButton = -1;
@@ -2214,6 +2274,8 @@ const wchar_t* Loc(const wchar_t* english) {
         {L"Num Lock", {nullptr, L"Verr. Num", L"Bloq Num", L"Num-Taste", L"Num Lock", L"Blocco num", L"Num Lock", L"Num Lock", L"नम लॉक", L"数字锁定", L"Num Lock", L"Num Lock"}},
         {L"On", {nullptr, L"Activé", L"Activado", L"Ein", L"Ligado", L"Attivo", L"Вкл", L"Açık", L"चालू", L"开", L"オン", L"켜짐"}},
         {L"Off", {nullptr, L"Désactivé", L"Desactivado", L"Aus", L"Desligado", L"Disattivo", L"Выкл", L"Kapalı", L"बंद", L"关", L"オフ", L"꺼짐"}},
+        {L"Microphone", {nullptr, L"Micro", L"Micrófono", L"Mikrofon", L"Microfone", L"Microfono", L"Микрофон", L"Mikrofon", L"माइक्रोफ़ोन", L"麦克风", L"マイク", L"마이크"}},
+        {L"No microphone found", {nullptr, L"Aucun micro trouvé", L"No hay micrófono", L"Kein Mikrofon gefunden", L"Nenhum microfone encontrado", L"Nessun microfono trovato", L"Микрофон не найден", L"Mikrofon bulunamadı", L"कोई माइक्रोफ़ोन नहीं मिला", L"未找到麦克风", L"マイクが見つかりません", L"마이크를 찾을 수 없음"}},
         {L"Do Not Disturb", {nullptr, L"Ne pas déranger", L"No molestar", L"Nicht stören", L"Não perturbe", L"Non disturbare", L"Не беспокоить", L"Rahatsız Etme", L"परेशान न करें", L"专注助手", L"応答不可", L"방해 금지"}},
         {L"Focus", {nullptr, L"Concentration", L"Concentración", L"Fokus", L"Foco", L"Concentrazione", L"Фокус", L"Odak", L"फ़ोकस", L"专注", L"集中", L"집중"}},
         {L"Break", {nullptr, L"Pause", L"Descanso", L"Pause", L"Pausa", L"Pausa", L"Перерыв", L"Mola", L"विराम", L"休息", L"休憩", L"휴식"}},
@@ -2987,6 +3049,7 @@ void NotifyKeyboardThreadSettingChanged();  // forward declaration; defined with
 
 void ApplyLookupHotkey();  // forward declaration; defined with Quick Lookup
 void ApplySongIdHotkey();  // forward declaration; defined with song recognition
+void ApplyMicMuteHotkey();  // likewise, defined with the mic mute
 
 UINT ParseHotkeyModifiers(const std::wstring& value) {
     UINT mods = MOD_CONTROL | MOD_ALT;
@@ -3241,6 +3304,39 @@ void LoadSettings() {
     }
     next.songIdModifiers = ParseHotkeyModifiers(GetStringSettingCopy(L"Shortcuts.SongIdModifiers"));
     next.songIdVk = ParseHotkeyKeyName(GetStringSettingCopy(L"Shortcuts.SongIdKey"), 'R');
+
+    // ── Mic mute hotkey ──────────────────────────────────────────────────────
+    {
+        const std::wstring modStr = GetStringSettingCopy(L"Shortcuts.MicMuteModifiers");
+        if (EqualsNoCase(modStr, L"ctrl_shift")) {
+            next.micMuteModifiers = MOD_CONTROL | MOD_SHIFT;
+        } else if (EqualsNoCase(modStr, L"alt_shift")) {
+            next.micMuteModifiers = MOD_ALT | MOD_SHIFT;
+        } else if (EqualsNoCase(modStr, L"win_alt")) {
+            next.micMuteModifiers = MOD_WIN | MOD_ALT;
+        } else if (EqualsNoCase(modStr, L"ctrl_alt_shift")) {
+            next.micMuteModifiers = MOD_CONTROL | MOD_ALT | MOD_SHIFT;
+        } else {
+            next.micMuteModifiers = MOD_CONTROL | MOD_ALT;
+        }
+        next.micMuteModifiers |= MOD_NOREPEAT;
+        // A single A-Z / 0-9 key; empty (or anything else) = no hotkey.
+        std::wstring keyStr = GetStringSettingCopy(L"Shortcuts.MicMuteKey");
+        const size_t keyFirst = keyStr.find_first_not_of(L" \t\r\n\"'");
+        keyStr = keyFirst == std::wstring::npos ? std::wstring()
+                                                : keyStr.substr(keyFirst, keyStr.find_last_not_of(L" \t\r\n\"'") - keyFirst + 1);
+        next.micMuteVk = 0;
+        if (keyStr.size() == 1) {
+            const wchar_t ch = towupper(keyStr[0]);
+            if ((ch >= L'A' && ch <= L'Z') || (ch >= L'0' && ch <= L'9')) {
+                next.micMuteVk = static_cast<UINT>(ch);
+            }
+        }
+    }
+    {
+        const std::wstring mode = GetStringSettingCopy(L"Indicators.MicMutedDotMode");
+        next.micMutedDotMode = EqualsNoCase(mode, L"never") ? 0 : EqualsNoCase(mode, L"always") ? 2 : 1;
+    }
 
     next.bluetoothIndicator = Wh_GetIntSetting(L"Modules.BluetoothIndicator") != 0;
     next.bluetoothShowBattery = Wh_GetIntSetting(L"Modules.BluetoothShowBattery") != 0;
@@ -3677,7 +3773,9 @@ void LoadSettings() {
             next.lookupVk != g_settings.lookupVk ||
             next.songRecognition != g_settings.songRecognition ||
             next.songIdModifiers != g_settings.songIdModifiers ||
-            next.songIdVk != g_settings.songIdVk;
+            next.songIdVk != g_settings.songIdVk ||
+            next.micMuteModifiers != g_settings.micMuteModifiers ||
+            next.micMuteVk != g_settings.micMuteVk;
         backdropChanged =
             next.backdropMaterial != g_settings.backdropMaterial ||
             std::fabs(next.backdropTint - g_settings.backdropTint) > 0.001f ||
@@ -4166,6 +4264,7 @@ void ApplyHideShowHotkey() {
     // re-registered and released in the same places (render thread only).
     ApplyLookupHotkey();
     ApplySongIdHotkey();
+    ApplyMicMuteHotkey();
     if (!g_hwnd) {
         return;
     }
@@ -6444,6 +6543,7 @@ void HandleBluetoothConnected(
 
     // Re-read the default output once (event-driven, no polling).
     g_volumeEndpointStale = true;
+    g_micEndpointStale = true;  // a headset's microphone may be the default now
     if (HWND recheckHwnd = g_hwnd) {
         PostMessageW(recheckHwnd, WM_NULL, 0, 0);
     }
@@ -6518,6 +6618,7 @@ void HandleBluetoothDisconnected(
 
     // Re-read the default output once (event-driven, no polling).
     g_volumeEndpointStale = true;
+    g_micEndpointStale = true;  // a headset's microphone may be the default now
     if (HWND recheckHwnd = g_hwnd) {
         PostMessageW(recheckHwnd, WM_NULL, 0, 0);
     }
@@ -8994,6 +9095,11 @@ public:
             if (HWND hwnd = g_hwnd) {
                 PostMessageW(hwnd, WM_NULL, 0, 0);
             }
+        } else if (flow == eCapture && role == eConsole) {
+            g_micEndpointStale = true;
+            if (HWND hwnd = g_hwnd) {
+                PostMessageW(hwnd, WM_NULL, 0, 0);
+            }
         }
         return S_OK;
     }
@@ -9116,6 +9222,122 @@ void UnbindVolumeEndpoint() {
         g_volumeNotifyClient = nullptr;
     }
     g_volumeEndpointStale = true;
+}
+
+// ── Microphone mute ──────────────────────────────────────────────────────────
+// g_state.micMute.muted mirrors the default microphone, kept current by a change
+// callback, so the keyboard's mic key, Teams or Settings show up too. The hotkey,
+// the menu item and a click on the dot all go through ToggleMicMute().
+
+// Any thread. `surface` pops the "Microphone On / Off" pill when the state changed.
+void ApplyMicMuteReading(bool muted, bool surface) {
+    bool changed = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        changed = g_state.micMute.muted != muted;
+        g_state.micMute.muted = muted;
+        if (changed && surface) {
+            g_state.micMute.active = true;
+            g_state.micMute.missing = false;
+            g_state.micMute.expiresAt = NowSeconds() + 1.8;
+        }
+    }
+    if (!changed) {
+        return;
+    }
+    g_layoutDirty = true;  // the collapsed island makes room for the dot
+    if (surface) {
+        TriggerNudge();
+    } else if (HWND hwnd = g_hwnd) {
+        PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+    }
+}
+
+// Called on audio service threads.
+class MicMuteNotifyClient final : public IAudioEndpointVolumeCallback {
+public:
+    ULONG STDMETHODCALLTYPE AddRef() override { return InterlockedIncrement(&refs_); }
+    ULONG STDMETHODCALLTYPE Release() override {
+        const ULONG refs = InterlockedDecrement(&refs_);
+        if (refs == 0) {
+            delete this;
+        }
+        return refs;
+    }
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, void** ppv) override {
+        if (!ppv) {
+            return E_POINTER;
+        }
+        if (riid == __uuidof(IUnknown) || riid == __uuidof(IAudioEndpointVolumeCallback)) {
+            *ppv = static_cast<IAudioEndpointVolumeCallback*>(this);
+            AddRef();
+            return S_OK;
+        }
+        *ppv = nullptr;
+        return E_NOINTERFACE;
+    }
+    HRESULT STDMETHODCALLTYPE OnNotify(PAUDIO_VOLUME_NOTIFICATION_DATA data) override {
+        if (data) {
+            ApplyMicMuteReading(data->bMuted != FALSE, true);
+        }
+        return S_OK;
+    }
+
+private:
+    LONG refs_ = 1;
+};
+
+// Owned by the render thread. Shares g_volumeEnumerator, whose endpoint callback
+// (VolumeNotifyClient) marks this stale when the default microphone changes.
+ComPtr<IAudioEndpointVolume> g_micEndpointVolume;
+MicMuteNotifyClient* g_micNotifyClient = nullptr;
+
+void BindMicEndpoint() {
+    if (!g_volumeEnumerator) {
+        return;  // BindVolumeEndpoint() creates it; try again next loop
+    }
+    if (!g_micEndpointStale.exchange(false)) {
+        return;
+    }
+    if (!g_micNotifyClient) {
+        g_micNotifyClient = new MicMuteNotifyClient();
+    }
+    if (g_micEndpointVolume) {
+        g_micEndpointVolume->UnregisterControlChangeNotify(g_micNotifyClient);
+        g_micEndpointVolume.Reset();
+    }
+
+    ComPtr<IMMDevice> device;
+    HRESULT hr = g_volumeEnumerator->GetDefaultAudioEndpoint(eCapture, eConsole, &device);
+    if (SUCCEEDED(hr)) {
+        hr = device->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, nullptr,
+                              reinterpret_cast<void**>(g_micEndpointVolume.GetAddressOf()));
+    }
+    if (SUCCEEDED(hr)) {
+        hr = g_micEndpointVolume->RegisterControlChangeNotify(g_micNotifyClient);
+    }
+    BOOL muted = FALSE;
+    if (SUCCEEDED(hr) && SUCCEEDED(g_micEndpointVolume->GetMute(&muted))) {
+        ApplyMicMuteReading(muted != FALSE, false);  // baseline only, no pill
+    } else {
+        if (g_micEndpointVolume) {
+            g_micEndpointVolume->UnregisterControlChangeNotify(g_micNotifyClient);
+            g_micEndpointVolume.Reset();
+        }
+        ApplyMicMuteReading(false, false);  // no microphone: nothing to remind about
+    }
+}
+
+void UnbindMicEndpoint() {
+    if (g_micEndpointVolume && g_micNotifyClient) {
+        g_micEndpointVolume->UnregisterControlChangeNotify(g_micNotifyClient);
+    }
+    g_micEndpointVolume.Reset();
+    if (g_micNotifyClient) {
+        g_micNotifyClient->Release();
+        g_micNotifyClient = nullptr;
+    }
+    g_micEndpointStale = true;
 }
 
 void UpdateSystemSnapshot(bool includeGpuStats, bool includeNetStats) {
@@ -11980,6 +12202,40 @@ void ApplySongIdHotkey() {
     }
 }
 
+// The mic mute hotkey. Render thread only, like the others.
+bool g_micMuteHotkeyRegistered = false;
+
+void ApplyMicMuteHotkey() {
+    HWND hwnd = g_hwnd;
+    if (!hwnd) {
+        return;
+    }
+    if (g_micMuteHotkeyRegistered) {
+        UnregisterHotKey(hwnd, ID_MIC_MUTE_HOTKEY);
+        g_micMuteHotkeyRegistered = false;
+    }
+    const Settings settings = GetSettingsCopy();
+    if (settings.micMuteVk == 0) {
+        return;
+    }
+    if (RegisterHotKey(hwnd, ID_MIC_MUTE_HOTKEY, settings.micMuteModifiers, settings.micMuteVk)) {
+        g_micMuteHotkeyRegistered = true;
+    } else {
+        Wh_Log(L"Failed to register the mic mute hotkey (error %lu).", GetLastError());
+    }
+}
+
+// "Ctrl+Alt+M" for a menu label.
+std::wstring HotkeyLabel(UINT modifiers, UINT vk) {
+    std::wstring s;
+    if (modifiers & MOD_WIN) s += L"Win+";
+    if (modifiers & MOD_CONTROL) s += L"Ctrl+";
+    if (modifiers & MOD_ALT) s += L"Alt+";
+    if (modifiers & MOD_SHIFT) s += L"Shift+";
+    s += static_cast<wchar_t>(vk);
+    return s;
+}
+
 void SetClickThrough(HWND hwnd, bool clickThrough) {
     LONG_PTR exStyle = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
     const bool has = (exStyle & WS_EX_TRANSPARENT) != 0;
@@ -12073,6 +12329,59 @@ void ToggleEndpointMute() {
         std::lock_guard lock(g_stateMutex);
         g_state.muted = !muted;
     }
+}
+
+// Mutes or unmutes every active microphone, so switching mics can't leak audio.
+// The new state is the opposite of the default microphone's, so a mixed state
+// (another mic muted elsewhere) resolves to "all muted" first.
+void ToggleMicMute() {
+    ComPtr<IMMDeviceEnumerator> enumerator;
+    if (FAILED(CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL,
+                                IID_PPV_ARGS(&enumerator)))) {
+        return;
+    }
+    bool target = true;
+    {
+        ComPtr<IMMDevice> device;
+        ComPtr<IAudioEndpointVolume> volume;
+        BOOL muted = FALSE;
+        if (SUCCEEDED(enumerator->GetDefaultAudioEndpoint(eCapture, eConsole, &device)) &&
+            SUCCEEDED(device->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, nullptr,
+                                       reinterpret_cast<void**>(volume.GetAddressOf()))) &&
+            SUCCEEDED(volume->GetMute(&muted))) {
+            target = !muted;
+        }
+    }
+
+    UINT count = 0;
+    UINT changed = 0;
+    ComPtr<IMMDeviceCollection> devices;
+    if (SUCCEEDED(enumerator->EnumAudioEndpoints(eCapture, DEVICE_STATE_ACTIVE, &devices)) && devices) {
+        devices->GetCount(&count);
+    }
+    for (UINT i = 0; i < count; ++i) {
+        ComPtr<IMMDevice> device;
+        ComPtr<IAudioEndpointVolume> volume;
+        if (SUCCEEDED(devices->Item(i, &device)) &&
+            SUCCEEDED(device->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, nullptr,
+                                       reinterpret_cast<void**>(volume.GetAddressOf()))) &&
+            SUCCEEDED(volume->SetMute(target ? TRUE : FALSE, nullptr))) {
+            ++changed;
+        }
+    }
+
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.micMute.muted = changed > 0 && target;
+        g_state.micMute.missing = changed == 0;
+        g_state.micMute.active = true;
+        g_state.micMute.expiresAt = NowSeconds() + (changed == 0 ? 2.2 : 1.8);
+    }
+    if (changed == 0) {
+        Wh_Log(L"Mic mute: no active microphone found.");
+    }
+    g_layoutDirty = true;
+    TriggerNudge();
 }
 
 // Shared by the scrubber's live drag updates and its on-release commit.
@@ -12445,6 +12754,17 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
     HMENU menu = CreatePopupMenu();
     AppendMenuW(menu, MF_STRING, 40, g_manuallyHidden.load() ? L"Show Island" : L"Hide Island");
     AppendMenuW(menu, MF_STRING, 1, L"Dismiss");
+    {
+        const Settings hk = GetSettingsCopy();
+        bool micMuted = false;
+        {
+            std::lock_guard lock(g_stateMutex);
+            micMuted = g_state.micMute.muted;
+        }
+        std::wstring label = L"Mute microphone";
+        if (hk.micMuteVk) label += L"\t" + HotkeyLabel(hk.micMuteModifiers, hk.micMuteVk);
+        AppendMenuW(menu, MF_STRING | (micMuted ? MF_CHECKED : 0), 76, label.c_str());
+    }
     AppendMenuW(menu, MF_STRING | (g_settings.songRecognition ? 0 : (MF_GRAYED | MF_DISABLED)), 44,
                 L"Identify song");
 
@@ -12797,6 +13117,9 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
             break;
         case 44:
             StartSongRecognition(hwnd);
+            break;
+        case 76:
+            ToggleMicMute();
             break;
         case 42:
             PasteIntoFileTray(hwnd);
@@ -13299,7 +13622,8 @@ class Renderer {
 
         metrics.hasPrivacy =
             (state.system.micActive && settings.privacyDots && settings.privacyDotsMic) ||
-            (state.system.cameraActive && settings.privacyDots && settings.privacyDotsCam);
+            (state.system.cameraActive && settings.privacyDots && settings.privacyDotsCam) ||
+            MicMutedDotVisible(state, settings);
 
         float total = IdleStripLayout::kPadX * 2.0f + metrics.clockWidth;
         if (metrics.hasWeather) {
@@ -14089,6 +14413,9 @@ class Renderer {
             case IslandKind::DoNotDisturb:
                 DrawDoNotDisturb(state, unscaledRect);
                 break;
+            case IslandKind::MicMute:
+                DrawMicMute(state, unscaledRect);
+                break;
             case IslandKind::Lookup:
                 DrawLookup(state, unscaledRect, settings, now);
                 break;
@@ -14258,19 +14585,31 @@ class Renderer {
     }
 
     void DrawPrivacyDots(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, double now) {
-        UNREFERENCED_PARAMETER(now);
+        g_micDotHit.r = 0.0f;
         const float height = rect.bottom - rect.top;
         if (height > 55.0f) return;
 
         const bool mic = state.system.micActive && settings.privacyDots && settings.privacyDotsMic;
         const bool cam = state.system.cameraActive && settings.privacyDots && settings.privacyDotsCam;
-        if (!mic && !cam) return;
+        const bool muted = MicMutedDotVisible(state, settings);
+        if (!mic && !cam && !muted) return;
 
         const float dotR   = 4.0f;
         const float margin = 16.0f;
         const float dotY   = rect.top + (rect.bottom - rect.top) * 0.5f;
 
         const float x = rect.right - margin - dotR;
+
+        if (!cam) {
+            // Remember the mic dot in client pixels: `rect` is unscaled around the
+            // pill's centre, which the render transform scales by sizeScale.
+            const float scale = settings.sizeScale > 0.05f ? settings.sizeScale : 1.0f;
+            const float cx = (rect.left + rect.right) * 0.5f;
+            const float cy = (rect.top + rect.bottom) * 0.5f;
+            g_micDotHit.x = cx + (x - cx) * scale;
+            g_micDotHit.y = cy + (dotY - cy) * scale;
+            g_micDotHit.r = 12.0f * scale;
+        }
 
         if (cam) {
             D2D1_COLOR_F camColor = settings.privacyDotsCamHex;
@@ -14280,6 +14619,37 @@ class Renderer {
 
             if (camDotBrush_) {
                 target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x, dotY), dotR, dotR), camDotBrush_.Get());
+            }
+        } else if (muted) {
+            // Red mic with a slash: the microphone is muted. In "always" mode it pulses
+            // while an app is trying to use the muted microphone.
+            D2D1_COLOR_F red = MicMutedColor();
+            red.a = settingsOpacity_;
+            if (mic && settings.privacyDotsPulse && settings.micMutedDotMode == 2) {
+                red.a *= 0.55f + 0.45f * (0.5f + 0.5f * static_cast<float>(std::sin(now * 4.0)));
+            }
+            ComPtr<ID2D1SolidColorBrush> redBrush;
+            target_->CreateSolidColorBrush(red, &redBrush);
+            if (!micOffFormat_ && dwriteFactory_) {
+                // A small icon font just for this glyph, so it fits the dot's lane.
+                dwriteFactory_->CreateTextFormat(
+                    usingFluentIcons_ ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets", nullptr,
+                    DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
+                    13.0f, L"", &micOffFormat_);
+                if (micOffFormat_) {
+                    micOffFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                    micOffFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                    micOffFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+                }
+            }
+            if (redBrush && micOffFormat_) {
+                // E.g. a muted call: a red microphone with a slash (MicOff, EC54).
+                const wchar_t* glyph = L"\uEC54";
+                const D2D1_RECT_F box = D2D1::RectF(x - 9.0f, dotY - 9.0f, x + 9.0f, dotY + 9.0f);
+                target_->DrawTextW(glyph, 1, micOffFormat_.Get(), box, redBrush.Get(),
+                                   D2D1_DRAW_TEXT_OPTIONS_NONE);
+            } else if (redBrush) {
+                target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x, dotY), dotR, dotR), redBrush.Get());
             }
         } else if (mic) {
             D2D1_COLOR_F micColor = settings.privacyDotsMicHex;
@@ -16351,8 +16721,9 @@ class Renderer {
 
         const bool micActive = state.system.micActive && settings.privacyDots && settings.privacyDotsMic;
         const bool camActive = state.system.cameraActive && settings.privacyDots && settings.privacyDotsCam;
+        const bool micMuted = MicMutedDotVisible(state, settings);
 
-        if (camActive || micActive) {
+        if (camActive || micActive || micMuted) {
             std::wstring label;
             D2D1_COLOR_F dotColor;
 
@@ -16377,12 +16748,20 @@ class Renderer {
                     label = L"Camera in use";
                 }
             } else {
-                dotColor = settings.privacyDotsMicHex;
-                if (!state.system.micApp.empty()) {
+                dotColor = micMuted ? MicMutedColor() : settings.privacyDotsMicHex;
+                if (micActive && !state.system.micApp.empty()) {
                     label = state.system.micApp + L" is using your microphone";
-                } else {
+                } else if (micActive) {
                     label = L"Microphone in use";
+                } else {
+                    label = L"Microphone muted";
                 }
+                if (micActive && micMuted) {
+                    label += L" (muted)";
+                }
+            }
+            if (camActive && micActive && micMuted) {
+                label += L" (mic muted)";
             }
 
             IDWriteTextFormat* fmt = smallTextFormat_ ? smallTextFormat_.Get() : textFormat_.Get();
@@ -17458,7 +17837,7 @@ class Renderer {
             const D2D1_RECT_F artRect = collapsedArtRect;
 
             float shiftX = 0.0f;
-            if (state.system.micActive || state.system.cameraActive) {
+            if (state.system.micActive || state.system.cameraActive || MicMutedDotVisible(state, settings)) {
                 shiftX = 22.0f;
             }
 
@@ -21053,6 +21432,76 @@ class Renderer {
         textBrush_->SetOpacity(0.90f);
     }
 
+    // "Microphone  On / Off" pill, laid out like Do Not Disturb's.
+    void DrawMicMute(const SharedState& state, D2D1_RECT_F rect) {
+        if (rect.bottom - rect.top < 24.0f || rect.right - rect.left < 110.0f) return;
+        const float cy = (rect.top + rect.bottom) * 0.5f;
+        const float badgeSz = (rect.bottom - rect.top) - 16.0f;
+        D2D1_RECT_F badge = D2D1::RectF(rect.left + 14.0f, cy - badgeSz * 0.5f,
+                                        rect.left + 14.0f + badgeSz, cy + badgeSz * 0.5f);
+        const float br = badgeSz * 0.35f;
+
+        const bool missing = state.micMute.missing;
+        const bool muted = state.micMute.muted && !missing;
+
+        ComPtr<ID2D1SolidColorBrush> badgeBg;
+        target_->CreateSolidColorBrush(material_.raisedStrong, &badgeBg);
+        target_->FillRoundedRectangle(D2D1::RoundedRect(badge, br, br), badgeBg.Get());
+
+        // Segoe MDL2 / Fluent: E720 Microphone, EC54 MicOff.
+        const wchar_t* glyph = muted ? L"\uEC54" : L"\uE720";
+        if (iconFormat_) {
+            ComPtr<ID2D1SolidColorBrush> glyphBrush;
+            if (muted) {
+                target_->CreateSolidColorBrush(MicMutedColor(), &glyphBrush);
+            }
+            ID2D1SolidColorBrush* brush = glyphBrush ? glyphBrush.Get() : textBrush_.Get();
+            textBrush_->SetOpacity(0.95f);
+            iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            target_->DrawTextW(glyph, static_cast<UINT32>(wcslen(glyph)), iconFormat_.Get(), badge,
+                               brush, D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        }
+
+        const float tx = badge.right + 14.0f;
+        textBrush_->SetOpacity(0.95f);
+        if (missing) {
+            D2D1_RECT_F labelRect = D2D1::RectF(tx, cy - 9.0f, rect.right - 14.0f, cy + 11.0f);
+            std::wstring label = Loc(L"No microphone found");
+            target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()),
+                               textFormat_.Get(), labelRect, textBrush_.Get(),
+                               D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        } else {
+            D2D1_RECT_F labelRect = D2D1::RectF(tx, cy - 9.0f, rect.right - 46.0f, cy + 11.0f);
+            std::wstring label = Loc(L"Microphone");
+            target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()),
+                               textFormat_.Get(), labelRect, textBrush_.Get(),
+                               D2D1_DRAW_TEXT_OPTIONS_CLIP);
+
+            std::wstring status = muted ? Loc(L"Off") : Loc(L"On");
+            D2D1_RECT_F statusRect = D2D1::RectF(rect.right - 44.0f, cy - 9.0f, rect.right - 14.0f, cy + 11.0f);
+            if (muted) {
+                ComPtr<ID2D1SolidColorBrush> redBrush;
+                target_->CreateSolidColorBrush(MicMutedColor(), &redBrush);
+                target_->DrawTextW(status.c_str(), static_cast<UINT32>(status.size()), textFormat_.Get(),
+                                   statusRect, redBrush ? redBrush.Get() : textBrush_.Get(),
+                                   D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            } else {
+                target_->DrawTextW(status.c_str(), static_cast<UINT32>(status.size()), textFormat_.Get(),
+                                   statusRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            }
+        }
+
+        const double now = NowSeconds();
+        const float ttl = missing ? 2.2f : 1.8f;
+        const float remaining = Clamp(static_cast<float>(state.micMute.expiresAt - now), 0.0f, ttl);
+        DrawCountdownProgress(tx, rect.right - 14.0f, rect.bottom - 4.0f, remaining / ttl);
+        mutedBrush_->SetOpacity(0.58f);
+        textBrush_->SetOpacity(0.90f);
+    }
+
     void DrawBluetoothCategoryIcon(D2D1_RECT_F badge, BluetoothDeviceCategory category) {
         const wchar_t* glyph = L"\uE702";
         switch (category) {
@@ -22028,6 +22477,7 @@ class Renderer {
     ComPtr<IDWriteTextFormat> hugeTextFormat_;
     ComPtr<IDWriteTextFormat> clockFormat_;
     ComPtr<IDWriteTextFormat> iconFormat_;
+    ComPtr<IDWriteTextFormat> micOffFormat_;  // the collapsed island's red muted-mic glyph
     ComPtr<IDWriteTextFormat> mediaPlayIconFormat_;
     ComPtr<IDWriteTextFormat> mediaNavIconFormat_;
     bool usingFluentIcons_ = true;
@@ -22313,6 +22763,10 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
             activity.width = 220.0f;
             activity.height = 42.0f;
             break;
+        case IslandKind::MicMute:
+            activity.width = state.micMute.missing ? 250.0f : 220.0f;
+            activity.height = 42.0f;
+            break;
         case IslandKind::Lookup:
             // Width is fixed; the real height is measured per result by
             // Renderer::MeasureLookupCard in the render loop. This is only a seed.
@@ -22330,7 +22784,8 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
             break;
         case IslandKind::Idle:
         default:
-            if (settings.autoHideIdleSeconds == -1 && !state.system.micActive && !state.system.cameraActive) {
+            if (settings.autoHideIdleSeconds == -1 && !state.system.micActive && !state.system.cameraActive &&
+                !MicMutedDotVisible(state, settings)) {
                 activity.width = 0.0f;
                 activity.height = 0.0f;
             } else {
@@ -22381,6 +22836,9 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
     if (settings.doNotDisturbIndicator && state.doNotDisturb.active &&
         now < state.doNotDisturb.expiresAt) {
         activities.push_back(IslandKind::DoNotDisturb);
+    }
+    if (state.micMute.active && now < state.micMute.expiresAt) {
+        activities.push_back(IslandKind::MicMute);
     }
     if (settings.volume && state.volume.active && now < state.volume.expiresAt) {
         activities.push_back(IslandKind::Volume);
@@ -24095,6 +24553,16 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     kinds = ChooseActivities(g_state, g_settings, NowSeconds());
                 }
 
+                // The mic dot on a single collapsed pill: a click mutes or unmutes the microphone.
+                if (kinds.size() <= 1 && g_micDotHit.r > 0.0f) {
+                    const float dx = static_cast<float>(xPos) - g_micDotHit.x;
+                    const float dy = static_cast<float>(yPos) - g_micDotHit.y;
+                    if (dx * dx + dy * dy <= g_micDotHit.r * g_micDotHit.r) {
+                        ToggleMicMute();
+                        return 0;
+                    }
+                }
+
                 // Song recognition card: open the track when found, otherwise dismiss / cancel.
                 if (!kinds.empty() && kinds[0] == IslandKind::SongId) {
                     HandleSongIdClick();
@@ -24401,6 +24869,10 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 StartQuickLookup(hwnd);
                 return 0;
             }
+            if (wParam == ID_MIC_MUTE_HOTKEY) {
+                ToggleMicMute();
+                return 0;
+            }
             if (wParam == ID_SONGID_HOTKEY) {
                 StartSongRecognition(hwnd);
                 return 0;
@@ -24608,6 +25080,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         }
 
         BindVolumeEndpoint();
+        BindMicEndpoint();
 
         bool justUnhidden = false;
 
@@ -24889,6 +25362,7 @@ DWORD WINAPI RenderThreadProc(void*) {
                                  primary.kind == IslandKind::Device ||
                                  primary.kind == IslandKind::Bluetooth ||
                                  primary.kind == IslandKind::DoNotDisturb ||
+                                 primary.kind == IslandKind::MicMute ||
                                  primary.kind == IslandKind::Lookup ||
                                  primary.kind == IslandKind::SongId ||
                                  recentTrackChange);
@@ -24991,6 +25465,9 @@ DWORD WINAPI RenderThreadProc(void*) {
             UpdateSystemSnapshot(needGpuStats, needNetStats);
             if (!g_endpointVolume) {
                 g_volumeEndpointStale = true;  // no audio device yet, or binding failed
+            }
+            if (!g_micEndpointVolume) {
+                g_micEndpointStale = true;  // no microphone yet, or binding failed
             }
             nextSystemPoll = now + 1.0;
         }
@@ -25287,7 +25764,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         };
         const auto hasCountdownBar = [](IslandKind kind) {
             return kind == IslandKind::Device || kind == IslandKind::Bluetooth ||
-                   kind == IslandKind::DoNotDisturb;
+                   kind == IslandKind::DoNotDisturb || kind == IslandKind::MicMute;
         };
         const bool countdownBarsOn = g_settings.statusCountdownProgress;
 
@@ -25557,6 +26034,7 @@ DWORD WINAPI RenderThreadProc(void*) {
     // Balances whichever state the loop exited in; a no-op if already released.
     setHighResTimer(false);
 
+    UnbindMicEndpoint();
     UnbindVolumeEndpoint();
     DwmBackdrop::DestroyAll();
     renderer.Shutdown();
