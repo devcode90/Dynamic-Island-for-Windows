@@ -60,6 +60,18 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
   <img src="previews/mic-mute.png" alt="Mic mute" width="420" />
 </p>
 
+### Bluetooth Devices & Galaxy Buds
+
+| Every Device | Galaxy Buds | Equalizer |
+| :---: | :---: | :---: |
+| <img src="previews/bluetooth-tab.png" alt="Bluetooth devices tab" width="280" /> | <img src="previews/galaxy-buds.png" alt="Galaxy Buds" width="280" /> | <img src="previews/galaxy-buds-eq.png" alt="Galaxy Buds equalizer" width="280" /> |
+
+### Island Drop (phone ⇄ PC)
+
+| Send to Phone | Pair Once | Phone Battery |
+| :---: | :---: | :---: |
+| <img src="previews/island-drop-sending.png" alt="Sending a file to the phone" width="300" /> | <img src="previews/island-drop-pair.png" alt="Pairing QR code" width="240" /> | <img src="previews/phone-battery.png" alt="The phone's battery" width="280" /> |
+
 <sub>Drawn by the mod's own renderer from sample data.</sub>
 
 ---
