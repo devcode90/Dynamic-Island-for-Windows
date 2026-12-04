@@ -54,6 +54,14 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/camera-detected-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/mic-detected-v2.png" width="200" /> |
 
+### Bluetooth Devices & Galaxy Buds
+
+| Every Device | Galaxy Buds | Equalizer |
+| :---: | :---: | :---: |
+| <img src="previews/bluetooth-tab.png" alt="Bluetooth devices tab" width="280" /> | <img src="previews/galaxy-buds.png" alt="Galaxy Buds" width="280" /> | <img src="previews/galaxy-buds-eq.png" alt="Galaxy Buds equalizer" width="280" /> |
+
+<sub>Drawn by the mod's own renderer from sample data.</sub>
+
 ---
 
 ## ✨ What it does
