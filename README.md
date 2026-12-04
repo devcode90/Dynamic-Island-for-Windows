@@ -54,6 +54,14 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 | :---: | :---: |
 | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/camera-detected-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/mic-detected-v2.png" width="200" /> |
 
+### Mic Mute
+
+<p align="center">
+  <img src="previews/mic-mute.png" alt="Mic mute" width="420" />
+</p>
+
+<sub>Drawn by the mod's own renderer from sample data.</sub>
+
 ---
 
 ## ✨ What it does

@@ -38,6 +38,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 | **Idle View** | A minimal dashboard with your battery status, digital clock, and sleek pagination dots. | ![Idle](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/idle-v2.png) |
 | **Camera Privacy** | Shows a green dot when an app is actively using your webcam. | ![Camera](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/camera-detected-v2.png) |
 | **Mic Privacy** | Shows an orange dot when an app is actively using your microphone. | ![Mic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/mic-detected-v2.png) |
+| **Mic Mute** | **Ctrl+Alt+M** mutes every microphone at once; the island says so, and the mic dot turns red while an app uses the muted mic. | ![Mic mute](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/mic-mute.png) |
 
 ---
 
