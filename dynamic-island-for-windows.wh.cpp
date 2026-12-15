@@ -43,7 +43,7 @@ The Dynamic Island intelligently expands to display context-aware dashboards. Yo
 | **Mic Privacy** | Shows an orange dot when an app is actively using your microphone. | ![Mic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/793cf954d51aa9748c39d544187fab6e25ecd0fb/previews/mic-detected-v2.png) |
 | **Island Drop** | Files, text and the clipboard both ways between the PC and an Android phone, end-to-end encrypted, paired once with a QR code; the phone's battery on the island and Ring my phone. | ![Sending to phone](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/island-drop-sending.png) ![Pairing](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/island-drop-pair.png) ![Phone battery](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/phone-battery.png) |
 | **Transfers** | What is downloading, uploading or copying right now (browsers, download managers, torrents, Steam, File Explorer) with speed, progress and time left; pause a download manager or torrent client from the island; finished downloads one click away. | ![Transfers](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/transfers.png) |
-| **Clipboard** | Everything you copied today in one tab: click to copy it again, Ctrl+click to pick several and send them to your phone. Kept encrypted on this PC and cleared at midnight. Anything you copy also offers **To phone**. | ![Clipboard](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/clipboard-tab.png) ![To phone](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/clipboard-to-phone.png) |
+| **Clipboard (opt-in)** | Everything you copied today in one tab: click to copy it again, Ctrl+click to pick several and send them to your phone. Kept encrypted on this PC and cleared at midnight. Anything you copy also offers **To phone**. | ![Clipboard](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/clipboard-tab.png) ![To phone](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/clipboard-to-phone.png) |
 | **File Tray** | Drop files on the island to park them; paste screenshots; send all of them, or the ones you Ctrl+click, to your phone. | ![File Tray](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/file-tray.png) |
 | **Bluetooth Pill** | A pill when a device connects, with each bud and the case for Galaxy Buds, and a warning before a battery runs out. | ![Bluetooth pill](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/bluetooth-pill.png) ![Low battery](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/bluetooth-low.png) |
 | **Mic Mute** | **Ctrl+Alt+M** mutes every microphone at once; the island says so, and the mic dot turns red while an app uses the muted mic. | ![Mic mute](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/mic-mute.png) |
@@ -431,7 +431,7 @@ We love community contributions! To ensure high-quality updates, please follow t
   - BluetoothTab: true
     $name: Bluetooth devices tab
     $description: Adds a tab to the expanded island listing every connected Bluetooth device (earbuds, headphones, speakers, mice, keyboards, controllers, any brand) with the battery level Windows reports for it. Earbuds show one number for the pair, because that is all Windows knows. Batteries are re-read every two minutes, and right away while the tab is on screen.
-  - BluetoothDrivers: true
+  - BluetoothDrivers: false
     $name: Earbud details and controls (where supported)
     $description: For earbuds Island knows how to talk to, the Bluetooth tab shows the battery of each bud and the case, and a click on the device opens controls such as noise cancelling. Turn off to only ever show what Windows reports. Close the maker's own PC app (for example Galaxy Buds Client) first; only one app can talk to the buds at a time.
   - BluetoothLowBattery: true
@@ -524,7 +524,7 @@ We love community contributions! To ensure high-quality updates, please follow t
   - TransferFileNames: true
     $name: Name downloads from download managers and launchers
     $description: Looks at which file a download manager, torrent client or game launcher has open for writing, to show its name. Only the file's name and size are read, never its contents. Browsers, password managers, mail and security software are never looked at.
-  - TransferCoversOnline: true
+  - TransferCoversOnline: false
     $name: Look up game covers online
     $description: For games, and torrents whose names look like games, asks Steam's store for the cover art. Only the cleaned-up title is sent (never a file path); ordinary files are never looked up. Covers are kept on this PC.
   - TransferFinishPopup: always
@@ -543,10 +543,10 @@ We love community contributions! To ensure high-quality updates, please follow t
     $description: Exe names to leave out of Transfers, separated by commas (for example "onedrive.exe, steam.exe").
   - TransferSound: false
     $name: Sound when a download finishes
-  - TransferHistory: true
+  - TransferHistory: false
     $name: Remember finished downloads
     $description: Keeps the last 50 finished downloads (name, where it was saved, size and app, never the file itself) in the mod's storage folder, so the Transfers history can open them after a restart. Turn off to keep them only until the island restarts and delete the saved list. The history page's Clear forgets them at any time.
-  - TransferSoftPause: true
+  - TransferSoftPause: false
     $name: Pause without freezing
     $description: Download managers and torrent clients are put in a Windows job with a network speed limit too high to matter, and the island's pause button lowers it to a trickle, so the app stays open and usable and resumes at full speed in about a second. A download that was already running before the island saw its app can't be slowed this way; it is frozen instead. Turn off to always pause by freezing the app.
   - MediaTabLyrics: false
@@ -643,7 +643,7 @@ We love community contributions! To ensure high-quality updates, please follow t
   - FileTrayPersist: true
     $name: File Tray remembers items (disk)
     $description: Keeps the tray's contents across restarts, in the mod's storage folder. Only file paths and pasted text snippets are stored, never copies of your files (a pasted screenshot is saved there as a PNG until you remove it). Turn off to stop all disk reads and writes and delete the saved list.
-  - ClipboardTab: true
+  - ClipboardTab: false
     $name: Clipboard tab (today's copies)
     $description: "Adds a Clipboard tab right after the File Tray with everything you copied today: text, screenshots and other pictures, and files. Click one to copy it again, Ctrl+click to pick several, double-click to send one to your phone (Island Drop); the header buttons send or remove the picked ones, or all of today's. Anything a password manager marks private is never kept. The list stays on this PC: saved encrypted with your Windows account (pictures as PNGs in the mod's storage folder) and cleared at midnight. Turning this off deletes it."
   - IslandDrop: false
@@ -11011,8 +11011,8 @@ struct Settings {
     bool bluetoothIndicator = true;
     bool bluetoothShowBattery = true;
     bool bluetoothTab = true;          // Modules.BluetoothTab: the Bluetooth devices tab
-    bool clipboardTab = true;          // Modules.ClipboardTab: today's copies, after the File Tray
-    bool bluetoothDrivers = true;      // Modules.BluetoothDrivers: per-brand details and controls
+    bool clipboardTab = false;          // Modules.ClipboardTab: today's copies, after the File Tray
+    bool bluetoothDrivers = false;      // Modules.BluetoothDrivers: per-brand details and controls
     bool bluetoothLowBattery = true;   // Modules.BluetoothLowBattery: pills at 20% and 10%
     D2D1_COLOR_F privacyDotsMicHex = D2D1::ColorF(1.0f, 0.584f, 0.0f, 1.0f); // #FF9500
     D2D1_COLOR_F privacyDotsCamHex = D2D1::ColorF(0.133f, 0.776f, 0.239f, 1.0f); // #10B981
@@ -11031,13 +11031,13 @@ struct Settings {
     bool transfersInPill = true;       // Modules.TransfersInPill: rings on the collapsed island
     double transferThreshold = 100.0 * 1024.0;   // Modules.TransferThreshold, bytes/s
     bool transferFileNames = true;     // Modules.TransferFileNames: look at which file a downloader writes
-    bool transferCoversOnline = true;  // Modules.TransferCoversOnline: Steam store cover lookups for games
+    bool transferCoversOnline = false;  // Modules.TransferCoversOnline: Steam store cover lookups for games
     bool transferFinishPopup = true;   // Modules.TransferFinishPopup
     bool transferBits = false;         // Modules.TransferUnits: Mbps instead of MB/s
     std::vector<std::wstring> transferMuted;     // Modules.TransferMutedApps, lower-case exe names
     bool transferSound = false;        // Modules.TransferSound
-    bool transferHistory = true;       // Modules.TransferHistory: finished downloads are saved for the history
-    bool transferSoftPause = true;     // Modules.TransferSoftPause: pause by limiting the app's speed, not freezing it
+    bool transferHistory = false;       // Modules.TransferHistory: finished downloads are saved for the history
+    bool transferSoftPause = false;     // Modules.TransferSoftPause: pause by limiting the app's speed, not freezing it
     bool lyrics = false;
     bool lyricsVisualizer = true;
     bool karaokeLyrics = true;
@@ -25832,7 +25832,7 @@ static constexpr UINT kShapeMenuIdBase = 50;
 static constexpr UINT kLyricsSyncMenuIdBase = 60;
 
 // Identified song submenu: +0 Shazam, +1 Spotify, +2 YouTube Music, +3 YouTube, +4 copy.
-static constexpr UINT kSongIdMenuIdBase = 70;
+static constexpr UINT kSongIdMenuIdBase = 80;
 static constexpr SongIdAction kSongIdMenuActions[] = {
     SongIdAction::OpenShazam, SongIdAction::SearchSpotify,
     SongIdAction::SearchYouTubeMusic, SongIdAction::SearchYouTube, SongIdAction::CopyText};
