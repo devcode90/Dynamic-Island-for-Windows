@@ -4,6 +4,20 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [1.5.0] — 2026-12-16
+
+* Redesigned the idle clock with separate hour and minute indicators. Right-click **Clock character** to choose Sky Cat, Aurora Planet, Astronaut or Black Hole and toggle clock reactions.
+* Added hourly forecasts, a sky view and an Air Quality tab with Indian, US and European indices.
+* Added a Transfers tab for downloads, uploads and file copies. Download history, pause controls and online game cover searches are optional.
+* Enabled File Tray by default and added support for pasting screenshots as PNG files.
+* Added optional clipboard history for text, images and files. History is encrypted for your Windows account and cleared at midnight.
+* Added a Bluetooth devices tab with battery levels where available. Press **Ctrl+Alt+M** to mute or unmute all microphones.
+* Improved Discord and WhatsApp notification timing and fixed unexpected Do Not Disturb alerts.
+* Improved media switching, artwork updates, seeking and audio detection on virtual devices.
+* Removed the Game Overlay. The Hardware Monitor tab remains available.
+
+---
+
 ## [1.4.0] — 2026-10-20
 
 ### ✨ New Features

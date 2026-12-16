@@ -4,21 +4,62 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 
 ---
 
-## 📸 See it in Action
+## Screenshots
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/desktop.png" alt="Dynamic Island running on the desktop" width="900" style="border-radius: 8px; margin: 10px;"/>
-</p>
+The mod rendered these previews with sample data. Scroll over the expanded island to switch tabs.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/Full-preview-v2.png" alt="Dynamic Island surfaces" width="760" style="border-radius: 8px; margin: 10px;"/>
-</p>
+| Media player | Transfers |
+| :---: | :---: |
+| ![Last Light playing with a sunset cover and playback controls](previews/dashboard-player.png) | ![Three downloads with speeds and progress](previews/dashboard-transfers.png) |
 
-### 🎵 Live Lyrics
+### Clock characters
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lyrics.png" alt="Live Lyrics on Dynamic Island" width="880" style="border-radius: 8px; margin: 10px;"/>
-</p>
+Right-click the island and choose **Clock character**. The gold inner dot shows the hour and the outer dot shows the minute. **React to clock** adds a short movement each minute and twelve rays on the hour. Your choice is saved across restarts.
+
+| Sky Cat | Aurora Planet |
+| :---: | :---: |
+| ![Sky Cat with a crescent under a starry sky](previews/idle-sky-cat.png) | ![Aurora Planet with lavender rings and two moons](previews/idle-aurora-planet.png) |
+
+| Astronaut | Black Hole |
+| :---: | :---: |
+| ![Astronaut with a gold visor in the morning sky](previews/idle-astronaut.png) | ![Black Hole with a luminous tilted disc](previews/idle-black-hole.png) |
+
+### Weather and air quality
+
+Select **Sky** on the weather card for daylight hours and the moon phase.
+
+| Weather | Sun and moon |
+| :---: | :---: |
+| ![Lisbon temperature and six upcoming forecasts](previews/dashboard-forecast.png) | ![Sunset countdown, moon phase and daylight hours](previews/dashboard-sky.png) |
+
+| Air quality | Calendar |
+| :---: | :---: |
+| ![Air quality index and particulate levels over 24 hours](previews/dashboard-air-quality.png) | ![December calendar with Wednesday the 16th highlighted](previews/dashboard-calendar.png) |
+
+### Files and devices
+
+| File Tray | Clipboard history |
+| :---: | :---: |
+| ![Three local items with paste and clear controls](previews/dashboard-file-tray.png) | ![Four recent clipboard entries with timestamps](previews/dashboard-clipboard.png) |
+
+| Hardware Monitor | Bluetooth |
+| :---: | :---: |
+| ![CPU, RAM, GPU, network and disk readings](previews/dashboard-hardware.png) | ![Headphones, mouse and keyboard with battery levels](previews/dashboard-bluetooth.png) |
+
+### Privacy indicators
+
+| Camera activity | Microphone activity |
+| :---: | :---: |
+| ![Green camera indicator for Teams](previews/dashboard-camera.png) | ![Orange microphone indicator for Voice Recorder](previews/dashboard-microphone.png) |
+
+<details>
+<summary>Desktop view, live lyrics, themes and backdrop demo</summary>
+
+![Dynamic Island on the Windows desktop](previews/desktop.png)
+
+![Synchronized lyrics](previews/lyrics.png)
+
+![Theme examples](previews/themes.png)
 
 ### 🪟 Real Blur & Acrylic Backdrop
 
@@ -30,73 +71,17 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
   </video>
 </p>
 
-### Dashboards
+![Microphone mute alert](previews/mic-mute.png)
 
-| Media Player | Calendar | Weather | Game Overlay | Idle View |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/media-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/calendar.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/weather-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/gamebar-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/idle-v2.png" width="200" /> |
-
-### Hardware Monitor
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/hardware-monitor.png" alt="Hardware Monitor" width="420" style="border-radius: 8px; margin: 10px;"/>
-</p>
-
-### Themes
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/themes.png" alt="Themes" width="760" style="border-radius: 8px; margin: 10px;"/>
-</p>
-
-### Privacy Indicators
-
-| Camera Detected | Microphone Detected |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/camera-detected-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/mic-detected-v2.png" width="200" /> |
-
-### Mic Mute
-
-<p align="center">
-  <img src="previews/mic-mute.png" alt="Mic mute" width="420" />
-</p>
-
-### Bluetooth Devices & Galaxy Buds
-
-| Every Device | Galaxy Buds | Equalizer |
-| :---: | :---: | :---: |
-| <img src="previews/bluetooth-tab.png" alt="Bluetooth devices tab" width="280" /> | <img src="previews/galaxy-buds.png" alt="Galaxy Buds" width="280" /> | <img src="previews/galaxy-buds-eq.png" alt="Galaxy Buds equalizer" width="280" /> |
-
-### Island Drop (phone ⇄ PC)
-
-| Send to Phone | Pair Once | Phone Battery |
-| :---: | :---: | :---: |
-| <img src="previews/island-drop-sending.png" alt="Sending a file to the phone" width="300" /> | <img src="previews/island-drop-pair.png" alt="Pairing QR code" width="240" /> | <img src="previews/phone-battery.png" alt="The phone's battery" width="280" /> |
-
-### Transfers, Clipboard & File Tray
-
-| Transfers | Clipboard | File Tray |
-| :---: | :---: | :---: |
-| <img src="previews/transfers.png" alt="Transfers" width="280" /> | <img src="previews/clipboard-tab.png" alt="Clipboard tab" width="280" /> | <img src="previews/file-tray.png" alt="File Tray" width="280" /> |
-
-### Living Sky & Air Quality
-
-| Weather | Air Quality |
-| :---: | :---: |
-| <img src="previews/weather-sky.png" alt="Living sky weather" width="360" /> | <img src="previews/air-quality.png" alt="Air quality" width="360" /> |
-
-### Pills
-
-| To Phone | From Phone | Bluetooth | Low Battery |
-| :---: | :---: | :---: | :---: |
-| <img src="previews/clipboard-to-phone.png" alt="Clipboard to phone" width="220" /> | <img src="previews/island-drop-received.png" alt="Received from phone" width="220" /> | <img src="previews/bluetooth-pill.png" alt="Galaxy Buds connected" width="220" /> | <img src="previews/bluetooth-low.png" alt="Low battery" width="220" /> |
-
-<sub>Drawn by the mod's own renderer from sample data.</sub>
+</details>
 
 ---
 
 ## ✨ What it does
 
-**🚀 New Features (Added in Latest Update):**
+### Features
+
+[What’s new in version 1.5.0](CHANGELOG.md)
 
 - 🎤 **Live Lyrics:** Switch on "Show lyrics on collapsed island" from the right-click menu to see the current line pan across the pill as it is sung.
 - 🎶 **Song Recognition (Shazam):** Identify any track playing on your desktop in seconds — the island listens to your system audio and displays the song title, artist, and cover art with zero API keys required.
@@ -112,14 +97,12 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 - 🖼️ **Image Clipboard Thumbnails:** Instantly preview a thumbnail of any image you copy to your clipboard. It's highly optimized and adds zero load to your system.
 - 🔕 **Do Not Disturb Integration:** Respects Windows notification panel Do Not Disturb mode and displays a status alert when toggled.
 - 🎙️ **Mic Mute:** Press `Ctrl+Alt+M` (or right-click the island, or click the mic dot) to mute every microphone at once, for all apps. If an app uses the mic while it's muted, a red crossed-out mic shows on the island.
-- 🎧 **Bluetooth Devices Tab & Galaxy Buds:** A tab with every connected Bluetooth device and its battery, any brand. Samsung Galaxy Buds also get battery for each bud and the case, ANC / Ambient / Off, Find, and a 9-band equalizer with draggable custom curves.
-- 📲 **Island Drop (phone ⇄ PC):** Pair an Android phone once with a QR code, then send files, text and the clipboard both ways over any internet connection, end-to-end encrypted through your own free Cloudflare relay. Includes a native Android app and a web app, delivery status on the phone, the phone's battery on the island and Ring my phone. Off by default; the relay and the Android app are at [island-drop](https://github.com/youraverageguy-123/island-drop).
+- 🎧 **Bluetooth Devices Tab** lists connected devices from any brand and shows battery levels when Windows reports them.
 - 📥 **Transfers:** What is downloading, uploading or copying right now (browsers, download managers, torrents, Steam, the Store, File Explorer) with speed, progress and time left, without admin rights. Enable pausing or download history separately in settings. Online cover searches are off by default. Enabling them sends game titles, including those inferred from torrent names, to Steam.
-- 📋 **Clipboard Tab (opt-in):** Everything you copied today (text, pictures, files), kept encrypted with your Windows account and cleared at midnight. Click a row to copy it again; Ctrl+click to pick several and send them to your phone with Island Drop.
-- 🗂️ **File Tray Sending:** Paste a screenshot to park it as a PNG, Ctrl+click to pick files, and send them (or all of them) to your phone.
+- 📋 **Clipboard Tab (opt-in):** Everything you copied today (text, pictures, files), kept encrypted with your Windows account and cleared at midnight. Click a row to copy it again or Ctrl+click to select several for removal.
+- **File Tray** keeps files within reach. Drag them onto the island or paste a screenshot to save it as a PNG.
 - 🌤️ **Living Sky & Air Quality:** The weather card draws a sky for the real conditions (sun, moon phase, clouds, rain, mist) with the next hours, and an Air Quality tab shows the India, US or EU index, each pollutant and the last 24 hours (Open-Meteo).
-- 🔋 **Bluetooth Low-Battery Alerts:** A pill at 20% and 10%, with each Galaxy Bud and the case on the connect pill.
-- ✂️ **To Phone & Copy:** Anything you copy offers **To phone** on its pill, and a file from the phone gets **Copy · Open · Show**.
+- 🔋 **Bluetooth Low-Battery Alerts** appear when a device’s battery drops to 20% or 10%.
 
 **Core Features:**
 
@@ -130,7 +113,6 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 - 🔌 **USB Status:** Visual alerts whenever you plug in a USB drive.
 - 🎢 **360Hz+ Fluid Animations:** Ultra-smooth spring physics with support for high refresh rate monitors (up to 360Hz/500Hz+) with zero idle CPU drain.
 - 🖥️ **Windows 11 Style:** Swap to a modern Windows 11 Fluent style.
-- 📊 **Game Overlay:** Real-time FPS, CPU, GPU, and RAM stats built right in.
 - 📋 **Text & Notifications:** Instantly preview your text clipboard history or see your latest Windows notifications.
 - 🎨 **Themes & Fonts:** Eight curated themes — Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum, and a light Porcelain — switchable from the right-click Theme submenu, or customize your own palette and use custom font families.
 
@@ -149,9 +131,10 @@ Tweak the mod easily from the **Windhawk settings panel**:
 - **Backdrop Material:** Turn on real Windows blur or frosted acrylic behind the island, then set how much of it shows through. Requires Windows 10 1803 or newer (on older builds the island just stays opaque) and Windows' **Transparency effects** turned on, see the note below.
 - **Language:** Pick from 12 languages, or let the island follow your Windows display language.
 - **Clock & Date:** Choose 12- or 24-hour time, show seconds, promote the date above the time, and set a custom date pattern — CJK forms like `yyyy年MM月dd日` work as typed.
-- **File Tray:** Enable the shelf, then drag files onto the island to park them. Click a row to open it; right-click the island to clear it. Files are only referenced, never copied or moved.
+- **File Tray:** The shelf is on by default. Drag files onto the island to park them. Click a row to open it; right-click the island to clear it. Files are only referenced, never copied or moved.
 - **Media Exclusions:** Name apps or sites that should never make the island expand on a track change, so short-form video feeds stop popping it open.
-- **Game Overlay:** Choose which of FPS, CPU, GPU, RAM and disk to show, and switch to a compact strip that fits the taskbar.
+- **Windows notification banners** can be disabled under Modules to stop the island from reading Windows toasts. The island's own alerts have separate controls.
+- **Media clicks** bring an existing player window forward when one matches. A browser may keep its current tab. If no window matches, the island leaves the player closed.
 - **Refresh Rate & Animations:** Match your display's refresh rate (up to 360Hz/500Hz+), select physics styles (Smooth, Default, Bouncy, Snappy), and fine-tune animation speeds.
 - **Audio Spectrum & Progress Bar:** Choose the audio visualizer next to the album art (Classic Bars, Pulse Orb, Plasma Thread or Peak Matrix) and the look of the song progress bar (Slim, Wavy, Squiggle or Bar).
 - **Track-Change Animations:** Optionally animate the song title, artist, album, cover flip, playback controls and the collapsed pill's cover spin. Off by default, in **Animations & Performance**.
@@ -168,11 +151,11 @@ Tweak the mod easily from the **Windhawk settings panel**:
 > Also make sure **Battery saver** is off, because it disables these effects too. Then pick a material under **Mod Settings → Themes → Backdrop material**. The change applies live, no restart needed.
 
 > [!IMPORTANT]
-> **The right-click menu is per-session, not persistent configuration.**
+> **Which right-click settings are saved?**
 >
-> **Theme**, **shape style** (Pill / Notch / Windows 11) and **pin open** are re-applied from your Windhawk settings every time the mod restarts, so a reboot, a mod update, or disabling and re-enabling the mod will discard whatever you picked from the menu. Set anything you want to keep in the **Mod Settings** tab instead.
+> **Theme** and **shape style** (Pill / Notch / Windows 11) are re-applied from your Windhawk settings every time the mod restarts, so a reboot, a mod update, or disabling and re-enabling the mod will discard whatever you picked from the menu. Set anything you want to keep in the **Mod Settings** tab instead.
 >
-> Transparency and Expand-on-hover chosen from the menu do survive a restart, but the settings tab remains the reliable place to configure them.
+> Clock character, pin expanded, transparency and expand-on-hover are saved across restarts.
 
 ---
 
@@ -182,7 +165,7 @@ Found a bug? Have a cool feature idea? We want to hear from you! Please drop an 
 
 ---
 
-## 🙌 Shoutouts
+## Credits
 
 - **[Sarthak Singh (sarthakaksh)](https://github.com/sarthakaksh)**: Major feature overhaul including smoothing animations, strip mode, lyrics for songs, song recognition (Shazam),  quick lookup, Cross-Source Media Switching, the right-click focus timer, hover clock, robust media controls, zero-CPU instant hide shortcut, Bluetooth battery integration, image clipboard thumbnails, and full-screen autohide fixes.
 - **[ciizerr](https://github.com/ciizerr)**: Massive thanks for fixing UI alignments, smoothing out the dashboard sizing, and polishing the calendar and weather tabs.
@@ -190,12 +173,7 @@ Found a bug? Have a cool feature idea? We want to hear from you! Please drop an 
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color extraction, reorganized settings into logical categories, and fixed various UI, media, and theme edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
-- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: System-wide mic mute (Ctrl+Alt+M, the right-click menu or a click on the mic dot) that mutes every microphone at once, with a red crossed-out mic while an app uses the muted mic.
-- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Bluetooth devices tab (every connected device with its battery, any brand) and Samsung Galaxy Buds controls: battery for each bud and the case, noise control, Find, and a 9-band equalizer with the presets' curves read from the buds and draggable custom curves.
-- **[Galaxy Buds Client](https://github.com/timschneeb/GalaxyBudsClient)**: its public protocol notes were the reference for the Galaxy Buds controls (independent implementation, no code copied).
-- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Island Drop: files, text and the clipboard both ways between the PC and an Android phone over any internet connection, end-to-end encrypted through your own free Cloudflare relay, with QR pairing, a native Android app and a web app ([island-drop](https://github.com/youraverageguy-123/island-drop)), the Send to phone drop zone, clipboard sync (Ctrl+Alt+P), a sent-and-received history with delivery status, one-tap APK installs, the phone's battery on the island and Ring my phone.
-- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Transfers (downloads, uploads and copies from browsers, download managers, torrents, Steam, the Store and File Explorer, with pause and a history of finished downloads), the Clipboard tab, File Tray sending and pasted screenshots, the living-sky weather card and the Air Quality tab, Bluetooth low-battery alerts with each bud on the pill, To phone on the clipboard pill, Copy for files from the phone, and the README pictures.
-- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)**: Karaoke lyrics that follow the voice: LRCLIB's per-word timing when a song has it, otherwise a syllable-based estimate that learns the song's pace, so the wipe no longer runs behind on long words or crawls through pauses; also on the collapsed-island lyrics.
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
 
 ---
 
