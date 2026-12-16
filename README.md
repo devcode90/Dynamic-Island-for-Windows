@@ -84,22 +84,22 @@ Select **Sky** on the weather card for daylight hours and the moon phase.
 [What’s new in version 1.5.0](CHANGELOG.md)
 
 - 🎤 **Live Lyrics:** Switch on "Show lyrics on collapsed island" from the right-click menu to see the current line pan across the pill as it is sung.
-- 🎶 **Song Recognition (Shazam):** Identify any track playing on your desktop in seconds — the island listens to your system audio and displays the song title, artist, and cover art with zero API keys required.
+- 🎶 **Song Recognition (Shazam):** Use the right-click menu or your own shortcut to identify a song from system audio or the microphone. The island shows the title, artist and available cover art.
 - 📖 **Quick Lookup:** Once enabled under Modules, press `Ctrl+Alt+Space` to open a search box right on the island to instantly find definitions or summaries for words and clipboard text.
 - 🔀 **Cross-Source Media Switching:** Smoothly swap between active playback controls of multiple media apps simultaneously without opening the apps.
 - 💾 **Lyrics Cache:** Fast, local caching of lyrics retrieved from LRCLIB (sending title, artist, album, and duration to look up matching tracks) stored in the mod's storage folder with a tiny disk footprint.
 - 📺 **Full-Screen Autohide:** Smart autohide ensures the island stays completely out of your way during full-screen apps, videos, and gaming.
-- 🙈 **Instant Hide/Unhide:** Toggle the island visibility instantly with a customizable shortcut (Default: `Ctrl+Alt+D`). It consumes almost no CPU while hidden!
+- 🙈 **Instant Hide/Unhide:** Enable the hide/show shortcut to use Ctrl+Alt+D or choose your own combination. The Hide Island command becomes available when the shortcut is registered.
 - 🕒 **Expandable Hover Clock:** Hover over the island to instantly expand a sleek clock displaying the current time and date.
 - ⏱️ **Built-in Focus Timer:** Stay productive by launching a focus timer anytime simply by right-clicking the island.
 - 📶 **Bluetooth Integration:** Get rich notifications showing the connected device's name, battery level, and logo whenever a Bluetooth device connects or disconnects.
 - 🎵 **Smooth Media Controls:** Fully overhauled media controls directly from the island. No more lag or bugs—just fluid, instant playback control alongside live album art.
 - 🖼️ **Image Clipboard Thumbnails:** Instantly preview a thumbnail of any image you copy to your clipboard. It's highly optimized and adds zero load to your system.
 - 🔕 **Do Not Disturb Integration:** Respects Windows notification panel Do Not Disturb mode and displays a status alert when toggled.
-- 🎙️ **Mic Mute:** Press `Ctrl+Alt+M` (or right-click the island, or click the mic dot) to mute every microphone at once, for all apps. If an app uses the mic while it's muted, a red crossed-out mic shows on the island.
+- **Microphone:** Click the microphone dot to toggle the default recording device. Windows retains this change after the island closes.
 - 🎧 **Bluetooth Devices Tab** lists connected devices from any brand and shows battery levels when Windows reports them.
-- 📥 **Transfers:** What is downloading, uploading or copying right now (browsers, download managers, torrents, Steam, the Store, File Explorer) with speed, progress and time left, without admin rights. Enable pausing or download history separately in settings. Online cover searches are off by default. Enabling them sends game titles, including those inferred from torrent names, to Steam.
-- 📋 **Clipboard Tab (opt-in):** Everything you copied today (text, pictures, files), kept encrypted with your Windows account and cleared at midnight. Click a row to copy it again or Ctrl+click to select several for removal.
+- **Transfers:** Track downloads, uploads and file copies where Windows exposes progress. Download history and Steam cover searches are optional.
+- **Clipboard Tab (opt-in):** Reuse text, pictures and files from today. See local storage details below.
 - **File Tray** keeps files within reach. Drag them onto the island or paste a screenshot to save it as a PNG.
 - 🌤️ **Living Sky & Air Quality:** The weather card draws a sky for the real conditions (sun, moon phase, clouds, rain, mist) with the next hours, and an Air Quality tab shows the India, US or EU index, each pollutant and the last 24 hours (Open-Meteo).
 - 🔋 **Bluetooth Low-Battery Alerts** appear when a device’s battery drops to 20% or 10%.
@@ -118,13 +118,28 @@ Select **Sky** on the weather card for daylight hours and the moon phase.
 
 ---
 
+## Network access
+
+- **Weather** is on by default. At startup and on refresh, wttr.in receives your configured city or estimates your location from your IP address. Disable Weather to stop these requests.
+- **Air Quality** is off by default. When enabled, weather refreshes send coordinates rounded to 0.1° to air-quality-api.open-meteo.com up to twice an hour. Disable Air Quality to stop these requests.
+- **Song recognition** uses an unofficial Shazam API on request. It sends an audio fingerprint, a timestamp, fixed coordinates (45° N, 2° E) and a fixed Europe/Paris time zone to amp.shazam.com, then fetches artwork only from subdomains of mzstatic.com or shazam.com. Disable Song recognition to turn it off. The request identifies the client as an Android app.
+- **Online game covers** are optional. Steam receives game titles inferred from transfers, including torrents, via store.steampowered.com. Artwork comes from shared.akamai.steamstatic.com. Leave online cover searches off to avoid these requests.
+- **Lyrics** sends track title, artist, album and duration to lrclib.net when displaying lyrics. Disable lyrics views to stop lookups.
+- **Quick Lookup** sends submitted text to en.wiktionary.org, en.wikipedia.org or api.dictionaryapi.dev. Leave Quick Lookup off to disable it.
+
+## Local data and compatibility
+
+Windows encrypts the optional clipboard history list for your account. Pictures and thumbnails are unencrypted PNG files. Previous days' entries expire within 15 seconds of midnight while running or on next load.
+
+Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as Windhawk 2.0. In a 32-bit host such as Windhawk 1.7.3 on x64 Windows, Transfers can still use taskbar and file progress. It watches the local Downloads folder for partial files. Coverage varies by app. Transfers also reads local download metadata from supported game and torrent clients. It saves daily byte totals by application path even when finished download history is off. Disable Transfers to stop collection.
+
 ## ⚙️ Customization
 
 Tweak the mod easily from the **Windhawk settings panel**:
 
 - **Position:** Place it Top Center, Top Left, Top Right, Bottom Center, Bottom Left, or Bottom Right, with optional separate vertical offsets for the collapsed and expanded states.
 - **Scale & Fonts:** Adjust the size scale, scale all island text independently from 70% to 160%, and specify any custom font family with automatic system fallbacks.
-- **Shortcuts:** Customize your keyboard shortcuts, including the instant hide/unhide toggle (Default: `Ctrl+Alt+D`).
+- **Shortcuts** are opt-in. Set a key for microphone mute or song recognition, enable the hide/show shortcut or turn on Quick Lookup in Modules. Existing saved shortcuts are preserved.
 - **Style:** Choose the classic iPhone Pill look, macOS Notch, or modern Windows 11 style.
 - **Themes & Colors:** Choose built-in presets (with matching borders), set custom palette colors, or let album art dynamically tint the island. Hex colors accept an alpha channel (`#RRGGBBAA`) for a translucent island with crisp text.
 - **Depth & Material:** Toggle the layered depth shading, the specular glass edge, and the soft drop shadow, and dial the album-art accent bloom from 0 to 200%.
