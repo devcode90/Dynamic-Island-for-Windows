@@ -2,6 +2,8 @@
 
 A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Island. It brings a sleek media widget, notifications, and system alerts to Windows without slowing down your PC.
 
+[Explore the interactive demo and installation guide](https://island-site-phi.vercel.app/)
+
 ---
 
 ## Screenshots
