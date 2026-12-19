@@ -4,6 +4,19 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [Unreleased]
+
+* Right-click now opens a Quick settings page. Shift + right-click, or its Classic menu button, opens the previous menu, which keeps every command.
+* Added Song Map, lyrics that perform, chorus and beat motion, and a lyric line and album colours in the player. Each has its own setting.
+* Added a Sound tab with each app's volume, mute and output, and Smart audio, which turns music down for other sound and pauses it for calls.
+* Notifications open their app when clicked, and one-time codes get a Copy button that keeps them out of clipboard history.
+* Added a while-you-were-away card, pausing music on lock, internet alerts and Keep awake for an hour.
+* Added touchpad edge slides for brightness and volume, and two-finger swipes to change songs.
+* Added an optional Spotify Like button and phone playback, using your own Spotify Client ID, and an optional second lyrics source. Both are off by default. See **Network access**.
+* Lyrics follow one smooth song clock through seeks and pauses, and each song's timing can be corrected and remembered.
+
+---
+
 ## [1.5.0] — 2026-12-16
 
 * Redesigned the idle clock with separate hour and minute indicators. Right-click **Clock character** to choose Sky Cat, Aurora Planet, Astronaut or Black Hole and toggle clock reactions.
