@@ -48,6 +48,26 @@ Select **Sky** on the weather card for daylight hours and the moon phase.
 | :---: | :---: |
 | ![CPU, RAM, GPU, network and disk readings](previews/dashboard-hardware.png) | ![Headphones, mouse and keyboard with battery levels](previews/dashboard-bluetooth.png) |
 
+### Quick settings, sound and lyrics
+
+| Quick settings | Song Map |
+| :---: | :---: |
+| ![Quick settings page scrolling through tiles, focus timer, lyrics and file tray](previews/quick-settings.gif) | ![Progress bar split into song parts with a button that jumps to the chorus](previews/song-map.gif) |
+
+| Lyrics that perform | Sound tab |
+| :---: | :---: |
+| ![Lyric words growing bolder as they are sung](previews/performing-lyrics.gif) | ![Volume sliders for three apps and a row of outputs](previews/sound-tab.gif) |
+
+| Smart audio | Notifications |
+| :---: | :---: |
+| ![Music turning down for a video and pausing for a call](previews/smart-audio.gif) | ![A message, then a login code with a Copy code button](previews/notifications.gif) |
+
+| While you were away | Touchpad edges |
+| :---: | :---: |
+| ![Card listing messages, downloads and paused music](previews/away-card.gif) | ![Brightness and volume sliders following a finger on a touchpad](previews/edge-slides.gif) |
+
+![Droplet with download progress leaving and rejoining the pill](previews/liquid-island.gif)
+
 ### Privacy indicators
 
 | Camera activity | Microphone activity |
@@ -105,6 +125,21 @@ Select **Sky** on the weather card for daylight hours and the moon phase.
 - **File Tray** keeps files within reach. Drag them onto the island or paste a screenshot to save it as a PNG.
 - 🌤️ **Living Sky & Air Quality:** The weather card draws a sky for the real conditions (sun, moon phase, clouds, rain, mist) with the next hours, and an Air Quality tab shows the India, US or EU index, each pollutant and the last 24 hours (Open-Meteo).
 - 🔋 **Bluetooth Low-Battery Alerts** appear when a device’s battery drops to 20% or 10%.
+- **Quick settings:** Right-click for the settings people change most, as pictures, tiles and sliders.
+- **Song Map:** The progress bar shows the verse, chorus and bridge. Hover a part to see its first line, or jump to the next chorus.
+- **Lyrics that perform:** Words get bolder the louder they are sung, and ad-libs in brackets float away.
+- **Sound tab:** A volume slider, mute button and output for every app with sound.
+- **Smart audio:** Music steps aside for a video or a call and comes back afterwards.
+- **Notifications:** Click one to open its app, or copy a one-time code without saving it to clipboard history.
+- **While you were away:** One card after a long lock: messages by app, finished downloads and your paused music.
+- **Touchpad edges:** Slide along the left edge for brightness and the right edge for volume.
+- **Liquid island:** A download splits off the music pill as a droplet and merges back when it finishes.
+- **Song changes:** the pill shows the new song for a moment. Swipe two fingers left or right on the island to skip.
+- **Breathe before the chorus** and **Move on the beat:** the pill draws in before each chorus, blooms on its first word and pulses with the tempo.
+- **Lock and unlock:** music pauses when the PC locks and plays again when you are back.
+- **Internet alerts:** a pill tells you when the connection drops and how long it was out. It reads the status Windows reports and sends nothing.
+- **Keep awake for an hour** from the right-click menus.
+- **Spotify (optional):** with your own free Spotify Client ID, a heart adds the song to your Liked Songs and a phone button moves the music to your phone. Moving it needs Premium.
 
 **Core Features:**
 
@@ -127,6 +162,8 @@ Select **Sky** on the weather card for daylight hours and the moon phase.
 - **Song recognition** uses an unofficial Shazam API on request. It sends an audio fingerprint, a timestamp, fixed coordinates (45° N, 2° E) and a fixed Europe/Paris time zone to amp.shazam.com, then fetches artwork only from subdomains of mzstatic.com or shazam.com. Disable Song recognition to turn it off. The request identifies the client as an Android app.
 - **Online game covers** are optional. Steam receives game titles inferred from transfers, including torrents, via store.steampowered.com. Artwork comes from shared.akamai.steamstatic.com. Leave online cover searches off to avoid these requests.
 - **Lyrics** sends track title, artist, album and duration to lrclib.net when displaying lyrics. Disable lyrics views to stop lookups.
+- **More lyrics sources** is off by default. When enabled, the title, artist and length of a song also go to music.163.com (NetEase, unofficial). Leave it off to use LRCLIB only.
+- **Spotify Like button and phone playback** are off until you enter a Spotify Client ID and sign in. The island then talks to accounts.spotify.com and api.spotify.com, and loads a cover from i.scdn.co when Windows gives none. Windows encrypts the sign-in for your account. Clear the Client ID to stop these requests.
 - **Quick Lookup** sends submitted text to en.wiktionary.org, en.wikipedia.org or api.dictionaryapi.dev. Leave Quick Lookup off to disable it.
 
 ## Local data and compatibility
@@ -190,7 +227,7 @@ Found a bug? Have a cool feature idea? We want to hear from you! Please drop an 
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color extraction, reorganized settings into logical categories, and fixed various UI, media, and theme edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
-- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics, Quick settings, Song Map and performing lyrics, the Sound tab with per-app outputs, Smart audio, the while-you-were-away card, one-time code copying, touchpad edge slides and the original README previews.
 
 ---
 

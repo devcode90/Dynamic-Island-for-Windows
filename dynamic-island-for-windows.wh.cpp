@@ -7,7 +7,7 @@
 // @homepage        https://island-site-phi.vercel.app/
 // @github          https://github.com/devcode90
 // @include         windhawk.exe
-// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lcrypt32 -lws2_32 -liphlpapi -lversion -DWIN32_LEAN_AND_MEAN
+// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lcrypt32 -lws2_32 -liphlpapi -lversion -lbcrypt -lhid -DWIN32_LEAN_AND_MEAN
 // @license         MIT
 // ==/WindhawkMod==
 
@@ -51,6 +51,15 @@ Right-click the island and choose **Clock character**. The gold inner dot shows 
 | **Microphone activity** | An orange dot shows microphone activity. Click to toggle the default microphone. | ![Orange microphone indicator for Voice Recorder](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-microphone.png) |
 | **Live Lyrics** | Real-time synchronized lyrics with inline collapsed view and full lyrics tab. | ![Live Lyrics](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lyrics.png) |
 | **Blur & Acrylic** | Genuine Windows DWM blur and acrylic backdrop effects for modern depth. | ![Blur & Acrylic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/blur-acrylic.png) |
+| **Quick settings** | Right-click for the settings people change most, as pictures, tiles and sliders. | ![Quick settings page scrolling through tiles, focus timer, lyrics and file tray](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/quick-settings.gif) |
+| **Song Map** | The progress bar shows the verse, chorus and bridge. Hover a part to see its first line, or jump to the next chorus. | ![Progress bar split into song parts with a button that jumps to the chorus](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/song-map.gif) |
+| **Lyrics that perform** | Words get bolder the louder they are sung, and ad-libs in brackets float away. | ![Lyric words growing bolder as they are sung](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/performing-lyrics.gif) |
+| **Sound tab** | A volume slider, mute button and output for every app with sound. | ![Volume sliders for three apps and a row of outputs](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/sound-tab.gif) |
+| **Smart audio** | Music steps aside for a video or a call and comes back afterwards. | ![Music turning down for a video and pausing for a call](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/smart-audio.gif) |
+| **Notifications** | Click one to open its app, or copy a one-time code without saving it to clipboard history. | ![A message, then a login code with a Copy code button](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/notifications.gif) |
+| **While you were away** | One card after a long lock: messages by app, finished downloads and your paused music. | ![Card listing messages, downloads and paused music](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/away-card.gif) |
+| **Touchpad edges** | Slide along the left edge for brightness and the right edge for volume. | ![Brightness and volume sliders following a finger on a touchpad](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/edge-slides.gif) |
+| **Liquid island** | A download splits off the music pill as a droplet and merges back when it finishes. | ![Droplet with download progress leaving and rejoining the pill](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/liquid-island.gif) |
 
 ---
 
@@ -70,8 +79,15 @@ Right-click the island and choose **Clock character**. The gold inner dot shows 
 - **Lyrics on the Collapsed Island:** Switch on "Show lyrics on collapsed island" from the right-click menu and the pill widens to show the current line as it's sung, sliding in with every new line. When there are no synced lyrics it shows the song title instead.
 - **Song Recognition (Shazam):** Use the right-click menu or your own shortcut to identify a song from system audio or the microphone. The island shows the title, artist and available cover art.
 - **Quick Lookup:** Once enabled under Modules, press **Ctrl+Alt+Space** to open a search box right on the island. Type a word or phrase, press Enter, and get a definition or a short summary. Your clipboard text and recent searches are one click away.
-- **Lyrics Sync Offset:** Nudge lyric timing in milliseconds when lyrics feel early or late, with a separate value for Bluetooth audio output that is picked automatically from your default audio device. Set it in Mod Settings or from the right-click menu's "Lyrics sync" submenu.
+- **Lyrics that stay in sync:** every lyric view follows one smooth song clock that reacts at once to seeks, pauses and skips (no more jumps back or lag after a seek). Click the line being sung in the full lyrics view to line a song up yourself, and the island remembers it for that song (click a line further away to jump to it).
+- **Lyrics Sync Offset:** Nudge lyric timing in milliseconds when lyrics feel early or late, with a separate value for Bluetooth audio output that is picked automatically from your default audio device. Set it in Mod Settings or from the right-click menu's "Lyrics sync" submenu, which can also move just the song that is playing.
 - **Typography & Clock Control:** Scale all island text independently of the island's size, choose 12- or 24-hour time, show seconds, and set a custom date pattern — including CJK forms like `yyyy年MM月dd日`.
+- **Song changes:** the pill shows the new song for a moment. Swipe two fingers left or right on the island to skip.
+- **Breathe before the chorus** and **Move on the beat:** the pill draws in before each chorus, blooms on its first word and pulses with the tempo.
+- **Lock and unlock:** music pauses when the PC locks and plays again when you are back.
+- **Internet alerts:** a pill tells you when the connection drops and how long it was out. It reads the status Windows reports and sends nothing.
+- **Keep awake for an hour** from the right-click menus.
+- **Spotify (optional):** with your own free Spotify Client ID, a heart adds the song to your Liked Songs and a phone button moves the music to your phone. Moving it needs Premium.
 
 ---
 
@@ -82,7 +98,7 @@ Right-click the island and choose **Clock character**. The gold inner dot shows 
 - **Lyrics on the Collapsed Island:** Right-click the island and tick "Show lyrics on collapsed island". This choice is remembered across restarts. Long lines pan across as they are sung.
 - **Cross-Source Media Switching:** If multiple apps are playing media at the same time, you can smoothly swap between their active playback controls directly from the island without opening the apps.
 - **Quick Lookup:** Enable "Quick Lookup (hotkey)" under Modules, then press the hotkey (default **Ctrl+Alt+Space**, changeable in the **Shortcuts** tab) to open the search box. Type a word or phrase and press Enter. Up/Down picks a row and Esc closes it. With an empty box it suggests your clipboard text and your recent lookups. Results come from Wiktionary and Wikipedia, with dictionaryapi.dev as a backup. Nothing is sent anywhere until you press Enter, and recent lookups are kept in memory only.
-- **Right-Click Menu:** Right-click the island to access Theme presets, Transparency settings, collapsed-island lyrics, and to pin the island open.
+- **Right-click** opens Quick settings: theme, shape, transparency, focus timer, music source, lyrics and more. **Shift + right-click** opens the classic menu, which still has everything.
 - **Right-click settings** let you try a theme or shape until the next restart. Choose a permanent theme or shape in Mod Settings. Pin expanded persists across restarts. Select Unpin expanded from the same menu to restore automatic collapse.
 - **Windhawk Settings:** Visit the Mod Settings tab to change the island's Position, Size Scale, Refresh Rate (Target FPS), Animation Style (Smooth/Default/Bouncy/Snappy), Animation Speed, and toggle specific modules. You can also perfectly align the island using the `Offset X` and `Offset Y` settings, and select exactly which monitor the island should appear on (including a "Follow Mouse" mode!).
 - **Blur & Acrylic need Transparency effects:** Windows does not enable this by default on every PC, and the Blur and Acrylic backdrop will not show without it (you will only see a flat tint instead). Turn it on in **Settings > Personalization > Colors > Transparency effects** (on Windows 11 you can also find it under **Settings > Accessibility > Visual effects > Transparency effects**). Also make sure **Battery saver** is off, because it disables these effects too. Then pick a material under **Mod Settings > Themes > Backdrop material**; the change applies live, no restart needed.
@@ -99,6 +115,8 @@ Right-click the island and choose **Clock character**. The gold inner dot shows 
 - **Song recognition** uses an unofficial Shazam API on request. It sends an audio fingerprint, a timestamp, fixed coordinates (45° N, 2° E) and a fixed Europe/Paris time zone to amp.shazam.com, then fetches artwork only from subdomains of mzstatic.com or shazam.com. Disable Song recognition to turn it off. The request identifies the client as an Android app.
 - **Online game covers** are optional. Steam receives game titles inferred from transfers, including torrents, via store.steampowered.com. Artwork comes from shared.akamai.steamstatic.com. Leave online cover searches off to avoid these requests.
 - **Lyrics** sends track title, artist, album and duration to lrclib.net when displaying lyrics. Disable lyrics views to stop lookups.
+- **More lyrics sources** is off by default. When enabled, the title, artist and length of a song also go to music.163.com (NetEase, unofficial). Leave it off to use LRCLIB only.
+- **Spotify Like button and phone playback** are off until you enter a Spotify Client ID and sign in. The island then talks to accounts.spotify.com and api.spotify.com, and loads a cover from i.scdn.co when Windows gives none. Windows encrypts the sign-in for your account. Clear the Client ID to stop these requests.
 - **Quick Lookup** sends submitted text to en.wiktionary.org, en.wikipedia.org or api.dictionaryapi.dev. Leave Quick Lookup off to disable it.
 
 ## Local data and compatibility
@@ -111,7 +129,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 
 **Why it matters:** instant lyrics, less load on the free LRCLIB server, tiny disk footprint, and you can wipe it anytime.
 
-- **Source:** lyrics come from [LRCLIB](https://lrclib.net), a free open-source lyrics database.
+- **Source:** lyrics come from [LRCLIB](https://lrclib.net), a free open-source lyrics database. With "More lyrics sources" on, songs are also looked up on NetEase Cloud Music (music.163.com, unofficial) for word-by-word timing; only the title, artist and length are sent there.
 - **Where:** inside the mod's storage folder (`lyrics` subfolder), one small file per song.
 - **What's inside:** when fetching lyrics, the title, artist, album, and duration of the track being shown are sent to LRCLIB to look up matching lyrics. The retrieved lyrics and track metadata are then saved locally in the cache on your PC.
 - **Size & expiry:** capped at 25 MB by default (10 / 25 / 100 MB or Off in settings); the least recently used files are deleted first. Only songs that have lyrics are cached (refreshed after 90 days). Songs without lyrics, and failed requests, are never saved, so they are simply looked up again each time they play.
@@ -135,7 +153,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color sampling, reorganized settings, and addressed various UI/media edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
-- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics, Quick settings, Song Map and performing lyrics, the Sound tab with per-app outputs, Smart audio, the while-you-were-away card, one-time code copying, touchpad edge slides and the original README previews.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -421,6 +439,13 @@ We love community contributions! To ensure high-quality updates, please follow t
   - MediaAutoExpand: false
     $name: Auto-expand on track change
     $description: Automatically expand the island when a new song or video starts playing. If disabled, album art updates smoothly in the collapsed pill without unprompted expansion.
+  - SongPeek: "2.5"
+    $name: Show the new song on the pill
+    $description: When the song changes, the collapsed pill widens for a moment to show its title and artist (not with Auto-expand on, which opens the player instead). A two-finger swipe left or right anywhere on the island skips to the next or previous song, with this on or off.
+    $options:
+    - "0": "Off"
+    - "2.5": 2.5 seconds
+    - "5": 5 seconds
   - MediaPillClock: false
     $name: Show clock in the collapsed media pill
     $description: While media is playing, the collapsed pill also shows the current time on the left, separated from the album cover by a thin divider. Hovering still opens the normal player. Uses the same 12h/24h and seconds options as the clock below. Off by default.
@@ -430,6 +455,9 @@ We love community contributions! To ensure high-quality updates, please follow t
   - Brightness: true
     $name: Brightness slider flyout
     $description: Shows a brightness slider banner on the island when you change the screen brightness. Works with a laptop's built-in display. Disable if you prefer the default Windows brightness flyout.
+  - EdgeSlides: true
+    $name: "Touchpad edges: brightness and volume"
+    $description: "With the pointer on the island, slide one finger up or down along the touchpad's very edge: the left edge changes the screen brightness, the right edge the PC's volume. The pointer stays still while you slide. Needs a precision touchpad (most laptops since Windows 10) and, for the brightness, a built-in screen. The touchpad is only read while the pointer is on the island."
   - CapsLock: true
     $name: Caps Lock module
     $description: Shows an indicator when Caps Lock or Num Lock state changes.
@@ -448,6 +476,31 @@ We love community contributions! To ensure high-quality updates, please follow t
   - BluetoothShowBattery: true
     $name: Show Bluetooth battery level
     $description: Uses the Windows BLE GATT cache for battery levels when the device supports it. Not all classic Bluetooth devices report battery this way — when unavailable, only a Connected/Disconnected label is shown.
+  - PauseOnLock: true
+    $name: Pause music when the PC locks
+    $description: Locking the PC (Win+L, or it locks itself) pauses the music, and unlocking plays it again with a short "Welcome back" pill. After a long time away (10 minutes or more) the "While you were away" card offers to resume it instead.
+  - AwayCard: true
+    $name: While-you-were-away card
+    $description: "After the PC has been locked for 10 minutes or more, unlocking shows one card with what happened meanwhile: notifications grouped by app (who they're from, never what they say), downloads that finished, and the music that paused with a Resume button. While the PC is locked, notifications go to this card instead of popping up unseen."
+  - MoveMusicOnLock: false
+    $name: When I lock the PC, move music to my phone
+    $description: Spotify only. Locking the PC moves the song to your phone at the same second (Spotify Connect) instead of pausing it. Needs the Spotify sign-in (Spotify Client ID above) and Spotify Premium, and Spotify open on the phone. The player's phone button does the same at any time.
+  - InternetAlerts: true
+    $name: Tell me when the internet drops
+    $description: A red "Internet lost" pill when the connection has been gone for 8 seconds (Wi-Fi still connected but nothing getting through, or no network at all), and a green "Back online" pill with how long it was out when it returns. Quiet for 20 seconds after the PC wakes or unlocks, while Wi-Fi reconnects.
+  - SoundTab: true
+    $name: Sound tab
+    $description: Adds a tab after Bluetooth with every app that has sound (its icon, its own volume, what it plays right now, a mute button) and the PC's outputs, so you can move the sound to your headphones with one click. With two or more outputs, the round button on an app's row sends only that app to another one (Windows remembers it); a second click and it follows the main output again. Switching the output uses the same Windows interface as the Sound settings page and apps like EarTrumpet; it isn't a documented one, so a future Windows update could break it.
+  - SmartAudio: duck
+    $name: Smart audio
+    $description: When another app plays sound over your music for more than a second and a half (a video, a voice note), the music steps aside, and it comes back two seconds after that sound stops. Short sounds like message pings don't count, and if you change the music's volume or press play yourself, the island leaves it alone. When an app such as Discord, Teams, Zoom or a browser keeps the microphone for a call, the music pauses, a call pill shows how long it has run with a button that mutes the PC's microphone, notifications wait until the call ends, and the music plays again afterwards.
+    $options:
+    - duck: Turn the music down to 20%
+    - pause: Pause the music
+    - off: "Off"
+  - SmartAudioIgnore: ""
+    $name: Smart audio ignores these apps
+    $description: Apps whose sound never makes the music step aside, separated by commas (for example "obs, steam, game.exe"). Matched against the app's name or its program file.
   - TimerModule: true
     $name: Focus Timer module
     $description: Enables a Pomodoro-style focus/break timer, startable from the island's right-click menu.
@@ -545,6 +598,30 @@ We love community contributions! To ensure high-quality updates, please follow t
   - TransferHistory: false
     $name: Remember finished downloads
     $description: "Save up to 50 finished downloads (names, paths, sizes and apps) for use after restart. Turning this off removes the saved list. While Transfers is on, daily traffic totals and per-app byte counts keyed by executable path are stored separately in transfers.dat."
+  - MediaLyricPeek: true
+    $name: Lyric line in the player
+    $description: In the expanded player, the line being sung shows under the artist, lit word by word (in place of the "Playing from" line; the app's badge on the cover still shows where it plays). Needs one of the lyrics options on.
+  - MediaAmbientCover: true
+    $name: Album colours behind the player
+    $description: Fills the expanded player and its lyrics view with a soft, slowly drifting blur of the album cover, which cross-fades when the song changes.
+  - MediaBorderPulse: true
+    $name: Border pulses with the music
+    $description: While music plays, the island's edge glows in the album's colour and swells on each beat.
+  - SongMap: true
+    $name: Song Map
+    $description: With synced lyrics, the expanded player's progress bar shows the song's parts (verse, chorus, bridge), found from the lines that repeat. Hover a part to see its first line; the "Chorus" button jumps to the next chorus.
+  - ChorusBloom: true
+    $name: Breathe before the chorus
+    $description: The lyrics know when the chorus is coming, so the pill draws in slightly just before it and blooms with a ring of the album's colour on its first word. A few times a song at most.
+  - PerformingLyrics: true
+    $name: Lyrics that perform
+    $description: In the lyrics pill, words get bolder the louder the singer sings them, a held note stretches its word, and ad-libs in brackets, like "(yeah)", float away under the island. The loudness is measured from the music itself, so loud guitars or synths can sometimes fool it.
+  - BeatLocked: true
+    $name: Move on the beat
+    $description: Works out the song's tempo from the sound and pulses the island's edge and the pill on every beat, keeping time through quiet bars. Falls back to the plain pulse when it isn't sure of the tempo.
+  - LiquidIsland: true
+    $name: Liquid island
+    $description: A download that starts while music plays splits off the pill as a droplet with its progress, and merges back when it's done. When the charger goes in, the edge fills green to the battery level.
   - MediaTabLyrics: false
     $name: Lyrics in the media tab
     $description: Adds a lyrics button to the media player controls to toggle an immersive lyrics view over the media tab. Can also be toggled from the right-click menu.
@@ -565,10 +642,16 @@ We love community contributions! To ensure high-quality updates, please follow t
     $description: "Fine-tunes lyric timing in milliseconds (-3000 to 3000, 1 ms steps). Positive = lyrics appear EARLIER, negative = LATER. Raise it if lyrics feel late, lower it if they feel early. Applies to every lyric view (Lyrics tab, collapsed pill, media-tab panel and the karaoke wipe). This value is used whenever the default audio output is NOT a Bluetooth device. You can also nudge it from the right-click menu under Lyrics sync."
   - LyricsOffsetBluetoothMs: 0
     $name: Lyrics sync offset - Bluetooth output (ms)
-    $description: "Same as above (-3000 to 3000 ms, positive = EARLIER, negative = LATER), but used automatically while the default audio output is a Bluetooth device. Bluetooth adds latency, so lyrics usually need to be shifted LATER (a negative value) here. The island switches between the two values by itself when the output changes."
+    $description: "Same as above (-3000 to 3000 ms, positive = EARLIER, negative = LATER), but used automatically while the default audio output is a Bluetooth device. The island already allows 150 ms for Bluetooth delay; this value is added on top. The island switches between the two values by itself when the output changes."
   - LyricsNeighborLinesVisible: false
     $name: Show neighboring lyric lines clearly
     $description: By default the lines above and below the active line are only a faint ghost. Turn this on to make them clearly readable.
+  - LyricsExtraSources: false
+    $name: More lyrics sources (word timing for more songs)
+    $description: "Also looks songs up on NetEase Cloud Music (unofficial), which has word-by-word timing for many songs LRCLIB only has line timing for, so the karaoke follows the singer instead of guessing. Only the title, artist and length are sent, to music.163.com. LRCLIB is always asked first; better lyrics replace what is on screen without a jump."
+  - SpotifyClientId: ""
+    $name: Like button for Spotify - Client ID
+    $description: "Adds a heart to the player while Spotify plays: click it to add the song to your Liked Songs, again to take it out. Windows' media controls can't do this, so it needs your own (free) Spotify app, set up once: 1) open developer.spotify.com/dashboard and sign in, 2) Create app: any name and description, Redirect URI exactly http://127.0.0.1:43821/callback (press Add), tick Web API if it asks, save, 3) copy its Client ID here, 4) click the heart and sign in on Spotify's page in your browser. No password passes through the island; only the sign-in token is kept, encrypted for your Windows account. Clear this box to sign out."
   - LyricsCache: true
     $name: Lyrics cache (disk)
     $description: Instant lyrics, less load on LRCLIB, tiny disk use, clearable anytime. Stored in the mod's storage folder. Turn off to stop all lyrics disk reads and writes.
@@ -750,6 +833,7 @@ We love community contributions! To ensure high-quality updates, please follow t
 #include <dbt.h>
 #include <d2d1.h>
 #include <dwrite.h>
+#include <dwrite_3.h>  // IDWriteTextLayout4: per-word weight on the variable font axis
 #include <wincodec.h>
 #include <shcore.h>
 #include <windowsx.h>
@@ -771,6 +855,10 @@ We love community contributions! To ensure high-quality updates, please follow t
 #include <iphlpapi.h>
 #include <appmodel.h>
 #include <propsys.h>
+#include <hidusage.h>
+#include <hidpi.h>
+#include <roapi.h>
+#include <winstring.h>
 #include <wbemidl.h>
 #include <bits.h>
 
@@ -793,6 +881,7 @@ We love community contributions! To ensure high-quality updates, please follow t
 #include <vector>
 #include <deque>
 #include <set>
+#include <map>
 #include <climits>
 #include <cctype>
 #include <cstdio>
@@ -2433,6 +2522,50 @@ inline void Text(Ui& ui, const std::wstring& s, float px, DWRITE_FONT_WEIGHT wei
     ui.rt->DrawTextW(s.c_str(), UINT32(s.size()), f, r, b, D2D1_DRAW_TEXT_OPTIONS_CLIP);
 }
 
+// A name too long for its line keeps its start and its end ("blender-4.2…x64.msi"): the end of a file name says
+// what kind of file it is. Measured with the font it is drawn in.
+inline std::wstring FitMiddle(Ui& ui, const std::wstring& s, float px, DWRITE_FONT_WEIGHT weight, float maxW) {
+    IDWriteTextFormat* f = ui.Font(px, weight);
+    if (!f || !ui.dw || s.size() < 6 || maxW <= 0.0f) return s;
+    f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+    const auto width = [&](const std::wstring& t) {
+        Microsoft::WRL::ComPtr<IDWriteTextLayout> l;
+        if (FAILED(ui.dw->CreateTextLayout(t.c_str(), UINT32(t.size()), f, 100000.0f, 1000.0f, &l)) || !l) return 0.0f;
+        DWRITE_TEXT_METRICS m{};
+        l->GetMetrics(&m);
+        return m.widthIncludingTrailingWhitespace;
+    };
+    if (width(s) <= maxW) return s;
+    const size_t dot = s.rfind(L'.');
+    const size_t ext = dot != std::wstring::npos && s.size() - dot <= 6 ? s.size() - dot : 0;
+    const auto cut = [&](size_t keep) {
+        // Room for little: the start and the file type ("blender-4…msi"); more room: more of the end too.
+        size_t tail = keep < 16 ? (ext > 1 ? ext - 1 : keep * 2 / 5) : std::max(keep * 2 / 5, ext + 3);
+        tail = std::min(tail, keep > 1 ? keep - 1 : 0);
+        size_t head = keep - tail;
+        if (head > 0 && IS_HIGH_SURROGATE(s[head - 1])) --head;           // never split a character in two
+        if (tail > 0 && IS_LOW_SURROGATE(s[s.size() - tail])) --tail;
+        return s.substr(0, head) + L"\u2026" + s.substr(s.size() - tail);
+    };
+    size_t lo = 2, hi = s.size() - 1;
+    std::wstring best = cut(2);
+    while (lo <= hi) {
+        const size_t keep = (lo + hi) / 2;
+        std::wstring t = cut(keep);
+        if (width(t) <= maxW) {
+            best = std::move(t);
+            lo = keep + 1;
+        } else {
+            hi = keep - 1;
+        }
+    }
+    return best;
+}
+
+inline void TextMiddle(Ui& ui, const std::wstring& s, float px, DWRITE_FONT_WEIGHT weight, D2D1_RECT_F r, D2D1_COLOR_F color) {
+    Text(ui, FitMiddle(ui, s, px, weight, r.right - r.left), px, weight, r, color);
+}
+
 inline void Arc(Ui& ui, D2D1_POINT_2F c, float rx, float ry, float a0, float a1, D2D1_COLOR_F color, float width) {
     if (!ui.factory || a1 <= a0) return;
     ID2D1SolidColorBrush* b = ui.Color(color);
@@ -2615,7 +2748,7 @@ inline void DrawAirQuality(Ui& ui, D2D1_RECT_F rect, const AqiView& v, double t)
     Text(ui, v.value, 46, DWRITE_FONT_WEIGHT_LIGHT, D2D1::RectF(L + S(30), T + S(30), L + S(140), T + S(84)), White(0.98f));
     Text(ui, v.category, 16, DWRITE_FONT_WEIGHT_BOLD, D2D1::RectF(L + S(32), T + S(84), L + S(200), T + S(104)), White(0.98f));
     Text(ui, v.lead, 12, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(L + S(32), T + S(104), L + S(200), T + S(120)), kGrey);
-    const float bx0 = L + S(32), bx1 = L + S(196), by = T + S(130);
+    const float bx0 = L + S(32), bx1 = L + S(196), by = T + S(127);
     const float seg = (bx1 - bx0) / 6.0f;
     for (int i = 0; i < 6; ++i) {
         if (ID2D1SolidColorBrush* b = ui.Color(Rgb(v.bandColors[size_t(i)], 0.9f))) {
@@ -2626,7 +2759,7 @@ inline void DrawAirQuality(Ui& ui, D2D1_RECT_F rect, const AqiView& v, double t)
     const D2D1_POINT_2F mp = D2D1::Point2F(bx0 + (bx1 - bx0) * std::clamp(v.marker, 0.0f, 1.0f), by + S(2.5f));
     if (ID2D1SolidColorBrush* ring = ui.Color(D2D1::ColorF(0, 0, 0, 1))) ui.rt->FillEllipse(D2D1::Ellipse(mp, S(6.5f), S(6.5f)), ring);
     if (ID2D1SolidColorBrush* dot = ui.Color(White(1))) ui.rt->FillEllipse(D2D1::Ellipse(mp, S(4.5f), S(4.5f)), dot);
-    Text(ui, v.advice, 11.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(L + S(32), T + S(142), L + S(206), T + S(176)), kDim,
+    Text(ui, v.advice, 11.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(L + S(32), T + S(137), L + S(206), T + S(185)), kDim,  // three lines: the longest advice needs them
          DWRITE_TEXT_ALIGNMENT_LEADING, DWRITE_PARAGRAPH_ALIGNMENT_NEAR, true);
 
     // Right: each pollutant's level, and the last day of PM2.5.
@@ -4055,6 +4188,7 @@ inline bool ParseAria2Control(std::string_view d, Aria2Control* out) {
 namespace TransferUI {
 
 using SkyUI::Text;
+using SkyUI::TextMiddle;
 using SkyUI::Ui;
 using SkyUI::White;
 using TransferCore::Category;
@@ -4813,7 +4947,7 @@ inline void DrawHero(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits* hi
     Text(ui, src, 11.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(x + S(15), T + S(19), right, T + S(35)), SkyUI::kGrey);
     const float d = S(24);
     const float titleR = it.hasFile ? right - d - S(8) : right;
-    Text(ui, it.title, 17, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(x, T + S(36), titleR, T + S(60)), White(1.0f));
+    TextMiddle(ui, it.title, 17, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(x, T + S(36), titleR, T + S(60)), White(1.0f));
     float ix = right - d * 0.5f;
     if (it.hasFile) DrawIconButton(ui, rect, D2D1::Point2F(ix, T + S(47)), d, Glyph::Folder, v, hits, Act::ShowFolder, 0, L"Show in folder");
     // Speed, large; upload alongside when both move.
@@ -4860,7 +4994,7 @@ inline void DrawDeck(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits* hi
     BadgeButton(ui, rect, badgeAt, S(20), v, hits, 0, lead.canOpenApp, lead.source);
     const float leadR = colR;
     Text(ui, lead.source, 10.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(x, T + S(36), leadR, T + S(50)), SkyUI::kGrey);
-    Text(ui, lead.title, 14, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(x, T + S(50), leadR, T + S(70)), White(1.0f));
+    TextMiddle(ui, lead.title, 14, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(x, T + S(50), leadR, T + S(70)), White(1.0f));
     Text(ui, Headline(lead), 19, DWRITE_FONT_WEIGHT_LIGHT,
          D2D1::RectF(x, T + S(70), colR, T + S(95)), HeadlineColor(lead));
     // Short form here: just the time left (the clock fits on the single-transfer card).
@@ -4925,7 +5059,7 @@ inline void DrawList(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits* hi
         const float y = T + S(34) + S(33) * i;
         const D2D1_RECT_F c = D2D1::RectF(L + S(34), y, L + S(34) + S(20), y + S(28));
         DrawLiquidCover(ui, c, it, t, true, S(4));
-        Text(ui, it.title, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(62), y - S(1), R - S(140), y + S(15)), White(1.0f));
+        TextMiddle(ui, it.title, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(62), y - S(1), R - S(140), y + S(15)), White(1.0f));
         Text(ui, it.source, 10.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(L + S(62), y + S(14), R - S(140), y + S(28)), SkyUI::kDim);
         Text(ui, Headline(it), 12, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(R - S(140), y - S(1), R - S(36), y + S(15)),
              White(0.95f), DWRITE_TEXT_ALIGNMENT_TRAILING);
@@ -5061,7 +5195,7 @@ inline void DrawDone(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits* hi
     if (!it.source.empty()) src += (src.empty() ? L"" : L" · ") + it.source;
     Text(ui, src, 11.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(x + S(15), T + S(19), right - S(26), T + S(35)), SkyUI::kGrey);
     DrawIconButton(ui, rect, D2D1::Point2F(right - S(10), T + S(27)), S(20), Glyph::Close, v, hits, Act::Dismiss, -1, Loc(L"Dismiss"));
-    Text(ui, it.title, 17, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(x, T + S(36), right, T + S(60)), White(1.0f));
+    TextMiddle(ui, it.title, 17, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(x, T + S(36), right, T + S(60)), White(1.0f));
     Text(ui, it.amount.empty() ? std::wstring(L"Done") : it.amount, 27, DWRITE_FONT_WEIGHT_LIGHT, D2D1::RectF(x, T + S(60), right, T + S(94)),
          White(1.0f));
     std::wstring status = it.eta;
@@ -5128,7 +5262,7 @@ inline void DrawHistory(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits*
         const D2D1_POINT_2F badgeAt = D2D1::Point2F(c.right - S(1), c.bottom - S(1));
         DrawBadge(ui, badgeAt, S(14), p.badge, p.badgeLetter, p.art.tint);
         BadgeButton(ui, rect, badgeAt, S(14), v, hits, p.index, p.canOpenApp, p.source);
-        Text(ui, p.title, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(62), y - S(1), R - S(120), y + S(15)),
+        TextMiddle(ui, p.title, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(62), y - S(1), R - S(120), y + S(15)),
              p.missing ? White(0.55f) : White(1.0f));
         Text(ui, p.missing ? std::wstring(Loc(L"Moved or deleted")) : p.sub, 10.5f, DWRITE_FONT_WEIGHT_NORMAL,
              D2D1::RectF(L + S(62), y + S(14), R - S(120), y + S(28)), p.missing ? D2D1::ColorF(1.0f, 0.72f, 0.4f, 0.8f) : SkyUI::kDim);
@@ -8189,13 +8323,18 @@ namespace MediaLayout {
     // from the content rect's top edge, x as an offset from the content rect's
     // horizontal center. The hit test derives its boxes from these same values.
     constexpr float kControlsY = 148.0f;
-    constexpr float kControlSpacing = 64.0f;
+    constexpr float kControlSpacing = 54.0f;
     constexpr float kNavButtonRadius = 16.0f;
     constexpr float kPlayButtonRadius = 22.0f;
     // Extra slack around each button so the round targets are comfortable to
     // hit. Kept small enough that prev/next never overlap play/pause:
-    // prev spans -86..-42, play spans -28..+28.
+    // prev spans -76..-32, play spans -28..+28.
     constexpr float kControlHitPad = 6.0f;
+    // Shuffle (left) and repeat (right), outside prev / next: shuffle spans -114..-86, repeat +86..+114,
+    // clear of prev / next (-76 / +76) and the lyrics button (from +132 on the 380 px player).
+    constexpr float kModeSpacing = 100.0f;
+    constexpr float kModeButtonRadius = 11.0f;
+    constexpr float kModeHitPad = 3.0f;
 
     // Expanded-layout album art, as drawn by DrawMedia.
     constexpr float kArtInsetX = 24.0f;
@@ -8256,8 +8395,6 @@ namespace ImmersiveLayout {
     constexpr float kLyricsTop = 42.0f;
     constexpr float kLyricsBottom = 112.0f;
     constexpr float kPadX = 34.0f;
-    constexpr float kLinePitch = 25.0f;       // centre -> neighbour (was 19: lines touched)
-    constexpr float kOuterPitch = 14.0f;      // beyond the neighbour, lines are fading out
 
     // The transport block (scrubber, time labels, controls, source dock and the
     // lyrics button) is drawn at this scale about (content centre, pivotY).
@@ -8266,12 +8403,41 @@ namespace ImmersiveLayout {
     constexpr float kPlayerPivotY = 176.0f;
 
     constexpr double kFadeSec = 0.32;         // cross-fade between normal and lyrics view
+    // The island grows this much taller in the lyrics view; the transport block moves down with it.
+    constexpr float kExtraHeight = 92.0f;
     constexpr float kSpringStiffness = 190.0f;
     constexpr float kSpringDamping = 26.0f;   // ~critically damped: no wobble on line change
 }
 std::atomic<bool> g_immersiveLyrics{false};   // lyrics view requested
 std::atomic<bool> g_hoveredLyricsBtn{false};
 std::atomic<float> g_immersiveMixPub{0.0f};   // eased 0..1 mix, published by DrawMedia for hit tests
+std::atomic<float> g_immersiveShiftPub{0.0f}; // how far the transport block sits lower (design px), ditto
+
+// How far the transport block moves down on a media card `height` design px tall (the lyrics view's
+// extra height, following the island as it grows and shrinks).
+inline float ImmersivePlayerShift(float height) {
+    return std::clamp(height - MediaLayout::kExpandedHeight, 0.0f, ImmersiveLayout::kExtraHeight);
+}
+
+// The full-screen lyrics view's lines on the last frame, for clicks: content coordinates relative to
+// the media dashboard (see MediaContentFromClient). Written by the draw code, read on a click.
+struct LyricHitLine {
+    int index = -1;
+    float top = 0.0f;
+    float bottom = 0.0f;
+};
+std::mutex g_lyricHitMutex;
+std::vector<LyricHitLine> g_lyricHitLines;
+ULONGLONG g_lyricHitStamp = 0;
+int g_lyricHitView = 0;  // who drew them: 0 the full lyrics view, 1 the Lyrics tab
+void PublishLyricHits(std::vector<LyricHitLine> hits, int view) {
+    std::lock_guard lock(g_lyricHitMutex);
+    g_lyricHitLines = std::move(hits);
+    g_lyricHitView = view;
+    g_lyricHitStamp = GetTickCount64();
+}
+// "Synced" note shown in the lyrics header for a moment after a tap or a menu nudge.
+std::atomic<double> g_lyricSyncNoteUntil{0.0};
 
 // Layout for the File Tray card (#33). Shared by DrawFileTrayDashboard and the
 // row hit test in OverlayWndProc for the same reason MediaLayout is shared.
@@ -8367,6 +8533,7 @@ namespace IdleStripLayout {
     // the text slide under it. Previously this was stolen from the text box while
     // the pill stayed 96px, so the clock just re-centred into a narrower slot.
     constexpr float kPrivacyReserve = 18.0f;
+    constexpr float kAwakeReserve = 18.0f;  // Keep awake's cup, at the left end
 
     constexpr float kHeight = 36.0f;
 
@@ -8449,6 +8616,300 @@ namespace StripModeLayout {
     constexpr float kContentFadeSpan = 22.0f;   // and fully visible above start + span
 }
 
+// ==SmartAudio begin==
+// Smart audio: when another app plays sound over the music, the music steps aside (quieter, or paused) and comes back
+// once that sound has stopped; when an app takes the microphone for a call, the music pauses until the call ends.
+// Pure logic, no Windows calls: the audio sessions thread feeds it what it measured and carries out what it returns,
+// and test/smartaudio_test.cpp drives it with made-up timelines.
+namespace SmartAudioCore {
+
+enum class Mode { Off, Duck, Pause };
+
+struct AppSound {
+    std::wstring key;      // the app's group: its exe path, lower case
+    std::wstring name;     // "Google Chrome"
+    float peak = 0.0f;     // how loud it is playing right now, 0..1
+    bool muted = false;
+};
+
+struct Input {
+    double now = 0.0;
+    Mode mode = Mode::Duck;
+    bool musicPlaying = false;         // the player says it is playing
+    std::wstring musicKey;             // the music app's group, empty when it isn't known
+    float musicVolume = -1.0f;         // the music app's own volume now (0..1), -1 when unknown
+    std::vector<AppSound> apps;        // every app with sound, the music app included
+    std::vector<std::wstring> ignore;  // lower-case pieces of names never counted ("obs", "game")
+    std::wstring micApp;               // the app holding the microphone, empty when none
+};
+
+enum class Note { None, SteppedAside, BackOther, BackCall };
+
+struct Output {
+    std::wstring volumeKey;            // fade this app's volume ...
+    float setVolume = -1.0f;           // ... to this (0..1); -1: leave it
+    bool pause = false, resume = false;
+    Note note = Note::None;
+    std::wstring otherName;            // the app the music stepped aside for, or that stopped
+    bool callStarted = false, callEnded = false;
+};
+
+constexpr float kDuckTo = 0.20f;       // the music's volume while it steps aside, of what it was
+constexpr float kAudiblePeak = 0.01f;
+constexpr double kAudibleFor = 1.5;    // another app must play this long (a ping or a click doesn't count)
+constexpr double kQuietFor = 2.0;      // ... and be quiet this long before the music comes back
+constexpr double kCallHold = 3.0;      // the microphone held this long by a call app is a call
+constexpr double kCallRelease = 2.0;
+constexpr double kCommandGrace = 2.5;  // a pause or play we sent takes a moment to show in the player's state
+
+inline std::wstring LowerName(std::wstring s) {
+    for (wchar_t& c : s) c = static_cast<wchar_t>(towlower(c));
+    return s;
+}
+
+// An app that takes the microphone for calls. Browsers count too: Meet, and Teams or Zoom on the web.
+inline bool IsCallApp(const std::wstring& name) {
+    static const wchar_t* const kApps[] = {L"discord", L"teams", L"zoom", L"slack", L"skype", L"whatsapp", L"telegram",
+                                           L"signal", L"webex", L"meet", L"messenger", L"chrome", L"edge", L"firefox",
+                                           L"brave", L"opera", L"vivaldi"};
+    const std::wstring l = LowerName(name);
+    for (const wchar_t* a : kApps) {
+        if (l.find(a) != std::wstring::npos) return true;
+    }
+    return false;
+}
+
+inline bool Ignored(const AppSound& a, const std::vector<std::wstring>& ignore) {
+    const std::wstring name = LowerName(a.name);
+    for (const std::wstring& piece : ignore) {
+        if (!piece.empty() && (name.find(piece) != std::wstring::npos || a.key.find(piece) != std::wstring::npos)) return true;
+    }
+    return false;
+}
+
+class Machine {
+public:
+    Output Step(const Input& in) {
+        Output out;
+        const double now = in.now;
+        if (in.mode == Mode::Off) {
+            // Switched off part way: put back what it changed.
+            if (phase_ == Phase::Ducked) out.volumeKey = duckedKey_, out.setVolume = duckedFrom_;
+            if (phase_ == Phase::Paused && !in.musicPlaying) out.resume = true;
+            if (inCall_) {
+                out.callEnded = true;
+                if (pausedForCall_ && !in.musicPlaying) out.resume = true;
+            }
+            *this = Machine();
+            return out;
+        }
+
+        // ── Calls ──
+        const bool micCall = !in.micApp.empty() && IsCallApp(in.micApp);
+        if (micCall) {
+            if (micSince_ < 0.0) micSince_ = now;
+            micGoneSince_ = -1.0;
+        } else {
+            micSince_ = -1.0;
+            if (micGoneSince_ < 0.0) micGoneSince_ = now;
+        }
+        if (!inCall_ && micCall && now - micSince_ >= kCallHold) {
+            inCall_ = true;
+            callSince_ = micSince_;
+            callApp_ = in.micApp;
+            out.callStarted = true;
+            if (phase_ == Phase::Ducked) out.volumeKey = duckedKey_, out.setVolume = duckedFrom_;  // paused instead
+            if (phase_ == Phase::Paused) {
+                pausedForCall_ = true;  // already paused by us
+            } else if (in.musicPlaying) {
+                out.pause = true;
+                pausedForCall_ = true;
+                commandAt_ = now;
+            }
+            phase_ = Phase::Idle;
+            return out;
+        }
+        if (inCall_) {
+            if (pausedForCall_ && in.musicPlaying && now - commandAt_ > kCommandGrace) pausedForCall_ = false;  // they played it
+            if (!micCall && now - micGoneSince_ >= kCallRelease) {
+                inCall_ = false;
+                out.callEnded = true;
+                if (pausedForCall_ && !in.musicPlaying) {
+                    out.resume = true;
+                    out.note = Note::BackCall;
+                    commandAt_ = now;
+                }
+                pausedForCall_ = false;
+                holdUntilQuiet_ = true;  // whatever played during the call doesn't count until it stops
+            }
+            return out;
+        }
+
+        // ── Other apps' sound ──
+        std::wstring sustained;
+        bool anyAudible = false;
+        std::map<std::wstring, double> since;
+        for (const AppSound& a : in.apps) {
+            if (a.key.empty() || a.key == in.musicKey || Ignored(a, in.ignore)) continue;
+            const bool audible = !a.muted && a.peak > kAudiblePeak;
+            double& last = lastAudible_[a.key];
+            if (audible) last = now, lastSound_ = now;
+            if (now - last > 0.5) continue;  // quiet (short gaps inside speech or a video don't count)
+            anyAudible = true;
+            const auto it = audibleSince_.find(a.key);
+            const double from = it != audibleSince_.end() ? it->second : now;
+            since[a.key] = from;
+            if (now - from >= kAudibleFor && sustained.empty()) sustained = a.name.empty() ? a.key : a.name;
+        }
+        audibleSince_ = std::move(since);
+        const bool quietLongEnough = now - lastSound_ >= kQuietFor;
+        if (holdUntilQuiet_ && quietLongEnough) holdUntilQuiet_ = false;
+
+        switch (phase_) {
+            case Phase::Idle:
+                if (!sustained.empty() && !holdUntilQuiet_ && in.musicPlaying && !in.musicKey.empty() &&
+                    now - commandAt_ > kCommandGrace) {
+                    if (in.mode == Mode::Duck) {
+                        if (in.musicVolume <= 0.05f) break;  // nothing to turn down
+                        duckedFrom_ = in.musicVolume;
+                        duckTarget_ = in.musicVolume * kDuckTo;
+                        duckedKey_ = in.musicKey;
+                        out.volumeKey = duckedKey_;
+                        out.setVolume = duckTarget_;
+                        phase_ = Phase::Ducked;
+                    } else {
+                        out.pause = true;
+                        phase_ = Phase::Paused;
+                    }
+                    commandAt_ = now;
+                    other_ = sustained;
+                    out.note = Note::SteppedAside;
+                    out.otherName = other_;
+                }
+                break;
+            case Phase::Ducked:
+                if (now - commandAt_ > 1.5 && in.musicKey == duckedKey_ && in.musicVolume >= 0.0f &&
+                    std::fabs(in.musicVolume - duckTarget_) > 0.04f) {
+                    // They set the music's volume themselves: theirs stays, and nothing happens until it's quiet again.
+                    phase_ = Phase::Idle;
+                    holdUntilQuiet_ = true;
+                } else if (!in.musicPlaying || in.musicKey != duckedKey_) {
+                    // The music stopped (or moved to another app): put its volume back without a fuss.
+                    out.volumeKey = duckedKey_;
+                    out.setVolume = duckedFrom_;
+                    phase_ = Phase::Idle;
+                    holdUntilQuiet_ = anyAudible;
+                } else if (quietLongEnough) {
+                    out.volumeKey = duckedKey_;
+                    out.setVolume = duckedFrom_;
+                    out.note = Note::BackOther;
+                    out.otherName = other_;
+                    phase_ = Phase::Idle;
+                }
+                break;
+            case Phase::Paused:
+                if (in.musicPlaying && now - commandAt_ > kCommandGrace) {
+                    phase_ = Phase::Idle;  // they played it again themselves
+                    holdUntilQuiet_ = true;
+                } else if (quietLongEnough) {
+                    if (!in.musicPlaying) out.resume = true;
+                    out.note = Note::BackOther;
+                    out.otherName = other_;
+                    commandAt_ = now;
+                    phase_ = Phase::Idle;
+                }
+                break;
+        }
+        return out;
+    }
+
+    bool InCall() const { return inCall_; }
+    double CallSince() const { return callSince_; }
+    const std::wstring& CallApp() const { return callApp_; }
+    bool PausedForCall() const { return pausedForCall_; }
+    bool Ducked() const { return phase_ == Phase::Ducked; }
+    bool PausedForOther() const { return phase_ == Phase::Paused; }
+
+private:
+    enum class Phase { Idle, Ducked, Paused };
+    Phase phase_ = Phase::Idle;
+    std::map<std::wstring, double> audibleSince_, lastAudible_;
+    double lastSound_ = -100.0;   // when another app last made a sound
+    double commandAt_ = -100.0;
+    float duckedFrom_ = 1.0f, duckTarget_ = 0.2f;
+    std::wstring duckedKey_, other_;
+    bool holdUntilQuiet_ = false;
+    bool inCall_ = false, pausedForCall_ = false;
+    double micSince_ = -1.0, micGoneSince_ = -1.0, callSince_ = 0.0;
+    std::wstring callApp_;
+};
+
+}  // namespace SmartAudioCore
+// ==SmartAudio end==
+
+// ==AwayCore begin==
+// "While you were away": the notifications that came in while the PC was locked, one row per app. Pure (tested).
+namespace AwayCore {
+struct Notice {
+    std::wstring app, aumid, title;
+};
+struct Group {
+    std::wstring app, aumid;
+    int count = 0;
+    std::vector<std::wstring> from;  // distinct titles (for a chat, who wrote), first seen first
+    size_t first = 0;                // index of its first notice
+};
+inline bool IsChat(const std::wstring& app) {
+    static const wchar_t* const kChats[] = {L"whatsapp", L"telegram", L"discord", L"signal", L"messenger", L"teams",
+                                            L"slack", L"skype", L"messages", L"instagram"};
+    std::wstring l = app;
+    for (wchar_t& c : l) c = static_cast<wchar_t>(towlower(c));
+    for (const wchar_t* k : kChats) {
+        if (l.find(k) != std::wstring::npos) return true;
+    }
+    return false;
+}
+// Most notices first; a tie keeps the order they came in.
+inline std::vector<Group> GroupByApp(const std::vector<Notice>& notices) {
+    std::vector<Group> groups;
+    for (size_t i = 0; i < notices.size(); ++i) {
+        const Notice& n = notices[i];
+        const std::wstring key = n.aumid.empty() ? n.app : n.aumid;
+        Group* g = nullptr;
+        for (Group& x : groups) {
+            if ((x.aumid.empty() ? x.app : x.aumid) == key) g = &x;
+        }
+        if (!g) {
+            groups.push_back({n.app, n.aumid, 0, {}, i});
+            g = &groups.back();
+        }
+        ++g->count;
+        if (!n.title.empty() && n.title != n.app &&
+            std::find(g->from.begin(), g->from.end(), n.title) == g->from.end()) {
+            g->from.push_back(n.title);
+        }
+    }
+    std::stable_sort(groups.begin(), groups.end(), [](const Group& a, const Group& b) { return a.count > b.count; });
+    return groups;
+}
+// "WhatsApp · 6 messages", "Mail · 2 new"
+inline std::wstring GroupTitle(const Group& g) {
+    const bool chat = IsChat(g.app);
+    std::wstring t = g.app + L" \u00b7 " + std::to_wstring(g.count) + L" ";
+    if (chat) t += g.count == 1 ? L"message" : L"messages";
+    else t += L"new";
+    return t;
+}
+// "Aarav, Riya and 1 more"
+inline std::wstring GroupFrom(const Group& g) {
+    if (g.from.empty()) return std::wstring();
+    if (g.from.size() == 1) return g.from[0];
+    if (g.from.size() == 2) return g.from[0] + L" and " + g.from[1];
+    return g.from[0] + L", " + g.from[1] + L" and " + std::to_wstring(g.from.size() - 2) + L" more";
+}
+}  // namespace AwayCore
+// ==AwayCore end==
+
 enum class IslandKind {
     Idle,
     Media,
@@ -8467,6 +8928,12 @@ enum class IslandKind {
     Lookup,
     SongId,
     Drop,       // Local transfer result
+    SoundNote,  // smart audio: "Spotify stepped aside" / "Spotify is back"
+    Call,       // a call holds the microphone: its time and a microphone button
+    Status,     // "Welcome back", "Keep awake", "Internet lost" / "Back online"
+    Quick,      // Quick settings (right-click)
+    Away,       // "While you were away" (after a long lock)
+    Phone,      // Continue on phone: moving / playing on the phone, with Bring back
 };
 
 enum class BluetoothDeviceCategory {
@@ -8660,6 +9127,8 @@ struct Settings {
     float animationSpeed = 1.0f;
     bool media = true;
     bool mediaAutoExpand = false;
+    bool edgeSlides = true;        // Modules.EdgeSlides: the touchpad's edges change brightness and volume
+    float songPeekSeconds = 2.5f;  // the new song's title on the pill after a change (0 = off)
     bool clipboard = true;
     bool statusCountdownProgress = false;
     bool battery = true;
@@ -8709,6 +9178,13 @@ struct Settings {
     bool bluetoothShowBattery = true;
     bool bluetoothTab = true;          // Modules.BluetoothTab: the Bluetooth devices tab
     bool clipboardTab = false;          // Modules.ClipboardTab: today's copies, after the File Tray
+    bool soundTab = true;              // Modules.SoundTab: per-app volume and the output, after Bluetooth
+    bool pauseOnLock = true;           // Modules.PauseOnLock
+    bool awayCard = true;              // Modules.AwayCard
+    bool moveMusicOnLock = false;      // Modules.MoveMusicOnLock
+    bool internetAlerts = true;        // Modules.InternetAlerts
+    int smartAudio = 1;                // Modules.SmartAudio: 0 off, 1 turn the music down, 2 pause it
+    std::vector<std::wstring> smartAudioIgnore;  // Modules.SmartAudioIgnore, lower case
     bool bluetoothLowBattery = true;   // Modules.BluetoothLowBattery: pills at 20% and 10%
     D2D1_COLOR_F privacyDotsMicHex = D2D1::ColorF(1.0f, 0.584f, 0.0f, 1.0f); // #FF9500
     D2D1_COLOR_F privacyDotsCamHex = D2D1::ColorF(0.133f, 0.776f, 0.239f, 1.0f); // #10B981
@@ -8740,8 +9216,18 @@ struct Settings {
     bool collapsedLyrics = false;  // lyrics inside the collapsed media pill (right-click toggle)
     bool lyricsPinnedFirst = false;  // Lyrics tab is the first tab of the expanded media view (right-click toggle)
     bool lyricsCache = true;       // Modules.LyricsCache
+    bool lyricsExtraSources = false;  // Modules.LyricsExtraSources: also ask NetEase (word timing)
+    std::wstring spotifyClientId;     // Modules.SpotifyClientId: the user's Spotify app, for the Like button
     int lyricsCacheMaxMB = 25;     // Modules.LyricsCacheMaxMB; 0 = disk cache off
     bool mediaTabLyrics = false;   // lyrics side panel in the expanded media tab
+    bool mediaAmbientCover = true; // blurred album cover behind the player (pill and expanded)
+    bool mediaLyricPeek = true;    // the sung line under the artist in the expanded player
+    bool mediaBorderPulse = true;  // the island's edge glows with the music
+    bool songMap = true;           // the player's bar shows verse / chorus / bridge
+    bool chorusBloom = true;       // the pill draws in before the chorus and blooms on it
+    bool performingLyrics = true;  // pill lyrics weigh what the singer puts in, ad-libs float off
+    bool beatLocked = true;        // the pulse follows the song's tempo
+    bool liquidIsland = true;      // downloads split off as a droplet; edge lights
     int autoHideIdleSeconds = 0;
     bool autoHideFullscreen = true;
     bool borderMergedMode = false;
@@ -8830,6 +9316,232 @@ class PixelsRef {
     std::shared_ptr<const BitmapPixels> p_;
 };
 
+// ==PlaybackClock begin==
+// Where the song is right now, worked out from what the app reports through SMTC.
+//
+// SMTC gives "Position at LastUpdatedTime". Apps differ: Spotify only refreshes it on play, pause and
+// seek, sometimes moves LastUpdatedTime without moving Position (a stale reading that looks like a jump
+// back), and browsers refresh it every second or so. The clock keeps one smooth position:
+//  - a stale reading (Position unchanged, only the stamp moved) is ignored;
+//  - a big disagreement is a seek, taken at once when the app announced it (timeline event) or when a
+//    second reading agrees, otherwise held back;
+//  - a small disagreement is slewed in at up to 8% of real time, so the shown position never jumps;
+//  - play/pause re-anchors at the reported position, without counting the time spent paused;
+//  - a different track (title, artist, app, or a length that changed by more than 1.5 s) starts over.
+// Draw code only needs State and PositionMs(), so it never takes a lock or talks to SMTC.
+// Pure C++: mod/test/sync_test.cpp builds it on its own.
+namespace PlaybackClock {
+
+struct State {
+    double anchorMs = 0.0;      // position at anchorSec, before the correction
+    double anchorSec = 0.0;     // monotonic seconds (NowSeconds()) of the anchor
+    double corrMs = 0.0;        // correction being slewed in (+ = move ahead)
+    double corrStartSec = 0.0;  // when the slew started
+    double durationMs = 0.0;    // track length, 0 = unknown
+    bool playing = false;
+    uint64_t generation = 0;    // bumps when the position jumps: new track, seek
+};
+
+constexpr double kSlewRate = 0.08;   // correction per second of real time
+constexpr double kSeekMs = 800.0;    // a bigger disagreement is a seek, not drift
+constexpr double kNoiseMs = 15.0;    // smaller ones are left alone
+
+inline double PositionMs(const State& s, double nowSec) {
+    double p = s.anchorMs;
+    if (s.playing) {
+        p += std::max(0.0, nowSec - s.anchorSec) * 1000.0;
+        const double room = std::max(0.0, nowSec - s.corrStartSec) * kSlewRate * 1000.0;
+        const double applied = std::min(std::fabs(s.corrMs), room);
+        p += s.corrMs < 0.0 ? -applied : applied;
+    } else {
+        p += s.corrMs;  // never left half-applied while paused
+    }
+    if (s.durationMs > 0.0) p = std::min(p, s.durationMs);
+    return std::max(0.0, p);
+}
+
+struct Reading {
+    double nowSec = 0.0;        // when it was read (NowSeconds())
+    int64_t rawPosMs = 0;       // Position()
+    double stampAgeMs = -1.0;   // now - LastUpdatedTime, -1 = unknown
+    bool playing = false;
+    int64_t endMs = 0;          // EndTime(), 0 = unknown
+    uint64_t track = 0;         // hash of the app, title and artist
+    bool event = false;         // the app has just announced a timeline change
+};
+
+enum class Action { None, NewTrack, PlayPause, Seek, SeekHeld, Slew, Stale, UserSeekHeld, Paused };
+
+class Clock {
+   public:
+    // Feeds one reading. Returns what it did (for the debug trace and the tests).
+    Action Feed(const Reading& r) {
+        lastErrorMs_ = 0.0;
+        const double measured = Measured(r);
+        const bool lengthChanged = r.endMs > 0 && s_.durationMs > 0.0 &&
+                                   std::fabs(static_cast<double>(r.endMs) - s_.durationMs) > 1500.0;
+        if (!have_ || r.track != track_ || lengthChanged) {
+            have_ = true;
+            track_ = r.track;
+            s_.playing = r.playing;
+            s_.durationMs = static_cast<double>(std::max<int64_t>(0, r.endMs));
+            Anchor(measured, r.nowSec);
+            ++s_.generation;
+            Remember(r);
+            pending_ = false;
+            userSeekSec_ = -1e9;
+            lastPausedSeenSec_ = r.nowSec;
+            return Action::NewTrack;
+        }
+        if (r.endMs > 0) s_.durationMs = static_cast<double>(r.endMs);
+
+        if (r.playing != s_.playing) {
+            double pos = static_cast<double>(r.rawPosMs);
+            if (r.playing && r.stampAgeMs > 0.0) {
+                // Resumed. A stamp the app refreshed on resume is newer than the last paused reading;
+                // a stamp still from the pause would count the time spent paused, so it is not used
+                // (it has only just resumed, and the app's next refresh is slewed in).
+                const double stampSec = r.nowSec - r.stampAgeMs / 1000.0;
+                if (stampSec >= lastPausedSeenSec_ - 0.05) pos = Measured(r);
+            }
+            const double jump = std::fabs(pos - PositionMs(s_, r.nowSec));
+            s_.playing = r.playing;
+            Anchor(pos, r.nowSec);
+            if (jump > kSeekMs) ++s_.generation;
+            lastPausedSeenSec_ = r.nowSec;
+            Remember(r);
+            pending_ = false;
+            return Action::PlayPause;
+        }
+
+        if (!r.playing) {
+            // Paused: follow the reported position (a seek while paused shows straight away).
+            lastPausedSeenSec_ = r.nowSec;
+            const double pos = static_cast<double>(r.rawPosMs);
+            const double diff = pos - PositionMs(s_, r.nowSec);
+            if (std::fabs(diff) > 1.0 && !UserSeekPending(pos, r.nowSec)) {
+                Anchor(pos, r.nowSec);
+                if (std::fabs(diff) > kSeekMs) ++s_.generation;
+            }
+            Remember(r);
+            return Action::Paused;
+        }
+
+        // Playing the same track.
+        const double stampSec = r.stampAgeMs >= 0.0 ? r.nowSec - r.stampAgeMs / 1000.0 : -1.0;
+        if (r.rawPosMs == lastRaw_ && stampSec >= 0.0 && lastStampSec_ >= 0.0 &&
+            std::fabs(stampSec - lastStampSec_) > 0.05) {
+            return Action::Stale;  // keep comparing against the original stamp
+        }
+
+        const double shown = PositionMs(s_, r.nowSec);
+        const double error = measured - shown;
+        lastErrorMs_ = error;
+        if (UserSeekPending(measured, r.nowSec)) {
+            return Action::UserSeekHeld;  // the app has not caught up with the user's seek yet
+        }
+        if (std::fabs(error) >= kSeekMs) {
+            bool confirmed = r.event;
+            if (!confirmed && pending_) {
+                const double expected = pendingMs_ + (r.nowSec - pendingSec_) * 1000.0;
+                confirmed = std::fabs(measured - expected) < 500.0;
+            }
+            if (confirmed) {
+                Anchor(measured, r.nowSec);
+                ++s_.generation;
+                pending_ = false;
+                Remember(r);
+                return Action::Seek;
+            }
+            pending_ = true;
+            pendingMs_ = measured;
+            pendingSec_ = r.nowSec;
+            return Action::SeekHeld;
+        }
+        pending_ = false;
+        Remember(r);
+        if (std::fabs(error) < kNoiseMs) return Action::None;
+        // Re-anchor where the position is shown now and slew the rest in.
+        s_.anchorMs = shown;
+        s_.anchorSec = r.nowSec;
+        s_.corrMs = error;
+        s_.corrStartSec = r.nowSec;
+        return Action::Slew;
+    }
+
+    // The user dragged the scrubber: show it at once, and ignore readings that still disagree for a
+    // moment (the app takes a beat to apply it).
+    void UserSeek(double posMs, double nowSec) {
+        Anchor(posMs, nowSec);
+        ++s_.generation;
+        userSeekSec_ = nowSec;
+        userSeekMs_ = posMs;
+        pending_ = false;
+    }
+
+    const State& state() const { return s_; }
+    double lastErrorMs() const { return lastErrorMs_; }
+
+   private:
+    double Measured(const Reading& r) const {
+        double pos = static_cast<double>(r.rawPosMs);
+        if (r.playing && r.stampAgeMs > 0.0) {
+            // A stamp from further back than the rest of the song is from a different clock: ignore it.
+            const double rest = r.endMs > 0 ? static_cast<double>(r.endMs - r.rawPosMs) + 5000.0 : 6 * 3600e3;
+            if (r.stampAgeMs <= rest) pos += r.stampAgeMs;
+        }
+        if (r.endMs > 0) pos = std::min(pos, static_cast<double>(r.endMs));
+        return std::max(0.0, pos);
+    }
+    void Anchor(double posMs, double nowSec) {
+        s_.anchorMs = posMs;
+        s_.anchorSec = nowSec;
+        s_.corrMs = 0.0;
+        s_.corrStartSec = nowSec;
+    }
+    void Remember(const Reading& r) {
+        lastRaw_ = r.rawPosMs;
+        lastStampSec_ = r.stampAgeMs >= 0.0 ? r.nowSec - r.stampAgeMs / 1000.0 : -1.0;
+    }
+    bool UserSeekPending(double measuredMs, double nowSec) const {
+        if (nowSec - userSeekSec_ > 2.5) return false;
+        const double expected = userSeekMs_ + (s_.playing ? (nowSec - userSeekSec_) * 1000.0 : 0.0);
+        return std::fabs(measuredMs - expected) >= kSeekMs;
+    }
+
+    State s_;
+    bool have_ = false;
+    uint64_t track_ = 0;
+    int64_t lastRaw_ = -1;
+    double lastStampSec_ = -1.0;
+    bool pending_ = false;
+    double pendingMs_ = 0.0;
+    double pendingSec_ = 0.0;
+    double userSeekSec_ = -1e9;
+    double userSeekMs_ = 0.0;
+    double lastPausedSeenSec_ = 0.0;
+    double lastErrorMs_ = 0.0;
+};
+
+inline const wchar_t* ActionName(Action a) {
+    switch (a) {
+        case Action::NewTrack: return L"track";
+        case Action::PlayPause: return L"play/pause";
+        case Action::Seek: return L"seek";
+        case Action::SeekHeld: return L"seek?";
+        case Action::Slew: return L"slew";
+        case Action::Stale: return L"stale";
+        case Action::UserSeekHeld: return L"user-seek";
+        case Action::Paused: return L"paused";
+        default: return L"ok";
+    }
+}
+
+}  // namespace PlaybackClock
+// ==PlaybackClock end==
+
+
+
 struct MediaSnapshot {
     bool available = false;
     bool playing = false;
@@ -8845,11 +9557,14 @@ struct MediaSnapshot {
     uint64_t sourceIconGeneration = 0;
     double artChangedAt = 0.0;
     double titleChangedAt = 0.0;
-    int64_t reportedPosition = -1;
-    int64_t timelineStamp = 0;
     int64_t positionTicks = 0;
     int64_t endTicks = 0;
     int64_t lastUpdatedTicks = 0;
+    PlaybackClock::State clock;  // the smooth position: use MediaPositionMs(), not the two fields above
+    bool canShuffle = false;     // the app accepts shuffle / repeat changes
+    bool canRepeat = false;
+    bool shuffle = false;
+    int repeat = 0;              // 0 off, 1 this song, 2 the whole list (MediaPlaybackAutoRepeatMode)
 };
 
 // One SMTC media session the dock can switch to.
@@ -8887,6 +9602,13 @@ struct NotificationSnapshot {
     std::wstring body;
     PixelsRef icon;
     double expiresAt = 0.0;
+    std::wstring aumid;      // the app's id, to open it on a click ("" = the click only dismisses)
+    std::wstring code;       // a login code found in the text: "Copy code"
+    int queued = 0;          // how many more are waiting ("+2")
+    double arrivedAt = 0.0;  // when it came in
+    double shownAt = 0.0;    // when it took the island (it rises in)
+    double copiedAt = -1.0;  // "Copy code" pressed
+    double openingAt = -1.0; // clicked: "Opening <app>..."
 };
 
 struct VolumeSnapshot {
@@ -8896,12 +9618,14 @@ struct VolumeSnapshot {
     std::wstring deviceName;
     double expiresAt = 0.0;
     float displayPercent = 0.0f;  // animated bar level, set only on the render loop's snapshot copy
+    bool slide = false;           // an edge slide: shown even with the flyout switched off
 };
 
 struct BrightnessSnapshot {
     bool active = false;
     int percent = 0;
     double expiresAt = 0.0;
+    bool slide = false;
 };
 
 struct CapsLockSnapshot {
@@ -9174,6 +9898,87 @@ struct DoNotDisturbSnapshot {
 
 // Microphone mute. `muted` mirrors the default microphone all the time; `active` /
 // `expiresAt` drive the short "Microphone On / Off" pill.
+// The Sound tab: every app with sound, the outputs, the PC's volume (filled by the audio sessions thread).
+struct SoundAppRow {
+    std::wstring key;      // exe path, lower case (the group every session of the app shares)
+    std::wstring name;     // "Google Chrome"
+    PixelsRef icon;
+    float volume = 1.0f;   // the app's own volume in the Windows mixer
+    bool muted = false;
+    float peak = 0.0f;     // what it plays right now
+    bool music = false;    // the app the island's player shows
+    double lastAudible = -100.0;
+    std::wstring output;   // the output it plays on
+    bool pinned = false;   // sent to that output on its own; otherwise it follows the main one
+};
+struct SoundOutput {
+    std::wstring id, name;
+    int kind = 0;          // 0 speakers, 1 headphones, 2 display
+    bool isDefault = false;
+    bool bluetooth = false;
+};
+struct SoundSnapshot {
+    std::vector<SoundAppRow> apps;
+    std::vector<SoundOutput> outputs;
+    float master = -1.0f;
+    bool masterMuted = false;
+    double outputChangedAt = -100.0;
+    std::wstring outputChangedTo;
+    bool canRoute = false;             // this Windows can give each app its own output
+    double routeChangedAt = -100.0;    // an app was sent somewhere: "Steam plays on Speakers"
+    std::wstring routeApp, routeTo;    // routeTo empty: it follows the main output again
+};
+// Smart audio's pill: 1 "<music> stepped aside", 2 "<music> is back" (the other sound stopped), 3 back after a call.
+struct SoundNoteSnapshot {
+    bool active = false;
+    int kind = 0;
+    std::wstring music, other;
+    PixelsRef icon;
+    double shownAt = 0.0, expiresAt = 0.0;
+};
+// A short status pill. icon: 1 play (welcome back), 2 cup (keep awake), 3 Wi-Fi off (lost), 4 Wi-Fi (back).
+struct StatusPillSnapshot {
+    bool active = false;
+    int icon = 0;
+    std::wstring line1, line2;
+    double shownAt = 0.0, expiresAt = 0.0;
+};
+
+// Continue on phone: the pill while Spotify moves the music to the phone (and back).
+// stage: 1 moving, 2 playing on the phone, 3 moved at the lock (shown after the unlock), 4 it didn't work, 5 bringing back.
+struct PhoneMusicSnapshot {
+    int stage = 0;
+    std::wstring device;     // the phone's name in Spotify
+    std::wstring title;      // the song (followed while it plays on the phone)
+    bool playing = true;     // the phone is playing it (not paused)
+    std::wstring line1, line2;  // stage 4: what went wrong
+    double positionMs = 0.0, positionAt = 0.0;  // where the song was when it moved (NowSeconds)
+    double shownAt = 0.0, expiresAt = 0.0;
+};
+
+// The away card's rows. kind: 0 an app's notifications, 1 finished downloads, 3 the music.
+struct AwayRow {
+    int kind = 0;
+    std::wstring title, sub, action;
+    std::wstring aumid, path;   // what Open / Show opens
+    PixelsRef icon;
+    std::wstring app;
+};
+struct AwayCardSnapshot {
+    bool active = false;
+    double shownAt = 0.0;
+    double awaySeconds = 0.0;
+    std::vector<AwayRow> rows;
+};
+
+struct CallSnapshot {
+    bool active = false;
+    std::wstring app;
+    PixelsRef icon;
+    double since = 0.0;     // NowSeconds() when the microphone was taken
+    bool musicPaused = false;
+};
+
 struct MicMuteSnapshot {
     bool muted = false;
     bool active = false;
@@ -9212,13 +10017,36 @@ struct LyricsLine {
     std::vector<LyricsWord> words;   // per-word start times (LRCLIB lyricsfile), empty = line timing only
 };
 
+// Word-timed lyrics now and then drop the space after a word ("How wasI to knowthis high"). In a song timed by
+// whole words such a join is a slip, so the space goes back; a song timed by syllables ("ech|oing", "to|night")
+// has many joins and is left alone. Latin letters only: scripts written without spaces never join wrongly.
+inline void RestoreJoinedWords(std::vector<LyricsLine>& lines) {
+    const auto latin = [](wchar_t c) { return (c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z') || (c >= 0xC0 && c < 0x250 && c != 0xD7 && c != 0xF7); };
+    size_t bounds = 0, joins = 0;
+    for (const LyricsLine& l : lines) {
+        for (const LyricsWord& w : l.words) {
+            if (w.charStart == 0 || w.charStart >= l.text.size()) continue;
+            ++bounds;
+            joins += latin(l.text[w.charStart - 1]) && latin(l.text[w.charStart]) ? 1 : 0;
+        }
+    }
+    if (joins == 0 || joins * 33 > bounds) return;
+    for (LyricsLine& l : lines) {
+        for (size_t i = l.words.size(); i-- > 0;) {
+            const uint32_t at = l.words[i].charStart;
+            if (at == 0 || at >= l.text.size() || !latin(l.text[at - 1]) || !latin(l.text[at])) continue;
+            l.text.insert(at, 1, L' ');
+            for (size_t j = i; j < l.words.size(); ++j) ++l.words[j].charStart;
+        }
+    }
+}
+
 // Immutable, shared lyric lines. Same read API as the vector it replaces, so
 // the drawing code (empty / size / operator[]) is unchanged.
 class LyricsLines {
    public:
     LyricsLines() = default;
-    explicit LyricsLines(std::vector<LyricsLine>&& v)
-        : p_(std::make_shared<const std::vector<LyricsLine>>(std::move(v))) {}
+    explicit LyricsLines(std::vector<LyricsLine>&& v) : p_(std::make_shared<const std::vector<LyricsLine>>(Plain(std::move(v)))) {}
 
     bool empty() const { return !p_ || p_->empty(); }
     size_t size() const { return p_ ? p_->size() : 0; }
@@ -9229,6 +10057,16 @@ class LyricsLines {
     }
 
    private:
+    // Some sources space words with no-break or narrow spaces; everything that finds words looks for ' ', so
+    // they become plain spaces (one for one, so word positions hold).
+    static std::vector<LyricsLine> Plain(std::vector<LyricsLine>&& v) {
+        for (LyricsLine& l : v) {
+            for (wchar_t& ch : l.text) {
+                if (ch == 0x00A0 || (ch >= 0x2000 && ch <= 0x200A) || ch == 0x202F || ch == 0x205F) ch = L' ';
+            }
+        }
+        return std::move(v);
+    }
     std::shared_ptr<const std::vector<LyricsLine>> p_;
 };
 
@@ -9237,10 +10075,492 @@ struct LyricsSnapshot {
     bool synced = false;
     bool notFound = false;
     bool fetching = false;
+    bool extrasTried = false;  // the extra sources (NetEase) were asked and answered for this song
     std::wstring matchedTitle;
     std::wstring matchedArtist;
     LyricsLines lines;
 };
+
+// ==MusicSense begin==
+// What the island understands about the song it hears, for the signature effects: the song's parts found from
+// its lyrics (Song Map), the ad-libs in a lyric line, how loudly the singer sings right now (VocalMeter) and
+// where the beat falls (BeatClock). Plain code with no Windows calls, so a test can build it on its own.
+namespace MusicSense {
+
+// ── Song Map ────────────────────────────────────────────────────────────────
+enum class Part : uint8_t { Intro, Verse, Chorus, Bridge, Break, Outro };
+
+struct Section {
+    int64_t startMs = 0;
+    int64_t endMs = 0;
+    Part part = Part::Verse;
+    int firstLine = -1;  // index into the lyric lines of its first sung line, -1 for none
+};
+
+// The words of a line, for comparing lines: lower case, letters and digits only, ad-libs in brackets left out.
+inline std::vector<std::wstring> Tokens(const std::wstring& text) {
+    std::vector<std::wstring> out;
+    std::wstring cur;
+    int depth = 0;
+    for (wchar_t ch : text) {
+        if (ch == L'(' || ch == L'[') { ++depth; continue; }
+        if (ch == L')' || ch == L']') { depth = std::max(0, depth - 1); continue; }
+        if (depth > 0) continue;
+        if (ch == L'\'' || ch == L'’') continue;  // "don't" and "dont" are the same word
+        if (iswalnum(ch)) {
+            cur.push_back(static_cast<wchar_t>(towlower(ch)));
+        } else if (!cur.empty()) {
+            out.push_back(std::move(cur));
+            cur.clear();
+        }
+    }
+    if (!cur.empty()) out.push_back(std::move(cur));
+    return out;
+}
+
+// Two lines are the same line sung again when they share most of their words (a chorus drifts a little:
+// "baby" one time, "oh baby" the next). Short lines must match exactly.
+inline bool SameLine(const std::vector<std::wstring>& a, const std::vector<std::wstring>& b) {
+    if (a.empty() || b.empty()) return false;
+    std::vector<std::wstring> x(a), y(b);
+    std::sort(x.begin(), x.end());
+    x.erase(std::unique(x.begin(), x.end()), x.end());
+    std::sort(y.begin(), y.end());
+    y.erase(std::unique(y.begin(), y.end()), y.end());
+    size_t common = 0;
+    for (size_t i = 0, j = 0; i < x.size() && j < y.size();) {
+        if (x[i] == y[j]) ++common, ++i, ++j;
+        else if (x[i] < y[j]) ++i;
+        else ++j;
+    }
+    const size_t all = x.size() + y.size() - common;
+    if (std::min(x.size(), y.size()) <= 2) return common == all;
+    return all > 0 && double(common) / double(all) >= 0.7;
+}
+
+// The song's parts, from its synced lyrics: the block of lines sung most often is the chorus, other sung
+// lines are verses, a part sung once between the last choruses is the bridge, gaps of 4 s or more are breaks.
+// Empty when it can't tell (plain lyrics, too few lines, nothing repeats).
+template <typename Line>
+std::vector<Section> BuildMap(const std::vector<Line>& lines, int64_t durationMs, const std::wstring& title = {}) {
+    std::vector<Section> out;
+    std::vector<int> sung;  // indices of lines that are sung (timed, with words)
+    std::vector<std::vector<std::wstring>> toks;
+    for (size_t i = 0; i < lines.size(); ++i) {
+        if (lines[i].timeMs < 0) return out;  // plain lyrics: no timing, no map
+        std::vector<std::wstring> t = Tokens(lines[i].text);
+        if (t.empty()) continue;
+        sung.push_back(int(i));
+        toks.push_back(std::move(t));
+    }
+    const int n = int(sung.size());
+    if (n < 6 || n > 400) return out;
+
+    // Give every line a group: lines that are the same line sung again share one.
+    std::vector<int> group(size_t(n), -1);
+    int groups = 0;
+    for (int k = 0; k < n; ++k) {
+        for (int j = 0; j < k && group[size_t(k)] < 0; ++j) {
+            if (SameLine(toks[size_t(k)], toks[size_t(j)])) group[size_t(k)] = group[size_t(j)];
+        }
+        if (group[size_t(k)] < 0) group[size_t(k)] = groups++;
+    }
+    // Blocks sung again: a run of lines that comes back later in the same order, where a line or two may be
+    // dropped or changed the second time ("Oh my love, can't you see..." comes back two lines shorter). Each
+    // block that comes back is a span of lines; the spans that share lines form families.
+    struct Span { int a, b; };
+    std::vector<Span> spans;
+    std::vector<int> rep(size_t(n), 0);
+    for (int a = 0; a < n; ++a) {
+        for (int b = a + 1; b < n; ++b) {
+            if (group[size_t(a)] != group[size_t(b)]) continue;
+            // Not the inside of a run already found from an earlier pair.
+            if (a > 0 && group[size_t(a - 1)] == group[size_t(b - 1)]) continue;
+            int i = a, j = b, matched = 1;
+            for (;;) {
+                int ni = -1, nj = -1;
+                for (int di = 1; di <= 3 && ni < 0; ++di) {
+                    for (int dj = 1; dj <= 3; ++dj) {
+                        const int x = i + di, y = j + dj;
+                        if (x >= b || y >= n) break;
+                        // Lines may be skipped on one side only: the other side goes straight on.
+                        if (di > 1 && dj > 1) break;
+                        if (group[size_t(x)] == group[size_t(y)]) { ni = x; nj = y; break; }
+                    }
+                }
+                if (ni < 0) break;
+                i = ni, j = nj, ++matched;
+            }
+            if (matched < 2) continue;
+            spans.push_back(Span{a, i});
+            spans.push_back(Span{b, j});
+            for (int m = a; m <= i; ++m) ++rep[size_t(m)];
+            for (int m = b; m <= j; ++m) ++rep[size_t(m)];
+        }
+    }
+    if (spans.empty()) return out;
+    // Merge overlapping spans into blocks, and blocks that share a line (by group) into families.
+    std::sort(spans.begin(), spans.end(), [](const Span& x, const Span& y) { return x.a < y.a || (x.a == y.a && x.b < y.b); });
+    std::vector<Span> blocks;
+    for (const Span& s : spans) {
+        if (!blocks.empty() && s.a <= blocks.back().b) blocks.back().b = std::max(blocks.back().b, s.b);
+        else blocks.push_back(s);
+    }
+    std::vector<int> fam(blocks.size());
+    for (size_t i = 0; i < fam.size(); ++i) fam[i] = int(i);
+    const std::function<int(int)> root = [&](int x) { return fam[size_t(x)] == x ? x : fam[size_t(x)] = root(fam[size_t(x)]); };
+    for (size_t i = 0; i < blocks.size(); ++i) {
+        for (size_t j = i + 1; j < blocks.size(); ++j) {
+            bool share = false;
+            for (int x = blocks[i].a; x <= blocks[i].b && !share; ++x) {
+                for (int y = blocks[j].a; y <= blocks[j].b && !share; ++y) share = group[size_t(x)] == group[size_t(y)];
+            }
+            if (share) fam[size_t(root(int(j)))] = root(int(i));
+        }
+    }
+    // The chorus is the family that comes back most, in the longest blocks, and usually sings the song's title.
+    std::vector<std::wstring> titleToks;
+    {
+        std::wstring t = title;
+        for (const wchar_t* cut : {L" - ", L" (", L" [", L" feat"}) {
+            const size_t at = t.find(cut);
+            if (at != std::wstring::npos && at > 0) t.resize(at);
+        }
+        titleToks = Tokens(t);
+    }
+    const auto singsTitle = [&](int k) {
+        const auto& w = toks[size_t(k)];
+        if (titleToks.empty() || w.size() < titleToks.size()) return false;
+        for (size_t s = 0; s + titleToks.size() <= w.size(); ++s) {
+            if (std::equal(titleToks.begin(), titleToks.end(), w.begin() + static_cast<ptrdiff_t>(s))) return true;
+        }
+        return false;
+    };
+    int bestFam = -1;
+    double bestScore = 0.0;
+    for (size_t f = 0; f < blocks.size(); ++f) {
+        if (root(int(f)) != int(f)) continue;
+        int count = 0, lineCount = 0;
+        bool hasTitle = false;
+        for (size_t i = 0; i < blocks.size(); ++i) {
+            if (root(int(i)) != int(f)) continue;
+            ++count;
+            lineCount += blocks[i].b - blocks[i].a + 1;
+            for (int k = blocks[i].a; k <= blocks[i].b; ++k) hasTitle = hasTitle || singsTitle(k);
+        }
+        if (count < 2) continue;
+        const double score = count * std::min(4.0, double(lineCount) / count) * (hasTitle ? 2.5 : 1.0);
+        if (score > bestScore) bestScore = score, bestFam = int(f);
+    }
+    if (bestFam < 0) return out;
+    std::vector<bool> chorus(static_cast<size_t>(n), false);
+    for (size_t i = 0; i < blocks.size(); ++i) {
+        if (root(int(i)) != bestFam) continue;
+        for (int k = blocks[i].a; k <= blocks[i].b; ++k) chorus[size_t(k)] = true;
+    }
+    // A single line that differs inside a chorus (a changed last line) still belongs to it.
+    for (int k = 1; k + 1 < n; ++k) {
+        if (!chorus[size_t(k)] && chorus[size_t(k - 1)] && chorus[size_t(k + 1)]) chorus[size_t(k)] = true;
+    }
+
+    // When the singing of a line ends: its own end time, else the blank line after it, else the next line.
+    const auto lineEnd = [&](int k) -> int64_t {
+        const int i = sung[size_t(k)];
+        const int64_t next = k + 1 < n ? lines[size_t(sung[size_t(k + 1)])].timeMs
+                                       : (durationMs > 0 ? durationMs : lines[size_t(i)].timeMs + 5000);
+        if (lines[size_t(i)].endMs > lines[size_t(i)].timeMs) return std::min(lines[size_t(i)].endMs, next);
+        for (int j = i + 1; j < int(lines.size()); ++j) {
+            if (lines[size_t(j)].timeMs >= next) break;
+            if (Tokens(lines[size_t(j)].text).empty()) return std::max(lines[size_t(i)].timeMs, lines[size_t(j)].timeMs);
+        }
+        return std::min(next, lines[size_t(i)].timeMs + 7000);
+    };
+    const auto push = [&](int64_t a, int64_t b, Part p, int first) {
+        if (b <= a) return;
+        if (!out.empty() && out.back().part == p && out.back().endMs >= a - 1) {
+            out.back().endMs = b;
+            return;
+        }
+        out.push_back(Section{a, b, p, first});
+    };
+    const int64_t firstAt = lines[size_t(sung[0])].timeMs;
+    if (firstAt >= 2500) push(0, firstAt, Part::Intro, -1);
+    for (int k = 0; k < n; ++k) {
+        const int64_t a = lines[size_t(sung[size_t(k)])].timeMs;
+        const int64_t e = lineEnd(k);
+        const int64_t next = k + 1 < n ? lines[size_t(sung[size_t(k + 1)])].timeMs : e;
+        const Part p = chorus[size_t(k)] ? Part::Chorus : Part::Verse;
+        const bool startsPart = out.empty() || out.back().part != p;
+        push(a, std::max(a + 1, std::min(next, e + 600)), p, startsPart ? sung[size_t(k)] : out.back().firstLine);
+        if (k + 1 < n && next - e >= 4000) push(e + 600, next, Part::Break, -1);
+        else if (k + 1 < n) out.back().endMs = next;
+    }
+    int64_t lastEnd = out.empty() ? 0 : out.back().endMs;
+    if (durationMs > 0 && durationMs - lastEnd >= 2500) push(lastEnd, durationMs, Part::Outro, -1);
+    else if (durationMs > lastEnd && !out.empty()) out.back().endMs = durationMs;
+
+    // A part sung once between the second-to-last and the last chorus is the bridge.
+    std::vector<size_t> choruses;
+    for (size_t i = 0; i < out.size(); ++i) if (out[i].part == Part::Chorus) choruses.push_back(i);
+    if (choruses.size() < 2) return {};
+    if (choruses.size() >= 3) {
+        for (size_t i = choruses[choruses.size() - 2] + 1; i < choruses.back(); ++i) {
+            if (out[i].part == Part::Verse) out[i].part = Part::Bridge;
+        }
+    }
+    return out;
+}
+
+// Where the next chorus starts after posMs (not the one being sung now), or -1.
+inline int64_t NextChorus(const std::vector<Section>& map, int64_t posMs) {
+    for (const Section& s : map) {
+        if (s.part == Part::Chorus && s.startMs > posMs + 1500) return s.startMs;
+    }
+    return -1;
+}
+
+// ── Ad-libs ─────────────────────────────────────────────────────────────────
+// The bracketed asides in a lyric line, "(yeah)", "(oh-oh)": sung around the main line, often by someone else.
+struct AdLib {
+    uint32_t start = 0;   // index of the "(" in the line
+    uint32_t length = 0;  // up to and including the ")"
+};
+inline std::vector<AdLib> FindAdLibs(const std::wstring& text) {
+    std::vector<AdLib> out;
+    size_t outside = 0;  // letters outside brackets: a line that is all ad-lib is just a line
+    int depth = 0;
+    size_t open = 0;
+    for (size_t i = 0; i < text.size(); ++i) {
+        const wchar_t ch = text[i];
+        if (ch == L'(') {
+            if (depth++ == 0) open = i;
+        } else if (ch == L')' && depth > 0) {
+            if (--depth == 0 && i - open <= 40) out.push_back(AdLib{uint32_t(open), uint32_t(i - open + 1)});
+        } else if (depth == 0 && iswalnum(ch)) {
+            ++outside;
+        }
+    }
+    if (outside == 0) out.clear();
+    return out;
+}
+
+// ── Filters ─────────────────────────────────────────────────────────────────
+struct Biquad {
+    double b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0, z1 = 0, z2 = 0;
+    static Biquad Make(bool highPass, double hz, double rate, double q = 0.7071) {
+        Biquad f;
+        const double w = 2.0 * 3.14159265358979 * std::clamp(hz / rate, 1e-4, 0.49);
+        const double cw = std::cos(w), alpha = std::sin(w) / (2.0 * q), a0 = 1.0 + alpha;
+        if (highPass) {
+            f.b0 = (1.0 + cw) / 2.0 / a0, f.b1 = -(1.0 + cw) / a0, f.b2 = (1.0 + cw) / 2.0 / a0;
+        } else {
+            f.b0 = (1.0 - cw) / 2.0 / a0, f.b1 = (1.0 - cw) / a0, f.b2 = (1.0 - cw) / 2.0 / a0;
+        }
+        f.a1 = -2.0 * cw / a0, f.a2 = (1.0 - alpha) / a0;
+        return f;
+    }
+    double Run(double x) {
+        const double y = b0 * x + z1;
+        z1 = b1 * x - a1 * y + z2;
+        z2 = b2 * x - a2 * y;
+        return y;
+    }
+};
+
+// ── Vocal meter ─────────────────────────────────────────────────────────────
+// How loudly the singer sings, 0..1, 50 times a second. Voices sit in the middle of the stereo picture and
+// in 250-3500 Hz, so it is the centre channel's energy in that band, minus what the sides have there
+// (guitars and synths are usually wide), measured against the song's own recent loudest moments.
+class VocalMeter {
+   public:
+    void Reset(double rate) {
+        *this = VocalMeter();
+        rate_ = rate > 1000 ? rate : 48000;
+        hop_ = std::max(1, int(rate_ / 50));
+        midHp_ = Biquad::Make(true, 250, rate_), midLp_ = Biquad::Make(false, 3500, rate_);
+        sideHp_ = Biquad::Make(true, 250, rate_), sideLp_ = Biquad::Make(false, 3500, rate_);
+    }
+    // One stereo frame. Returns true when Level() has a new value.
+    bool Push(float l, float r) {
+        if (rate_ <= 0) Reset(48000);
+        const double m = midLp_.Run(midHp_.Run((l + r) * 0.5));
+        const double s = sideLp_.Run(sideHp_.Run((l - r) * 0.5));
+        mid_ += m * m, side_ += s * s;
+        if (++count_ < hop_) return false;
+        const double midE = mid_ / count_, sideE = side_ / count_;
+        mid_ = side_ = 0.0;
+        count_ = 0;
+        const double voice = std::max(0.0, midE - 1.5 * sideE);
+        const double db = 10.0 * std::log10(voice + 1e-12);
+        // The ceiling follows the loudest singing, sinking slowly (about 6 dB in 8 s) so a quiet song
+        // still reaches the top.
+        if (!init_ || db > ceil_) ceil_ = db, init_ = true;
+        else ceil_ -= 6.0 / (8.0 * 50.0);
+        const double target = std::clamp((db - (ceil_ - 22.0)) / 22.0, 0.0, 1.0);
+        level_ += (target - level_) * (target > level_ ? 0.55 : 0.12);  // quick to rise, slower to fall
+        return true;
+    }
+    float Level() const { return float(level_); }
+
+   private:
+    double rate_ = 0;
+    int hop_ = 960, count_ = 0;
+    Biquad midHp_, midLp_, sideHp_, sideLp_;
+    double mid_ = 0, side_ = 0, ceil_ = -60, level_ = 0;
+    bool init_ = false;
+};
+
+// ── Beat clock ──────────────────────────────────────────────────────────────
+// Finds the tempo and where the beats fall, from how suddenly the sound gets louder (onsets) in three bands,
+// and keeps counting through quiet bars the way a foot keeps tapping. Times are seconds of audio pushed.
+class BeatClock {
+   public:
+    static constexpr int kHopsPerSec = 100;
+    static constexpr int kHistory = 8 * kHopsPerSec;
+
+    void Reset(double rate) {
+        *this = BeatClock();
+        rate_ = rate > 1000 ? rate : 48000;
+        hop_ = std::max(1, int(rate_ / kHopsPerSec));
+        lowLp_ = Biquad::Make(false, 150, rate_);
+        midHp_ = Biquad::Make(true, 150, rate_), midLp_ = Biquad::Make(false, 2500, rate_);
+        highHp_ = Biquad::Make(true, 2500, rate_);
+    }
+    // One stereo frame.
+    void Push(float l, float r) {
+        if (rate_ <= 0) Reset(48000);
+        const double x = (l + r) * 0.5;
+        const double lo = lowLp_.Run(x), mi = midLp_.Run(midHp_.Run(x)), hi = highHp_.Run(x);
+        e_[0] += lo * lo, e_[1] += mi * mi, e_[2] += hi * hi;
+        ++samples_;
+        if (++count_ < hop_) return;
+        double onset = 0.0, total = 0.0;
+        static constexpr double kWeight[3] = {1.4, 1.0, 0.6};
+        for (int b = 0; b < 3; ++b) {
+            const double v = std::log(e_[b] / count_ + 1e-9);
+            if (primed_) onset += kWeight[b] * std::max(0.0, v - prev_[b]);
+            prev_[b] = v;
+            total += e_[b] / count_;
+            e_[b] = 0.0;
+        }
+        primed_ = true;
+        count_ = 0;
+        // Silence (a pause, the gap between songs) adds nothing and doesn't move the clock.
+        if (total < 1e-8) onset = 0.0;
+        onsets_[size_t(head_)] = float(onset);
+        head_ = (head_ + 1) % kHistory;
+        filled_ = std::min(filled_ + 1, kHistory);
+        if (++sinceEstimate_ >= kHopsPerSec / 2 && filled_ >= kHistory / 2) {
+            sinceEstimate_ = 0;
+            Estimate();
+        }
+    }
+    double Now() const { return rate_ > 0 ? double(samples_) / rate_ : 0.0; }
+    // Seconds per beat, 0 while there is no confident tempo (or it was lost more than 8 s ago).
+    double Period() const { return locked_ && Now() - lastConfident_ < 8.0 ? period_ : 0.0; }
+    // A time (audio seconds) when a beat fell; beats fall every Period() from it.
+    double Anchor() const { return anchor_; }
+    float Confidence() const { return float(confidence_); }
+
+   private:
+    double At(int ago) const { return onsets_[size_t((head_ - 1 - ago + 2 * kHistory) % kHistory)]; }
+
+    void Estimate() {
+        const int n = filled_;
+        double mean = 0.0;
+        for (int i = 0; i < n; ++i) mean += At(i);
+        mean /= n;
+        if (mean <= 1e-6) return;
+        // Autocorrelation over lags of 70-180 BPM, leaning towards ~120 BPM, with the double lag added so
+        // the true beat beats its half.
+        constexpr int kMinLag = 33, kMaxLag = 86;
+        double score[kMaxLag + 2] = {};
+        double sum = 0.0, sum2 = 0.0;
+        int count = 0;
+        for (int lag = kMinLag; lag <= kMaxLag; ++lag) {
+            double s = 0.0;
+            for (int i = 0; i + 2 * lag < n; ++i) {
+                const double a = At(i) - mean;
+                s += a * (At(i + lag) - mean) + 0.5 * a * (At(i + 2 * lag) - mean);
+            }
+            const double bpm = 60.0 * kHopsPerSec / lag;
+            const double octave = std::log2(bpm / 120.0);
+            s *= std::exp(-0.5 * octave * octave / (0.8 * 0.8));
+            score[lag] = s;
+            sum += s, sum2 += s * s, ++count;
+        }
+        int bestLag = kMinLag;
+        for (int lag = kMinLag; lag <= kMaxLag; ++lag) if (score[lag] > score[bestLag]) bestLag = lag;
+        const double avg = sum / count, sd = std::sqrt(std::max(1e-12, sum2 / count - avg * avg));
+        const double z = (score[bestLag] - avg) / sd;
+        // Sub-hop lag from the peak's neighbours.
+        double lag = bestLag;
+        if (bestLag > kMinLag && bestLag < kMaxLag) {
+            const double a = score[bestLag - 1], b = score[bestLag], c = score[bestLag + 1];
+            const double d = a - 2 * b + c;
+            if (d < 0) lag += 0.5 * (a - c) / d;
+        }
+        const double period = lag / kHopsPerSec;
+        // Phase: the offset whose comb of beats lands on the most onsets.
+        const int L = std::max(1, int(std::lround(lag)));
+        int bestPh = 0;
+        double bestComb = -1.0;
+        for (int ph = 0; ph < L; ++ph) {
+            double c = 0.0;
+            for (int k = 0; ph + int(std::lround(k * lag)) < n; ++k) {
+                const int i = ph + int(std::lround(k * lag));
+                c += At(i) + 0.5 * (i > 0 ? At(i - 1) : 0.0) + 0.5 * (i + 1 < n ? At(i + 1) : 0.0);
+            }
+            if (c > bestComb) bestComb = c, bestPh = ph;
+        }
+        const double beatAt = Now() - (bestPh + 0.5) / kHopsPerSec;
+        const double conf = std::clamp((z - 1.5) / 2.5, 0.0, 1.0);
+        confidence_ = conf;
+        if (conf < 0.25) return;  // not sure: keep the clock that is running
+        lastConfident_ = Now();
+        if (locked_ && std::fabs(period - period_) / period_ < 0.05) {
+            // Same tempo: nudge, like a phase-locked loop, so the beat never jumps.
+            // The anchor moves to the latest beat, so a tempo that is a hair off never piles up into drift.
+            const double beats = std::round((beatAt - anchor_) / period_);
+            const double predicted = anchor_ + beats * period_;
+            const double err = beatAt - predicted;
+            if (beats >= 4) period_ += 0.5 * err / beats;  // the drift says how far off the tempo is
+            period_ += 0.2 * (period - period_);
+            anchor_ = predicted + 0.3 * err;
+        } else if (pendingPeriod_ > 0 && std::fabs(period - pendingPeriod_) / pendingPeriod_ < 0.05) {
+            // A new tempo heard twice in a row: take it.
+            period_ = period;
+            anchor_ = beatAt;
+            locked_ = true;
+            pendingPeriod_ = 0;
+        } else {
+            pendingPeriod_ = period;
+        }
+    }
+
+    double rate_ = 0;
+    int hop_ = 480, count_ = 0;
+    Biquad lowLp_, midHp_, midLp_, highHp_;
+    double e_[3] = {}, prev_[3] = {};
+    bool primed_ = false;
+    float onsets_[kHistory] = {};
+    int head_ = 0, filled_ = 0, sinceEstimate_ = 0;
+    uint64_t samples_ = 0;
+    double period_ = 0.5, anchor_ = 0.0, confidence_ = 0.0, lastConfident_ = -1e9, pendingPeriod_ = 0.0;
+    bool locked_ = false;
+};
+
+// Where we are inside the beat, 0..1 (0 = on the beat), or -1 without a tempo.
+inline double BeatPhase(double period, double anchor, double now) {
+    if (!(period > 0.2)) return -1.0;
+    double p = std::fmod((now - anchor) / period, 1.0);
+    if (p < 0) p += 1.0;
+    return p;
+}
+
+}  // namespace MusicSense
+// ==MusicSense end==
+
 
 // ── Quick Lookup state ───────────────────────────────────────────────────────
 enum class LookupStatus {
@@ -9387,6 +10707,49 @@ struct DropHitGeometry {
 };
 DropHitGeometry g_dropHit;
 
+// The notification pill's "Copy code" button (DrawNotification writes, OverlayWndProc reads).
+DropHitGeometry g_notifHit;
+// The call pill's microphone button (DrawCall writes, OverlayWndProc reads).
+DropHitGeometry g_callHit;
+DropHitGeometry g_phoneHit;               // the Continue-on-phone pill (its "Bring back" button)
+std::atomic<bool> g_phoneBtnShownPub{false};  // the player drew its phone button this frame
+constexpr float kPhoneButtonX = 44.0f;    // the player's phone button: content x, on the controls row
+constexpr float kPhoneButtonR = 16.0f;
+bool PhoneBringBackAt(int clientX, int clientY) {
+    const DropHitGeometry& g = g_phoneHit;
+    if (g.stamp == 0 || GetTickCount64() - g.stamp > 500) return false;
+    const float cx = (g.rect.left + g.rect.right) * 0.5f;
+    const float cy = (g.rect.top + g.rect.bottom) * 0.5f;
+    const float scale = g.scale < 0.05f ? 1.0f : g.scale;
+    const float x = (float(clientX) - cx) / scale + cx - g.rect.left;
+    const float y = (float(clientY) - cy) / scale + cy - g.rect.top;
+    const float width = g.rect.right - g.rect.left, height = g.rect.bottom - g.rect.top;
+    return x >= width - 92.0f && x <= width - 10.0f && std::fabs(y - height * 0.5f) <= 16.0f;
+}
+bool CallMicButtonAt(int clientX, int clientY) {
+    const DropHitGeometry& g = g_callHit;
+    if (g.stamp == 0 || GetTickCount64() - g.stamp > 500) return false;
+    const float cx = (g.rect.left + g.rect.right) * 0.5f;
+    const float cy = (g.rect.top + g.rect.bottom) * 0.5f;
+    const float scale = g.scale < 0.05f ? 1.0f : g.scale;
+    const float x = (float(clientX) - cx) / scale + cx - g.rect.left;
+    const float y = (float(clientY) - cy) / scale + cy - g.rect.top;
+    const float width = g.rect.right - g.rect.left, height = g.rect.bottom - g.rect.top;
+    return std::hypot(x - (width - 54.0f), y - height * 0.5f) <= 19.0f;
+}
+
+bool NotificationCopyButtonAt(int clientX, int clientY) {
+    const DropHitGeometry& g = g_notifHit;
+    if (g.stamp == 0 || GetTickCount64() - g.stamp > 500) return false;
+    const float cx = (g.rect.left + g.rect.right) * 0.5f;
+    const float cy = (g.rect.top + g.rect.bottom) * 0.5f;
+    const float scale = g.scale < 0.05f ? 1.0f : g.scale;
+    const float x = (float(clientX) - cx) / scale + cx - g.rect.left;
+    const float y = (float(clientY) - cy) / scale + cy - g.rect.top;
+    const float width = g.rect.right - g.rect.left, height = g.rect.bottom - g.rect.top;
+    return x >= width - 113.0f && x <= width - 13.0f && std::fabs(y - height * 0.5f) <= 17.0f;
+}
+
 namespace ClipLayout {
     constexpr float kTtl = 2.5f;
 }
@@ -9406,6 +10769,12 @@ struct SharedState {
     std::vector<BluetoothListedDevice> bluetoothDevices;  // the Bluetooth tab, in connection order
     DoNotDisturbSnapshot doNotDisturb;
     MicMuteSnapshot micMute;
+    SoundSnapshot sound;
+    SoundNoteSnapshot soundNote;
+    CallSnapshot call;
+    StatusPillSnapshot status;
+    AwayCardSnapshot away;
+    PhoneMusicSnapshot phoneMusic;
     BatterySnapshot battery;
     SystemSnapshot system;
     WeatherSnapshot weather;
@@ -9531,6 +10900,11 @@ Settings GetSettingsCopy() {
 
 std::mutex g_stateMutex;
 SharedState g_state;
+// A cover from Spotify itself (the Like sign-in), for a song whose cover Windows didn't hand over.
+// Keyed "title \x1f artist"; the media thread uses it only while the same song is playing.
+std::mutex g_fallbackArtMutex;
+std::wstring g_fallbackArtKey;
+PixelsRef g_fallbackArt;
 std::atomic<uint64_t> g_artGenerationCounter = 0;
 
 HWND g_hwnd = nullptr;
@@ -9558,6 +10932,31 @@ HWINEVENTHOOK g_toastShowHook = nullptr;
 HANDLE g_bluetoothThread = nullptr;
 std::atomic<bool> g_running = false;
 std::atomic<int> g_idleTab = 0;
+// The tab strip (the dots on the right of the open island): the dot under the pointer (-1 = none), how many dots the
+// last frame drew, and when the page last changed (its name shows for a moment after a click or a scroll).
+std::atomic<int> g_tabDotHover = -1;
+// Song peek: the collapsed pill shows the new song's title and artist until this time. A swipe on the pill that
+// skipped a song (its content slides out, the next one slides in).
+std::atomic<double> g_songPeekUntil = -1.0;
+constexpr float kSongPeekWidth = 330.0f;  // the pill's width while it shows the new song (design px)
+std::atomic<double> g_swipeSkipAt = -100.0;
+std::atomic<int> g_swipeDir = 1;          // 1 next, -1 previous
+// The level capsule of an edge slide (written by the mouse thread, drawn over the open island).
+std::atomic<int> g_edgeSide = 0;          // 0 none yet, 1 left: brightness, 2 right: volume
+std::atomic<float> g_edgeLevel = 0.0f;    // 0..1
+std::atomic<double> g_edgeBeganAt = -100.0, g_edgeEndedAt = -100.0;
+std::atomic<bool> g_edgeSliding = false;  // a finger is sliding along an edge right now
+std::atomic<bool> g_edgeHolding = false;  // ... or rests on it and may start to: the pointer stays where it is
+std::atomic<bool> g_edgeOnOpen = false;   // it started with the island open: the capsule shows, not the pill
+std::atomic<bool> g_islandHovered = false, g_islandIsOpen = false;  // written by the render loop
+// No volume or brightness pill over an open island that already shows the capsule.
+bool EdgeCapsuleCovers(double now) {
+    return g_edgeOnOpen.load(std::memory_order_relaxed) &&
+           (g_edgeSliding.load(std::memory_order_relaxed) || now - g_edgeEndedAt.load(std::memory_order_relaxed) < 0.8);
+}
+std::atomic<int> g_tabDotCount = 0;
+std::atomic<double> g_tabLabelAt = -100.0;
+bool s_tabDotPressed = false;  // a press on a dot: its button-up is ours too
 // True while a media pill exists, i.e. while the Lyrics tab can be shown.
 // Set by the render loop; read by ActiveTabCount().
 std::atomic<bool> g_lyricsTabAvailable{false};
@@ -9565,6 +10964,12 @@ std::atomic<bool> g_lyricsTabAvailable{false};
 // Lyrics sync offset. Written rarely (settings load, right-click nudge, default-output
 // change) and only read by draw code, so no locks are needed.
 std::atomic<bool> g_defaultOutputIsBluetooth{false};  // set by BindVolumeEndpoint(), event-driven
+// The output the music app plays on when it isn't the main one (the Sound tab can send an app to its own output).
+// Written by the audio sessions thread; the visualiser and the lyric offset follow it.
+std::mutex g_musicOutputMutex;
+std::wstring g_musicOutputId;                         // empty: the main output
+std::atomic<int> g_musicOutputSeq{0};                 // goes up with every change of g_musicOutputId
+std::atomic<int> g_musicOutputBluetooth{-1};          // -1: ask g_defaultOutputIsBluetooth
 std::atomic<int> g_lyricsEffectiveOffsetMs{0};        // speakers / wired: setting + right-click nudge
 std::atomic<int> g_lyricsEffectiveOffsetBtMs{0};      // Bluetooth output: setting + right-click nudge
 // Set when the default render endpoint must be re-read. Declared up here (not next to
@@ -9577,7 +10982,18 @@ std::atomic<bool> g_layoutDirty = true;
 // the whole stage instead of only the dirty rect, so no stale pixels survive.
 std::atomic<bool> g_forceFullPaint = true;
 std::atomic<bool> g_clickExpanded = false;
+// Hover intent: 0..1 while the pointer rests on the collapsed island but it hasn't opened yet (the swell).
+std::atomic<float> g_hoverSwell = 0.0f;
 std::atomic<int> g_pressedMediaButton = -1;
+// Shuffle / repeat buttons: whether the playing app accepts them (media thread) and how many source-dock
+// slots are drawn (renderer). With 3 dock slots the dock reaches where shuffle sits, so shuffle hides.
+std::atomic<bool> g_mediaCanShuffle{false};
+std::atomic<bool> g_mediaCanRepeat{false};
+std::atomic<int> g_dockSlotsPub{0};
+inline bool MediaShuffleShown() {
+    return g_mediaCanShuffle.load(std::memory_order_relaxed) && g_dockSlotsPub.load(std::memory_order_relaxed) < 3;
+}
+inline bool MediaRepeatShown() { return g_mediaCanRepeat.load(std::memory_order_relaxed); }
 std::atomic<int> g_hoveredMediaButton = -1;
 std::atomic<unsigned> g_skipTriggerPrev{0};  // bumped on click, the render thread plays the prev button's animation
 std::atomic<unsigned> g_skipTriggerNext{0};  // same for the next button
@@ -9592,6 +11008,11 @@ std::atomic<int> g_switchDir{1};
 std::atomic<unsigned> g_switchSeq{0};
 std::atomic<double> g_userSourceSwitchAt{-100.0};  // NowSeconds() of the last user switch
 HANDLE g_mediaRefreshEvent = nullptr;              // wakes MediaThreadProc
+std::atomic<bool> g_mediaTimelineEvent{false};     // SMTC announced a timeline change since the last read
+// A seek the user just made (scrubber, lyric click), for the media thread's clock. -1 = none.
+// Guarded by g_stateMutex.
+double g_clockUserSeekMs = -1.0;
+double g_clockUserSeekSec = 0.0;
 std::atomic<int> g_hoveredSourceSlot{-1};
 std::atomic<int> g_pressedSourceSlot{-1};
 std::atomic<int> g_hoveredFileTrayRow = -1;  // row index under the cursor on the File Tray card
@@ -9609,9 +11030,12 @@ std::vector<ClipRow> g_clipRows;          // the list itself, newest first (g_st
 std::atomic<bool> g_trayDragOver{false};      // a file drag from outside is hovering the island
 std::atomic<bool> g_trayInternalDrag{false};  // a drag that started from the tray itself is running
 
+void SendMediaTransportCommand(int cmd);
 constexpr UINT_PTR kClipHistoryTimerId = 0x4948;  // "IH": a copy has settled, add it to the Clipboard tab
 HANDLE g_historyWake = nullptr;
 HANDLE g_privacyWake = nullptr;
+constexpr UINT_PTR kCodeClearTimerId = 0x494F;  // "IO": a copied login code's minute is up
+std::atomic<DWORD> g_codeClipSeq{0};  // the clipboard's sequence number right after "Copy code"
 void ClipHistoryCapture(HWND hwnd);
 void ClipHistoryLoad();
 void ClipHistoryClear();
@@ -9629,11 +11053,30 @@ std::atomic<int> g_tabEdgeBump{0};            // +1 / -1: wheel or swipe pushed 
 std::atomic<double> g_tabLastPaintAt{0.0};    // last time the tab view painted a moving frame
 std::atomic<bool> g_tabAnimating{false};      // a tab transition is in motion (render loop paces frames for it)
 bool g_oleInitialized = false;
+// Song Map: what the mouse is over on the player's bar, and the "Chorus" button as it was last drawn
+// (content space, the player's own layout units).
+std::atomic<float> g_songMapHoverFrac = -1.0f;  // fraction along the bar under the mouse, -1 = none
+std::atomic<bool> g_chorusChipHover = false;
+std::atomic<int64_t> g_chorusChipMs = -1;       // media time the button jumps to, -1 = no button
+std::atomic<double> g_chorusChipSeenAt = -1.0;  // NowSeconds() when it was last drawn
+std::atomic<float> g_chorusChipL = 0.0f, g_chorusChipT = 0.0f, g_chorusChipR = 0.0f, g_chorusChipB = 0.0f;
+std::atomic<float> g_songMapProgressPub = 0.0f; // where the playhead was drawn, for the jump's flight
+std::atomic<double> g_chorusJumpAt = -1.0;      // NowSeconds() of the last jump
+std::atomic<float> g_chorusJumpFrom = 0.0f;     // where the playhead flew from
 std::atomic<bool> g_scrubbing = false;           // true while press-dragging the media timeline scrubber
 std::atomic<float> g_scrubDragFraction = 0.0f;   // live 0..1 drag position while g_scrubbing is true
 std::atomic<double> g_lastLiveSeekTime = 0.0;    // throttle gate for live seeks while dragging
 std::atomic<bool> g_audioCaptureNeeded = false;  // gates the WASAPI loopback thread
 std::atomic<bool> g_spectrumBandsNeeded = false; // only Pulse Orb / Plasma Thread read the frequency bands
+// What the audio thread hears for the signature effects (MusicSense), published for the renderer.
+std::atomic<bool> g_vocalNeeded = false;   // "Lyrics that perform" is on
+std::atomic<bool> g_beatNeeded = false;    // "Move on the beat" or the chorus bloom is on
+std::atomic<float> g_vocalLevel = 0.0f;    // how loudly the singer sings, 0..1
+std::atomic<double> g_vocalAt = -1.0;      // NowSeconds() of that reading
+std::atomic<double> g_beatPeriod = 0.0;    // seconds per beat, 0 = no confident tempo
+std::atomic<double> g_beatAnchor = 0.0;    // NowSeconds() of a beat; they fall every g_beatPeriod
+std::atomic<double> g_chargeInAt = -1.0;   // NowSeconds() when the charger went in (the edge fills green)
+std::atomic<float> g_chargeInLevel = 0.0f; // the battery level then, 0..1
 std::atomic<bool> g_manuallyHidden = false;      // user-toggled hide, via menu or hotkey
 UINT g_registeredHotkeyModifiers = 0;            // modifiers currently registered with the OS
 UINT g_registeredHotkeyVk = 0;                   // vk currently registered with the OS
@@ -9799,6 +11242,100 @@ bool TransferReducedMotion() {
 }
 bool g_weatherTabSettled = false;   // the last weather card drawn was the resting tab, not a slide between tabs
 std::atomic<bool> g_skyPaused{false};
+
+// ── Sound tab: what the window thread asks of the audio sessions thread ──
+// The tab's sliders, mute buttons and output chips (content units, written each frame by the renderer).
+enum class SoundHitKind { Slider, Mute, Output, Route };
+struct SoundHit {
+    D2D1_RECT_F r = {};
+    SoundHitKind kind = SoundHitKind::Slider;
+    std::wstring key;      // the app (Slider, Mute, Route) or the output's id
+    float x0 = 0.0f, x1 = 0.0f;  // the slider's track
+};
+std::vector<SoundHit> g_soundHits;
+struct SoundDrag {
+    bool active = false;
+    std::wstring key;
+    float x0 = 0.0f, x1 = 0.0f;
+    float clientX = 0.0f, contentX = 0.0f, slope = 1.0f;
+    float value = 0.0f;
+};
+SoundDrag g_soundDrag;
+std::atomic<double> g_soundTabSeenAt{0.0};
+std::mutex g_soundCmdMutex;
+std::map<std::wstring, float> g_soundSetVolume;   // app -> volume to set
+std::vector<std::wstring> g_soundToggleMute;      // apps to mute or unmute
+std::wstring g_soundSetOutput;                    // the output to make the default
+std::map<std::wstring, std::wstring> g_soundRoute;  // app -> the output to play on (empty: follow the main one)
+// Three or more outputs: the app whose button was pressed, waiting for an output chip (window thread only).
+struct SoundRouteAsk { std::wstring key; double at = -100.0; };
+SoundRouteAsk g_soundRouteAsk;
+HANDLE g_soundWake = nullptr;
+HANDLE g_soundThread = nullptr;
+// While a call holds the microphone, notifications wait here and show once it ends.
+std::atomic<bool> g_callHoldsAlerts = false;
+// Lock / unlock, wake (pause on lock, the away card, and the internet alerts' quiet spell after a wake).
+std::atomic<double> g_lockedAt = -1.0;       // NowSeconds() of the last lock, -1 while unlocked
+std::atomic<double> g_resumedAt = -100.0;    // the last unlock or wake from sleep
+std::atomic<bool> g_pausedForLock = false;
+// What happened while the PC was locked (under g_stateMutex), for the away card.
+std::vector<AwayCore::Notice> g_awayNotices;
+std::map<std::wstring, PixelsRef> g_awayIcons;       // app key -> icon
+uint64_t g_lockedWall = 0;                           // TrafficCollect::WallNow() at the lock
+struct AwayMusic { bool paused = false; double positionMs = 0.0; std::wstring title, artist; PixelsRef art; };
+AwayMusic g_awayMusic;
+// The card's buttons (design px from its top-left; DrawAwayCard writes, the window reads).
+struct AwayHit { D2D1_RECT_F r = {}; int row = -1; };  // row -1: Clear all
+std::vector<AwayHit> g_awayHits;
+DropHitGeometry g_awayGeo;
+// Keep awake: the PC doesn't sleep until this time (NowSeconds(); 0 = off).
+std::atomic<double> g_keepAwakeUntil = 0.0;
+HANDLE g_netThread = nullptr;
+// Quick settings: open on a right-click, closed when the pointer has been off the island for a second.
+std::atomic<bool> g_quickOpen = false;
+std::atomic<double> g_quickOpenedAt = 0.0;
+std::atomic<double> g_quickCopiedAt = -100.0;   // "Copy diagnostics" -> "Copied"
+// What its parts are, in design px from the panel's top-left (DrawQuickSettings writes, the window reads).
+enum class QuickHitKind { Tile, Theme, Opacity, Shape, Status, AllSettings,
+                          Command,       // value = a right-click menu command
+                          CommandClose,  // the same, and the page closes (what it opens needs the island)
+                          Source,        // value = index into g_quickSources (0 = automatic)
+                          SongTape, DeviceTape, ClassicMenu, ScrollBar };
+struct QuickHit {
+    D2D1_RECT_F r = {};
+    QuickHitKind kind = QuickHitKind::Tile;
+    int value = 0;
+};
+std::vector<QuickHit> g_quickHits;
+D2D1_RECT_F g_quickRect = {};     // the panel (unscaled client px) and its scale, for the hit test
+float g_quickScale = 1.0f;
+ULONGLONG g_quickStamp = 0;
+bool g_quickOpacityDrag = false;
+float g_quickOpacityX0 = 0.0f, g_quickOpacityX1 = 0.0f;
+// The page scrolls under its title: where it is, where the wheel wants it, and how far it goes (design px).
+float g_quickScroll = 0.0f, g_quickScrollTarget = 0.0f, g_quickMaxScroll = 0.0f;
+float g_quickBarGrab = -1.0f;     // dragging the scroll bar: where on the thumb (-1 = not dragging)
+D2D1_RECT_F g_quickBar = {};      // the thumb's track (top, bottom) and length (right - left = thumb height)
+std::vector<std::wstring> g_quickSources;   // the app ids behind the Music source tiles ("" = automatic)
+// Dragging a lyrics timing tape: 1 this song, 2 all songs on this output.
+struct QuickTapeDrag { int which = 0; float startX = 0.0f; int startMs = 0; int ms = 0; bool moved = false; ULONGLONG savedAt = 0; };
+QuickTapeDrag g_quickTape;
+constexpr float kQuickTapePxPerMs = 0.55f;
+// Health, for Quick settings' status row: 0 not known yet, 1 fine, 2 Windows' notification permission is off.
+std::atomic<int> g_notifAccess = 0;
+std::vector<NotificationSnapshot> g_heldNotifications;  // under g_stateMutex; shown when the call ends
+
+void SoundWake() {
+    if (g_soundWake) SetEvent(g_soundWake);
+}
+
+void SoundSetAppVolume(const std::wstring& key, float v) {
+    {
+        std::lock_guard lock(g_soundCmdMutex);
+        g_soundSetVolume[key] = std::clamp(v, 0.0f, 1.0f);
+    }
+    SoundWake();
+}
 std::atomic<bool> g_isDnDActive = false;
 void* g_wnfDndSubscription = nullptr;
 
@@ -9831,9 +11368,18 @@ int ClampInt(int v, int lo, int hi) {
 // ── Lyrics sync offset ───────────────────────────────────────────────────────
 // Convention: positive offset = lyrics appear EARLIER, negative = LATER.
 // Draw code only reads the atomics, so nothing here takes a lock or polls anything.
-constexpr double kLyricsBaseLookaheadSec = 0.49;  // built-in baseline; the user offset is added on top
 constexpr int kLyricsOffsetLimitMs = 3000;
+// A line becomes the current one this much before it is sung, so its scroll-in is done by then.
+// The word wipe gets no lead: it follows the singing itself.
+constexpr int64_t kLyricsLineLeadMs = 300;
+// Bluetooth plays what it is sent about this much later; added to the Bluetooth setting.
+constexpr int kLyricsBluetoothDelayMs = -150;
 
+// This song's own timing correction (+ = earlier): set by a click on the line being sung, or from the
+// menu. Set by the lyrics thread when a song's lyrics arrive, and by the user.
+std::atomic<int> g_lyricsSongOffsetMs{0};
+std::atomic<uint64_t> g_lyricsSongKey{0};         // the song the offset belongs to (LyricsSyncStore key)
+std::atomic<bool> g_lyricsSongOffsetUser{false};  // set by the user
 // Effective offset = Mod Settings value + right-click nudge, clamped. Called from
 // LoadSettings() and from the right-click menu.
 void PublishLyricsOffsets(int settingMs, int settingBtMs) {
@@ -9847,18 +11393,69 @@ void PublishLyricsOffsets(int settingMs, int settingBtMs) {
         std::memory_order_relaxed);
 }
 
-// Seconds added to the reported playback position for every lyric surface.
-double LyricsLookaheadSec() {
-    const int offsetMs = g_defaultOutputIsBluetooth.load(std::memory_order_relaxed)
-                             ? g_lyricsEffectiveOffsetBtMs.load(std::memory_order_relaxed)
-                             : g_lyricsEffectiveOffsetMs.load(std::memory_order_relaxed);
-    return kLyricsBaseLookaheadSec + static_cast<double>(offsetMs) / 1000.0;
+// The output device's part of the lyric offset (ms, + = earlier): the setting for the active profile
+// plus its right-click nudge, and for Bluetooth the delay it is known to add.
+bool MusicOutputIsBluetooth();
+int LyricsDeviceOffsetMs() {
+    return MusicOutputIsBluetooth()
+               ? g_lyricsEffectiveOffsetBtMs.load(std::memory_order_relaxed) + kLyricsBluetoothDelayMs
+               : g_lyricsEffectiveOffsetMs.load(std::memory_order_relaxed);
+}
+
+// Everything added to the song position before the lyrics are looked up (ms, + = earlier).
+int LyricsOffsetMs() {
+    return LyricsDeviceOffsetMs() + g_lyricsSongOffsetMs.load(std::memory_order_relaxed);
+}
+
+// The song position right now (ms), smooth: see PlaybackClock. Every view uses this.
+double MediaPositionMs(const MediaSnapshot& m) {
+    return PlaybackClock::PositionMs(m.clock, NowSeconds());
 }
 
 // Smoothstep easing (ease in / ease out). Used by the Lyrics tab.
 float SmoothStep01(float t) {
     t = Clamp(t, 0.0f, 1.0f);
     return t * t * (3.0f - 2.0f * t);
+}
+
+// Where the lyrics are right now. One answer for every lyric view (Lyrics tab, full-screen lyrics,
+// media panel, collapsed pill), so they can never disagree.
+struct LyricsCursor {
+    bool usable = false;    // synced lyrics that belong to the track playing now
+    int line = -1;          // the current line (-1 = before the first line)
+    int64_t posMs = 0;      // where the singing is, in lyric time: for the word wipe
+    int64_t lineEndMs = 0;  // when `line` ends: the next line's start, or the end of the track
+};
+
+LyricsCursor CurrentLyrics(const SharedState& state) {
+    LyricsCursor c;
+    const auto& lines = state.lyrics.lines;
+    c.usable = state.lyrics.hasData && state.lyrics.synced && !lines.empty() &&
+               state.lyrics.matchedTitle == state.media.title &&
+               state.lyrics.matchedArtist == state.media.artist;
+    if (!c.usable) {
+        return c;
+    }
+    c.posMs = std::max<int64_t>(0, static_cast<int64_t>(MediaPositionMs(state.media) + LyricsOffsetMs()));
+    const int64_t lookup = c.posMs + kLyricsLineLeadMs;
+    int lo = 0;
+    int hi = static_cast<int>(lines.size());
+    while (lo < hi) {
+        const int mid = (lo + hi) / 2;
+        if (lines[mid].timeMs <= lookup) lo = mid + 1; else hi = mid;
+    }
+    c.line = lo - 1;
+    if (c.line >= 0) {
+        const int64_t startMs = lines[c.line].timeMs;
+        if (c.line + 1 < static_cast<int>(lines.size())) {
+            c.lineEndMs = lines[c.line + 1].timeMs;
+        } else if (state.media.endTicks > 0) {
+            c.lineEndMs = std::max(startMs + 1, state.media.endTicks / 10000);
+        } else {
+            c.lineEndMs = startMs + 4000;
+        }
+    }
+    return c;
 }
 
 // ── Media source selection ───────────────────────────────────────────────────
@@ -9954,6 +11551,246 @@ std::wstring FormatWithName(const wchar_t* format, const std::wstring& name) {
     return out;
 }
 
+// Touchpad gestures, without any Windows in them (tested by test/gestures_test.cpp).
+// ==Gestures begin==
+namespace GestureCore {
+
+// Two fingers: up and down turns the page, sideways skips a song. A touchpad sends both directions at once, so a swipe
+// counts as sideways only when that is clearly where it goes, and one swipe skips one song, momentum included.
+class Wheel {
+public:
+    // A sideways wheel event. 1: skip to the next song, -1: to the previous one, 0: nothing yet.
+    int Sideways(double now, int delta) {
+        const double gap = now - sideAt_;
+        sideAt_ = now;
+        if (swallow_) {
+            const bool turned = (delta > 0) != (dir_ > 0) && std::abs(delta) >= 8 && now - skippedAt_ > 0.3;
+            if (gap <= 0.25 && !turned) return 0;  // still the same swipe's momentum
+            swallow_ = false;
+            side_ = up_ = 0;
+        }
+        Rest(now);
+        if (side_ != 0 && (side_ > 0) != (delta > 0)) side_ = 0;
+        side_ += delta;
+        if (std::abs(side_) < 240 || std::abs(side_) <= up_ * 3 / 2) return 0;
+        dir_ = side_ > 0 ? 1 : -1;
+        swallow_ = true;
+        skippedAt_ = now;
+        side_ = up_ = 0;
+        return dir_;
+    }
+    // An up/down wheel event: false when it only came along with a sideways swipe.
+    bool Upright(double now, int delta) {
+        if (swallow_ && now - sideAt_ <= 0.25) return false;
+        Rest(now);
+        up_ = std::min(up_ + std::abs(delta), 360);
+        return !(std::abs(side_) >= 40 && std::abs(side_) > up_ * 3 / 2);
+    }
+
+private:
+    void Rest(double now) {  // a pause: a new gesture
+        if (now - at_ > 0.35) side_ = up_ = 0;
+        at_ = now;
+    }
+    double at_ = -10.0, sideAt_ = -10.0, skippedAt_ = -10.0;
+    int side_ = 0, up_ = 0, dir_ = 1;
+    bool swallow_ = false;
+};
+
+struct Finger {
+    int id = 0;
+    float x = 0.0f, y = 0.0f;  // 0..1 across and down the pad
+};
+
+// One finger along the pad's left or right edge. Feed it every full set of fingers; it says what to do.
+class Edge {
+public:
+    static constexpr float kZone = 0.10f;    // each edge strip, of the pad's width
+    static constexpr float kStart = 0.03f;   // travel before it is a slide, of the pad's height
+    static constexpr float kFull = 0.70f;    // travel for 0 to 100%
+    enum class State { Idle, Waiting, Sliding, Ignored };
+    struct Out {
+        bool began = false, moved = false, ended = false;
+        int side = 0;         // 1 left, 2 right
+        float level = 0.0f;   // 0..1
+    };
+
+    // Reports start arriving now: a finger that is already down isn't a fresh touch.
+    void Listen(double now) {
+        state_ = State::Idle;
+        lastAt_ = now;
+        lifted_ = false;
+    }
+    State Where() const { return state_; }
+    int Side() const { return side_; }
+
+    // aspect: pad width / height. levelOf(side): the level now, 0..1, or negative when that can't be changed.
+    template <class LevelOf>
+    Out Frame(double now, const std::vector<Finger>& down, bool onIsland, float aspect, LevelOf&& levelOf) {
+        Out out;
+        out.side = side_;
+        const bool fresh = lifted_ || now - lastAt_ > 0.04;
+        lastAt_ = now;
+        lifted_ = down.empty();
+        if (down.size() != 1) {
+            if (state_ == State::Sliding) out.ended = true;
+            state_ = down.empty() ? State::Idle : State::Ignored;
+            return out;
+        }
+        const Finger& f = down[0];
+        if (state_ == State::Idle || (fresh && state_ != State::Sliding)) {
+            side_ = f.x <= kZone ? 1 : f.x >= 1.0f - kZone ? 2 : 0;
+            state_ = fresh && onIsland && side_ != 0 ? State::Waiting : State::Ignored;
+            x0_ = f.x;
+            y0_ = lastY_ = f.y;
+            id_ = f.id;
+            return out;
+        }
+        if ((state_ == State::Waiting || state_ == State::Sliding) && f.id != id_) {
+            if (state_ == State::Sliding) out.ended = true;
+            state_ = State::Ignored;
+            return out;
+        }
+        if (state_ == State::Waiting) {
+            const float dx = std::fabs(f.x - x0_) * aspect, dy = std::fabs(f.y - y0_);
+            if (dx > kStart && dx > dy) {  // it is moving the pointer, not sliding
+                state_ = State::Ignored;
+                return out;
+            }
+            if (dy <= kStart || dy <= 1.5f * dx) return out;
+            level_ = levelOf(side_);
+            if (level_ < 0.0f) {
+                state_ = State::Ignored;
+                return out;
+            }
+            state_ = State::Sliding;
+            lastY_ = f.y;
+            out.began = true;
+            out.side = side_;
+            out.level = level_;
+            return out;
+        }
+        if (state_ == State::Sliding) {
+            // Step by step and kept in 0..1, so turning round at an end answers at once.
+            const float was = level_;
+            level_ = std::clamp(level_ + (lastY_ - f.y) / kFull, 0.0f, 1.0f);
+            lastY_ = f.y;
+            out.moved = level_ != was;
+            out.level = level_;
+        }
+        return out;
+    }
+    // The pointer left or the setting went off in the middle of it.
+    bool Cancel() {
+        const bool sliding = state_ == State::Sliding;
+        state_ = State::Ignored;
+        return sliding;
+    }
+
+private:
+    State state_ = State::Idle;
+    double lastAt_ = -10.0;
+    bool lifted_ = false;
+    int side_ = 0, id_ = 0;
+    float x0_ = 0.0f, y0_ = 0.0f, lastY_ = 0.0f, level_ = 0.0f;
+};
+
+// A precision touchpad sends its fingers in one report or spread over several: the first says how many there are, the
+// others say 0. Collects them until the set is complete.
+class Contacts {
+public:
+    // count: what the report says; seen: the fingers in it (touching or just lifted). True when `down` is complete.
+    bool Add(int count, const std::vector<std::pair<Finger, bool>>& seen, std::vector<Finger>* down) {
+        if (count > 0) {
+            want_ = count;
+            got_ = 0;
+            down_.clear();
+        }
+        for (const auto& [finger, touching] : seen) {
+            if (got_ >= want_) break;
+            ++got_;
+            if (touching) down_.push_back(finger);
+        }
+        if (want_ == 0 || got_ < want_) return false;
+        *down = down_;
+        want_ = got_ = 0;
+        down_.clear();
+        return true;
+    }
+
+private:
+    int want_ = 0, got_ = 0;
+    std::vector<Finger> down_;
+};
+
+}  // namespace GestureCore
+// ==Gestures end==
+GestureCore::Wheel g_wheelGesture;  // window thread only
+
+// ── Sound tab: one output per app ──
+// Sends an app to an output, or (empty, or the main output) back to following the main one. Shows at once; the audio
+// sessions thread does it and confirms.
+void SoundRouteApp(const std::wstring& key, std::wstring output) {
+    {
+        std::lock_guard lock(g_stateMutex);
+        SoundSnapshot& snd = g_state.sound;
+        std::wstring mainId, name;
+        for (const SoundOutput& o : snd.outputs) {
+            if (o.isDefault) mainId = o.id;
+            if (o.id == output) name = o.name;
+        }
+        if (output == mainId || name.empty()) output.clear();
+        for (SoundAppRow& row : snd.apps) {
+            if (row.key != key) continue;
+            row.pinned = !output.empty();
+            row.output = row.pinned ? output : mainId;
+            snd.routeApp = row.name;
+        }
+        snd.routeTo = output.empty() ? std::wstring() : name;
+        snd.routeChangedAt = NowSeconds();
+    }
+    {
+        std::lock_guard lock(g_soundCmdMutex);
+        g_soundRoute[key] = output;
+    }
+    g_soundRouteAsk = {};
+    SoundWake();
+    g_layoutDirty = true;
+}
+
+// The button on an app's row. An app with its own output goes back to the main one; otherwise, with two outputs it
+// goes to the other one, and with more the chips on top ask which.
+void SoundRouteClick(const std::wstring& key) {
+    if (g_soundRouteAsk.key == key) {  // pressed again: never mind
+        g_soundRouteAsk = {};
+        g_layoutDirty = true;
+        return;
+    }
+    std::wstring other;
+    size_t outputs = 0;
+    bool pinned = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        outputs = g_state.sound.outputs.size();
+        for (const SoundOutput& o : g_state.sound.outputs) {
+            if (!o.isDefault) other = o.id;
+        }
+        for (const SoundAppRow& row : g_state.sound.apps) pinned = pinned || (row.key == key && row.pinned);
+    }
+    if (outputs > 2) {
+        g_soundRouteAsk = {key, NowSeconds()};
+        g_layoutDirty = true;
+        return;
+    }
+    if (pinned || outputs == 2) SoundRouteApp(key, pinned ? std::wstring() : other);
+}
+
+// Whether the music is heard over Bluetooth: its own output if it has one, else the main one.
+bool MusicOutputIsBluetooth() {
+    const int own = g_musicOutputBluetooth.load(std::memory_order_relaxed);
+    return own >= 0 ? own != 0 : g_defaultOutputIsBluetooth.load(std::memory_order_relaxed);
+}
+
 // ── Dashboard tab loop ───────────────────────────────────────────────────────
 // Single source of truth for how many tabs are in the mouse-wheel scroll loop.
 // The first tab's meaning depends on context -- the media view when something is
@@ -9970,9 +11807,11 @@ int ActiveTabCount(const Settings& settings) {
     if (settings.fileTrayModule) ++count;
     if (settings.clipboardTab) ++count;
     if (settings.bluetoothTab) ++count;
+    if (settings.soundTab) ++count;
     if (settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed)) ++count;
     return count;
 }
+
 
 int NormalizedTabIndex(const Settings& settings) {
     const int total = std::max(1, ActiveTabCount(settings));
@@ -9995,6 +11834,22 @@ int MediaTabIndex(const Settings& settings) {
 
 // Weather comes right after the calendar, then Air Quality.
 // In the idle view (no media) the tab list never has a pinned Lyrics tab in front.
+// The Lyrics tab's place in the media view's tab list, or -1 without one (same order as the list in DrawMedia).
+int LyricsTabIndex(const Settings& settings) {
+    if (!settings.lyrics || !g_lyricsTabAvailable.load(std::memory_order_relaxed)) return -1;
+    return settings.lyricsPinnedFirst ? 0 : ActiveTabCount(settings) - 1;
+}
+
+// Height of the expanded media card (design px): taller while lyrics show (the full lyrics view on the
+// media tab, or the Lyrics tab), so they get room for more lines.
+float MediaExpandedHeight(const Settings& settings) {
+    const int tab = NormalizedTabIndex(settings);
+    const bool lyricsView = (settings.mediaTabLyrics && g_immersiveLyrics.load(std::memory_order_relaxed) &&
+                             tab == MediaTabIndex(settings)) ||
+                            tab == LyricsTabIndex(settings);
+    return MediaLayout::kExpandedHeight + (lyricsView ? ImmersiveLayout::kExtraHeight : 0.0f);
+}
+
 int WeatherTabIndexIn(const Settings& settings, bool mediaView) {
     return settings.weather ? 2 + (mediaView ? MediaTabIndex(settings) : 0) : -1;
 }
@@ -10029,6 +11884,16 @@ int ClipboardTabIndex(const Settings& settings) {
     }
     return 2 + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
            (settings.hardwareMonitorModule ? 1 : 0) + (settings.fileTrayModule ? 1 : 0) + MediaTabIndex(settings);
+}
+
+// The Sound tab comes right after Bluetooth (and before Lyrics when Lyrics is last).
+int SoundTabIndex(const Settings& settings) {
+    if (!settings.soundTab) {
+        return -1;
+    }
+    return 2 + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
+           (settings.hardwareMonitorModule ? 1 : 0) + (settings.fileTrayModule ? 1 : 0) +
+           (settings.clipboardTab ? 1 : 0) + (settings.bluetoothTab ? 1 : 0) + MediaTabIndex(settings);
 }
 
 // ── what the Transfers card's icons do ───────────────────────────────────────
@@ -10318,7 +12183,20 @@ void StepIdleTab(int direction) {
         return;
     }
     g_idleTab = next;
+    g_tabLabelAt = NowSeconds();
     g_layoutDirty = true;
+}
+
+// The tab strip's dots in content space (the open island's own design px): a column 11 px in from the right edge,
+// 11 px apart, centred. Returns the dot under the point, or -1 (outside the column, or the island isn't open).
+int TabDotHitTest(const MediaContentPoint& pt) {
+    const int n = g_tabDotCount.load(std::memory_order_relaxed);
+    if (!pt.valid || n <= 1 || pt.height < 90.0f) return -1;
+    const float width = pt.width + std::max(0.0f, g_mediaHitTrim.load(std::memory_order_relaxed));
+    const float dotX = width - 11.0f, spacing = 11.0f;
+    const float y0 = pt.height * 0.5f - spacing * (n - 1) * 0.5f;
+    if (std::fabs(pt.x - dotX) > 10.0f || pt.y < y0 - 12.0f || pt.y > y0 + spacing * (n - 1) + 12.0f) return -1;
+    return std::clamp(static_cast<int>(std::lround((pt.y - y0) / spacing)), 0, n - 1);
 }
 
 // ── Localization (#35) ───────────────────────────────────────────────────────
@@ -10620,18 +12498,19 @@ MediaContentPoint MediaContentFromClient(int clientX, int clientY) {
 // constants. A no-op unless the immersive view is showing.
 MediaContentPoint MediaPlayerZonePoint(const MediaContentPoint& pt) {
     const float mix = g_immersiveMixPub.load(std::memory_order_relaxed);
-    if (!pt.valid || mix <= 0.001f) {
+    const float shift = g_immersiveShiftPub.load(std::memory_order_relaxed);
+    if (!pt.valid || (mix <= 0.001f && shift <= 0.01f)) {
         return pt;
     }
     const float s = 1.0f + (ImmersiveLayout::kPlayerScale - 1.0f) * mix;
     const float cx = pt.width * 0.5f;
     MediaContentPoint out = pt;
     out.x = cx + (pt.x - cx) / s;
-    out.y = ImmersiveLayout::kPlayerPivotY + (pt.y - ImmersiveLayout::kPlayerPivotY) / s;
+    out.y = ImmersiveLayout::kPlayerPivotY + (pt.y - shift - ImmersiveLayout::kPlayerPivotY) / s;
     return out;
 }
 
-// Returns 0 = previous, 1 = play/pause, 2 = next, or -1 for no button.
+// Returns 0 = previous, 1 = play/pause, 2 = next, 3 = shuffle, 4 = repeat, or -1 for no button.
 int MediaTransportHitTest(const MediaContentPoint& rawPt) {
     const MediaContentPoint pt = MediaPlayerZonePoint(rawPt);
     if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight) {
@@ -10645,15 +12524,20 @@ int MediaTransportHitTest(const MediaContentPoint& rawPt) {
         float offsetX;
         float radius;
         int command;
+        float pad;
+        bool shown;
     };
     const Target targets[] = {
-        {-MediaLayout::kControlSpacing, MediaLayout::kNavButtonRadius, 0},
-        {0.0f, MediaLayout::kPlayButtonRadius, 1},
-        {MediaLayout::kControlSpacing, MediaLayout::kNavButtonRadius, 2},
+        {-MediaLayout::kControlSpacing, MediaLayout::kNavButtonRadius, 0, MediaLayout::kControlHitPad, true},
+        {0.0f, MediaLayout::kPlayButtonRadius, 1, MediaLayout::kControlHitPad, true},
+        {MediaLayout::kControlSpacing, MediaLayout::kNavButtonRadius, 2, MediaLayout::kControlHitPad, true},
+        {-MediaLayout::kModeSpacing, MediaLayout::kModeButtonRadius, 3, MediaLayout::kModeHitPad, MediaShuffleShown()},
+        {MediaLayout::kModeSpacing, MediaLayout::kModeButtonRadius, 4, MediaLayout::kModeHitPad, MediaRepeatShown()},
     };
 
     for (const Target& t : targets) {
-        const float reach = t.radius + MediaLayout::kControlHitPad;
+        if (!t.shown) continue;
+        const float reach = t.radius + t.pad;
         if (std::fabs(dy) <= reach && std::fabs(pt.x - (centerX + t.offsetX)) <= reach) {
             return t.command;
         }
@@ -10770,6 +12654,21 @@ bool FileTrayListHitTest(const MediaContentPoint& pt) {
     return pt.x >= FileTrayLayout::kPadX && pt.x <= right &&
            pt.y >= FileTrayLayout::kListTop &&
            pt.y <= pt.height - FileTrayLayout::kListBottomInset;
+}
+
+// Whether a content-space point is on the Song Map's "Chorus" button.
+bool ChorusChipHitTest(const MediaContentPoint& rawPt) {
+    if (g_chorusChipMs.load(std::memory_order_relaxed) < 0 ||
+        NowSeconds() - g_chorusChipSeenAt.load(std::memory_order_relaxed) > 0.3) {
+        return false;
+    }
+    const MediaContentPoint pt = MediaPlayerZonePoint(rawPt);
+    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight) return false;
+    constexpr float pad = 3.0f;
+    return pt.x >= g_chorusChipL.load(std::memory_order_relaxed) - pad &&
+           pt.x <= g_chorusChipR.load(std::memory_order_relaxed) + pad &&
+           pt.y >= g_chorusChipT.load(std::memory_order_relaxed) - pad &&
+           pt.y <= g_chorusChipB.load(std::memory_order_relaxed) + pad;
 }
 
 // Index of the File Tray row under a content-space point, or -1. Rows are drawn
@@ -11608,6 +13507,10 @@ void LoadSettings() {
 
     next.media = Wh_GetIntSetting(L"Modules.Media") != 0;
     next.mediaAutoExpand = Wh_GetIntSetting(L"Modules.MediaAutoExpand") != 0;
+    {
+        const std::wstring peek = GetStringSettingCopy(L"Modules.SongPeek");
+        next.songPeekSeconds = peek.empty() ? 2.5f : Clamp(static_cast<float>(_wtof(peek.c_str())), 0.0f, 10.0f);
+    }
     next.volume = Wh_GetIntSetting(L"Modules.Volume") != 0;
     if (!next.volume) {
         std::lock_guard lock(g_stateMutex);
@@ -11755,6 +13658,28 @@ void LoadSettings() {
     next.bluetoothIndicator = Wh_GetIntSetting(L"Modules.BluetoothIndicator") != 0;
     next.bluetoothShowBattery = Wh_GetIntSetting(L"Modules.BluetoothShowBattery") != 0;
     next.bluetoothTab = Wh_GetIntSetting(L"Modules.BluetoothTab") != 0;
+    next.soundTab = Wh_GetIntSetting(L"Modules.SoundTab") != 0;
+    next.edgeSlides = Wh_GetIntSetting(L"Modules.EdgeSlides") != 0;
+    next.pauseOnLock = Wh_GetIntSetting(L"Modules.PauseOnLock") != 0;
+    next.awayCard = Wh_GetIntSetting(L"Modules.AwayCard") != 0;
+    next.moveMusicOnLock = Wh_GetIntSetting(L"Modules.MoveMusicOnLock") != 0;
+    next.internetAlerts = Wh_GetIntSetting(L"Modules.InternetAlerts") != 0;
+    {
+        const std::wstring mode = GetStringSettingCopy(L"Modules.SmartAudio");
+        next.smartAudio = EqualsNoCase(mode, L"off") ? 0 : EqualsNoCase(mode, L"pause") ? 2 : 1;
+        std::wstring list = SmartAudioCore::LowerName(GetStringSettingCopy(L"Modules.SmartAudioIgnore"));
+        size_t start = 0;
+        while (start <= list.size()) {
+            size_t end = list.find_first_of(L",;", start);
+            if (end == std::wstring::npos) end = list.size();
+            std::wstring piece = list.substr(start, end - start);
+            while (!piece.empty() && iswspace(piece.front())) piece.erase(piece.begin());
+            while (!piece.empty() && iswspace(piece.back())) piece.pop_back();
+            if (piece.size() > 4 && piece.ends_with(L".exe")) piece.resize(piece.size() - 4);
+            if (!piece.empty()) next.smartAudioIgnore.push_back(piece);
+            start = end + 1;
+        }
+    }
     next.clipboardTab = Wh_GetIntSetting(L"Modules.ClipboardTab") != 0;
     next.bluetoothLowBattery = Wh_GetIntSetting(L"Modules.BluetoothLowBattery") != 0;
     next.notificationBanners = Wh_GetIntSetting(L"Modules.NotificationBanners") != 0;
@@ -11926,6 +13851,15 @@ void LoadSettings() {
                                      -kLyricsOffsetLimitMs, kLyricsOffsetLimitMs);
     PublishLyricsOffsets(next.lyricsOffsetMs, next.lyricsOffsetBtMs);
     next.lyricsCache = Wh_GetIntSetting(L"Modules.LyricsCache") != 0;
+    next.lyricsExtraSources = Wh_GetIntSetting(L"Modules.LyricsExtraSources") != 0;
+    {
+        std::wstring id = GetStringSettingCopy(L"Modules.SpotifyClientId");
+        std::wstring kept;
+        for (wchar_t c : id) {
+            if (iswalnum(c)) kept += c;  // a Client ID is 32 hex digits: drop stray spaces and quotes
+        }
+        next.spotifyClientId = kept;
+    }
     {
         const std::wstring capStr = GetStringSettingCopy(L"Modules.LyricsCacheMaxMB");
         int capMb = 25;  // default, also used if the value is unparsable
@@ -11945,6 +13879,16 @@ void LoadSettings() {
     next.expandOnHover = localExpandOnHover >= 0 ? (localExpandOnHover != 0) : (Wh_GetIntSetting(L"Behavior.ExpandOnHover") != 0);
     // Right-click toggle; stored with Wh_SetIntValue so it survives restarts.
     next.collapsedLyrics = Wh_GetIntValue(L"CollapsedLyrics", 0) != 0;
+    next.mediaAmbientCover = Wh_GetIntSetting(L"Modules.MediaAmbientCover") != 0;
+    next.mediaLyricPeek = Wh_GetIntSetting(L"Modules.MediaLyricPeek") != 0;
+    next.mediaBorderPulse = Wh_GetIntSetting(L"Modules.MediaBorderPulse") != 0;
+    next.songMap = Wh_GetIntSetting(L"Modules.SongMap") != 0;
+    next.chorusBloom = Wh_GetIntSetting(L"Modules.ChorusBloom") != 0;
+    next.performingLyrics = Wh_GetIntSetting(L"Modules.PerformingLyrics") != 0;
+    next.beatLocked = Wh_GetIntSetting(L"Modules.BeatLocked") != 0;
+    next.liquidIsland = Wh_GetIntSetting(L"Modules.LiquidIsland") != 0;
+    g_vocalNeeded.store(next.performingLyrics, std::memory_order_relaxed);
+    g_beatNeeded.store(next.beatLocked || next.chorusBloom, std::memory_order_relaxed);
     next.lyricsPinnedFirst = Wh_GetIntValue(L"LyricsPinnedFirst", 0) != 0;
     {
         // Right-click choice wins until the Mod Settings value is changed.
@@ -11966,9 +13910,12 @@ void LoadSettings() {
 
 
     std::wstring shapeStr = GetStringSettingCopy(L"Appearance.ShapeStyle");
-    static std::wstring s_lastConfiguredShape = L"";
-    if (!shapeStr.empty() && shapeStr != s_lastConfiguredShape) {
-        s_lastConfiguredShape = shapeStr;
+    // A shape picked from the island sticks until the setting itself is changed. What the setting said last time
+    // is stored with the overrides, so a restart (a new process) no longer counts as "changed".
+    wchar_t seenShape[32] = {};
+    Wh_GetStringValue(L"ShapeStyleSeen", seenShape, ARRAYSIZE(seenShape));
+    if (!shapeStr.empty() && shapeStr != seenShape) {
+        Wh_SetStringValue(L"ShapeStyleSeen", shapeStr.c_str());
         Wh_SetIntValue(L"W11StyleOverride", -1);
         Wh_SetIntValue(L"NotchStyleOverride", -1);
     }
@@ -12093,9 +14040,11 @@ void LoadSettings() {
         }
     }
 
-    static std::wstring s_lastConfiguredPreset = L"";
-    if (!themePresetStr.empty() && themePresetStr != s_lastConfiguredPreset) {
-        s_lastConfiguredPreset = themePresetStr;
+    // Same for a theme picked from the island.
+    wchar_t seenTheme[32] = {};
+    Wh_GetStringValue(L"ThemePresetSeen", seenTheme, ARRAYSIZE(seenTheme));
+    if (!themePresetStr.empty() && themePresetStr != seenTheme) {
+        Wh_SetStringValue(L"ThemePresetSeen", themePresetStr.c_str());
         const int fromSettings = ThemeIndexFromId(themePresetStr);
         if (fromSettings >= 0) {
             Wh_SetIntValue(kThemeValueName, fromSettings);
@@ -14199,9 +16148,58 @@ DWORD WINAPI MediaThreadProc(void*) {
 
     Manager manager{nullptr};
     bool loggedUnavailable = false;
-    int64_t pendingSeekBaseline = -1;  // guards against bogus "went backwards" readings
     MediaSourceTracker sourceTracker;
-    ULONGLONG pendingSeekBaselineTickCount = 0;
+    PlaybackClock::Clock clock;  // the smooth song position every view uses
+
+    // SMTC events wake this loop at once (seek, play/pause, next track); the 1.5 s wait stays as a
+    // backstop. Re-subscribed when the session changes, and every 30 s in case the app restarted.
+    using Session = winrt::Windows::Media::Control::GlobalSystemMediaTransportControlsSession;
+    Session subscribed{nullptr};
+    std::wstring subscribedAumid;
+    double subscribedAt = 0.0;
+    winrt::event_token timelineToken{};
+    winrt::event_token playbackToken{};
+    winrt::event_token propertiesToken{};
+    auto unsubscribe = [&]() {
+        if (subscribed) {
+            try {
+                subscribed.TimelinePropertiesChanged(timelineToken);
+                subscribed.PlaybackInfoChanged(playbackToken);
+                subscribed.MediaPropertiesChanged(propertiesToken);
+            } catch (...) {
+            }
+        }
+        subscribed = nullptr;
+        subscribedAumid.clear();
+    };
+    auto subscribe = [&](const Session& session) {
+        const std::wstring aumid = session.SourceAppUserModelId().c_str();
+        if (subscribed && aumid == subscribedAumid && NowSeconds() - subscribedAt < 30.0) {
+            return;
+        }
+        unsubscribe();
+        try {
+            using namespace winrt::Windows::Media::Control;
+            timelineToken = session.TimelinePropertiesChanged(
+                [](const Session&, const TimelinePropertiesChangedEventArgs&) {
+                    g_mediaTimelineEvent.store(true);
+                    if (g_mediaRefreshEvent) SetEvent(g_mediaRefreshEvent);
+                });
+            playbackToken = session.PlaybackInfoChanged(
+                [](const Session&, const PlaybackInfoChangedEventArgs&) {
+                    if (g_mediaRefreshEvent) SetEvent(g_mediaRefreshEvent);
+                });
+            propertiesToken = session.MediaPropertiesChanged(
+                [](const Session&, const MediaPropertiesChangedEventArgs&) {
+                    if (g_mediaRefreshEvent) SetEvent(g_mediaRefreshEvent);
+                });
+            subscribed = session;
+            subscribedAumid = aumid;
+            subscribedAt = NowSeconds();
+        } catch (...) {
+            unsubscribe();
+        }
+    };
 
     double nextArtCheck = 0.0;
     double artSettleUntil = 0.0;
@@ -14210,6 +16208,7 @@ DWORD WINAPI MediaThreadProc(void*) {
         MediaSnapshot next;
         std::vector<MediaSourceInfo> newSources;
         bool gotSources = false;
+        bool fedClock = false;
 
         try {
             if (!manager) {
@@ -14223,91 +16222,55 @@ DWORD WINAPI MediaThreadProc(void*) {
                     : GetPreferredMediaSource();
                 auto session = SelectActiveMediaSession(manager, chosenAumid);
                 if (session) {
+                    subscribe(session);
+                } else {
+                    unsubscribe();
+                }
+                if (session) {
                     auto properties = session.TryGetMediaPropertiesAsync().get();
                     auto playback = session.GetPlaybackInfo();
                     auto timeline = session.GetTimelineProperties();
 
                     next.available = true;
                     next.playing = playback.PlaybackStatus() == PlaybackStatus::Playing;
+                    try {
+                        const auto controls = playback.Controls();
+                        next.canShuffle = controls.IsShuffleEnabled();
+                        next.canRepeat = controls.IsRepeatEnabled();
+                        if (const auto shuffle = playback.IsShuffleActive()) next.shuffle = shuffle.Value();
+                        if (const auto repeat = playback.AutoRepeatMode()) next.repeat = static_cast<int>(repeat.Value());
+                    } catch (...) {}
                     next.title = properties.Title().c_str();
                     next.artist = properties.Artist().c_str();
                     next.albumTitle = properties.AlbumTitle().c_str();
 
                     next.sourceAppUserModelId = session.SourceAppUserModelId().c_str();
                     if (timeline) {
-                        const int64_t rawPos = timeline.Position().count();
-                        int64_t np = rawPos;
-                        int64_t ne = timeline.EndTime().count();
-                        const bool npP = next.playing;
-                        const auto updated = timeline.LastUpdatedTime();
-                        next.timelineStamp = updated.time_since_epoch().count();
-                        if (npP && next.timelineStamp > 0 && ne > rawPos && rawPos >= 0) {
-                            const int64_t age = (winrt::clock::now() - updated).count();
-                            if (age > 0 && age < ne - rawPos) np += age;
+                        // One reading for the clock (PlaybackClock above does the smoothing).
+                        PlaybackClock::Reading r;
+                        r.event = g_mediaTimelineEvent.exchange(false);
+                        r.rawPosMs = timeline.Position().count() / 10000;
+                        r.endMs = std::max<int64_t>(0, timeline.EndTime().count() / 10000);
+                        r.playing = next.playing;
+                        try {
+                            r.stampAgeMs = std::max(
+                                0.0, (winrt::clock::now() - timeline.LastUpdatedTime()).count() / 10000.0);
+                        } catch (...) {
+                            r.stampAgeMs = -1.0;
                         }
-
-                        std::lock_guard lock(g_stateMutex);
-                        // Some sources (notably the Spotify desktop app) refresh LastUpdatedTime
-                        // without moving Position(), which makes the estimate jump backwards.
-                        // Hold off until a second poll confirms it is a real seek.
-                        constexpr int64_t kJitterToleranceTicks = 15000000LL;   // 1.5s
-                        constexpr int64_t kConfirmToleranceTicks = 5000000LL;   // 0.5s
-                        const bool sameTrackPlaying =
-                            npP && next.title == g_state.media.title && next.artist == g_state.media.artist &&
-                            next.sourceAppUserModelId == g_state.media.sourceAppUserModelId && g_state.media.playing && ne == g_state.media.endTicks;
-
-                        // A player may publish the same position for minutes. Keep our
-                        // running clock (including local seeks) until the session actually changes.
-                        if (sameTrackPlaying && pendingSeekBaseline < 0 && ne > 0 && next.timelineStamp == g_state.media.timelineStamp &&
-                            rawPos == g_state.media.reportedPosition) {
-                            np = std::min<int64_t>(ne, g_state.media.positionTicks +
-                                (static_cast<int64_t>(GetTickCount64()) - g_state.media.lastUpdatedTicks) * 10000);
+                        r.nowSec = NowSeconds();
+                        r.track = std::hash<std::wstring>{}(std::wstring(session.SourceAppUserModelId().c_str()) +
+                                                            L"\x1f" + next.title + L"\x1f" + next.artist);
+                        const PlaybackClock::Action action = clock.Feed(r);
+                        // Debug log (Windhawk's mod logging): what the clock did, never what is playing.
+                        if (action != PlaybackClock::Action::None &&
+                            (action != PlaybackClock::Action::Slew || std::fabs(clock.lastErrorMs()) > 120.0)) {
+                            Wh_Log(L"Clock: %s err=%.0fms raw=%lldms age=%.0fms event=%d",
+                                   PlaybackClock::ActionName(action), clock.lastErrorMs(),
+                                   static_cast<long long>(r.rawPosMs), r.stampAgeMs, r.event ? 1 : 0);
                         }
-                        next.reportedPosition = rawPos;
-                        if (sameTrackPlaying && ne > 0 && np < ne) {
-                            const int64_t predictedNow = g_state.media.positionTicks +
-                                (static_cast<int64_t>(GetTickCount64()) - g_state.media.lastUpdatedTicks) * 10000;
-
-                            if (np < predictedNow - kJitterToleranceTicks) {
-                                const ULONGLONG nowTicks64 = GetTickCount64();
-                                bool confirmed = false;
-                                if (pendingSeekBaseline >= 0) {
-                                    const int64_t expectedIfRealSeek = pendingSeekBaseline +
-                                        (static_cast<int64_t>(nowTicks64) -
-                                         static_cast<int64_t>(pendingSeekBaselineTickCount)) * 10000;
-                                    const int64_t diff = np - expectedIfRealSeek;
-                                    if ((diff < 0 ? -diff : diff) < kConfirmToleranceTicks ||
-                                        (next.timelineStamp == g_state.media.timelineStamp &&
-                                         rawPos == g_state.media.reportedPosition)) {
-                                        confirmed = true;
-                                    }
-                                }
-
-                                if (confirmed) {
-                                    pendingSeekBaseline = -1;
-                                } else {
-                                    pendingSeekBaseline = np;
-                                    pendingSeekBaselineTickCount = nowTicks64;
-                                    np = predictedNow;
-                                }
-                            } else {
-                                pendingSeekBaseline = -1;
-                            }
-                        } else {
-                            pendingSeekBaseline = -1;
-                        }
-                        if (next.sourceAppUserModelId != g_state.media.sourceAppUserModelId || next.title != g_state.media.title ||
-                            next.artist != g_state.media.artist || np != g_state.media.positionTicks ||
-                            ne != g_state.media.endTicks ||
-                            npP != g_state.media.playing) {
-                            next.positionTicks = np;
-                            next.endTicks = ne;
-                            next.lastUpdatedTicks = GetTickCount64();
-                        } else {
-                            next.positionTicks = g_state.media.positionTicks;
-                            next.endTicks = g_state.media.endTicks;
-                            next.lastUpdatedTicks = g_state.media.lastUpdatedTicks;
-                        }
+                        next.endTicks = r.endMs * 10000;
+                        fedClock = true;
                     }
 
                     next.sourceName = MediaSourceDisplayName(next.sourceAppUserModelId);
@@ -14452,6 +16415,15 @@ DWORD WINAPI MediaThreadProc(void*) {
                             // A disappearing stream must not tear down the media session.
                         }
                     }
+                    // Still none: Spotify's own copy of this song's cover, when the Like sign-in fetched one.
+                    if (!next.art) {
+                        std::lock_guard artLock(g_fallbackArtMutex);
+                        if (g_fallbackArt && g_fallbackArtKey == next.title + L"\x1f" + next.artist) {
+                            next.art = g_fallbackArt;
+                            next.artGeneration = next.art->generation;
+                            next.artChangedAt = NowSeconds();
+                        }
+                    }
                 }
             }
         } catch (...) {
@@ -14485,12 +16457,28 @@ DWORD WINAPI MediaThreadProc(void*) {
                 if (!g_pinnedExpanded.load()) g_idleTab = 0;
             }
 
+            // The position first.
+            if (fedClock) {
+                // A seek the user made while this pass ran wins over what the app reported.
+                if (g_clockUserSeekMs >= 0.0) {
+                    clock.UserSeek(g_clockUserSeekMs, g_clockUserSeekSec);
+                    g_clockUserSeekMs = -1.0;
+                }
+                next.clock = clock.state();
+                next.positionTicks =
+                    static_cast<int64_t>(PlaybackClock::PositionMs(next.clock, NowSeconds()) * 10000.0);
+                next.lastUpdatedTicks = static_cast<int64_t>(GetTickCount64());
+            }
+
+
             if (!next.sourceIcon &&
                 next.sourceAppUserModelId == g_state.media.sourceAppUserModelId) {
                 next.sourceIcon = g_state.media.sourceIcon;
                 next.sourceIconGeneration = g_state.media.sourceIconGeneration;
             }
 
+            g_mediaCanShuffle.store(next.canShuffle, std::memory_order_relaxed);
+            g_mediaCanRepeat.store(next.canRepeat, std::memory_order_relaxed);
             g_state.media = std::move(next);
             if (gotSources) {
                 g_state.mediaSources = std::move(newSources);
@@ -14505,9 +16493,13 @@ DWORD WINAPI MediaThreadProc(void*) {
         }
 
         HANDLE mediaWaits[2] = {g_stopEvent, g_mediaRefreshEvent};
-        WaitForMultipleObjects(g_mediaRefreshEvent ? 2 : 1, mediaWaits, FALSE, 1500);
+        if (WaitForMultipleObjects(g_mediaRefreshEvent ? 2 : 1, mediaWaits, FALSE, 1500) == WAIT_OBJECT_0 + 1) {
+            // Woken by an event: gather a burst (an app often sends several at once) into one pass.
+            WaitForSingleObject(g_stopEvent, 40);
+        }
     }
 
+    unsubscribe();
     winrt::uninit_apartment();
     return 0;
 }
@@ -14662,27 +16654,147 @@ void CALLBACK ToastWindowShown(HWINEVENTHOOK, DWORD, HWND hwnd, LONG object,
     }
 }
 
-// Caller holds g_stateMutex. Shorten the current card only when another is waiting.
-void QueueToast(NotificationSnapshot next, double now) {
-    auto& current = g_state.notification;
-    if (!current.active || (current.expiresAt <= now && g_pendingToasts.empty())) {
-        next.expiresAt = now + 4.0;
-        current = std::move(next);
-        return;
+// ==OneTimeCode begin==
+// A one-time login code in a notification's text: 4 to 8 digits standing alone, in a message that says it is a
+// code ("code", "OTP", "verification", "passcode", "PIN"...). "" when there is none. Pure (tested).
+std::wstring FindOneTimeCode(const std::wstring& text) {
+    const std::wstring lower = ToLowerCopy(text);
+    static const wchar_t* const kWords[] = {L"code", L"otp", L"verification", L"verify", L"passcode", L"pin ", L"one-time",
+                                            L"one time", L"2fa", L"login", L"log in", L"sign in", L"sign-in"};
+    bool said = false;
+    for (const wchar_t* w : kWords) said = said || lower.find(w) != std::wstring::npos;
+    if (!said) return L"";
+    for (size_t i = 0; i < text.size();) {
+        if (!iswdigit(text[i])) { ++i; continue; }
+        size_t j = i;
+        while (j < text.size() && iswdigit(text[j])) ++j;
+        const size_t len = j - i;
+        // Standing alone: not part of a longer word, an amount ("482913.50", "1,200") or a time ("10:42").
+        const bool before = i > 0 && (iswalnum(text[i - 1]) || text[i - 1] == L'.' || text[i - 1] == L',' ||
+                                      text[i - 1] == L':' || text[i - 1] == L'$' || text[i - 1] == L'+');
+        const bool after = j < text.size() && (iswalpha(text[j]) || ((text[j] == L'.' || text[j] == L',' || text[j] == L':') &&
+                                                                     j + 1 < text.size() && iswdigit(text[j + 1])));
+        if (len >= 4 && len <= 8 && !before && !after) return text.substr(i, len);
+        i = j;
     }
-    current.expiresAt = std::min(current.expiresAt, now + 1.5);
-    if (g_pendingToasts.size() >= 5) g_pendingToasts.pop_front();
-    g_pendingToasts.push_back(std::move(next));
+    return L"";
+}
+// ==OneTimeCode end==
+
+// How long one shows: a code stays longer (it has a button), and a queue moves along a little faster.
+double NotificationDwell(const NotificationSnapshot& n, bool more) {
+    if (!n.code.empty()) return 10.0;
+    return more ? 3.0 : 4.0;
 }
 
+// Caller holds g_stateMutex. Shows a toast now, or queues it behind the current card ("+2").
+void QueueToast(NotificationSnapshot next, double now) {
+    next.active = true;
+    if (next.arrivedAt <= 0.0) next.arrivedAt = now;
+    if (next.code.empty()) next.code = FindOneTimeCode(next.title + L"\n" + next.body);
+    // While the PC is locked nobody sees them: they go to the away card (only who, not what).
+    if (g_lockedAt.load() >= 0.0 && CurrentSettings()->awayCard) {
+        if (g_awayNotices.size() < 300) {
+            const std::wstring key = next.aumid.empty() ? next.app : next.aumid;
+            g_awayNotices.push_back({next.app, next.aumid, next.title});
+            if (next.icon && !g_awayIcons.count(key)) g_awayIcons[key] = next.icon;
+        }
+        return;
+    }
+    // During a call they wait (the call pill says so) and show once it ends.
+    if (g_callHoldsAlerts.load(std::memory_order_relaxed)) {
+        if (g_heldNotifications.size() >= 20) g_heldNotifications.erase(g_heldNotifications.begin());
+        g_heldNotifications.push_back(std::move(next));
+        return;
+    }
+    auto& current = g_state.notification;
+    if (current.active && now < current.expiresAt && current.openingAt < 0.0) {
+        if (g_pendingToasts.size() >= 9) g_pendingToasts.pop_front();  // a flood keeps the newest
+        g_pendingToasts.push_back(std::move(next));
+        current.queued = static_cast<int>(g_pendingToasts.size());
+        // The one showing moves along sooner now that others wait.
+        if (current.code.empty() && current.copiedAt < 0.0) {
+            current.expiresAt = std::min(current.expiresAt, std::max(now + 1.2, current.shownAt + 3.0));
+        }
+        return;
+    }
+    next.shownAt = now;
+    next.queued = static_cast<int>(g_pendingToasts.size());
+    next.expiresAt = now + NotificationDwell(next, next.queued > 0);
+    current = std::move(next);
+}
+
+// Shows a notification now, or queues it. Any thread.
+void ShowNotification(NotificationSnapshot n) {
+    if (!g_bannersEnabled.load()) return;
+    {
+        std::lock_guard lock(g_stateMutex);
+        QueueToast(std::move(n), NowSeconds());
+    }
+    TriggerNudge();
+}
+
+// Caller holds g_stateMutex. The current card has run its time: the next one takes over.
 void AdvanceToast(double now) {
     if (g_pendingToasts.empty()) {
         g_state.notification = {};
         return;
     }
-    g_state.notification = std::move(g_pendingToasts.front());
+    NotificationSnapshot next = std::move(g_pendingToasts.front());
     g_pendingToasts.pop_front();
-    g_state.notification.expiresAt = now + (g_pendingToasts.empty() ? 4.0 : 1.5);
+    next.shownAt = now;
+    next.queued = static_cast<int>(g_pendingToasts.size());
+    next.expiresAt = now + NotificationDwell(next, next.queued > 0);
+    g_state.notification = std::move(next);
+}
+
+// Puts a login code on the clipboard the way password managers do: kept out of Windows' clipboard history and cloud
+// clipboard, and out of the island's own Clipboard tab. Window thread.
+bool CopyCodePrivately(HWND hwnd, const std::wstring& code, DWORD* seqOut) {
+    if (!hwnd || code.empty()) return false;
+    bool open = false;
+    for (int i = 0; i < 10 && !(open = OpenClipboard(hwnd)); i++) Sleep(15);
+    if (!open) return false;
+    const auto put = [](UINT format, const void* data, size_t bytes) {
+        HGLOBAL mem = GlobalAlloc(GMEM_MOVEABLE, bytes);
+        if (!mem) return false;
+        if (void* dst = GlobalLock(mem)) {
+            memcpy(dst, data, bytes);
+            GlobalUnlock(mem);
+            if (SetClipboardData(format, mem)) return true;
+        }
+        GlobalFree(mem);
+        return false;
+    };
+    g_ignoreClipboardUntil.store(NowSeconds() + 1.5);
+    bool ok = EmptyClipboard() && put(CF_UNICODETEXT, code.c_str(), (code.size() + 1) * sizeof(wchar_t));
+    if (ok) {
+        const DWORD zero = 0;
+        put(RegisterClipboardFormatW(L"ExcludeClipboardContentFromMonitorProcessing"), &zero, sizeof(zero));
+        put(RegisterClipboardFormatW(L"CanIncludeInClipboardHistory"), &zero, sizeof(zero));
+        put(RegisterClipboardFormatW(L"CanUploadToCloudClipboard"), &zero, sizeof(zero));
+        g_ownClipboardSeq.store(GetClipboardSequenceNumber());
+        if (seqOut) *seqOut = GetClipboardSequenceNumber();
+    }
+    CloseClipboard();
+    return ok;
+}
+
+// Opens the app a notification came from (by its app id, the way the Start menu does). Off the window thread: the
+// shell can take a moment. Windows doesn't let other apps open a toast's own target, so this opens the app itself.
+DWORD WINAPI OpenShellTargetThread(void* p) {
+    std::unique_ptr<std::wstring> target(static_cast<std::wstring*>(p));
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+    ShellExecuteW(nullptr, L"open", target->c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+void OpenNotificationApp(const std::wstring& aumid) {
+    if (aumid.empty()) return;
+    auto* arg = new std::wstring(L"shell:AppsFolder\\" + aumid);
+    HANDLE t = CreateThread(nullptr, 0, OpenShellTargetThread, arg, 0, nullptr);
+    if (t) CloseHandle(t); else delete arg;
 }
 
 DWORD WINAPI NotificationThreadProc(void*) {
@@ -14709,6 +16821,8 @@ DWORD WINAPI NotificationThreadProc(void*) {
         try {
             auto listener = UserNotificationListener::Current();
             auto access = listener.RequestAccessAsync().get();
+            g_notifAccess = access == UserNotificationListenerAccessStatus::Allowed ? 1
+                            : access == UserNotificationListenerAccessStatus::Denied ? 2 : 0;
             if (access != UserNotificationListenerAccessStatus::Allowed) {
                 if (!accessLogged) {
                     if (access == UserNotificationListenerAccessStatus::Denied) {
@@ -14795,6 +16909,10 @@ DWORD WINAPI NotificationThreadProc(void*) {
                             try {
                                 auto appInfo = userNotification.AppInfo();
                                 if (appInfo) displayInfo = appInfo.DisplayInfo();
+                                try {
+                                    if (appInfo) snapshot.aumid = appInfo.AppUserModelId().c_str();
+                                } catch (...) {
+                                }
                                 if (displayInfo) snapshot.app = displayInfo.DisplayName().c_str();
                             } catch (...) {
                                 // Some desktop producers have no package display information.
@@ -14830,12 +16948,11 @@ DWORD WINAPI NotificationThreadProc(void*) {
                             if (snapshot.title.empty()) {
                                 snapshot.title = snapshot.app.empty() ? L"New notification" : snapshot.app;
                             }
-                            if (!snapshot.body.empty()) {
-                                snapshot.title += L" - " + snapshot.body;
-                            }
-                            if (snapshot.title.size() > 120) {
-                                snapshot.title.resize(120);
-                                snapshot.title += L"...";
+                            for (std::wstring* t : {&snapshot.title, &snapshot.body}) {
+                                if (t->size() > 160) {
+                                    t->resize(160);
+                                    *t += L"\u2026";
+                                }
                             }
 
                             if (snapshot.app == L"Notification" && snapshot.title == snapshot.app) {
@@ -15124,7 +17241,7 @@ int TryReadClassicBluetoothBatteryPercent(uint64_t address, bool log = true) {
     wchar_t addrHex[16] = {};
     swprintf_s(addrHex, L"%012llX", static_cast<unsigned long long>(address));
     const std::wstring addrLower = ToLowerCopy(addrHex);
-    if (log) Wh_Log(L"BT battery: searching devnodes for address %s", addrLower.c_str());
+    if (log) Wh_Log(L"BT battery: searching devnodes for the device");
 
     // Enumerate everything the Bluetooth bus driver (BTHENUM) exposes,
     // regardless of which device setup class it landed in. This is broader
@@ -15160,7 +17277,7 @@ int TryReadClassicBluetoothBatteryPercent(uint64_t address, bool log = true) {
         }
 
         ++matchedCount;
-        if (log) Wh_Log(L"BT battery: matched devnode %s", instanceId);
+        if (log) Wh_Log(L"BT battery: matched a devnode");
 
         DEVPROPTYPE propType = 0;
         BYTE battery = 0;
@@ -15178,7 +17295,7 @@ int TryReadClassicBluetoothBatteryPercent(uint64_t address, bool log = true) {
     }
 
     if (matchedCount == 0) {
-        if (log) Wh_Log(L"BT battery: no devnode instance ID contained address %s.", addrLower.c_str());
+        if (log) Wh_Log(L"BT battery: no devnode instance ID contained the address.");
     }
 
     SetupDiDestroyDeviceInfoList(deviceInfoSet);
@@ -15336,7 +17453,7 @@ void HandleBluetoothConnected(
         return;
     }
 
-    Wh_Log(L"Bluetooth: connected - %s", name.c_str());
+    Wh_Log(L"Bluetooth: a device connected");
 
     const uint64_t myGeneration = ++g_bluetoothConnectGeneration;
     const std::wstring deviceId = info.Id().c_str();
@@ -15420,7 +17537,7 @@ void HandleBluetoothDisconnected(
         name = L"Bluetooth Device";
     }
 
-    Wh_Log(L"Bluetooth: disconnected - %s", name.c_str());
+    Wh_Log(L"Bluetooth: a device disconnected");
 
     BluetoothDeviceSnapshot snapshot;
     snapshot.active = true;
@@ -15784,6 +17901,40 @@ void PushWaveformSample(float amplitude) {
     ++g_state.waveformWrite;
 }
 
+// Feeds the vocal meter and the beat clock (audio thread only) and publishes what they hear.
+void FeedMusicSense(const LoopbackSamples& input, UINT32 frames, WAVEFORMATEX* format) {
+    static MusicSense::VocalMeter vocal;
+    static MusicSense::BeatClock beat;
+    static DWORD rate = 0;
+    const bool wantVocal = g_vocalNeeded.load(std::memory_order_relaxed);
+    const bool wantBeat = g_beatNeeded.load(std::memory_order_relaxed);
+    if ((!wantVocal && !wantBeat) || !input.bytes || !frames) return;
+    if (format->nSamplesPerSec != rate) {
+        rate = format->nSamplesPerSec;
+        vocal.Reset(rate);
+        beat.Reset(rate);
+    }
+    const UINT32 ch = format->nChannels;
+    bool vocalNew = false;
+    for (UINT32 i = 0; i < frames; ++i) {
+        const size_t at = size_t(i) * ch;
+        const float l = input[at], r = ch > 1 ? input[at + 1] : l;
+        if (wantVocal && vocal.Push(l, r)) vocalNew = true;
+        if (wantBeat) beat.Push(l, r);
+    }
+    const double now = NowSeconds();
+    if (vocalNew) {
+        g_vocalLevel.store(vocal.Level(), std::memory_order_relaxed);
+        g_vocalAt.store(now, std::memory_order_relaxed);
+    }
+    if (wantBeat) {
+        // Audio seconds to the wall clock: the newest sample was captured about a device period ago.
+        const double period = beat.Period();
+        g_beatPeriod.store(period, std::memory_order_relaxed);
+        if (period > 0) g_beatAnchor.store(beat.Anchor() - beat.Now() + now - 0.01, std::memory_order_relaxed);
+    }
+}
+
 void PushAudioChunks(BYTE* data, UINT32 frames, WAVEFORMATEX* format) {
     if (g_spectrumBandsNeeded.load(std::memory_order_relaxed) &&
         g_spectrumAnalyzer.Feed(data, frames, format)) {
@@ -15797,6 +17948,7 @@ void PushAudioChunks(BYTE* data, UINT32 frames, WAVEFORMATEX* format) {
     constexpr UINT32 chunkFrames = 64;
     const UINT32 channels = format->nChannels;
     const LoopbackSamples input(data, *format);
+    FeedMusicSense(input, frames, format);
 
     for (UINT32 frame = 0; frame < frames; frame += chunkFrames) {
         const UINT32 chunk = std::min(chunkFrames, frames - frame);
@@ -16231,7 +18383,7 @@ DWORD WINAPI WeatherThreadProc(void*) {
             }
         }
 
-        Wh_Log(L"Weather: Requesting weather from wttr.in/host: wttr.in, path: %s", url.c_str());
+        Wh_Log(L"Weather: requesting from wttr.in (%s location)", cityOverride.empty() ? L"automatic" : L"custom");
         int utcOffsetMin = INT_MIN;
         {
             std::lock_guard lock(g_stateMutex);
@@ -16245,7 +18397,7 @@ DWORD WINAPI WeatherThreadProc(void*) {
             if (!cityOverride.empty()) fresh.city = cityOverride;
             if (fresh.utcOffsetMin == INT_MIN) fresh.utcOffsetMin = utcOffsetMin;  // polar day or night: keep the last
             fresh.lastUpdated = NowSeconds();
-            Wh_Log(L"Weather: %s, %.1f, code %d, sunrise %d, sunset %d, moon %S %.0f%%", fresh.city.c_str(),
+            Wh_Log(L"Weather: %.1f, code %d, sunrise %d, sunset %d, moon %S %.0f%%",
                    fresh.temperature, fresh.weatherCode, fresh.sunriseMin, fresh.sunsetMin, fresh.moonPhase.c_str(),
                    fresh.moonIllumination);
             {
@@ -16486,57 +18638,178 @@ std::vector<std::string> SplitJsonObjectArray(const std::string& json) {
     return objects;
 }
 
-std::vector<LyricsLine> ParseSyncedLyrics(const std::wstring& text) {
+// LRC: "[mm:ss.xx]text". Also handles what real files contain: fractions of any length ([00:12.5],
+// [00:12.345], [00:12:34]), several stamps on one line ([00:12.00][01:30.00]chorus), an "[offset:ms]"
+// tag (+ = lyrics earlier), CRLF line ends, out-of-order lines, and enhanced LRC word stamps
+// ("<00:12.34>word <00:12.80>word"), which become per-word timing.
+namespace LrcFormat {
+
+constexpr int64_t kMaxMs = 24LL * 3600 * 1000;
+
+// Parses "mm:ss", "mm:ss.f+" or "mm:ss:ff" (also h:mm:ss.ff). Returns false if it is not a time.
+inline bool ParseStamp(const std::wstring& t, int64_t* ms) {
+    int64_t parts[3] = {0, 0, 0};
+    int count = 0;
+    size_t i = 0;
+    int64_t frac = 0;
+    int fracDigits = 0;
+    bool any = false;
+    while (i < t.size() && t[i] == L' ') ++i;
+    for (; i < t.size(); ++i) {
+        const wchar_t c = t[i];
+        if (c >= L'0' && c <= L'9') {
+            if (count >= 3) return false;
+            if (parts[count] > 100000) return false;
+            parts[count] = parts[count] * 10 + (c - L'0');
+            any = true;
+        } else if (c == L':') {
+            if (!any || ++count > 2) return false;
+            any = false;
+        } else if (c == L'.' || c == L',') {
+            if (!any || count < 1) return false;
+            for (++i; i < t.size() && t[i] >= L'0' && t[i] <= L'9'; ++i) {
+                if (fracDigits < 3) {
+                    frac = frac * 10 + (t[i] - L'0');
+                    ++fracDigits;
+                }
+            }
+            break;
+        } else if (c == L' ') {
+            break;
+        } else {
+            return false;
+        }
+    }
+    while (i < t.size() && t[i] == L' ') ++i;
+    if (i != t.size() || !any || count < 1) return false;
+    int64_t minutes, seconds;
+    if (count == 2) {
+        // "mm:ss:ff" (a colon before hundredths) is more common in LRC files than "h:mm:ss".
+        if (parts[2] < 100 && parts[1] < 60 && fracDigits == 0 && parts[0] < 600) {
+            minutes = parts[0];
+            seconds = parts[1];
+            frac = parts[2];
+            fracDigits = 2;
+        } else {
+            minutes = parts[0] * 60 + parts[1];
+            seconds = parts[2];
+        }
+    } else {
+        minutes = parts[0];
+        seconds = parts[1];
+    }
+    if (seconds >= 60 && minutes > 0) return false;
+    while (fracDigits < 3) {
+        frac *= 10;
+        ++fracDigits;
+    }
+    const int64_t v = minutes * 60000 + seconds * 1000 + frac;
+    if (v < 0 || v > kMaxMs) return false;
+    *ms = v;
+    return true;
+}
+
+// Takes enhanced-LRC word stamps out of `text` and returns them as word starts.
+inline std::vector<LyricsWord> TakeWordStamps(std::wstring* text) {
+    std::vector<LyricsWord> words;
+    if (text->find(L'<') == std::wstring::npos) return words;
+    std::wstring plain;
+    plain.reserve(text->size());
+    for (size_t i = 0; i < text->size();) {
+        if ((*text)[i] == L'<') {
+            const size_t close = text->find(L'>', i);
+            int64_t ms = 0;
+            if (close != std::wstring::npos && ParseStamp(text->substr(i + 1, close - i - 1), &ms)) {
+                size_t at = plain.size();
+                if (!words.empty() && words.back().charStart == at) words.pop_back();  // two stamps, no word
+                words.push_back({static_cast<uint32_t>(at), ms});
+                i = close + 1;
+                continue;
+            }
+        }
+        plain.push_back((*text)[i]);
+        ++i;
+    }
+    // Leading spaces go; word starts move with them.
+    size_t lead = 0;
+    while (lead < plain.size() && plain[lead] == L' ') ++lead;
+    while (!plain.empty() && (plain.back() == L' ')) plain.pop_back();
+    if (lead) plain.erase(0, std::min(lead, plain.size()));
+    std::vector<LyricsWord> clean;
+    for (LyricsWord w : words) {
+        w.charStart = w.charStart > lead ? w.charStart - static_cast<uint32_t>(lead) : 0;
+        if (w.charStart >= plain.size()) continue;  // a stamp at the very end (when the line stops)
+        // Skip spaces at a word start, and keep starts and times going forward.
+        while (w.charStart < plain.size() && plain[w.charStart] == L' ') ++w.charStart;
+        if (w.charStart >= plain.size()) continue;
+        if (!clean.empty() && (w.charStart <= clean.back().charStart || w.startMs < clean.back().startMs)) continue;
+        clean.push_back(w);
+    }
+    *text = std::move(plain);
+    if (clean.empty() || clean.front().charStart != 0) clean.clear();  // partial stamps: line timing only
+    return clean;
+}
+
+inline std::vector<LyricsLine> Parse(const std::wstring& text) {
     std::vector<LyricsLine> lines;
+    int64_t offsetMs = 0;
     size_t start = 0;
     while (start <= text.size()) {
         size_t end = text.find(L'\n', start);
         if (end == std::wstring::npos) end = text.size();
         std::wstring line = text.substr(start, end - start);
+        while (!line.empty() && (line.back() == L'\r' || line.back() == L' ' || line.back() == L'\t')) line.pop_back();
+        size_t lead = 0;
+        while (lead < line.size() && (line[lead] == L' ' || line[lead] == L'\t' || line[lead] == 0xFEFF)) ++lead;
+        line.erase(0, lead);
 
-        if (line.size() >= 3 && line[0] == L'[') {
-            const size_t closeBracket = line.find(L']');
-            if (closeBracket != std::wstring::npos) {
-                int minutes = 0, seconds = 0, fraction = 0;
-                const std::wstring ts = line.substr(1, closeBracket - 1);
-                if (swscanf_s(ts.c_str(), L"%d:%d.%d", &minutes, &seconds, &fraction) >= 2) {
-                    std::wstring lyricText = line.substr(closeBracket + 1);
-                    while (!lyricText.empty() && lyricText.front() == L' ') {
-                        lyricText.erase(lyricText.begin());
-                    }
-                    // The fraction is whatever follows the dot: "12.34" is
-                    // hundredths, "12.345" is milliseconds. Treating both as
-                    // hundredths put a three-digit stamp 10x too late, so a
-                    // line at 12.345 s surfaced at 15.45 s.
-                    int64_t fractionMs = 0;
-                    const size_t dot = ts.find(L'.');
-                    if (dot != std::wstring::npos) {
-                        size_t digits = 0;
-                        while (dot + 1 + digits < ts.size() && iswdigit(ts[dot + 1 + digits])) {
-                            ++digits;
-                        }
-                        if (digits >= 3) {
-                            fractionMs = fraction;
-                            for (size_t d = 3; d < digits; ++d) fractionMs /= 10;
-                        } else if (digits == 2) {
-                            fractionMs = static_cast<int64_t>(fraction) * 10;
-                        } else if (digits == 1) {
-                            fractionMs = static_cast<int64_t>(fraction) * 100;
-                        }
-                    }
-                    LyricsLine ll;
-                    ll.timeMs = static_cast<int64_t>(minutes) * 60000 +
-                               static_cast<int64_t>(seconds) * 1000 + fractionMs;
-                    ll.text = std::move(lyricText);
-                    lines.push_back(std::move(ll));
-                }
+        std::vector<int64_t> stamps;
+        size_t pos = 0;
+        while (pos < line.size() && line[pos] == L'[') {
+            const size_t close = line.find(L']', pos);
+            if (close == std::wstring::npos) break;
+            const std::wstring tag = line.substr(pos + 1, close - pos - 1);
+            int64_t ms = 0;
+            if (ParseStamp(tag, &ms)) {
+                stamps.push_back(ms);
+            } else if (stamps.empty() && tag.size() > 7 && _wcsnicmp(tag.c_str(), L"offset:", 7) == 0) {
+                offsetMs = std::clamp<int64_t>(_wtoi64(tag.c_str() + 7), -60000, 60000);
+            } else {
+                break;  // a metadata tag ([ar:...]) or text in brackets
+            }
+            pos = close + 1;
+        }
+        if (!stamps.empty()) {
+            std::wstring lyricText = line.substr(pos);
+            while (!lyricText.empty() && lyricText.front() == L' ') lyricText.erase(lyricText.begin());
+            std::vector<LyricsWord> words = TakeWordStamps(&lyricText);
+            for (int64_t ms : stamps) {
+                LyricsLine ll;
+                ll.timeMs = ms;
+                ll.text = lyricText;
+                if (stamps.size() == 1) ll.words = words;  // word stamps only fit one place in the song
+                lines.push_back(std::move(ll));
             }
         }
-
         if (end == text.size()) break;
         start = end + 1;
     }
+    // "[offset:+500]" = show everything 500 ms sooner.
+    for (LyricsLine& l : lines) {
+        l.timeMs = std::clamp<int64_t>(l.timeMs - offsetMs, 0, kMaxMs);
+        for (LyricsWord& w : l.words) w.startMs = std::clamp<int64_t>(w.startMs - offsetMs, 0, kMaxMs);
+        // Word times before the line's own start would light the line early.
+        for (LyricsWord& w : l.words) w.startMs = std::max(w.startMs, l.timeMs);
+    }
+    std::stable_sort(lines.begin(), lines.end(),
+                     [](const LyricsLine& a, const LyricsLine& b) { return a.timeMs < b.timeMs; });
     return lines;
+}
+
+}  // namespace LrcFormat
+
+std::vector<LyricsLine> ParseSyncedLyrics(const std::wstring& text) {
+    return LrcFormat::Parse(text);
 }
 
 // LRCLIB's "lyricsfile" field (YAML): every line has start_ms / end_ms and, for word-synced songs, each
@@ -16792,6 +19065,7 @@ struct Keys {
 struct Entry {
     Status status = Status::Found;
     bool synced = false;
+    bool extrasTried = false;  // "extra=1": NetEase was already asked, don't ask again on a hit
     int64_t savedAt = 0;     // unix seconds
     int durationSec = 0;
     std::wstring looseKey;
@@ -17036,6 +19310,7 @@ std::string SerializeEntry(const Entry& e, const std::wstring& title, const std:
     out += (e.status == Status::Found) ? "status=found\n" : "status=notfound\n";
     out += e.synced ? "synced=1\n" : "synced=0\n";
     out += "dur=" + std::to_string(e.durationSec) + "\n";
+    if (e.extrasTried) out += "extra=1\n";
     out += "lkey=" + WideToUtf8(e.looseKey) + "\n";
     out += "fkey=" + WideToUtf8(e.fullKey) + "\n";
     out += "title=" + WideToUtf8(SingleLine(title)) + "\n";
@@ -17104,6 +19379,8 @@ bool ParseEntry(const std::string& data, Entry* out) {
             else if (val == "notfound") { e.status = Status::NotFound; haveStatus = true; }
         } else if (key == "synced") {
             e.synced = (val == "1");
+        } else if (key == "extra") {
+            e.extrasTried = (val == "1");
         } else if (key == "dur") {
             e.durationSec = static_cast<int>(strtol(val.c_str(), nullptr, 10));
         } else if (key == "lkey") {
@@ -17170,6 +19447,7 @@ bool ParseEntry(const std::string& data, Entry* out) {
         if (e.lines.empty()) return false;
     }
 
+    RestoreJoinedWords(e.lines);  // also mends songs saved before the fix
     e.looseHash = HashKey(e.looseKey);
     e.fullHash = HashKey(e.fullKey);
     *out = std::move(e);
@@ -17296,7 +19574,7 @@ void WriteEntryToDisk(const Entry& e, const std::wstring& title, const std::wstr
     const uint64_t oldSize = hadOld ? ((static_cast<uint64_t>(old.nFileSizeHigh) << 32) | old.nFileSizeLow) : 0;
 
     if (!WriteFileAtomic(path, data)) {
-        Wh_Log(L"Lyrics cache: could not write %s (error %lu).", path.c_str(), GetLastError());
+        Wh_Log(L"Lyrics cache: could not write a file (error %lu).", GetLastError());
         return;
     }
     if (hadOld) {
@@ -17484,6 +19762,7 @@ void FillSnapshot(const Entry& e, const std::wstring& title, const std::wstring&
     if (e.status == Status::Found) {
         out->hasData = true;
         out->synced = e.synced;
+        out->extrasTried = e.extrasTried;
         out->lines = LyricsLines(std::vector<LyricsLine>(e.lines));
     } else {
         out->notFound = true;
@@ -17523,6 +19802,7 @@ void Store(const Keys& k, Status status, const LyricsSnapshot& snap, bool diskOn
     Entry e;
     e.status = status;
     e.synced = (status == Status::Found) && snap.synced;
+    e.extrasTried = snap.extrasTried;
     e.savedAt = UnixNow();
     e.durationSec = k.durationSec;
     e.looseKey = k.loose;
@@ -17536,6 +19816,159 @@ void Store(const Keys& k, Status status, const LyricsSnapshot& snap, bool diskOn
 }
 
 }  // namespace LyricsCache
+
+// ── Per-song lyric timing ───────────────────────────────────────────────────
+// The timing the user set for each song: ms added to the lyric position (+ = earlier).
+// A small text file in the mod's storage folder, one "<song hash> <ms> u" line per song. Not part of the lyrics
+// cache, so clearing that keeps it.
+namespace LyricsSyncStore {
+
+struct Item {
+    int ms = 0;
+    bool user = false;
+};
+
+constexpr size_t kMaxSongs = 4000;
+
+std::mutex& Mutex() {
+    static std::mutex m;
+    return m;
+}
+std::vector<std::pair<uint64_t, Item>>& Items() {  // oldest first
+    static std::vector<std::pair<uint64_t, Item>> items;
+    return items;
+}
+
+std::wstring FilePath() {
+    const std::wstring& dir = LyricsCache::CacheDir(false);
+    if (dir.empty()) return std::wstring();
+    return dir.substr(0, dir.find_last_of(L'\\')) + L"\\lyrics-sync.txt";
+}
+
+uint64_t SongKey(const std::wstring& title, const std::wstring& artist) {
+    return LyricsCache::HashKey(LyricsCache::NormalizePart(artist) + L"|" + LyricsCache::NormalizePart(title));
+}
+
+void LoadLocked() {
+    static bool loaded = false;
+    if (loaded) return;
+    loaded = true;
+    const std::wstring path = FilePath();
+    if (path.empty()) return;
+    HANDLE f = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (f == INVALID_HANDLE_VALUE) return;
+    std::string data;
+    LARGE_INTEGER size{};
+    if (GetFileSizeEx(f, &size) && size.QuadPart > 0 && size.QuadPart < 1024 * 1024) {
+        data.resize(static_cast<size_t>(size.QuadPart));
+        DWORD read = 0;
+        if (!ReadFile(f, data.data(), static_cast<DWORD>(data.size()), &read, nullptr)) read = 0;
+        data.resize(read);
+    }
+    CloseHandle(f);
+    size_t at = 0;
+    while (at < data.size()) {
+        size_t end = data.find('\n', at);
+        if (end == std::string::npos) end = data.size();
+        const std::string line = data.substr(at, end - at);
+        at = end + 1;
+        unsigned long long key = 0;
+        int ms = 0;
+        char who = 0;
+        if (sscanf_s(line.c_str(), "%llx %d %c", &key, &ms, &who, 1) == 3 && key != 0 && who == 'u') {
+            Item it;
+            it.ms = std::clamp(ms, -kLyricsOffsetLimitMs, kLyricsOffsetLimitMs);
+            it.user = who == 'u';
+            auto& items = Items();
+            items.erase(std::remove_if(items.begin(), items.end(),
+                                       [&](const auto& e) { return e.first == key; }),
+                        items.end());
+            items.emplace_back(key, it);
+        }
+    }
+}
+
+void SaveLocked() {
+    const std::wstring path = FilePath();
+    if (path.empty()) return;
+    LyricsCache::CacheDir(true);  // makes sure the storage folder exists
+    std::string out;
+    for (const auto& [key, it] : Items()) {
+        char line[64];
+        snprintf(line, sizeof(line), "%016llx %d %c\n", static_cast<unsigned long long>(key), it.ms,
+                 it.user ? 'u' : 'a');
+        out += line;
+    }
+    LyricsCache::WriteFileAtomic(path, out);
+}
+
+bool Get(uint64_t key, Item* out) {
+    std::lock_guard lock(Mutex());
+    LoadLocked();
+    for (const auto& [k, it] : Items()) {
+        if (k == key) {
+            *out = it;
+            return true;
+        }
+    }
+    return false;
+}
+
+void Set(uint64_t key, Item item) {
+    if (key == 0) return;
+    std::lock_guard lock(Mutex());
+    LoadLocked();
+    auto& items = Items();
+    items.erase(std::remove_if(items.begin(), items.end(), [&](const auto& e) { return e.first == key; }),
+                items.end());
+    items.emplace_back(key, item);
+    if (items.size() > kMaxSongs) items.erase(items.begin(), items.begin() + (items.size() - kMaxSongs));
+    SaveLocked();
+}
+
+void Erase(uint64_t key) {
+    std::lock_guard lock(Mutex());
+    LoadLocked();
+    auto& items = Items();
+    const size_t before = items.size();
+    items.erase(std::remove_if(items.begin(), items.end(), [&](const auto& e) { return e.first == key; }),
+                items.end());
+    if (items.size() != before) SaveLocked();
+}
+
+}  // namespace LyricsSyncStore
+
+// Makes the stored timing of a song the one in use, when that song's lyrics arrive.
+void ApplySongSync(const std::wstring& title, const std::wstring& artist) {
+    const uint64_t key = LyricsSyncStore::SongKey(title, artist);
+    if (key == g_lyricsSongKey.load()) return;
+    LyricsSyncStore::Item it;
+    const bool have = LyricsSyncStore::Get(key, &it);
+    g_lyricsSongOffsetMs.store(have ? it.ms : 0);
+    g_lyricsSongOffsetUser.store(have && it.user);
+    g_lyricsSongKey.store(key);
+}
+
+// "This song's lyrics are early/late": the user's own correction for the song playing now.
+void SetSongSyncByUser(int ms) {
+    const uint64_t key = g_lyricsSongKey.load();
+    if (key == 0) return;
+    ms = ClampInt(ms, -kLyricsOffsetLimitMs, kLyricsOffsetLimitMs);
+    g_lyricsSongOffsetUser.store(true);
+    g_lyricsSongOffsetMs.store(ms);
+    LyricsSyncStore::Set(key, {ms, true});
+    g_layoutDirty = true;
+}
+
+// Forgets this song's correction.
+void ResetSongSync() {
+    const uint64_t key = g_lyricsSongKey.load();
+    if (key == 0) return;
+    LyricsSyncStore::Erase(key);
+    g_lyricsSongOffsetUser.store(false);
+    g_lyricsSongOffsetMs.store(0);
+    g_layoutDirty = true;
+}
 
 // ── Lyrics lookup helpers ────────────────────────────────────────────────────
 std::wstring TrimLyricsText(const std::wstring& s) {
@@ -17731,6 +20164,1271 @@ void ConsiderLyricsBody(const std::string& body, const std::wstring& wantTitle,
     }
 }
 
+// ==NetEaseLyrics begin==
+// NetEase Cloud Music (music.163.com), an extra, opt-in lyrics source. Its "yrc" lyrics carry every
+// word's start and length, for many songs LRCLIB only has line timing for. Unofficial API, no key:
+//   /api/search/get?s=<title artist>&type=1&limit=8   -> result.songs[] {id, name, artists[], duration ms}
+//   /api/song/lyric/v1?id=<id>&lv=-1&yv=-1&...         -> {lrc:{lyric}, yrc:{lyric}, ...}
+// yrc rows: "[lineStartMs,lineLenMs](wordStartMs,wordLenMs,0)word (…)word". Rows starting with "{" are
+// JSON credit rows; LRC rows may hold credits too ("作词 : …"). This block is parsing only (tested by
+// mod/test/netease.mjs); the requests and the choice between sources live in the lyrics thread.
+namespace NetEaseLyrics {
+
+// The raw text of `key`'s value in a JSON object, looking only at the object's own (top-level) keys:
+// a string's contents without the quotes (still escaped), or the full text of a number / object / array.
+inline bool TopField(const std::string& obj, const char* key, std::string* out) {
+    const size_t keyLen = std::strlen(key);
+    int depth = 0;
+    bool expectKey = false;
+    for (size_t i = 0; i < obj.size(); ++i) {
+        const char c = obj[i];
+        if (c == '"') {
+            size_t j = i + 1;
+            while (j < obj.size() && obj[j] != '"') j += (obj[j] == '\\') ? 2 : 1;
+            if (j >= obj.size()) return false;
+            if (depth == 1 && expectKey) {
+                const bool match = (j - i - 1 == keyLen) && obj.compare(i + 1, keyLen, key) == 0;
+                size_t k = j + 1;
+                while (k < obj.size() && (obj[k] == ' ' || obj[k] == '\t' || obj[k] == '\r' || obj[k] == '\n')) ++k;
+                if (k < obj.size() && obj[k] == ':') {
+                    expectKey = false;
+                    if (match) {
+                        ++k;
+                        while (k < obj.size() && (obj[k] == ' ' || obj[k] == '\t' || obj[k] == '\r' || obj[k] == '\n')) ++k;
+                        if (k >= obj.size()) return false;
+                        if (obj[k] == '"') {
+                            size_t e = k + 1;
+                            while (e < obj.size() && obj[e] != '"') e += (obj[e] == '\\') ? 2 : 1;
+                            if (e >= obj.size()) return false;
+                            *out = obj.substr(k + 1, e - k - 1);
+                            return true;
+                        }
+                        size_t e = k;
+                        int d = 0;
+                        bool inStr = false;
+                        for (; e < obj.size(); ++e) {
+                            const char x = obj[e];
+                            if (inStr) {
+                                if (x == '\\') ++e;
+                                else if (x == '"') inStr = false;
+                                continue;
+                            }
+                            if (x == '"') inStr = true;
+                            else if (x == '{' || x == '[') ++d;
+                            else if (x == '}' || x == ']') {
+                                if (d == 0) break;
+                                if (--d == 0) { ++e; break; }
+                            } else if (x == ',' && d == 0) break;
+                        }
+                        *out = obj.substr(k, e - k);
+                        while (!out->empty() && (out->back() == ' ' || out->back() == '\r' || out->back() == '\n')) out->pop_back();
+                        return true;
+                    }
+                }
+            }
+            i = j;
+            continue;
+        }
+        if (c == '{' || c == '[') {
+            ++depth;
+            expectKey = (c == '{' && depth == 1);
+        } else if (c == '}' || c == ']') {
+            --depth;
+        } else if (c == ',' && depth == 1) {
+            expectKey = true;
+        }
+    }
+    return false;
+}
+
+// The elements of a JSON array of objects (the text of each "{...}").
+inline std::vector<std::string> Objects(const std::string& arr) {
+    std::vector<std::string> out;
+    int depth = 0;
+    bool inStr = false;
+    size_t start = 0;
+    for (size_t i = 0; i < arr.size(); ++i) {
+        const char c = arr[i];
+        if (inStr) {
+            if (c == '\\') ++i;
+            else if (c == '"') inStr = false;
+            continue;
+        }
+        if (c == '"') inStr = true;
+        else if (c == '{') {
+            if (depth++ == 1) start = i;  // the array is depth 1; its objects open there
+        } else if (c == '[') {
+            ++depth;
+        } else if (c == '}' || c == ']') {
+            if (--depth == 1 && c == '}') out.push_back(arr.substr(start, i - start + 1));
+        }
+    }
+    return out;
+}
+
+// JSON string escapes -> text (\n, \", \\, \/, \t, \uXXXX with surrogate pairs); UTF-8 in, UTF-16 out.
+inline std::wstring Unescape(const std::string& raw) {
+    std::string utf8;
+    utf8.reserve(raw.size());
+    auto putCp = [&](uint32_t cp) {
+        if (cp < 0x80) utf8 += static_cast<char>(cp);
+        else if (cp < 0x800) { utf8 += static_cast<char>(0xC0 | (cp >> 6)); utf8 += static_cast<char>(0x80 | (cp & 0x3F)); }
+        else if (cp < 0x10000) { utf8 += static_cast<char>(0xE0 | (cp >> 12)); utf8 += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); utf8 += static_cast<char>(0x80 | (cp & 0x3F)); }
+        else { utf8 += static_cast<char>(0xF0 | (cp >> 18)); utf8 += static_cast<char>(0x80 | ((cp >> 12) & 0x3F)); utf8 += static_cast<char>(0x80 | ((cp >> 6) & 0x3F)); utf8 += static_cast<char>(0x80 | (cp & 0x3F)); }
+    };
+    auto hex4 = [&](size_t at, uint32_t* v) {
+        if (at + 4 > raw.size()) return false;
+        uint32_t r = 0;
+        for (size_t k = at; k < at + 4; ++k) {
+            const char h = raw[k];
+            r <<= 4;
+            if (h >= '0' && h <= '9') r |= static_cast<uint32_t>(h - '0');
+            else if (h >= 'a' && h <= 'f') r |= static_cast<uint32_t>(h - 'a' + 10);
+            else if (h >= 'A' && h <= 'F') r |= static_cast<uint32_t>(h - 'A' + 10);
+            else return false;
+        }
+        *v = r;
+        return true;
+    };
+    for (size_t i = 0; i < raw.size(); ++i) {
+        const char c = raw[i];
+        if (c != '\\' || i + 1 >= raw.size()) {
+            utf8 += c;
+            continue;
+        }
+        const char e = raw[++i];
+        switch (e) {
+            case 'n': utf8 += '\n'; break;
+            case 'r': utf8 += '\r'; break;
+            case 't': utf8 += '\t'; break;
+            case 'b': case 'f': break;
+            case 'u': {
+                uint32_t cp = 0;
+                if (!hex4(i + 1, &cp)) break;
+                i += 4;
+                uint32_t lo = 0;
+                if (cp >= 0xD800 && cp <= 0xDBFF && i + 6 < raw.size() && raw[i + 1] == '\\' && raw[i + 2] == 'u' &&
+                    hex4(i + 3, &lo) && lo >= 0xDC00 && lo <= 0xDFFF) {
+                    cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00);
+                    i += 6;
+                } else if (cp >= 0xD800 && cp <= 0xDFFF) {
+                    cp = 0xFFFD;
+                }
+                putCp(cp);
+                break;
+            }
+            default: utf8 += e; break;  // \" \\ \/
+        }
+    }
+    if (utf8.empty()) return std::wstring();
+    const int n = MultiByteToWideChar(CP_UTF8, 0, utf8.data(), static_cast<int>(utf8.size()), nullptr, 0);
+    if (n <= 0) return std::wstring();
+    std::wstring w(static_cast<size_t>(n), L'\0');
+    MultiByteToWideChar(CP_UTF8, 0, utf8.data(), static_cast<int>(utf8.size()), w.data(), n);
+    return w;
+}
+
+struct Song {
+    std::string id;           // digits
+    std::wstring title;
+    std::wstring artists;     // "A, B"
+    int durationSec = 0;      // 0 = unknown
+};
+
+// The songs in a search answer, in NetEase's order.
+inline std::vector<Song> ParseSearch(const std::string& body) {
+    std::vector<Song> songs;
+    std::string result, list;
+    if (!TopField(body, "result", &result) || !TopField(result, "songs", &list)) return songs;
+    for (const std::string& o : Objects(list)) {
+        Song s;
+        std::string id, name, artists, dur;
+        if (!TopField(o, "id", &id) || id.empty() || id.size() > 20 ||
+            id.find_first_not_of("0123456789") != std::string::npos) continue;
+        if (!TopField(o, "name", &name)) continue;
+        s.id = id;
+        s.title = Unescape(name);
+        if (TopField(o, "artists", &artists)) {
+            for (const std::string& a : Objects(artists)) {
+                std::string an;
+                if (TopField(a, "name", &an) && !an.empty()) {
+                    if (!s.artists.empty()) s.artists += L", ";
+                    s.artists += Unescape(an);
+                }
+            }
+        }
+        if (TopField(o, "duration", &dur)) {
+            const long long ms = std::strtoll(dur.c_str(), nullptr, 10);
+            if (ms > 0 && ms < 24LL * 3600 * 1000) s.durationSec = static_cast<int>((ms + 500) / 1000);
+        }
+        songs.push_back(std::move(s));
+    }
+    return songs;
+}
+
+// A credit row ("作词 : Freddie Mercury", "Composer: …"), not a lyric.
+inline bool IsCreditLine(const std::wstring& text) {
+    static const wchar_t* const kTags[] = {L"作词", L"作曲", L"编曲", L"制作人", L"混音", L"母带", L"录音",
+                                           L"和声", L"吉他", L"贝斯", L"鼓", L"监制", L"出品", L"词：", L"曲：",
+                                           L"词:", L"曲:", L"OP:", L"SP:"};
+    const size_t colon = text.find_first_of(L":：");
+    if (colon == std::wstring::npos || colon > 24) return false;
+    const std::wstring head = text.substr(0, colon + 1);
+    for (const wchar_t* t : kTags) {
+        if (head.find(t) != std::wstring::npos) return true;
+    }
+    return false;
+}
+
+inline std::wstring TrimSpaces(std::wstring s) {
+    while (!s.empty() && (s.back() == L' ' || s.back() == L'\t' || s.back() == L'\r')) s.pop_back();
+    size_t a = 0;
+    while (a < s.size() && (s[a] == L' ' || s[a] == L'\t')) ++a;
+    return s.substr(a);
+}
+
+// "[start,len](ws,wl,0)word(ws,wl,0)word…" rows -> lines with end times and word starts.
+inline std::vector<LyricsLine> ParseYrc(const std::wstring& yrc) {
+    std::vector<LyricsLine> lines;
+    size_t pos = 0;
+    while (pos < yrc.size()) {
+        size_t end = yrc.find(L'\n', pos);
+        if (end == std::wstring::npos) end = yrc.size();
+        const std::wstring row = yrc.substr(pos, end - pos);
+        pos = end + 1;
+        if (row.size() < 5 || row[0] != L'[') continue;
+        wchar_t* p = nullptr;
+        const long long start = std::wcstoll(row.c_str() + 1, &p, 10);
+        if (!p || *p != L',') continue;
+        const long long len = std::wcstoll(p + 1, &p, 10);
+        if (!p || *p != L']' || start < 0 || len <= 0 || start > 100000000LL || len > 600000LL) continue;
+        const size_t body = static_cast<size_t>(p - row.c_str()) + 1;
+
+        LyricsLine line;
+        line.timeMs = start;
+        line.endMs = start + len;
+        size_t i = body;
+        while (i < row.size()) {
+            if (row[i] != L'(') {  // stray text outside a word stamp: keep it, untimed
+                line.text += row[i++];
+                continue;
+            }
+            wchar_t* q = nullptr;
+            const long long ws = std::wcstoll(row.c_str() + i + 1, &q, 10);
+            const size_t close = row.find(L')', i);
+            if (!q || *q != L',' || close == std::wstring::npos || ws < 0) {
+                line.text += row[i++];
+                continue;
+            }
+            size_t next = row.find(L'(', close + 1);
+            // A "(" inside the lyric itself is not a stamp: only "(digits," starts one.
+            while (next != std::wstring::npos) {
+                size_t d = next + 1;
+                while (d < row.size() && row[d] >= L'0' && row[d] <= L'9') ++d;
+                if (d > next + 1 && d < row.size() && row[d] == L',') break;
+                next = row.find(L'(', next + 1);
+            }
+            if (next == std::wstring::npos) next = row.size();
+            std::wstring word = row.substr(close + 1, next - close - 1);
+            for (wchar_t& ch : word) {  // full-width brackets around backing vocals
+                if (ch == 0xFF08) ch = L'(';
+                else if (ch == 0xFF09) ch = L')';
+            }
+            if (line.text.empty()) {
+                while (!word.empty() && word.front() == L' ') word.erase(word.begin());
+            }
+            const size_t lead = word.find_first_not_of(L' ');
+            if (lead != std::wstring::npos) {  // an all-space stamp only adds the space
+                const size_t firstChar = line.text.size() + lead;
+                if (line.words.empty() || ws >= line.words.back().startMs) {
+                    LyricsWord w;
+                    w.charStart = static_cast<uint32_t>(firstChar);
+                    w.startMs = std::max<long long>(ws, start);
+                    line.words.push_back(w);
+                }
+            }
+            line.text += word;
+            i = next;
+        }
+        // Trimming the front moves every word left: shift their starts with it, or the highlight runs ahead.
+        const size_t trimmedFront = std::min(line.text.find_first_not_of(L" \t"), line.text.size());
+        line.text = TrimSpaces(line.text);
+        for (LyricsWord& w : line.words) {
+            w.charStart = static_cast<uint32_t>(w.charStart > trimmedFront ? w.charStart - trimmedFront : 0);
+        }
+        while (!line.words.empty() && line.words.back().charStart >= line.text.size()) line.words.pop_back();
+        if (line.text.empty() || IsCreditLine(line.text)) continue;
+        lines.push_back(std::move(line));
+    }
+    std::stable_sort(lines.begin(), lines.end(),
+                     [](const LyricsLine& a, const LyricsLine& b) { return a.timeMs < b.timeMs; });
+    RestoreJoinedWords(lines);
+    return lines;
+}
+
+struct LyricBody {
+    std::wstring yrc;      // word timing, may be empty
+    std::wstring lrc;      // line timing, may be empty
+    bool instrumental = false;
+};
+
+inline LyricBody ParseLyricBody(const std::string& body) {
+    LyricBody out;
+    std::string part, text;
+    if (TopField(body, "yrc", &part) && TopField(part, "lyric", &text)) out.yrc = Unescape(text);
+    if (TopField(body, "lrc", &part) && TopField(part, "lyric", &text)) out.lrc = Unescape(text);
+    std::string flag;
+    // "纯音乐，请欣赏" = "instrumental, please enjoy"
+    out.instrumental = (TopField(body, "pureMusic", &flag) && flag == "true") ||
+                       out.lrc.find(L"纯音乐") != std::wstring::npos;
+    return out;
+}
+
+}  // namespace NetEaseLyrics
+// ==NetEaseLyrics end==
+
+// ── Like button: Spotify's Liked Songs ───────────────────────────────────────
+// Windows' media controls have no "like", so the heart goes through Spotify's Web API, signed in to the
+// user's own Spotify developer app (its Client ID in the settings) with PKCE: the browser opens Spotify's
+// own sign-in page, Spotify sends a one-time code back to http://127.0.0.1:43821/callback, and only the
+// refresh token that code buys is kept, encrypted for this Windows user (DPAPI). No password passes through
+// the island, and nothing is sent to Spotify until the Client ID is set and the user signs in.
+namespace SpotifyLike {
+
+constexpr u_short kRedirectPort = 43821;
+constexpr const char* kScopes = "user-library-read user-library-modify user-read-currently-playing "
+                                "user-read-playback-state user-modify-playback-state";  // the last two: Continue on phone
+
+// The heart's state. Written by the Spotify thread, read by the renderer and the window proc.
+std::atomic<int> g_liked{-1};           // -1 unknown, 0 not in Liked Songs, 1 in it
+std::atomic<bool> g_busy{false};        // signing in, or a save / remove in flight
+std::atomic<bool> g_signedIn{false};
+std::atomic<bool> g_hovered{false};
+std::atomic<bool> g_shownPub{false};    // the renderer drew the heart this frame (for the hit test)
+std::atomic<double> g_poppedAt{-10.0};  // when the heart last filled (its little pop)
+std::atomic<bool> g_wantToggle{false};
+std::atomic<bool> g_wantSignIn{false};
+std::atomic<int> g_wantMove{0};          // Continue on phone: 1 to the phone, 2 back to this PC
+std::atomic<bool> g_moveOnLock{false};   // that move is the lock's
+std::atomic<int> g_moveAfterSignIn{0};   // a move waiting on the sign-in (for the new permission)
+HANDLE g_wake = nullptr;
+HANDLE g_thread = nullptr;
+
+inline bool IsSpotify(const std::wstring& aumid) {
+    std::wstring lower = aumid;
+    for (wchar_t& c : lower) c = static_cast<wchar_t>(towlower(c));
+    return lower.find(L"spotify") != std::wstring::npos;
+}
+
+// The heart shows while Spotify is the source and a Client ID is set (signed in or not: a click signs in).
+inline bool Shown(const SharedState& state, const Settings& settings) {
+    return !settings.spotifyClientId.empty() && state.media.available && IsSpotify(state.media.sourceAppUserModelId);
+}
+
+inline std::string Pct(const std::string& s) {
+    static const char* hex = "0123456789ABCDEF";
+    std::string out;
+    for (unsigned char c : s) {
+        if (isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') {
+            out += static_cast<char>(c);
+        } else {
+            out += '%';
+            out += hex[c >> 4];
+            out += hex[c & 15];
+        }
+    }
+    return out;
+}
+
+struct Token {
+    std::string access;
+    double expiresAt = 0.0;
+    std::string refresh;
+    std::string scope;  // what the sign-in allows (sign-ins from before Continue on phone lack the player scopes)
+};
+
+std::wstring UserSid() {
+    std::wstring result = L"default";
+    HANDLE token = nullptr;
+    if (OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
+        DWORD len = 0;
+        GetTokenInformation(token, TokenUser, nullptr, 0, &len);
+        if (len > 0) {
+            std::vector<BYTE> buf(len);
+            LPWSTR sid = nullptr;
+            if (GetTokenInformation(token, TokenUser, buf.data(), len, &len) &&
+                ConvertSidToStringSidW(reinterpret_cast<TOKEN_USER*>(buf.data())->User.Sid, &sid)) {
+                result = sid;
+                LocalFree(sid);
+            }
+        }
+        CloseHandle(token);
+    }
+    return result;
+}
+
+std::wstring TokenFile() {
+    wchar_t storage[MAX_PATH] = {};
+    if (!Wh_GetModStoragePath(storage, ARRAYSIZE(storage))) return std::wstring();
+    const std::wstring dir = std::wstring(storage) + L"\\spotify\\" + UserSid();
+    SHCreateDirectoryExW(nullptr, dir.c_str(), nullptr);
+    return dir + L"\\token.bin";
+}
+
+// The saved refresh token, if it belongs to this Client ID.
+std::string LoadRefresh(const std::string& clientId) {
+    const std::wstring file = TokenFile();
+    if (file.empty()) return {};
+    HANDLE h = CreateFileW(file.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return {};
+    std::string blob(8192, '\0');
+    DWORD got = 0;
+    const BOOL read = ReadFile(h, blob.data(), DWORD(blob.size()), &got, nullptr);
+    CloseHandle(h);
+    if (!read || got == 0) return {};
+    DATA_BLOB in = {got, reinterpret_cast<BYTE*>(blob.data())};
+    DATA_BLOB plain = {};
+    if (!CryptUnprotectData(&in, nullptr, nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &plain)) return {};
+    std::string text(reinterpret_cast<const char*>(plain.pbData), plain.cbData);
+    SecureZeroMemory(plain.pbData, plain.cbData);
+    LocalFree(plain.pbData);
+    // "SPT1\n<client id>\n<refresh token>\n"
+    std::string out;
+    const size_t a = text.find('\n');
+    const size_t b = a == std::string::npos ? a : text.find('\n', a + 1);
+    const size_t c = b == std::string::npos ? b : text.find('\n', b + 1);
+    if (c != std::string::npos && text.compare(0, a, "SPT1") == 0 && text.substr(a + 1, b - a - 1) == clientId) {
+        out = text.substr(b + 1, c - b - 1);
+    }
+    SecureZeroMemory(text.data(), text.size());
+    return out;
+}
+
+void SaveRefresh(const std::string& clientId, const std::string& refresh) {
+    const std::wstring file = TokenFile();
+    if (file.empty() || refresh.empty()) return;
+    std::string text = "SPT1\n" + clientId + "\n" + refresh + "\n";
+    DATA_BLOB in = {DWORD(text.size()), reinterpret_cast<BYTE*>(text.data())};
+    DATA_BLOB out = {};
+    const BOOL ok = CryptProtectData(&in, L"Island Spotify sign-in", nullptr, nullptr, nullptr,
+                                     CRYPTPROTECT_UI_FORBIDDEN, &out);
+    SecureZeroMemory(text.data(), text.size());
+    if (!ok) return;
+    const std::string data(reinterpret_cast<const char*>(out.pbData), out.cbData);
+    LocalFree(out.pbData);
+    LyricsCache::WriteFileAtomic(file, data);
+}
+
+void ForgetRefresh() {
+    const std::wstring file = TokenFile();
+    if (!file.empty()) DeleteFileW(file.c_str());
+}
+
+HttpResult Call(const wchar_t* host, const wchar_t* method, const std::string& path,
+                                const std::string& bearer, const char* contentType = nullptr,
+                                const std::string& body = std::string()) {
+    HttpResult result;
+    HINTERNET session = WinHttpOpen(kLyricsUserAgent, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (!session) return result;
+    WinHttpSetTimeouts(session, 5000, 5000, 8000, 8000);  // short: shutdown waits for this thread
+    HINTERNET connect = WinHttpConnect(session, host, INTERNET_DEFAULT_HTTPS_PORT, 0);
+    HINTERNET request = connect ? WinHttpOpenRequest(connect, method, LyricsCache::Utf8ToWide(path).c_str(), nullptr, WINHTTP_NO_REFERER,
+                                                     WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE)
+                                : nullptr;
+    if (request) {
+        std::wstring headers;
+        if (!bearer.empty()) headers += L"Authorization: Bearer " + LyricsCache::Utf8ToWide(bearer) + L"\r\n";
+        if (contentType) headers += L"Content-Type: " + LyricsCache::Utf8ToWide(contentType) + L"\r\n";
+        const DWORD bytes = static_cast<DWORD>(body.size());
+        if (WinHttpSendRequest(request, headers.empty() ? WINHTTP_NO_ADDITIONAL_HEADERS : headers.c_str(), headers.empty() ? 0 : DWORD(-1L),
+                               bytes ? const_cast<char*>(body.data()) : WINHTTP_NO_REQUEST_DATA, bytes, bytes, 0) &&
+            WinHttpReceiveResponse(request, nullptr)) {
+            DWORD size = sizeof(result.status);
+            WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX,
+                                &result.status, &size, WINHTTP_NO_HEADER_INDEX);
+            for (;;) {
+                DWORD available = 0, got = 0;
+                if (!WinHttpQueryDataAvailable(request, &available)) break;
+                if (available == 0) {
+                    result.ok = true;
+                    break;
+                }
+                const size_t at = result.body.size();
+                if (at + available > 2 * 1024 * 1024) break;  // an answer or a cover is far smaller
+                result.body.resize(at + available);
+                const BOOL read = WinHttpReadData(request, result.body.data() + at, available, &got);
+                result.body.resize(at + (read ? got : 0));
+                if (!read || got == 0) break;
+            }
+        }
+        WinHttpCloseHandle(request);
+    }
+    if (connect) WinHttpCloseHandle(connect);
+    WinHttpCloseHandle(session);
+    return result;
+}
+
+// What Spotify's sign-in (PKCE) needs: random bytes and SHA-256, both as base64url.
+std::string Base64Url(const uint8_t* data, size_t len) {
+    static const char kAlpha[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    std::string out;
+    uint32_t acc = 0;
+    int bits = 0;
+    for (size_t i = 0; i < len; ++i) {
+        acc = (acc << 8) | data[i];
+        for (bits += 8; bits >= 6;) {
+            bits -= 6;
+            out.push_back(kAlpha[(acc >> bits) & 63]);
+        }
+    }
+    if (bits > 0) out.push_back(kAlpha[(acc << (6 - bits)) & 63]);
+    return out;
+}
+
+std::string RandomBase64Url(size_t len) {
+    std::vector<uint8_t> bytes(len);
+    if (!BCRYPT_SUCCESS(BCryptGenRandom(nullptr, bytes.data(), ULONG(len), BCRYPT_USE_SYSTEM_PREFERRED_RNG))) return {};
+    return Base64Url(bytes.data(), len);
+}
+
+std::string Sha256Base64Url(const std::string& text) {
+    uint8_t digest[32] = {};
+    BCRYPT_ALG_HANDLE alg = nullptr;
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    bool ok = false;
+    if (BCRYPT_SUCCESS(BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, nullptr, 0))) {
+        if (BCRYPT_SUCCESS(BCryptCreateHash(alg, &hash, nullptr, 0, nullptr, 0, 0))) {
+            ok = BCRYPT_SUCCESS(BCryptHashData(hash, reinterpret_cast<PUCHAR>(const_cast<char*>(text.data())), ULONG(text.size()), 0)) &&
+                 BCRYPT_SUCCESS(BCryptFinishHash(hash, digest, sizeof(digest), 0));
+            BCryptDestroyHash(hash);
+        }
+        BCryptCloseAlgorithmProvider(alg, 0);
+    }
+    return ok ? Base64Url(digest, sizeof(digest)) : std::string();
+}
+
+// Asks accounts.spotify.com for a token. 1 = got one, 0 = no answer (offline), -1 = refused (sign in again).
+int TokenRequest(const std::string& form, Token* tok) {
+    const HttpResult r =
+        Call(L"accounts.spotify.com", L"POST", "/api/token", std::string(), "application/x-www-form-urlencoded", form);
+    if (!r.ok || r.status == 0 || r.status >= 500 || r.status == 429) return 0;
+    if (r.status != 200) return -1;
+    std::string access, expires, refresh;
+    if (!NetEaseLyrics::TopField(r.body, "access_token", &access) || access.empty()) return -1;
+    NetEaseLyrics::TopField(r.body, "expires_in", &expires);
+    tok->access = access;
+    tok->expiresAt = NowSeconds() + std::max(60, atoi(expires.c_str()));
+    if (NetEaseLyrics::TopField(r.body, "refresh_token", &refresh) && !refresh.empty()) tok->refresh = refresh;
+    std::string scope;
+    if (NetEaseLyrics::TopField(r.body, "scope", &scope)) tok->scope = scope;
+    return 1;
+}
+
+// Opens Spotify's sign-in page and waits (up to 3 minutes) for it to send the code back to the loopback
+// address, then trades the code for tokens.
+bool SignIn(const std::string& clientId, Token* tok) {
+    WSADATA wsa{};
+    if (WSAStartup(MAKEWORD(2, 2), &wsa) != 0) return false;
+    bool ok = false;
+    SOCKET listener = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    addr.sin_port = htons(kRedirectPort);
+    int port = kRedirectPort;
+    if (listener != INVALID_SOCKET && bind(listener, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) != 0) {
+        // The usual port is taken: with PKCE Spotify accepts any loopback port on the registered path.
+        addr.sin_port = 0;
+        int len = sizeof(addr);
+        if (bind(listener, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0 &&
+            getsockname(listener, reinterpret_cast<sockaddr*>(&addr), &len) == 0) {
+            port = ntohs(addr.sin_port);
+        } else {
+            closesocket(listener);
+            listener = INVALID_SOCKET;
+        }
+    }
+    if (listener != INVALID_SOCKET && listen(listener, 4) == 0) {
+        const std::string redirect = "http://127.0.0.1:" + std::to_string(port) + "/callback";
+        const std::string verifier = RandomBase64Url(48);
+        const std::string challenge = Sha256Base64Url(verifier);
+        const std::string state = RandomBase64Url(16);
+        if (verifier.size() >= 43 && !challenge.empty() && !state.empty()) {
+            const std::string url = "https://accounts.spotify.com/authorize?response_type=code&client_id=" + Pct(clientId) +
+                                    "&scope=" + Pct(kScopes) + "&redirect_uri=" + Pct(redirect) +
+                                    "&code_challenge_method=S256&code_challenge=" + challenge +
+                                    "&state=" + state;
+            ShellExecuteW(nullptr, L"open", LyricsCache::Utf8ToWide(url).c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+
+            const ULONGLONG deadline = GetTickCount64() + 180000;
+            while (!ok && GetTickCount64() < deadline && WaitForSingleObject(g_stopEvent, 0) == WAIT_TIMEOUT &&
+                   !g_wantToggle.load()) {  // a click on the heart while waiting gives up on this attempt
+                fd_set fds;
+                FD_ZERO(&fds);
+                FD_SET(listener, &fds);
+                timeval tv{0, 250000};
+                if (select(0, &fds, nullptr, nullptr, &tv) <= 0) continue;
+                SOCKET client = accept(listener, nullptr, nullptr);
+                if (client == INVALID_SOCKET) continue;
+                std::string req;
+                char buf[2048];
+                const ULONGLONG readUntil = GetTickCount64() + 3000;
+                while (req.find("\r\n\r\n") == std::string::npos && req.size() < 16384 && GetTickCount64() < readUntil) {
+                    fd_set rf;
+                    FD_ZERO(&rf);
+                    FD_SET(client, &rf);
+                    timeval rt{0, 200000};
+                    if (select(0, &rf, nullptr, nullptr, &rt) <= 0) continue;
+                    const int n = recv(client, buf, sizeof(buf), 0);
+                    if (n <= 0) break;
+                    req.append(buf, size_t(n));
+                }
+                // "GET /callback?code=...&state=... HTTP/1.1"
+                std::string target;
+                if (req.compare(0, 4, "GET ") == 0) {
+                    const size_t end = req.find(' ', 4);
+                    if (end != std::string::npos) target = req.substr(4, end - 4);
+                }
+                auto param = [&](const char* name) {
+                    const std::string key = std::string(name) + "=";
+                    size_t at = target.find('?');
+                    while (at != std::string::npos) {
+                        ++at;
+                        if (target.compare(at, key.size(), key) == 0) {
+                            const size_t e = target.find('&', at);
+                            return target.substr(at + key.size(), (e == std::string::npos ? target.size() : e) - at - key.size());
+                        }
+                        at = target.find('&', at);
+                    }
+                    return std::string();
+                };
+                const bool callback = target.compare(0, 9, "/callback") == 0;
+                const std::string code = callback ? param("code") : std::string();
+                const bool stateOk = callback && param("state") == state;
+                const bool refused = callback && !param("error").empty();
+                bool connected = false;
+                if (stateOk && !code.empty()) {
+                    const std::string form = "grant_type=authorization_code&code=" + code + "&redirect_uri=" + Pct(redirect) +
+                                             "&client_id=" + Pct(clientId) + "&code_verifier=" + verifier;
+                    connected = TokenRequest(form, tok) == 1 && !tok->refresh.empty();
+                }
+                const char* message = connected ? "Connected. The island can now add songs to your Liked Songs. You can close this tab."
+                                      : refused  ? "Not connected: Spotify sign-in was cancelled. You can close this tab."
+                                      : callback && port != kRedirectPort
+                                          ? "Not connected: port 43821 was busy, so the island used another one, and Spotify only accepts the redirect URI registered in your app. Close whatever uses port 43821 (or restart Windows), then click the heart again."
+                                      : callback ? "Not connected: Spotify did not accept the sign-in. Check the Client ID and the redirect URI in your Spotify app, then click the heart again."
+                                                 : "Not found.";
+                const std::string page = std::string("<!doctype html><meta charset=utf-8><title>Island</title>"
+                                                     "<body style=\"background:#111;color:#eee;font:16px Segoe UI,sans-serif;"
+                                                     "display:grid;place-items:center;height:90vh\"><p>") + message + "</p>";
+                const std::string resp = std::string(callback ? "HTTP/1.1 200 OK" : "HTTP/1.1 404 Not Found") +
+                                         "\r\nContent-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nConnection: close\r\n"
+                                         "Content-Length: " + std::to_string(page.size()) + "\r\n\r\n" + page;
+                send(client, resp.data(), int(resp.size()), 0);
+                shutdown(client, SD_SEND);
+                closesocket(client);
+                if (connected) ok = true;
+                else if (callback && (stateOk || refused)) break;  // this attempt is over
+            }
+        }
+    }
+    if (listener != INVALID_SOCKET) closesocket(listener);
+    WSACleanup();
+    return ok;
+}
+
+// A Web API call with a fresh access token (refreshed when it is about to run out or is refused once).
+// *revoked = the sign-in no longer works (the user must sign in again).
+HttpResult Api(const std::string& clientId, Token* tok, const wchar_t* method, const std::string& path,
+                               bool* revoked, const char* contentType = nullptr, const std::string& body = std::string()) {
+    for (int attempt = 0; attempt < 2; ++attempt) {
+        if (tok->access.empty() || NowSeconds() > tok->expiresAt - 60.0) {
+            const std::string before = tok->refresh;
+            const int got = TokenRequest("grant_type=refresh_token&refresh_token=" + Pct(tok->refresh) +
+                                         "&client_id=" + Pct(clientId), tok);
+            if (got < 0) *revoked = true;
+            if (got != 1) return {};
+            // With PKCE Spotify can hand out a new refresh token and retire the old one: keep the new one,
+            // or the next start would sign out.
+            if (!tok->refresh.empty() && tok->refresh != before) SaveRefresh(clientId, tok->refresh);
+        }
+        HttpResult r = Call(L"api.spotify.com", method, path, tok->access, contentType, body);
+        if (r.status == 401 && attempt == 0) {
+            tok->access.clear();
+            continue;
+        }
+        return r;
+    }
+    return {};
+}
+
+// The Spotify URI of the song Spotify says it is playing, if that is the song the island shows.
+std::string CurrentTrackUri(const std::string& clientId, Token* tok, const std::wstring& title, bool* revoked,
+                            std::string* coverUrl) {
+    const HttpResult r = Api(clientId, tok, L"GET", "/v1/me/player/currently-playing", revoked);
+    if (!r.ok || r.status != 200) return {};
+    std::string item, uri, name;
+    if (!NetEaseLyrics::TopField(r.body, "item", &item) || !NetEaseLyrics::TopField(item, "uri", &uri) ||
+        !NetEaseLyrics::TopField(item, "name", &name) || uri.compare(0, 14, "spotify:track:") != 0) {
+        return {};  // nothing playing, an episode, or a local file (those can't be liked)
+    }
+    if (_wcsicmp(NetEaseLyrics::Unescape(name).c_str(), title.c_str()) != 0) return {};  // another device's song
+    // The album's pictures, largest first: the first https URL is the 640 px cover.
+    std::string album, images;
+    if (NetEaseLyrics::TopField(item, "album", &album) && NetEaseLyrics::TopField(album, "images", &images)) {
+        const size_t at = images.find("\"url\"");
+        const size_t q1 = at == std::string::npos ? at : images.find('"', images.find(':', at) + 1);
+        const size_t q2 = q1 == std::string::npos ? q1 : images.find('"', q1 + 1);
+        if (q2 != std::string::npos) *coverUrl = images.substr(q1 + 1, q2 - q1 - 1);
+    }
+    return uri;
+}
+
+// Windows gave no cover for this song: use Spotify's (https://i.scdn.co/image/...), for the media thread to pick up.
+void FetchCoverIfMissing(const std::wstring& title, const std::wstring& artist, const std::string& url) {
+    const std::wstring key = title + L"\x1f" + artist;
+    {
+        std::lock_guard lock(g_stateMutex);
+        if (g_state.media.art || g_state.media.title != title) return;
+    }
+    {
+        std::lock_guard lock(g_fallbackArtMutex);
+        if (g_fallbackArtKey == key && g_fallbackArt) return;
+    }
+    const std::string prefix = "https://i.scdn.co/";
+    if (url.compare(0, prefix.size(), prefix) != 0 || url.size() > 300) return;
+    const HttpResult r = Call(L"i.scdn.co", L"GET", url.substr(prefix.size() - 1), std::string());
+    if (!r.ok || r.status != 200 || r.body.empty()) return;
+    BitmapPixels decoded;
+    if (!DecodeImageBytesToPixels(std::vector<uint8_t>(r.body.begin(), r.body.end()), &decoded)) return;
+    {
+        std::lock_guard lock(g_fallbackArtMutex);
+        g_fallbackArtKey = key;
+        g_fallbackArt = PixelsRef(std::move(decoded));
+    }
+    if (g_mediaRefreshEvent) SetEvent(g_mediaRefreshEvent);
+}
+
+// ── Continue on phone (Spotify Connect) ──
+struct Device {
+    std::string id, type;
+    std::wstring name;
+    bool active = false;
+};
+std::vector<Device> Devices(const std::string& clientId, Token* tok, bool* revoked, int* status) {
+    const HttpResult r = Api(clientId, tok, L"GET", "/v1/me/player/devices", revoked);
+    *status = r.ok ? r.status : 0;
+    std::vector<Device> out;
+    std::string arr;
+    if (!r.ok || r.status != 200 || !NetEaseLyrics::TopField(r.body, "devices", &arr)) return out;
+    for (const std::string& o : NetEaseLyrics::Objects(arr)) {
+        Device d;
+        std::string name, active;
+        if (!NetEaseLyrics::TopField(o, "id", &d.id) || d.id.empty() || d.id == "null") continue;  // can't be picked
+        NetEaseLyrics::TopField(o, "name", &name);
+        NetEaseLyrics::TopField(o, "type", &d.type);
+        NetEaseLyrics::TopField(o, "is_active", &active);
+        d.name = NetEaseLyrics::Unescape(name);
+        d.active = active == "true";
+        out.push_back(std::move(d));
+    }
+    return out;
+}
+// Plays on that device from where the song is now. The HTTP status (0: no answer).
+int TransferTo(const std::string& clientId, Token* tok, const std::string& id, bool* revoked) {
+    const HttpResult r =
+        Api(clientId, tok, L"PUT", "/v1/me/player", revoked, "application/json", "{\"device_ids\":[\"" + id + "\"],\"play\":true}");
+    return r.ok ? r.status : 0;
+}
+const Device* FindType(const std::vector<Device>& devs, const char* type, const std::string& preferId = std::string()) {
+    for (const Device& d : devs) {
+        if (!preferId.empty() && d.id == preferId) return &d;
+    }
+    for (const Device& d : devs) {
+        if (_stricmp(d.type.c_str(), type) == 0) return &d;
+    }
+    return nullptr;
+}
+void SetPhonePill(int stage, double seconds, const std::wstring& line1 = std::wstring(), const std::wstring& line2 = std::wstring(),
+                  const std::wstring& device = std::wstring()) {
+    const double now = NowSeconds();
+    {
+        std::lock_guard lock(g_stateMutex);
+        PhoneMusicSnapshot& p = g_state.phoneMusic;
+        if (stage == 0) {
+            p = PhoneMusicSnapshot();
+        } else {
+            if (stage != p.stage || stage == 4) p.shownAt = now;
+            p.stage = stage;
+            p.expiresAt = now + seconds;
+            if (!line1.empty() || stage == 4) p.line1 = line1;
+            if (!line2.empty() || stage == 4) p.line2 = line2;
+            if (!device.empty()) p.device = device;
+        }
+    }
+    g_layoutDirty = true;
+}
+std::string g_pcDevice;  // this PC's Spotify, for "Bring back" (Spotify thread only)
+
+// The lock's move didn't happen: the music pauses as Pause on lock would have.
+void MoveFailedAtLock() {
+    SetPhonePill(0, 0);
+    const Settings settings = GetSettingsCopy();
+    if (!settings.pauseOnLock || ::g_lockedAt.load() < 0.0) return;
+    {
+        std::lock_guard lock(g_stateMutex);
+        if (!g_state.media.playing) return;
+        ::g_awayMusic.paused = true;
+        ::g_awayMusic.positionMs = MediaPositionMs(g_state.media);
+        ::g_awayMusic.title = g_state.media.title;
+        ::g_awayMusic.artist = g_state.media.artist;
+        ::g_awayMusic.art = g_state.media.art;
+    }
+    SendMediaTransportCommand(1);
+    ::g_pausedForLock = true;
+}
+
+// Spotify thread, every few seconds while the music is on the phone: what it plays now and where it is. A new song
+// shows on the pill for a moment; music back on this PC (or stopped everywhere) ends it.
+void FollowPhone(const std::string& clientId, Token* tok, bool* revoked) {
+    const HttpResult r = Api(clientId, tok, L"GET", "/v1/me/player", revoked);
+    if (!r.ok || *revoked || (r.status != 200 && r.status != 204)) return;  // offline or busy: next time
+    std::string device, type;
+    const bool onPhone = r.status == 200 && NetEaseLyrics::TopField(r.body, "device", &device) &&
+                         NetEaseLyrics::TopField(device, "type", &type) && _stricmp(type.c_str(), "Smartphone") == 0;
+    if (!onPhone) {
+        SetPhonePill(0, 0);
+        Wh_Log(L"Continue on phone: the music left the phone");
+        return;
+    }
+    std::string playing, progress, item, name, artists, devName;
+    NetEaseLyrics::TopField(r.body, "is_playing", &playing);
+    NetEaseLyrics::TopField(r.body, "progress_ms", &progress);
+    NetEaseLyrics::TopField(device, "name", &devName);
+    std::wstring title;
+    if (NetEaseLyrics::TopField(r.body, "item", &item) && NetEaseLyrics::TopField(item, "name", &name)) {
+        title = NetEaseLyrics::Unescape(name);
+    }
+    const double now = NowSeconds();
+    {
+        std::lock_guard lock(g_stateMutex);
+        PhoneMusicSnapshot& p = g_state.phoneMusic;
+        if (p.stage != 2 && p.stage != 3) return;  // brought back meanwhile
+        const bool shown = p.stage == 2 || p.shownAt > 0.0;  // the lock's pill waits for the unlock
+        if (!title.empty() && title != p.title && shown) {
+            p.shownAt = now;
+            p.expiresAt = now + 4.0;
+        }
+        if (!title.empty()) p.title = title;
+        if (!devName.empty()) p.device = NetEaseLyrics::Unescape(devName);
+        p.playing = playing == "true";
+        if (!progress.empty()) {
+            p.positionMs = atof(progress.c_str());
+            p.positionAt = now;
+        }
+    }
+    g_layoutDirty = true;
+}
+
+// Spotify thread. move: 1 to the phone, 2 back to this PC. False when the sign-in must be redone first.
+void MoveMusic(const std::string& clientId, Token* tok, int move, bool onLock, bool* revoked) {
+    const auto fail = [&](const wchar_t* l1, const wchar_t* l2) {
+        Wh_Log(L"Continue on phone: %ls", l1);
+        if (onLock) MoveFailedAtLock();
+        else SetPhonePill(4, 6.0, Loc(l1), Loc(l2));
+    };
+    const auto needsConsent = [&]() {
+        Wh_Log(L"Continue on phone: the sign-in needs the player permission");
+        if (onLock) {  // no browser on a locked PC
+            MoveFailedAtLock();
+            return;
+        }
+        g_moveAfterSignIn = move;
+        g_wantSignIn = true;
+        SetPhonePill(4, 8.0, Loc(L"Spotify needs one more permission"), Loc(L"allow it in the browser and the music moves right after"));
+    };
+    int status = 0;
+    std::vector<Device> devs = Devices(clientId, tok, revoked, &status);
+    if (*revoked) return;
+    // A sign-in from before Continue on phone lacks the player permission (the token refresh tells).
+    if (status == 401 || status == 403 ||
+        (!tok->scope.empty() && tok->scope.find("user-modify-playback-state") == std::string::npos)) {
+        needsConsent();
+        return;
+    }
+    if (move == 2) {
+        const Device* pc = FindType(devs, "Computer", g_pcDevice);
+        if (!pc) return fail(L"This PC's Spotify isn't listed", L"open Spotify on the PC, then try again");
+        const int st = TransferTo(clientId, tok, pc->id, revoked);
+        if (st >= 200 && st < 300) {
+            SetPhonePill(0, 0);
+            Wh_Log(L"Continue on phone: back on this PC");
+        } else {
+            fail(L"Couldn't bring it back", L"Spotify didn't take it · try again");
+        }
+        return;
+    }
+    std::wstring title;
+    double positionMs = 0.0;
+    {
+        std::lock_guard lock(g_stateMutex);
+        title = g_state.media.title;
+        positionMs = MediaPositionMs(g_state.media);
+    }
+    const double startedAt = NowSeconds();
+    if (const Device* pc = FindType(devs, "Computer")) {
+        for (const Device& d : devs) {
+            if (d.active && _stricmp(d.type.c_str(), "Computer") == 0) pc = &d;
+        }
+        g_pcDevice = pc->id;
+    }
+    const Device* phone = FindType(devs, "Smartphone");
+    if (!phone) {
+        // Spotify lists a phone only while its app is running: give it a moment to show up.
+        if (!onLock) SetPhonePill(1, 12.0, Loc(L"Open Spotify on your phone…"));
+        for (int i = 0; i < 6 && !phone; ++i) {
+            if (WaitForSingleObject(g_stopEvent, 1500) == WAIT_OBJECT_0) return;
+            devs = Devices(clientId, tok, revoked, &status);
+            if (*revoked) return;
+            phone = FindType(devs, "Smartphone");
+        }
+        if (!phone) return fail(L"Couldn't find your phone in Spotify", L"open Spotify on the phone once, then try again");
+    }
+    const std::wstring name = phone->name.empty() ? std::wstring(Loc(L"your phone")) : phone->name;
+    if (!onLock) SetPhonePill(1, 25.0, FormatWithName(Loc(L"Moving to %s…"), name), std::wstring(), name);
+    const int st = TransferTo(clientId, tok, phone->id, revoked);
+    if (st >= 200 && st < 300) {
+        {
+            std::lock_guard lock(g_stateMutex);
+            PhoneMusicSnapshot& p = g_state.phoneMusic;
+            p.stage = g_wantMove.load() == 2 ? 5 : onLock ? 3 : 2;  // "Bring back" pressed while it moved: on its way back
+            p.device = name;
+            p.title = title;
+            p.positionMs = positionMs + (NowSeconds() - startedAt) * 1000.0;
+            p.positionAt = NowSeconds();
+            const bool hidden = onLock && ::g_lockedAt.load() >= 0.0;  // the lock's shows at the unlock
+            p.shownAt = hidden ? 0.0 : NowSeconds();
+            // A few seconds, then the island is the island again (the player's phone button brings it back).
+            p.expiresAt = hidden ? 1e18 : NowSeconds() + 6.0;
+            p.playing = true;
+        }
+        g_layoutDirty = true;
+        Wh_Log(L"Continue on phone: moved%ls", onLock ? L" at the lock" : L"");
+    } else if (st == 403) {
+        fail(L"Spotify Premium is needed for this", L"Spotify only lets Premium accounts move music");
+    } else {
+        fail(L"Couldn't move the music", L"Spotify didn't take it · try again");
+    }
+}
+
+DWORD WINAPI ThreadProc(LPVOID) {
+    const HRESULT com = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);  // for ShellExecute
+    Token tok;
+    std::string tokClient;
+    std::wstring key;         // the song the URI below belongs to
+    std::string uri;
+    int tries = 0;
+    double triedAt = -1e9;
+    double checkedAt = -1e9;
+    double phonePolledAt = -1e9;
+    HANDLE waits[2] = {g_stopEvent, g_wake};
+    while (WaitForMultipleObjects(g_wake ? 2 : 1, waits, FALSE, 1000) != WAIT_OBJECT_0) {
+        std::wstring clientIdW = GetSettingsCopy().spotifyClientId;
+        const std::string clientId = LyricsCache::WideToUtf8(clientIdW);
+        if (clientId.empty()) {
+            if (!tokClient.empty()) {
+                ForgetRefresh();  // Client ID cleared: sign out
+                tok = Token{};
+                tokClient.clear();
+            }
+            g_signedIn = false;
+            g_liked = -1;
+            g_wantSignIn = false;
+            g_wantToggle = false;
+            continue;
+        }
+        if (clientId != tokClient) {
+            tok = Token{};
+            tok.refresh = LoadRefresh(clientId);
+            tokClient = clientId;
+            g_signedIn = !tok.refresh.empty();
+            key.clear();
+        }
+
+        std::wstring title, artist, aumid;
+        {
+            std::lock_guard lock(g_stateMutex);
+            title = g_state.media.title;
+            artist = g_state.media.artist;
+            aumid = g_state.media.sourceAppUserModelId;
+        }
+
+        if (g_wantSignIn.exchange(false)) {
+            g_busy = true;
+            g_layoutDirty = true;
+            g_wantToggle = false;
+            Token fresh;
+            if (SignIn(clientId, &fresh)) {
+                tok = fresh;
+                SaveRefresh(clientId, tok.refresh);
+                g_signedIn = true;
+                key.clear();
+                if (const int pending = g_moveAfterSignIn.exchange(0)) {
+                    g_moveOnLock = false;
+                    g_wantMove = pending;
+                    SetPhonePill(pending == 2 ? 5 : 1, 25.0, pending == 2 ? std::wstring(Loc(L"Bringing it back…"))
+                                                                          : std::wstring(Loc(L"Moving to your phone…")));
+                }
+            } else if (g_moveAfterSignIn.exchange(0)) {
+                SetPhonePill(0, 0);
+            }
+            g_wantToggle = false;  // the click that cancelled a waiting sign-in is used up
+            g_busy = false;
+            g_layoutDirty = true;
+        }
+        // While the music is on the phone: follow it.
+        {
+            int phoneStage = 0;
+            {
+                std::lock_guard lock(g_stateMutex);
+                phoneStage = g_state.phoneMusic.stage;
+            }
+            if (g_signedIn && (phoneStage == 2 || phoneStage == 3) && NowSeconds() - phonePolledAt > 5.0) {
+                phonePolledAt = NowSeconds();
+                bool followRevoked = false;
+                FollowPhone(clientId, &tok, &followRevoked);
+            }
+        }
+        if (const int move = g_wantMove.exchange(0)) {
+            const bool onLock = g_moveOnLock.exchange(false);
+            bool moveRevoked = false;
+            if (g_signedIn) MoveMusic(clientId, &tok, move, onLock, &moveRevoked);
+            else if (onLock) MoveFailedAtLock();
+            if (moveRevoked) {
+                ForgetRefresh();
+                tok = Token{};
+                g_signedIn = false;
+                if (onLock) MoveFailedAtLock();
+                else SetPhonePill(4, 6.0, Loc(L"Signed out of Spotify"), Loc(L"press the button again to sign in"));
+            }
+        }
+        if (!g_signedIn || !IsSpotify(aumid) || title.empty()) {
+            g_wantToggle = false;
+            if (g_liked.exchange(-1) != -1) g_layoutDirty = true;
+            continue;
+        }
+
+        const std::wstring songKey = artist + L"\x1f" + title;
+        if (songKey != key) {
+            key = songKey;
+            uri.clear();
+            tries = 0;
+            triedAt = -1e9;
+            if (g_liked.exchange(-1) != -1) g_layoutDirty = true;
+        }
+        const double now = NowSeconds();
+        const bool toggle = g_wantToggle.exchange(false);
+        bool revoked = false;
+        // Spotify can take a moment to report a new song: ask again a few times, then now and then.
+        if (uri.empty() && (toggle || now - triedAt > (tries < 6 ? 1.5 : 30.0))) {
+            std::string coverUrl;
+            uri = CurrentTrackUri(clientId, &tok, title, &revoked, &coverUrl);
+            FetchCoverIfMissing(title, artist, coverUrl);
+            triedAt = now;
+            ++tries;
+            checkedAt = -1e9;
+        }
+        if (!revoked && !uri.empty()) {
+            const std::string query = "?uris=" + Pct(uri);
+            if (toggle) {
+                const int was = g_liked.load();
+                const bool want = was != 1;
+                g_liked = want ? 1 : 0;  // show it at once; put back if Spotify says no
+                if (want) g_poppedAt = NowSeconds();
+                g_busy = true;
+                g_layoutDirty = true;
+                HttpResult r = Api(clientId, &tok, want ? L"PUT" : L"DELETE", "/v1/me/library" + query, &revoked);
+                if (!revoked && r.ok && (r.status == 404 || r.status == 410)) {  // older apps: the track endpoints
+                    r = Api(clientId, &tok, want ? L"PUT" : L"DELETE", "/v1/me/tracks?ids=" + Pct(uri.substr(14)), &revoked);
+                }
+                if (!r.ok || r.status < 200 || r.status >= 300) g_liked = was;
+                g_busy = false;
+                checkedAt = now;
+                g_layoutDirty = true;
+            } else if (now - checkedAt > (g_liked.load() < 0 ? 5.0 : 60.0)) {
+                // Liked or not (again every minute, for a like made in Spotify itself).
+                HttpResult r = Api(clientId, &tok, L"GET", "/v1/me/library/contains" + query, &revoked);
+                if (!revoked && r.ok && (r.status == 404 || r.status == 410)) {
+                    r = Api(clientId, &tok, L"GET", "/v1/me/tracks/contains?ids=" + Pct(uri.substr(14)), &revoked);
+                }
+                checkedAt = now;
+                if (r.ok && r.status == 200) {
+                    const size_t t = r.body.find("true");
+                    const size_t f = r.body.find("false");
+                    const int liked = t != std::string::npos && (f == std::string::npos || t < f) ? 1
+                                      : f != std::string::npos ? 0 : -1;
+                    if (liked >= 0 && g_liked.exchange(liked) != liked) g_layoutDirty = true;
+                }
+            }
+        }
+        if (revoked) {
+            ForgetRefresh();
+            tok = Token{};
+            g_signedIn = false;
+            g_liked = -1;
+            g_layoutDirty = true;
+        }
+    }
+    if (SUCCEEDED(com)) CoUninitialize();
+    return 0;
+}
+
+// Window thread. The player's phone button (1) or the pill's "Bring back" (2).
+void OnMoveClicked(int move) {
+    const double now = NowSeconds();
+    {
+        std::lock_guard lock(g_stateMutex);
+        PhoneMusicSnapshot& p = g_state.phoneMusic;
+        if (move == 1) {
+            p = PhoneMusicSnapshot();
+            p.line1 = Loc(L"Moving to your phone\u2026");
+            p.title = g_state.media.title;
+            p.positionMs = MediaPositionMs(g_state.media);
+            p.positionAt = now;
+        }
+        p.stage = move == 1 ? 1 : 5;
+        p.shownAt = now;
+        p.expiresAt = now + 25.0;
+    }
+    g_moveOnLock = false;
+    if (!g_signedIn.load()) {
+        g_moveAfterSignIn = move;
+        g_wantSignIn = true;
+    } else {
+        g_wantMove = move;
+    }
+    g_layoutDirty = true;
+    if (g_wake) SetEvent(g_wake);
+}
+
+// A click on the heart: sign in first if needed, otherwise add to / take out of Liked Songs.
+void OnHeartClicked() {
+    if (g_busy.load() && !g_signedIn.load()) {
+        g_wantToggle = true;  // waiting on the browser: a second click gives up on that sign-in
+    } else if (!g_signedIn.load()) {
+        g_wantSignIn = true;
+    } else {
+        g_wantToggle = true;
+    }
+    if (g_wake) SetEvent(g_wake);
+}
+
+}  // namespace SpotifyLike
+
+// The heart in the expanded player, under the small visualizer (content space; hidden in the full lyrics view).
+inline D2D1_POINT_2F LikeHeartCenter(float contentWidth) { return D2D1::Point2F(contentWidth - 40.0f, 77.0f); }
+bool MediaPhoneButtonHitTest(const MediaContentPoint& rawPt) {
+    const MediaContentPoint pt = MediaPlayerZonePoint(rawPt);
+    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight || !g_phoneBtnShownPub.load()) return false;
+    return std::hypot(pt.x - kPhoneButtonX, pt.y - MediaLayout::kControlsY) <= kPhoneButtonR + 4.0f;
+}
+bool LikeHeartHitTest(const MediaContentPoint& pt) {
+    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight || !SpotifyLike::g_shownPub.load() ||
+        g_immersiveMixPub.load(std::memory_order_relaxed) > 0.5f) {
+        return false;
+    }
+    const D2D1_POINT_2F c = LikeHeartCenter(pt.width);
+    return std::fabs(pt.x - c.x) <= 13.0f && std::fabs(pt.y - c.y) <= 12.0f;
+}
+
+// Asks NetEase for `title`/`artist` and keeps its lyrics in *pick when they beat what is there (word
+// timing over line timing). The best search hit must match the title, and the artist or the length.
+// Returns false when a request failed (network), so the answer can't be trusted as "nothing better".
+bool FetchLyricsFromNetEase(const std::wstring& title, const std::wstring& artist, int durationSec,
+                            LyricsPick* pick, bool* gotWords) {
+    *gotWords = false;
+    const std::wstring cleanTitle = CleanLyricsTitle(title);
+    const std::wstring mainArtist = PrimaryLyricsArtist(artist);
+    const std::wstring searchTitle = cleanTitle.empty() ? title : cleanTitle;
+    const std::wstring searchArtist = mainArtist.empty() ? artist : mainArtist;
+    auto enc = [](const std::wstring& s) { return AsciiToWide(UrlEncodeComponent(s)); };
+
+    const std::wstring searchPath = L"/api/search/get?type=1&limit=8&s=" + enc(searchTitle + L" " + searchArtist);
+    const HttpResult sr = HttpGetEx(L"music.163.com", searchPath.c_str(), true, kLyricsUserAgent);
+    if (!sr.IsDefinitive()) return false;
+    if (sr.status != 200) return true;
+
+    struct Hit {
+        NetEaseLyrics::Song song;
+        int score = 0;
+    };
+    std::vector<Hit> hits;
+    for (NetEaseLyrics::Song& s : NetEaseLyrics::ParseSearch(sr.body)) {
+        const int titleMatch = LyricsTextMatch(s.title, searchTitle);
+        if (titleMatch == 0) continue;
+        int durDiff = -1;
+        if (durationSec > 0 && s.durationSec > 0) durDiff = std::abs(s.durationSec - durationSec);
+        if (durDiff > 3) continue;  // another cut: its timing would be off
+        int artistMatch = searchArtist.empty() ? 1 : 0;
+        for (size_t a = 0; a <= s.artists.size() && !artistMatch;) {
+            size_t comma = s.artists.find(L", ", a);
+            if (comma == std::wstring::npos) comma = s.artists.size();
+            artistMatch = LyricsTextMatch(s.artists.substr(a, comma - a), searchArtist);
+            a = comma + 2;
+        }
+        if (artistMatch == 0 && durDiff != 0 && durDiff != 1) continue;
+        hits.push_back({std::move(s), titleMatch * 30 + artistMatch * 20 + (durDiff >= 0 ? 40 - 8 * durDiff : 0)});
+    }
+    std::stable_sort(hits.begin(), hits.end(), [](const Hit& a, const Hit& b) { return a.score > b.score; });
+
+    for (size_t h = 0; h < hits.size() && h < 2; ++h) {
+        const std::wstring path = L"/api/song/lyric/v1?id=" + AsciiToWide(hits[h].song.id) +
+                                  L"&lv=-1&kv=-1&tv=-1&rv=-1&yv=-1&ytv=-1&yrv=-1";
+        const HttpResult lr = HttpGetEx(L"music.163.com", path.c_str(), true, kLyricsUserAgent);
+        if (!lr.IsDefinitive()) return false;
+        if (lr.status != 200) continue;
+        const NetEaseLyrics::LyricBody b = NetEaseLyrics::ParseLyricBody(lr.body);
+        if (b.instrumental) return true;
+
+        std::vector<LyricsLine> lines = NetEaseLyrics::ParseYrc(b.yrc);
+        size_t worded = 0;
+        for (const LyricsLine& l : lines) worded += l.words.empty() ? 0 : 1;
+        if (lines.size() >= 3 && worded * 2 >= lines.size()) {
+            *gotWords = true;
+            pick->found = true;
+            pick->synced = true;
+            pick->score = 1000;
+            pick->lines = std::move(lines);
+            Wh_Log(L"Lyrics: NetEase word timing (%zu lines)", pick->lines.size());
+            return true;
+        }
+        if (!pick->found || !pick->synced) {  // line timing only helps when there is nothing synced yet
+            std::vector<LyricsLine> lrc = ParseSyncedLyrics(b.lrc);
+            lrc.erase(std::remove_if(lrc.begin(), lrc.end(),
+                                     [](const LyricsLine& l) { return NetEaseLyrics::IsCreditLine(l.text); }),
+                      lrc.end());
+            size_t real = 0;
+            for (const LyricsLine& l : lrc) real += l.text.empty() ? 0 : 1;
+            if (real >= 3) {
+                pick->found = true;
+                pick->synced = true;
+                pick->score = 500;
+                pick->lines = std::move(lrc);
+                Wh_Log(L"Lyrics: NetEase line timing");
+                return true;
+            }
+        }
+    }
+    return true;
+}
+
+static bool LyricsHaveWords(const LyricsLines& lines) {
+    for (size_t i = 0; i < lines.size(); ++i) {
+        if (!lines[i].words.empty()) return true;
+    }
+    return false;
+}
+
 // Tries exact lookups first, then tolerant searches. Returns true if usable lyrics
 // were found. *definitive becomes false when a request failed (timeout / 429 / 5xx),
 // meaning "no lyrics" can't be trusted and the caller should retry later.
@@ -17802,18 +21500,22 @@ DWORD WINAPI LyricsThreadProc(void*) {
 
     std::wstring lastTitle;
     std::wstring lastArtist;
+    int64_t lastEndTicks = 0;
     double retryAtSec = 0.0;
     int failCount = 0;
+    int extrasFails = 0;  // NetEase didn't answer for this song (network): ask again a few times
 
     while (WaitForSingleObject(g_stopEvent, 0) == WAIT_TIMEOUT) {
         bool lyricsEnabled = true;
         bool diskCacheOn = false;
+        bool extrasOn = false;
         uint64_t diskCapBytes = 0;
         {
             std::lock_guard lock(g_settingsMutex);
             lyricsEnabled = (g_settings.lyrics || g_settings.collapsedLyrics ||
                              g_settings.mediaTabLyrics) && g_settings.media;
             diskCacheOn = g_settings.lyricsCache && g_settings.lyricsCacheMaxMB > 0;
+            extrasOn = g_settings.lyricsExtraSources;
             diskCapBytes = static_cast<uint64_t>(std::max(0, g_settings.lyricsCacheMaxMB)) * 1024ull * 1024ull;
         }
         LyricsCache::IterationGuard cacheGuard(diskCacheOn, diskCapBytes);
@@ -17859,23 +21561,74 @@ DWORD WINAPI LyricsThreadProc(void*) {
             }
         } else {
             failCount = 0;
-            // Title / artist / duration don't always update together. Let them settle.
-            if (WaitForSingleObject(g_stopEvent, 1500) != WAIT_TIMEOUT) break;
-            readMedia();
+            extrasFails = 0;
+            // Title, artist and length don't always update together, and an app may still report the
+            // previous track's length for a moment. The length picks which version's lyrics are fetched
+            // (and how they are cached), so wait until it is known, new and steady (at most 3 s).
+            const double waitStart = NowSeconds();
+            int64_t seenEnd = -1;
+            bool stopping = false;
+            for (;;) {
+                if (WaitForSingleObject(g_stopEvent, 250) != WAIT_TIMEOUT) {
+                    stopping = true;
+                    break;
+                }
+                readMedia();
+                if (!available || title.empty()) break;
+                const double waited = NowSeconds() - waitStart;
+                const bool steady = endTicks > 0 && endTicks == seenEnd;
+                const bool fresh = endTicks != lastEndTicks || waited >= 2.0;
+                if ((steady && fresh && waited >= 0.5) || waited >= 3.0) break;
+                seenEnd = endTicks;
+            }
+            if (stopping) break;
             if (!available || title.empty()) continue;
         }
         retryAtSec = 0.0;
         lastTitle = title;
         lastArtist = artist;
+        lastEndTicks = endTicks;
 
         const LyricsCache::Keys cacheKeys = LyricsCache::BuildKeys(title, artist, album, endTicks);
+        const int durationSec = endTicks > 0 ? static_cast<int>(endTicks / 10000000.0 + 0.5) : 0;
+        auto publish = [&](const LyricsSnapshot& snap) {
+            std::lock_guard lock(g_stateMutex);
+            if (g_state.media.title == title && g_state.media.artist == artist) {
+                g_state.lyrics = snap;
+            }
+        };
+        // With "More lyrics sources" on, lyrics without word timing get one look at NetEase. Whatever it
+        // gives replaces the lines on screen in place: the cursor is time based, so nothing jumps.
+        auto tryExtras = [&](LyricsSnapshot& snap) {
+            if (!extrasOn || snap.extrasTried || (snap.hasData && LyricsHaveWords(snap.lines))) return false;
+            LyricsPick better;
+            better.found = snap.hasData;
+            better.synced = snap.synced;
+            bool gotWords = false;
+            if (!FetchLyricsFromNetEase(title, artist, durationSec, &better, &gotWords)) {
+                // No answer (offline, timeout): come back for this song later rather than never.
+                if (++extrasFails <= 3) retryAtSec = NowSeconds() + 30.0 * extrasFails;
+                return false;
+            }
+            snap.extrasTried = true;
+            if (better.score > 0 && better.found) {
+                snap.hasData = true;
+                snap.notFound = false;
+                snap.fetching = false;
+                snap.synced = better.synced;
+                snap.lines = LyricsLines(std::move(better.lines));
+            }
+            return true;
+        };
         {
             LyricsSnapshot cached;
             if (LyricsCache::Lookup(cacheKeys, diskCacheOn, title, artist, &cached)) {
-                Wh_Log(L"Lyrics: cache hit for %s - %s", artist.c_str(), title.c_str());
-                std::lock_guard lock(g_stateMutex);
-                if (g_state.media.title == title && g_state.media.artist == artist) {
-                    g_state.lyrics = std::move(cached);
+                Wh_Log(L"Lyrics: cache hit");
+                ApplySongSync(title, artist);
+                publish(cached);
+                if (tryExtras(cached)) {
+                    publish(cached);
+                    LyricsCache::Store(cacheKeys, LyricsCache::Status::Found, cached, diskCacheOn && durationSec > 0);
                 }
                 continue;
             }
@@ -17889,8 +21642,7 @@ DWORD WINAPI LyricsThreadProc(void*) {
             g_state.lyrics.matchedArtist = artist;
         }
 
-        const int durationSec = endTicks > 0 ? static_cast<int>(endTicks / 10000000.0 + 0.5) : 0;
-        Wh_Log(L"Lyrics: requesting %s - %s (attempt %d)", artist.c_str(), title.c_str(), failCount + 1);
+        Wh_Log(L"Lyrics: requesting (attempt %d)", failCount + 1);
 
         LyricsPick pick;
         bool definitive = true;
@@ -17905,11 +21657,18 @@ DWORD WINAPI LyricsThreadProc(void*) {
             snap.synced = pick.synced;
             snap.lines = LyricsLines(std::move(pick.lines));
             failCount = 0;
-            LyricsCache::Store(cacheKeys, LyricsCache::Status::Found, snap, diskCacheOn);
+            ApplySongSync(title, artist);
+            publish(snap);  // show LRCLIB's at once; NetEase may upgrade them below
+            tryExtras(snap);
+            // Without a length the entry would match every version of the song: memory only.
+            LyricsCache::Store(cacheKeys, LyricsCache::Status::Found, snap, diskCacheOn && durationSec > 0);
+        } else if (extrasOn && tryExtras(snap) && snap.hasData) {
+            failCount = 0;  // LRCLIB has nothing (or failed); NetEase does
+            LyricsCache::Store(cacheKeys, LyricsCache::Status::Found, snap, diskCacheOn && durationSec > 0);
         } else if (definitive) {
             snap.notFound = true;   // LRCLIB really has nothing for this track
             failCount = 0;
-            Wh_Log(L"Lyrics: genuinely no lyrics for %s - %s", artist.c_str(), title.c_str());
+            Wh_Log(L"Lyrics: no lyrics for this song");
         } else {
             // Network / 429 / 5xx: NOT "not found". Back off and retry.
             ++failCount;
@@ -17917,16 +21676,11 @@ DWORD WINAPI LyricsThreadProc(void*) {
             retryAtSec = NowSeconds() + kBackoff[std::min<size_t>(failCount - 1, 3)];
             snap.fetching = (failCount < 3);
             snap.notFound = (failCount >= 3);
-            Wh_Log(L"Lyrics: request FAILED for %s - %s (fail #%d), retrying later.",
-                   artist.c_str(), title.c_str(), failCount);
+            Wh_Log(L"Lyrics: request FAILED (fail #%d), retrying later.", failCount);
         }
 
-        {
-            std::lock_guard lock(g_stateMutex);
-            if (g_state.media.title == title && g_state.media.artist == artist) {
-                g_state.lyrics = std::move(snap);
-            }
-        }
+        ApplySongSync(title, artist);
+        publish(snap);
         WaitForSingleObject(g_stopEvent, 500);
     }
     return 0;
@@ -17951,7 +21705,15 @@ DWORD WINAPI AudioThreadProc(void*) {
 
         HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr,
                                       CLSCTX_ALL, IID_PPV_ARGS(&enumerator));
-        if (SUCCEEDED(hr)) {
+        // Where the music is heard: the music app's own output if it was sent to one, else the main output.
+        const int outputSeq = g_musicOutputSeq.load();
+        std::wstring outputId;
+        {
+            std::lock_guard lock(g_musicOutputMutex);
+            outputId = g_musicOutputId;
+        }
+        if (SUCCEEDED(hr) && !outputId.empty() && FAILED(enumerator->GetDevice(outputId.c_str(), &device))) device.Reset();
+        if (SUCCEEDED(hr) && !device) {
             hr = enumerator->GetDefaultAudioEndpoint(eRender, eConsole, &device);
         }
         if (SUCCEEDED(hr)) {
@@ -17988,7 +21750,8 @@ DWORD WINAPI AudioThreadProc(void*) {
         double nextWatchdogCheck = lastPacketTime + 1.0;
 
         while (WaitForSingleObject(g_stopEvent, 16) == WAIT_TIMEOUT) {
-            if (endpointVersion != g_audioEndpointVersion.load() || !g_audioCaptureNeeded.load(std::memory_order_relaxed)) {
+            if (endpointVersion != g_audioEndpointVersion.load() || g_musicOutputSeq.load(std::memory_order_relaxed) != outputSeq ||
+                !g_audioCaptureNeeded.load(std::memory_order_relaxed)) {
                 break;
             }
             UINT32 packetFrames = 0;
@@ -18002,7 +21765,9 @@ DWORD WINAPI AudioThreadProc(void*) {
                 BYTE* data = nullptr;
                 UINT32 frames = 0;
                 DWORD flags = 0;
-                if (FAILED(capture->GetBuffer(&data, &frames, &flags, nullptr, nullptr))) {
+                UINT64 devicePosition = 0;
+                UINT64 qpcPosition = 0;
+                if (FAILED(capture->GetBuffer(&data, &frames, &flags, &devicePosition, &qpcPosition))) {
                     break;
                 }
 
@@ -18215,6 +21980,14 @@ static void GetNetworkUsage(float& outUpMbps, float& outDownMbps) {
 // ---- Endpoint volume notifications ----
 // Event-driven rather than polled: a 1s poll turned a held volume key into
 // one visible step per second.
+// The name on the volume pill: the output whose volume it is, once the audio sessions thread has listed them.
+std::wstring MainOutputNameLocked() {  // under g_stateMutex
+    for (const SoundOutput& o : g_state.sound.outputs) {
+        if (o.isDefault && !o.name.empty()) return o.name;
+    }
+    return L"System audio";
+}
+
 void ApplyVolumeReading(float level, bool muted, bool canSurface) {
     const int percent = ClampInt(static_cast<int>(level * 100.0f + 0.5f), 0, 100);
 
@@ -18233,12 +22006,14 @@ void ApplyVolumeReading(float level, bool muted, bool canSurface) {
         g_state.system.volumeMuted = muted;
         g_state.muted = muted;
 
-        if (canSurface && changed && flyoutEnabled) {
+        const bool sliding = g_edgeSliding.load() && g_edgeSide.load() == 2;  // the slide shows its own level
+        if (canSurface && changed && flyoutEnabled && !sliding && !EdgeCapsuleCovers(NowSeconds())) {
             surfaced = !g_state.volume.active;
+            g_state.volume.slide = false;
             g_state.volume.active = true;
             g_state.volume.percent = percent;
             g_state.volume.muted = muted;
-            g_state.volume.deviceName = L"System audio";
+            g_state.volume.deviceName = MainOutputNameLocked();
             g_state.volume.expiresAt = NowSeconds() + 1.8;
         }
     }
@@ -18291,6 +22066,7 @@ public:
         if (flow == eRender && role == eConsole) {
             ++g_audioEndpointVersion;
             g_volumeEndpointStale = true;
+            ++g_musicOutputSeq;  // the visualiser listens to the new output at once
             if (HWND hwnd = g_hwnd) {
                 PostMessageW(hwnd, WM_NULL, 0, 0);
             }
@@ -18703,7 +22479,9 @@ void UpdateBrightnessSnapshot() {
     // not the user moving the slider, so that sample only resets the baseline.
     const bool changed = g_brightnessInitialized && level != g_lastBrightness &&
                          power.ACLineStatus == g_brightnessPowerSource;
-    if (changed && CurrentSettings()->brightness) {
+    const bool sliding = g_edgeSliding.load() && g_edgeSide.load() == 1;  // the slide shows its own level
+    if (changed && CurrentSettings()->brightness && !sliding && !EdgeCapsuleCovers(NowSeconds())) {
+        g_state.brightness.slide = false;
         g_state.brightness.active = true;
         g_state.brightness.percent = level;
         g_state.brightness.expiresAt = NowSeconds() + 1.8;
@@ -19211,10 +22989,8 @@ void CaptureShellNotification(HWND hwnd) {
     lastToast = hwnd;
     lastShown = tick;
     NotificationSnapshot notification;
-    notification.active = true;
     notification.app = L"Notification";
     notification.title = title;
-    notification.expiresAt = NowSeconds() + 4.0;
     // Fetch a 64px icon to ensure crisp rendering inside the pill
     notification.icon = GetWindowIconPixels(hwnd, 64);
 
@@ -19225,12 +23001,7 @@ void CaptureShellNotification(HWND hwnd) {
     }
 
     const double expiresAt = notification.expiresAt;
-    {
-        std::lock_guard lock(g_stateMutex);
-        if (!g_bannersEnabled.load()) return;
-        g_state.notification = std::move(notification);
-    }
-    TriggerNudge();
+    ShowNotification(std::move(notification));
 
     // Spawn a background thread to extract the full rich text body of the toast using UI Automation.
     // Modern Windows Toasts often only provide the App Name via GetWindowTextW, leaving the body hidden in the XAML tree.
@@ -21658,7 +25429,25 @@ std::wstring HotkeyLabel(UINT modifiers, UINT vk) {
     if (modifiers & MOD_CONTROL) s += L"Ctrl+";
     if (modifiers & MOD_ALT) s += L"Alt+";
     if (modifiers & MOD_SHIFT) s += L"Shift+";
-    s += static_cast<wchar_t>(vk);
+    // The key's own name ("F9", "Space", "Num 5"), not its code read as a letter.
+    wchar_t name[64] = {};
+    LONG scan = static_cast<LONG>(MapVirtualKeyW(vk, MAPVK_VK_TO_VSC)) << 16;
+    switch (vk) {  // keys that share a scan code with the number pad need the "extended" bit
+        case VK_INSERT: case VK_DELETE: case VK_HOME: case VK_END: case VK_PRIOR: case VK_NEXT:
+        case VK_LEFT: case VK_RIGHT: case VK_UP: case VK_DOWN: case VK_DIVIDE: case VK_NUMLOCK:
+            scan |= 1 << 24;
+            break;
+        default: break;
+    }
+    if (scan && GetKeyNameTextW(scan, name, ARRAYSIZE(name)) > 0) {
+        s += name;
+    } else if ((vk >= L'0' && vk <= L'9') || (vk >= L'A' && vk <= L'Z')) {
+        s += static_cast<wchar_t>(vk);
+    } else {
+        wchar_t code[16];
+        swprintf_s(code, L"Key %u", vk);
+        s += code;
+    }
     return s;
 }
 
@@ -21846,33 +25635,121 @@ void ToggleMicMute() {
 }
 
 // Shared by the scrubber's live drag updates and its on-release commit.
+void SeekMediaToTicks(int64_t targetTicks);
+
+// The full-screen lyrics line under a click (content point), or -1.
+int ImmersiveLyricLineAt(const MediaContentPoint& pt) {
+    if (!pt.valid || g_immersiveMixPub.load(std::memory_order_relaxed) < 0.5f) return -1;
+    std::lock_guard lock(g_lyricHitMutex);
+    if (g_lyricHitView != 0 || GetTickCount64() - g_lyricHitStamp > 500) return -1;
+    for (const LyricHitLine& h : g_lyricHitLines) {
+        if (pt.y >= h.top && pt.y <= h.bottom) return h.index;
+    }
+    return -1;
+}
+
+// The same for the Lyrics tab's lines (the caller checks that the tab is showing).
+int TabLyricLineAt(const MediaContentPoint& pt) {
+    if (!pt.valid) return -1;
+    std::lock_guard lock(g_lyricHitMutex);
+    if (g_lyricHitView != 1 || GetTickCount64() - g_lyricHitStamp > 500) return -1;
+    for (const LyricHitLine& h : g_lyricHitLines) {
+        if (pt.y >= h.top && pt.y <= h.bottom) return h.index;
+    }
+    return -1;
+}
+
+// A click on a lyric line. Near where the song is (within 2.5 s of the line's own time) it means "this
+// line is being sung now": the song's timing is corrected so it is, and remembered for the song
+// (tap-to-sync). Further away it is a seek to that line.
+void OnLyricLineClicked(int index) {
+    LyricsLines lines;
+    PlaybackClock::State clock;
+    bool usable = false;
+    bool playing = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        usable = g_state.lyrics.hasData && g_state.lyrics.synced &&
+                 g_state.lyrics.matchedTitle == g_state.media.title &&
+                 g_state.lyrics.matchedArtist == g_state.media.artist;
+        lines = g_state.lyrics.lines;
+        clock = g_state.media.clock;
+        playing = g_state.media.playing;
+    }
+    if (!usable || index < 0 || index >= static_cast<int>(lines.size()) || lines[index].timeMs < 0) return;
+    const double clockMs = PlaybackClock::PositionMs(clock, NowSeconds());
+    const int device = LyricsDeviceOffsetMs();
+    const int song = g_lyricsSongOffsetMs.load();
+    // People click a beat after they hear the line start.
+    constexpr double kReactionMs = 120.0;
+    const double wantSong = static_cast<double>(lines[index].timeMs) + kReactionMs - clockMs - device;
+    if (playing && std::fabs(wantSong - song) <= 2500.0) {
+        SetSongSyncByUser(static_cast<int>(std::lround(wantSong)));
+        g_lyricSyncNoteUntil.store(NowSeconds() + 2.5);
+        Wh_Log(L"Lyrics: synced by a tap, this song %+d ms", g_lyricsSongOffsetMs.load());
+        return;
+    }
+    // Land a moment before the line, so its first word is heard.
+    const int64_t songMs = lines[index].timeMs - device - song - 250;
+    SeekMediaToTicks(std::max<int64_t>(0, songMs) * 10000);
+}
+
 void SeekMediaToTicks(int64_t targetTicks) {
-    std::thread([targetTicks]() {
+    {
+        // Show it at once, and tell the media thread's clock (it ignores the app's old position
+        // for a moment, while the app applies the seek).
+        std::lock_guard lock(g_stateMutex);
+        const double now = NowSeconds();
+        PlaybackClock::State& c = g_state.media.clock;
+        c.anchorMs = static_cast<double>(std::max<int64_t>(0, targetTicks)) / 10000.0;
+        c.anchorSec = now;
+        c.corrMs = 0.0;
+        c.corrStartSec = now;
+        ++c.generation;
+        g_clockUserSeekMs = c.anchorMs;
+        g_clockUserSeekSec = now;
+    }
+    // One worker at a time, always seeking to the newest target: a drag on the bar asks every ~150 ms, and a
+    // thread per ask could land an old position last.
+    static std::atomic<int64_t> s_target{-1};
+    static std::atomic<bool> s_running{false};
+    s_target = std::max<int64_t>(0, targetTicks);
+    if (s_running.exchange(true)) return;  // the running worker picks it up
+    std::thread([]() {
         winrt::init_apartment(winrt::apartment_type::multi_threaded);
-        try {
-            using Manager = winrt::Windows::Media::Control::GlobalSystemMediaTransportControlsSessionManager;
-            auto manager = Manager::RequestAsync().get();
-            if (manager) {
-                auto sessions = manager.GetSessions();
-                std::wstring currentAumid;
-                {
-                    std::lock_guard lock(g_stateMutex);
-                    currentAumid = g_state.media.sourceAppUserModelId;
-                }
-                winrt::Windows::Media::Control::GlobalSystemMediaTransportControlsSession session = nullptr;
-                for (auto const& s : sessions) {
-                    if (s.SourceAppUserModelId().c_str() == currentAumid) {
-                        session = s;
-                        break;
+        for (;;) {
+            const int64_t targetTicks = s_target.exchange(-1);
+            if (targetTicks < 0) {
+                s_running = false;
+                // A seek asked just now, after the check above: take it, unless a new worker already did.
+                if (s_target.load() < 0 || s_running.exchange(true)) break;
+                continue;
+            }
+            try {
+                using Manager = winrt::Windows::Media::Control::GlobalSystemMediaTransportControlsSessionManager;
+                auto manager = Manager::RequestAsync().get();
+                if (manager) {
+                    auto sessions = manager.GetSessions();
+                    std::wstring currentAumid;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        currentAumid = g_state.media.sourceAppUserModelId;
+                    }
+                    winrt::Windows::Media::Control::GlobalSystemMediaTransportControlsSession session = nullptr;
+                    for (auto const& s : sessions) {
+                        if (s.SourceAppUserModelId().c_str() == currentAumid) {
+                            session = s;
+                            break;
+                        }
+                    }
+                    if (!session) session = manager.GetCurrentSession();
+
+                    if (session) {
+                        session.TryChangePlaybackPositionAsync(targetTicks).get();
                     }
                 }
-                if (!session) session = manager.GetCurrentSession();
-
-                if (session) {
-                    session.TryChangePlaybackPositionAsync(targetTicks).get();
-                }
-            }
-        } catch (...) {}
+            } catch (...) {}
+        }
     }).detach();
 }
 
@@ -21902,7 +25779,8 @@ winrt::Windows::Media::Control::GlobalSystemMediaTransportControlsSession Resolv
     return manager.GetCurrentSession();
 }
 
-// Sends a transport command: 0 = previous, 1 = play/pause, 2 = next.
+// Sends a transport command: 0 = previous, 1 = play/pause, 2 = next, 3 = toggle shuffle,
+// 4 = next repeat mode (off -> all -> this song -> off, as Spotify cycles it).
 //
 // SMTC is the only mechanism used when a session exists. The global media keys
 // are deliberately NOT used as a fallback for a session that merely *reports*
@@ -21928,6 +25806,28 @@ void SendMediaTransportCommand(int cmd) {
                     reportedSuccess = session.TryTogglePlayPauseAsync().get();
                 } else if (cmd == 2) {
                     reportedSuccess = session.TrySkipNextAsync().get();
+                } else if (cmd == 3 || cmd == 4) {
+                    bool shuffle = false;
+                    int repeat = 0;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        shuffle = g_state.media.shuffle;
+                        repeat = g_state.media.repeat;
+                    }
+                    const int nextRepeat = repeat == 0 ? 2 : (repeat == 2 ? 1 : 0);
+                    if (cmd == 3) {
+                        reportedSuccess = session.TryChangeShuffleActiveAsync(!shuffle).get();
+                    } else {
+                        reportedSuccess = session.TryChangeAutoRepeatModeAsync(
+                            static_cast<winrt::Windows::Media::MediaPlaybackAutoRepeatMode>(nextRepeat)).get();
+                    }
+                    if (reportedSuccess) {  // show it at once; the next reading confirms it
+                        std::lock_guard lock(g_stateMutex);
+                        if (cmd == 3) g_state.media.shuffle = !shuffle;
+                        else g_state.media.repeat = nextRepeat;
+                    }
+                    g_layoutDirty = true;
+                    if (g_mediaRefreshEvent) SetEvent(g_mediaRefreshEvent);
                 }
             }
         } catch (...) {
@@ -21957,6 +25857,301 @@ void SendMediaTransportCommand(int cmd) {
             keybd_event(vk, 0, KEYEVENTF_EXTENDEDKEY | KEYEVENTF_KEYUP, 0);
         }
     }).detach();
+}
+
+// ═══ Helpers: status pill, pause on lock, Keep awake, internet lost / back ═══════════════════════════════════
+//
+void ShowStatusPill(int icon, const std::wstring& line1, const std::wstring& line2, double seconds) {
+    const double now = NowSeconds();
+    {
+        std::lock_guard lock(g_stateMutex);
+        StatusPillSnapshot& p = g_state.status;
+        p.active = true;
+        p.icon = icon;
+        p.line1 = line1;
+        p.line2 = line2;
+        p.shownAt = now;
+        p.expiresAt = now + seconds;
+    }
+    g_layoutDirty = true;
+    TriggerNudge();
+}
+
+// Window thread. The PC locked: the music pauses (Pause music when the PC locks).
+void OnSessionLock() {
+    g_lockedAt = NowSeconds();
+    const Settings settings = GetSettingsCopy();
+    bool playing = false;
+    bool moveIt = false;  // When I lock the PC, move music to my phone
+    {
+        std::lock_guard lock(g_stateMutex);
+        playing = settings.media && g_state.media.available && g_state.media.playing;
+        g_awayNotices.clear();
+        g_awayIcons.clear();
+            g_lockedWall = TrafficCollect::WallNow();
+        g_awayMusic = AwayMusic();
+        moveIt = playing && settings.moveMusicOnLock && SpotifyLike::Shown(g_state, settings) && SpotifyLike::g_signedIn.load();
+        if (playing && settings.pauseOnLock && !moveIt) {
+            g_awayMusic.paused = true;
+            g_awayMusic.positionMs = MediaPositionMs(g_state.media);
+            g_awayMusic.title = g_state.media.title;
+            g_awayMusic.artist = g_state.media.artist;
+            g_awayMusic.art = g_state.media.art;
+        }
+        g_state.away.active = false;
+    }
+    if (moveIt) {
+        // The Spotify thread moves it (and pauses it after all if the move fails).
+        SpotifyLike::g_moveOnLock = true;
+        SpotifyLike::g_wantMove = 1;
+        if (SpotifyLike::g_wake) SetEvent(SpotifyLike::g_wake);
+        Wh_Log(L"Locked: moving music to the phone");
+    } else if (settings.pauseOnLock && playing) {
+        SendMediaTransportCommand(1);
+        g_pausedForLock = true;
+        Wh_Log(L"Locked: music paused");
+    }
+}
+
+// Window thread. Unlocked: the music the lock paused plays again (unless the away card offers it instead).
+// Returns how long the PC was locked, in seconds (-1 when the lock wasn't seen).
+double OnSessionUnlock(bool offerOnAwayCard) {
+    const double now = NowSeconds();
+    const double lockedAt = g_lockedAt.exchange(-1.0);
+    g_resumedAt = now;
+    {
+        std::lock_guard lock(g_stateMutex);
+        PhoneMusicSnapshot& p = g_state.phoneMusic;
+        if (p.stage == 3 && p.shownAt <= 0.0) {
+            p.shownAt = now;
+            p.expiresAt = now + 6.0;
+            g_layoutDirty = true;
+        }
+    }
+    if (!g_pausedForLock.exchange(false) || offerOnAwayCard) return lockedAt >= 0.0 ? now - lockedAt : -1.0;
+    bool paused = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        paused = g_state.media.available && !g_state.media.playing;
+    }
+    if (paused) {
+        SendMediaTransportCommand(1);
+        ShowStatusPill(1, Loc(L"Welcome back · music resumed"), Loc(L"paused while the PC was locked"), 2.2);
+        Wh_Log(L"Unlocked: music resumed");
+    }
+    return lockedAt >= 0.0 ? now - lockedAt : -1.0;
+}
+
+// Window thread, at an unlock after a long time away: the away card's rows. False when there is nothing to show.
+bool BuildAwayCard(double awaySeconds) {
+    std::vector<AwayRow> rows;
+    std::lock_guard lock(g_stateMutex);
+    for (const AwayCore::Group& g : AwayCore::GroupByApp(g_awayNotices)) {
+        AwayRow r;
+        r.kind = 0;
+        r.app = g.app;
+        r.title = AwayCore::GroupTitle(g);
+        r.sub = AwayCore::GroupFrom(g);
+        r.aumid = g.aumid;
+        r.action = g.aumid.empty() ? std::wstring() : std::wstring(Loc(L"Open"));
+        if (auto it = g_awayIcons.find(g.aumid.empty() ? g.app : g.aumid); it != g_awayIcons.end()) r.icon = it->second;
+        rows.push_back(std::move(r));
+    }
+    {
+        std::vector<const TrafficCollect::Finish*> done;
+        for (const TrafficCollect::Finish& f : g_state.traffic.finished) {
+            if (f.wall >= g_lockedWall && !f.game) done.push_back(&f);
+        }
+        if (!done.empty()) {
+            AwayRow r;
+            r.kind = 1;
+            r.title = done.size() == 1 ? std::wstring(Loc(L"1 download finished"))
+                                       : std::to_wstring(done.size()) + L" " + Loc(L"downloads finished");
+            for (size_t i = 0; i < done.size() && i < 3; ++i) r.sub += (i ? L", " : L"") + done[i]->title;
+            r.path = done[0]->path;
+            r.action = Loc(L"Show");
+            rows.push_back(std::move(r));
+        }
+    }
+    if (g_awayMusic.paused && g_state.media.available && !g_state.media.playing) {
+        AwayRow r;
+        r.kind = 3;
+        const int sec = static_cast<int>(g_awayMusic.positionMs / 1000.0);
+        wchar_t at[32];
+        swprintf_s(at, L"%d:%02d", sec / 60, sec % 60);
+        r.title = FormatWithName(Loc(L"Music paused at %s"), at);
+        r.sub = g_awayMusic.title + (g_awayMusic.artist.empty() ? std::wstring() : L" · " + g_awayMusic.artist);
+        r.icon = g_awayMusic.art;
+        r.action = Loc(L"Resume");
+        rows.push_back(std::move(r));
+    }
+    // At most five rows; the music's stays.
+    while (rows.size() > 5) {
+        rows.erase(rows.end() - (rows.back().kind == 3 ? 2 : 1));
+    }
+    g_awayNotices.clear();
+    g_awayIcons.clear();
+    if (rows.empty()) return false;
+    AwayCardSnapshot& card = g_state.away;
+    card.active = true;
+    card.shownAt = NowSeconds();
+    card.awaySeconds = awaySeconds;
+    card.rows = std::move(rows);
+    g_layoutDirty = true;
+    Wh_Log(L"Away card: %d rows", static_cast<int>(card.rows.size()));
+    return true;
+}
+
+// Keep awake: the PC doesn't go to sleep (the screen may still turn off) until the time is up, the battery drops
+// under 20%, or it's switched off. Window thread.
+HANDLE g_keepAwakeRequest = nullptr;
+void SetKeepAwake(double seconds) {
+    if (!g_keepAwakeRequest) {
+        REASON_CONTEXT reason = {};
+        reason.Version = POWER_REQUEST_CONTEXT_VERSION;
+        reason.Flags = POWER_REQUEST_CONTEXT_SIMPLE_STRING;
+        reason.Reason.SimpleReasonString = const_cast<LPWSTR>(L"Dynamic Island: Keep awake");
+        g_keepAwakeRequest = PowerCreateRequest(&reason);
+        if (g_keepAwakeRequest == INVALID_HANDLE_VALUE) g_keepAwakeRequest = nullptr;
+    }
+    if (seconds > 0.0) {
+        if (g_keepAwakeRequest && g_keepAwakeUntil.load() <= 0.0) PowerSetRequest(g_keepAwakeRequest, PowerRequestSystemRequired);
+        g_keepAwakeUntil = NowSeconds() + seconds;
+        SYSTEMTIME until = {};
+        FILETIME ft = {};
+        GetSystemTimeAsFileTime(&ft);
+        ULARGE_INTEGER t = {{ft.dwLowDateTime, ft.dwHighDateTime}};
+        t.QuadPart += static_cast<ULONGLONG>(seconds) * 10000000ull;
+        ft.dwLowDateTime = t.LowPart;
+        ft.dwHighDateTime = t.HighPart;
+        SYSTEMTIME utc = {};
+        FileTimeToSystemTime(&ft, &utc);
+        SystemTimeToTzSpecificLocalTime(nullptr, &utc, &until);
+        const Settings settings = GetSettingsCopy();
+        const std::wstring at = FormatIslandTime(until, settings.clockFollowSystem, settings.use24HourClock, false);
+        ShowStatusPill(2, Loc(L"Keep awake · 1 hour"), FormatWithName(Loc(L"the PC won't sleep until %s"), at), 2.2);
+        Wh_Log(L"Keep awake: on");
+    } else {
+        if (g_keepAwakeRequest && g_keepAwakeUntil.load() > 0.0) PowerClearRequest(g_keepAwakeRequest, PowerRequestSystemRequired);
+        g_keepAwakeUntil = 0.0;
+        Wh_Log(L"Keep awake: off");
+    }
+    g_layoutDirty = true;
+}
+
+// Window loop, now and then: the hour is up, or the battery is low.
+void CheckKeepAwake(double now) {
+    const double until = g_keepAwakeUntil.load();
+    if (until <= 0.0) return;
+    static double batteryAt = 0.0;
+    bool low = false;
+    if (now - batteryAt > 30.0) {
+        batteryAt = now;
+        SYSTEM_POWER_STATUS ps = {};
+        low = GetSystemPowerStatus(&ps) && ps.ACLineStatus == 0 && ps.BatteryLifePercent < 20;
+    }
+    if (now >= until || low) SetKeepAwake(0.0);
+}
+
+void ReleaseKeepAwake() {
+    if (g_keepAwakeRequest) {
+        if (g_keepAwakeUntil.load() > 0.0) PowerClearRequest(g_keepAwakeRequest, PowerRequestSystemRequired);
+        CloseHandle(g_keepAwakeRequest);
+        g_keepAwakeRequest = nullptr;
+    }
+    g_keepAwakeUntil = 0.0;
+}
+
+// ==NetWatch begin==
+// Internet lost / back, from what the connection reports every 3 seconds. Pure (tested): the watcher thread feeds it.
+namespace NetWatchCore {
+enum class Event { None, Lost, Back };
+struct Watch {
+    bool seenOnline = false;   // nothing is "lost" before it has been online once (a PC starting up)
+    double offlineSince = -1.0;
+    bool lostShown = false;
+    double lastOffline = 0.0;  // for "offline for N s"
+    // online: the connection reaches the internet. quietUntil: a wake or unlock is too recent to judge.
+    Event Step(double now, bool online, double quietUntil) {
+        if (online) {
+            seenOnline = true;
+            const bool was = lostShown;
+            if (offlineSince >= 0.0) lastOffline = now - offlineSince;
+            offlineSince = -1.0;
+            lostShown = false;
+            return was ? Event::Back : Event::None;
+        }
+        if (!seenOnline) return Event::None;
+        if (offlineSince < 0.0) offlineSince = now;
+        if (!lostShown && now - offlineSince >= 8.0 && now >= quietUntil) {
+            lostShown = true;
+            return Event::Lost;
+        }
+        return Event::None;
+    }
+};
+// "42 s", "3 min", "1 h 5 min"
+inline std::wstring Duration(double seconds) {
+    const int s = static_cast<int>(seconds + 0.5);
+    wchar_t b[32];
+    if (s < 60) swprintf(b, 32, L"%d s", s);
+    else if (s < 3600) swprintf(b, 32, L"%d min", s / 60);
+    else swprintf(b, 32, L"%d h %d min", s / 3600, s / 60 % 60);
+    return b;
+}
+}  // namespace NetWatchCore
+// ==NetWatch end==
+
+DWORD WINAPI NetWatchThreadProc(void*) {
+    winrt::init_apartment(winrt::apartment_type::multi_threaded);
+    NetWatchCore::Watch watch;
+    while (WaitForSingleObject(g_stopEvent, 3000) == WAIT_TIMEOUT) {
+        if (!GetSettingsCopy().internetAlerts) {
+            watch = NetWatchCore::Watch();
+            continue;
+        }
+        bool online = false, connected = false, wlan = false;
+        try {
+            using namespace winrt::Windows::Networking::Connectivity;
+            if (const ConnectionProfile p = NetworkInformation::GetInternetConnectionProfile()) {
+                online = p.GetNetworkConnectivityLevel() == NetworkConnectivityLevel::InternetAccess;
+                connected = true;
+                wlan = p.IsWlanConnectionProfile();
+            }
+            if (!online && !connected) {
+                for (const ConnectionProfile& p : NetworkInformation::GetConnectionProfiles()) {
+                    const NetworkConnectivityLevel level = p.GetNetworkConnectivityLevel();
+                    if (level == NetworkConnectivityLevel::LocalAccess || level == NetworkConnectivityLevel::ConstrainedInternetAccess) {
+                        connected = true;
+                        wlan = wlan || p.IsWlanConnectionProfile();
+                    }
+                }
+            }
+        } catch (...) {
+            continue;  // can't tell: say nothing
+        }
+        const double now = NowSeconds();
+        const double quietUntil = g_resumedAt.load() + 20.0;
+        const bool locked = g_lockedAt.load() >= 0.0;
+        switch (watch.Step(now, online, locked ? now + 1.0 : quietUntil)) {
+            case NetWatchCore::Event::Lost:
+                ShowStatusPill(3, Loc(L"Internet lost"),
+                               connected ? std::wstring(wlan ? Loc(L"Wi-Fi is connected, but nothing gets through")
+                                                             : Loc(L"the network is connected, but nothing gets through"))
+                                         : std::wstring(Loc(L"no network connection")),
+                               4.0);
+                Wh_Log(L"Internet lost");
+                break;
+            case NetWatchCore::Event::Back:
+                ShowStatusPill(4, Loc(L"Back online"), FormatWithName(Loc(L"offline for %s"), NetWatchCore::Duration(watch.lastOffline)), 2.4);
+                Wh_Log(L"Back online");
+                break;
+            default:
+                break;
+        }
+    }
+    winrt::uninit_apartment();
+    return 0;
 }
 
 struct WindowSearch {
@@ -22016,6 +26211,14 @@ void OpenRelevantApp() {
         }
     }
     // A media click focuses a running player. Never pass a session identifier to ShellExecute.
+}
+
+// An alert the menu's "Dismiss alert" would close is showing.
+bool AnyTransientShown() {
+    std::lock_guard lock(g_stateMutex);
+    return g_state.clipboard.active || g_state.notification.active || g_state.volume.active ||
+           g_state.brightness.active || g_state.capsLock.active ||
+           g_state.device.active || g_state.bluetoothDevice.active || g_state.battery.active;
 }
 
 void DismissTransientState() {
@@ -22080,6 +26283,10 @@ ClockReaction g_clockReaction;
 
 // Lyrics sync submenu: +0 header (disabled), +1..+3 earlier 10/50/250, +4..+6 later 10/50/250, +7 reset.
 static constexpr UINT kLyricsSyncMenuIdBase = 60;
+// This song's lyric timing: +0 earlier, +1 later, +2 reset.
+static constexpr UINT kLyricsSongMenuIdBase = 97;
+static constexpr UINT kKeepAwakeMenuId = 96;
+static_assert(kClockMotionCommand < kKeepAwakeMenuId && kLyricsSongMenuIdBase + 2 < kMediaSourceMenuIdBase);
 
 // Identified song submenu: +0 Shazam, +1 Spotify, +2 YouTube Music, +3 YouTube, +4 copy.
 static constexpr UINT kSongIdMenuIdBase = 80;
@@ -22091,7 +26298,7 @@ static constexpr SongIdAction kSongIdMenuActions[] = {
 // Stored separately from the Mod Settings value; effective offset = setting + nudge.
 // Deliberately does not call LoadSettings(), which also resets the pinned state.
 void AdjustLyricsNudge(int deltaMs) {
-    const bool bt = g_defaultOutputIsBluetooth.load(std::memory_order_relaxed);
+    const bool bt = MusicOutputIsBluetooth();
     const wchar_t* key = bt ? L"LyricsNudgeBtMs" : L"LyricsNudgeMs";
     const Settings s = GetSettingsCopy();
     const int setting = bt ? s.lyricsOffsetBtMs : s.lyricsOffsetMs;
@@ -22104,7 +26311,7 @@ void AdjustLyricsNudge(int deltaMs) {
 }
 
 void ResetLyricsNudge() {
-    const bool bt = g_defaultOutputIsBluetooth.load(std::memory_order_relaxed);
+    const bool bt = MusicOutputIsBluetooth();
     Wh_SetIntValue(bt ? L"LyricsNudgeBtMs" : L"LyricsNudgeMs", 0);
     const Settings s = GetSettingsCopy();
     PublishLyricsOffsets(s.lyricsOffsetMs, s.lyricsOffsetBtMs);
@@ -22166,6 +26373,226 @@ void ShowMediaSourcePopup(HWND hwnd, POINT screenPoint) {
     ApplyMediaSourceMenuCommand(cmd, items);
 }
 
+void ShowContextMenu(HWND hwnd, POINT screenPoint);
+void RunMenuCommand(HWND hwnd, UINT cmd, const std::vector<MediaSourceMenuItem>& mediaSourceItems = {});
+
+// ── Quick settings: what a click does (window thread) ──
+// The panel's point under a client point, in design px from its top-left. False when it isn't showing.
+bool QuickLocalPoint(int clientX, int clientY, float* x, float* y) {
+    if (!g_quickOpen.load() || g_quickStamp == 0 || GetTickCount64() - g_quickStamp > 500) return false;
+    const D2D1_RECT_F& r = g_quickRect;
+    const float cx = (r.left + r.right) * 0.5f, cy = (r.top + r.bottom) * 0.5f;
+    const float scale = g_quickScale < 0.05f ? 1.0f : g_quickScale;
+    *x = (float(clientX) - cx) / scale + cx - r.left;
+    *y = (float(clientY) - cy) / scale + cy - r.top;
+    return true;
+}
+
+void QuickSetOpacity(float x, bool final) {
+    static ULONGLONG lastAt = 0;
+    const float k = Clamp((x - g_quickOpacityX0) / std::max(1.0f, g_quickOpacityX1 - g_quickOpacityX0), 0.0f, 1.0f);
+    const int value = static_cast<int>(std::lround(35.0f + 65.0f * k));
+    g_pillOpacityOverride.store(value);
+    // Saving re-reads every setting: at most 20 times a second while dragging, and once at the end.
+    if (final || GetTickCount64() - lastAt > 50) {
+        lastAt = GetTickCount64();
+        Wh_SetIntValue(L"PillOpacityOverride", value);
+        LoadSettings();
+    }
+    g_layoutDirty = true;
+}
+
+std::wstring DiagnosticsText();
+
+// "Copy diagnostics": what someone helping needs, and nothing personal (no names, places, titles or paths).
+std::wstring DiagnosticsText() {
+    const Settings st = GetSettingsCopy();
+    wchar_t build[32] = L"?";
+    DWORD size = sizeof(build);
+    RegGetValueW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion", L"CurrentBuild", RRF_RT_REG_SZ, nullptr, build, &size);
+    bool media = false, playing = false, weather = false;
+    int apps = 0;
+    {
+        std::lock_guard lock(g_stateMutex);
+        media = g_state.media.available;
+        playing = g_state.media.playing;
+        weather = g_state.weather.hasData;
+        apps = static_cast<int>(g_state.sound.apps.size());
+    }
+    const int access = g_notifAccess.load();
+    wchar_t out[1024];
+    swprintf_s(out,
+               L"Dynamic Island for Windows 1.5.0\r\n"
+               L"Windows build %s, %d-bit host\r\n"
+               L"Notifications permission: %s\r\n"
+               L"Media session: %s\r\n"
+               L"Weather data: %s\r\n"
+               L"Apps with sound: %d\r\n"
+               L"Smart audio: %s; Sound tab: %s; Pause on lock: %s; Internet alerts: %s\r\n"
+               L"Expand on hover: %s; Size: %.0f%%; Text: %.0f%%\r\n",
+               build, static_cast<int>(sizeof(void*) * 8),
+               access == 1 ? L"allowed" : access == 2 ? L"denied" : L"not known yet",
+               media ? (playing ? L"playing" : L"paused") : L"none",
+               weather ? L"yes" : L"no", apps,
+               st.smartAudio == 0 ? L"off" : st.smartAudio == 2 ? L"pause" : L"duck", st.soundTab ? L"on" : L"off",
+               st.pauseOnLock ? L"on" : L"off", st.internetAlerts ? L"on" : L"off",
+               st.expandOnHover ? L"on" : L"off",
+               st.sizeScale * 100.0f, st.textScale * 100.0f);
+    return out;
+}
+
+void QuickOpen(bool open) {
+    g_quickOpen = open;
+    if (open) {
+        g_quickOpenedAt = NowSeconds();
+        g_quickScroll = g_quickScrollTarget = 0.0f;
+    }
+    g_quickTape = {};
+    g_quickBarGrab = -1.0f;
+    g_layoutDirty = true;
+}
+
+// Dragging a timing tape: left = the lyrics come earlier. A press that never moves changes nothing.
+void QuickTapeTo(float x, bool final) {
+    QuickTapeDrag& d = g_quickTape;
+    if (std::fabs(x - d.startX) > 2.0f) d.moved = true;
+    if (!d.moved) return;
+    d.ms = ClampInt(d.startMs + static_cast<int>(std::lround((d.startX - x) / kQuickTapePxPerMs)), -kLyricsOffsetLimitMs, kLyricsOffsetLimitMs);
+    // The tape follows the mouse; the lyrics (and what is stored) follow a few times a second.
+    if (final || GetTickCount64() - d.savedAt > 120) {
+        d.savedAt = GetTickCount64();
+        if (d.which == 1) SetSongSyncByUser(d.ms);
+        else AdjustLyricsNudge(d.ms - LyricsDeviceOffsetMs());
+    }
+    g_layoutDirty = true;
+}
+
+void QuickScrollBarTo(float y) {
+    const float thumb = g_quickBar.right - g_quickBar.left;
+    const float room = std::max(1.0f, g_quickBar.bottom - g_quickBar.top - thumb);
+    g_quickScroll = g_quickScrollTarget = Clamp((y - g_quickBarGrab - g_quickBar.top) / room, 0.0f, 1.0f) * g_quickMaxScroll;
+    g_layoutDirty = true;
+}
+
+// The wheel over the page (a touchpad's small steps included).
+void QuickWheel(int delta) {
+    g_quickScrollTarget = Clamp(g_quickScrollTarget - delta * 72.0f / WHEEL_DELTA, 0.0f, g_quickMaxScroll);
+    g_layoutDirty = true;
+}
+
+// The mouse moved or was let go during a drag on the page. True when there was one.
+bool QuickDragTo(int clientX, int clientY, bool final) {
+    if (!g_quickTape.which && g_quickBarGrab < 0.0f) return false;
+    float x = 0.0f, y = 0.0f;
+    const bool ok = QuickLocalPoint(clientX, clientY, &x, &y);
+    if (g_quickTape.which) {
+        if (ok) QuickTapeTo(x, final);
+    } else if (ok) {
+        QuickScrollBarTo(y);
+    }
+    if (final) {
+        g_quickTape = {};
+        g_quickBarGrab = -1.0f;
+        g_layoutDirty = true;
+    }
+    return true;
+}
+
+// True when the click was on the panel (it handled it or there was nothing there).
+bool QuickClick(HWND hwnd, int clientX, int clientY) {
+    float x = 0.0f, y = 0.0f;
+    if (!QuickLocalPoint(clientX, clientY, &x, &y)) return false;
+    for (const QuickHit& h : g_quickHits) {
+        if (x < h.r.left || x > h.r.right || y < h.r.top || y > h.r.bottom) continue;
+        switch (h.kind) {
+            case QuickHitKind::Tile: {
+                static const UINT kTileCommands[] = {76, 0, 2, 13, 11, kKeepAwakeMenuId};
+                if (h.value == 1) {  // Focus: a 25-minute focus session, or stop the one running
+                    bool active = false;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        active = g_state.timer.active && !g_state.timer.isBreak;
+                    }
+                    RunMenuCommand(hwnd, active ? 34 : 30);
+                } else {
+                    RunMenuCommand(hwnd, kTileCommands[h.value]);
+                    if (h.value == 0) {  // the tile shows it; no separate pill
+                        std::lock_guard lock(g_stateMutex);
+                        g_state.micMute.active = false;
+                    }
+                    if (h.value == 5) {
+                        std::lock_guard lock(g_stateMutex);
+                        g_state.status.active = false;  // ditto for Keep awake's
+                    }
+                }
+                break;
+            }
+            case QuickHitKind::Theme:
+                RunMenuCommand(hwnd, kThemeMenuIdBase + static_cast<UINT>(h.value));
+                break;
+            case QuickHitKind::Shape:
+                RunMenuCommand(hwnd, kShapeMenuIdBase + static_cast<UINT>(h.value));
+                break;
+            case QuickHitKind::Opacity:
+                g_quickOpacityDrag = true;
+                SetCapture(hwnd);
+                QuickSetOpacity(x, false);
+                break;
+            case QuickHitKind::Status:
+                if (h.value == 1) {
+                    ShellExecuteW(nullptr, L"open", L"ms-settings:privacy-notifications", nullptr, nullptr, SW_SHOWNORMAL);
+                } else {
+                    DWORD seq = 0;
+                    if (CopyCodePrivately(hwnd, DiagnosticsText(), &seq)) g_quickCopiedAt = NowSeconds();
+                }
+                break;
+            case QuickHitKind::AllSettings:
+                QuickOpen(false);
+                RunMenuCommand(hwnd, 9);
+                break;
+            case QuickHitKind::CommandClose:
+                QuickOpen(false);
+                RunMenuCommand(hwnd, static_cast<UINT>(h.value));
+                break;
+            case QuickHitKind::Command:
+                RunMenuCommand(hwnd, static_cast<UINT>(h.value));
+                break;
+            case QuickHitKind::Source:
+                if (h.value >= 0 && h.value < static_cast<int>(g_quickSources.size())) LockMediaSource(g_quickSources[h.value]);
+                break;
+            case QuickHitKind::SongTape:
+            case QuickHitKind::DeviceTape: {
+                const bool song = h.kind == QuickHitKind::SongTape;
+                g_quickTape = {};
+                g_quickTape.which = song ? 1 : 2;
+                g_quickTape.startX = x;
+                g_quickTape.startMs = g_quickTape.ms = song ? g_lyricsSongOffsetMs.load() : LyricsDeviceOffsetMs();
+                SetCapture(hwnd);
+                break;
+            }
+            case QuickHitKind::ScrollBar: {
+                const float thumb = g_quickBar.right - g_quickBar.left;
+                const float at = g_quickBar.top + (g_quickBar.bottom - g_quickBar.top - thumb) *
+                                 (g_quickMaxScroll > 0.0f ? g_quickScroll / g_quickMaxScroll : 0.0f);
+                g_quickBarGrab = (y >= at && y <= at + thumb) ? y - at : thumb * 0.5f;
+                SetCapture(hwnd);
+                QuickScrollBarTo(y);
+                break;
+            }
+            case QuickHitKind::ClassicMenu: {
+                QuickOpen(false);
+                POINT at = {};
+                GetCursorPos(&at);
+                ShowContextMenu(hwnd, at);
+                break;
+            }
+        }
+        g_layoutDirty = true;
+        return true;
+    }
+    return true;
+}
+
 void ShowContextMenu(HWND hwnd, POINT screenPoint) {
     bool timerActive = false;
     bool timerRunning = false;
@@ -22177,7 +26604,7 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
 
     HMENU menu = CreatePopupMenu();
     AppendMenuW(menu, MF_STRING | (g_hotkeyRegistered ? 0 : MF_GRAYED), 40, g_manuallyHidden.load() ? Loc(L"Show Island") : Loc(L"Hide Island"));
-    AppendMenuW(menu, MF_STRING, 1, Loc(L"Dismiss"));
+    AppendMenuW(menu, MF_STRING | (AnyTransientShown() ? 0 : MF_GRAYED), 1, Loc(L"Dismiss alert"));
     AppendMenuW(menu, MF_STRING | (CurrentSettings()->songRecognition ? 0 : (MF_GRAYED | MF_DISABLED)), 44,
                 Loc(L"Identify song"));
     {
@@ -22191,6 +26618,7 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         if (hk.micMuteVk) label += L"\t" + HotkeyLabel(hk.micMuteModifiers, hk.micMuteVk);
         AppendMenuW(menu, MF_STRING | (micMuted ? MF_CHECKED : 0), 76, label.c_str());
     }
+    AppendMenuW(menu, MF_STRING | (g_keepAwakeUntil.load() > 0.0 ? MF_CHECKED : 0), kKeepAwakeMenuId, Loc(L"Keep awake for 1 hour"));
 
     // While an identified song is on the island, every action is one click away
     // here regardless of which one the left click is set to.
@@ -22317,16 +26745,30 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         AppendMenuW(menu, MF_STRING | (cacheOn ? 0 : (MF_GRAYED | MF_DISABLED)), 43, cacheLabel.c_str());
 
         {
-            // Shows and adjusts whichever profile is active right now.
-            const bool bt = g_defaultOutputIsBluetooth.load(std::memory_order_relaxed);
-            const int effective = bt ? g_lyricsEffectiveOffsetBtMs.load(std::memory_order_relaxed)
-                                     : g_lyricsEffectiveOffsetMs.load(std::memory_order_relaxed);
-            wchar_t header[96] = {};
-            swprintf_s(header, L"%s: %+d ms", bt ? L"Bluetooth" : L"Speakers", effective);
-
+            // This song first (set from the menu or by tapping), then the output profile active right now.
             HMENU lyricsSyncMenu = CreatePopupMenu();
+            const bool haveSong = g_lyricsSongKey.load() != 0;
+            {
+                const int songMs = g_lyricsSongOffsetMs.load();
+                wchar_t songHeader[96] = {};
+                if (!haveSong) {
+                    swprintf_s(songHeader, L"%s", Loc(L"This song: no lyrics yet"));
+                } else if (g_lyricsSongOffsetUser.load()) {
+                    swprintf_s(songHeader, Loc(L"This song: %+d ms (set by you)"), songMs);
+                } else {
+                    swprintf_s(songHeader, Loc(L"This song: %+d ms"), songMs);
+                }
+                const UINT songFlags = haveSong ? 0 : (MF_GRAYED | MF_DISABLED);
+                AppendMenuW(lyricsSyncMenu, MF_STRING | MF_GRAYED | MF_DISABLED, kLyricsSyncMenuIdBase, songHeader);
+                AppendMenuW(lyricsSyncMenu, MF_STRING | songFlags, kLyricsSongMenuIdBase, Loc(L"This song: lyrics earlier (+100 ms)"));
+                AppendMenuW(lyricsSyncMenu, MF_STRING | songFlags, kLyricsSongMenuIdBase + 1, Loc(L"This song: lyrics later (-100 ms)"));
+                AppendMenuW(lyricsSyncMenu, MF_STRING | songFlags, kLyricsSongMenuIdBase + 2, Loc(L"This song: reset"));
+                AppendMenuW(lyricsSyncMenu, MF_SEPARATOR, 0, nullptr);
+            }
+            const bool bt = MusicOutputIsBluetooth();
+            wchar_t header[96] = {};
+            swprintf_s(header, Loc(L"All songs on %s: %+d ms"), bt ? L"Bluetooth" : Loc(L"speakers"), LyricsDeviceOffsetMs());
             AppendMenuW(lyricsSyncMenu, MF_STRING | MF_GRAYED | MF_DISABLED, kLyricsSyncMenuIdBase, header);
-            AppendMenuW(lyricsSyncMenu, MF_SEPARATOR, 0, nullptr);
             AppendMenuW(lyricsSyncMenu, MF_STRING, kLyricsSyncMenuIdBase + 1, L"Earlier +10 ms");
             AppendMenuW(lyricsSyncMenu, MF_STRING, kLyricsSyncMenuIdBase + 2, L"Earlier +50 ms");
             AppendMenuW(lyricsSyncMenu, MF_STRING, kLyricsSyncMenuIdBase + 3, L"Earlier +250 ms");
@@ -22382,7 +26824,11 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
     PostMessageW(hwnd, WM_NULL, 0, 0);
     DwmBackdrop::EnsureBehind(hwnd);
     g_layoutDirty = true;
+    RunMenuCommand(hwnd, cmd, mediaSourceItems);
+}
 
+// What a menu command does. The classic right-click menu and Quick settings both run these.
+void RunMenuCommand(HWND hwnd, UINT cmd, const std::vector<MediaSourceMenuItem>& mediaSourceItems) {
     // Theme ids are a contiguous range rather than individual cases, so adding a
     // palette to kThemePalettes needs no change here.
     if (cmd >= kThemeMenuIdBase &&
@@ -22596,10 +27042,17 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         case kSongIdMenuIdBase + 1:
         case kSongIdMenuIdBase + 2:
         case kSongIdMenuIdBase + 3:
-        case kSongIdMenuIdBase + 4:
-            PerformSongIdAction(hwnd, kSongIdMenuActions[cmd - kSongIdMenuIdBase], songTitle,
-                                songArtist, songUrl);
+        case kSongIdMenuIdBase + 4: {
+            std::wstring songTitle, songArtist, songUrl;
+            {
+                std::lock_guard lock(g_stateMutex);
+                songTitle = g_state.songId.title;
+                songArtist = g_state.songId.artist;
+                songUrl = g_state.songId.url;
+            }
+            PerformSongIdAction(hwnd, kSongIdMenuActions[cmd - kSongIdMenuIdBase], songTitle, songArtist, songUrl);
             break;
+        }
         case 40: {
             if (!g_hotkeyRegistered) break;
             const bool nowHidden = !g_manuallyHidden.load();
@@ -22623,6 +27076,17 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         case kLyricsSyncMenuIdBase + 7:
             ResetLyricsNudge();
             break;
+        case kLyricsSongMenuIdBase:
+            SetSongSyncByUser(g_lyricsSongOffsetMs.load() + 100);
+            g_lyricSyncNoteUntil.store(NowSeconds() + 2.5);
+            break;
+        case kLyricsSongMenuIdBase + 1:
+            SetSongSyncByUser(g_lyricsSongOffsetMs.load() - 100);
+            g_lyricSyncNoteUntil.store(NowSeconds() + 2.5);
+            break;
+        case kLyricsSongMenuIdBase + 2:
+            ResetSongSync();
+            break;
         case 43:
             // Only sets a flag: the lyrics thread does the deletion (never the render thread)
             // and resets the counters. Lyrics currently on screen are left alone.
@@ -22636,6 +27100,9 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
             break;
         case 76:
             ToggleMicMute();
+            break;
+        case kKeepAwakeMenuId:
+            SetKeepAwake(g_keepAwakeUntil.load() > 0.0 ? 0.0 : 3600.0);
             break;
         case 41: {
             // Clear the File Tray. Only the island's references are dropped --
@@ -22905,6 +27372,10 @@ inline float TotalWeight(const std::vector<Unit>& units) {
     return w;
 }
 
+// Guessed word timing (lines without word stamps) runs this far ahead, at this share of the song's pace.
+constexpr int64_t kGuessLeadMs = 350;
+constexpr double kGuessPaceScale = 0.8;
+
 // Seconds per syllable for this song, from lines that run straight into the next.
 inline double SongPace(const std::vector<LyricsLine>& lines) {
     std::vector<double> rates;
@@ -22995,7 +27466,9 @@ inline double LitChars(const LyricsLine& line, int64_t nextMs, double paceSec, i
         // Real sung span known: spread the syllables over exactly that (a huge pace means "use the cap").
         return LitCharsEstimate(text, startMs, line.endMs + 80, 1e9, posMs);
     }
-    return LitCharsEstimate(text, startMs, nextMs, paceSec, posMs);
+    // Only the line start is known, so the word timing is a guess. A guess that trails the singer looks
+    // broken, one slightly ahead reads like following along: lead by kGuessLeadMs and sing a bit faster.
+    return LitCharsEstimate(text, startMs, nextMs, paceSec * kGuessPaceScale, posMs + kGuessLeadMs);
 }
 
 // x offset (layout coordinates) of the wipe edge for `litChars` in a single-line,
@@ -23014,16 +27487,160 @@ inline float LitCharsToX(IDWriteTextLayout* layout, double litChars, UINT32 len,
     return m.left + m.width * static_cast<float>(std::clamp(within, 0.0, 1.0));
 }
 
+// One row of a wrapped line to light: `full` rows are sung, the other one holds the wipe edge.
+struct WipeRow {
+    float top = 0.0f;
+    float bottom = 0.0f;
+    bool full = false;
+};
+struct WipeEdge {
+    float x = 0.0f;  // layout x of the wipe edge, on the last row
+    std::vector<WipeRow> rows;
+};
+
+// The rows of `layout` to light for `litChars` sung characters, and where the edge sits on the last one.
+inline WipeEdge WipeEdgeAt(IDWriteTextLayout* layout, double litChars, UINT32 len) {
+    WipeEdge e;
+    if (!layout || len == 0 || litChars <= 0.0) return e;
+    UINT32 count = 0;
+    layout->GetLineMetrics(nullptr, 0, &count);
+    if (count == 0) return e;
+    std::vector<DWRITE_LINE_METRICS> rows(count);
+    if (FAILED(layout->GetLineMetrics(rows.data(), count, &count))) return e;
+    const double lit = std::min<double>(litChars, len);
+    float top = 0.0f;
+    UINT32 start = 0;
+    for (UINT32 r = 0; r < count; ++r) {
+        const UINT32 end = start + rows[r].length;
+        const float bottom = top + rows[r].height;
+        const UINT32 letters = end - std::min(rows[r].length, rows[r].trailingWhitespaceLength);
+        if (lit >= letters) {
+            e.rows.push_back({top, bottom, true});
+        } else {
+            if (lit < start) break;  // still in the gap after the row above
+            const UINT32 i = std::min<UINT32>(static_cast<UINT32>(lit), len - 1);
+            FLOAT x = 0.0f, y = 0.0f;
+            DWRITE_HIT_TEST_METRICS hm{};
+            if (FAILED(layout->HitTestTextPosition(i, FALSE, &x, &y, &hm))) break;
+            e.x = x + static_cast<float>(lit - i) * hm.width;
+            e.rows.push_back({top, bottom, false});
+            break;
+        }
+        top = bottom;
+        start = end;
+    }
+    return e;
+}
+
 }  // namespace KaraokeTiming
+
+
 
 // One pre-built lyric line. Built once when the line changes, then reused every
 // frame, so animating it costs a DrawTextLayout and nothing else.
+// ==AmbientCover begin==
+// The album cover shrunk to a few pixels and blurred, for a soft colour field behind the player. Pure and
+// cheap (done once per track): box-average down to kSize x kSize, one separable box blur, more
+// colour, and kept dark enough for white text on top. In: BGRA premultiplied; out: BGRA, opaque.
+namespace AmbientCover {
+constexpr int kSize = 24;
+
+inline std::vector<uint8_t> Build(const uint8_t* bgra, int width, int height) {
+    std::vector<uint8_t> out;
+    if (!bgra || width <= 0 || height <= 0) return out;
+    constexpr int N = kSize;
+    std::vector<float> px(static_cast<size_t>(N) * N * 3, 0.0f);
+    for (int oy = 0; oy < N; ++oy) {
+        const int y0 = oy * height / N, y1 = std::max(y0 + 1, (oy + 1) * height / N);
+        for (int ox = 0; ox < N; ++ox) {
+            const int x0 = ox * width / N, x1 = std::max(x0 + 1, (ox + 1) * width / N);
+            double sum[3] = {};
+            double alpha = 0.0;
+            for (int y = y0; y < y1 && y < height; ++y) {
+                const uint8_t* row = bgra + static_cast<size_t>(y) * width * 4;
+                for (int x = x0; x < x1 && x < width; ++x) {
+                    sum[0] += row[x * 4 + 0];
+                    sum[1] += row[x * 4 + 1];
+                    sum[2] += row[x * 4 + 2];
+                    alpha += row[x * 4 + 3];
+                }
+            }
+            const double n = std::max(1.0, alpha / 255.0);  // un-premultiplied average
+            for (int c = 0; c < 3; ++c) {
+                px[(static_cast<size_t>(oy) * N + ox) * 3 + c] = static_cast<float>(std::min(255.0, sum[c] / n));
+            }
+        }
+    }
+    // A radius-2 box blur, rows then columns, edges clamped (the GPU stretch softens it further).
+    std::vector<float> tmp(px.size());
+    for (int pass = 0; pass < 1; ++pass) {
+        for (int dir = 0; dir < 2; ++dir) {
+            for (int a = 0; a < N; ++a) {
+                for (int b = 0; b < N; ++b) {
+                    float acc[3] = {};
+                    for (int k = -2; k <= 2; ++k) {
+                        const int bb = std::clamp(b + k, 0, N - 1);
+                        const size_t i = static_cast<size_t>(dir == 0 ? a * N + bb : bb * N + a) * 3;
+                        for (int c = 0; c < 3; ++c) acc[c] += px[i + c];
+                    }
+                    const size_t o = static_cast<size_t>(dir == 0 ? a * N + b : b * N + a) * 3;
+                    for (int c = 0; c < 3; ++c) tmp[o + c] = acc[c] / 5.0f;
+                }
+            }
+            px.swap(tmp);
+        }
+    }
+    out.resize(static_cast<size_t>(N) * N * 4);
+    for (int i = 0; i < N * N; ++i) {
+        float c3[3] = {px[i * 3 + 0], px[i * 3 + 1], px[i * 3 + 2]};  // b, g, r
+        const float luma = 0.0722f * c3[0] + 0.7152f * c3[1] + 0.2126f * c3[2];
+        for (float& c : c3) {
+            c = luma + (c - luma) * 1.45f;  // richer colour
+            c = std::clamp(c * 0.80f, 0.0f, 255.0f);  // the scrim keeps white text readable
+        }
+        for (int c = 0; c < 3; ++c) out[static_cast<size_t>(i) * 4 + c] = static_cast<uint8_t>(c3[c] + 0.5f);
+        out[static_cast<size_t>(i) * 4 + 3] = 255;
+    }
+    return out;
+}
+}  // namespace AmbientCover
+// ==AmbientCover end==
+
 struct CollapsedLyricLine {
     std::wstring text;
     ComPtr<IDWriteTextLayout> layout;
     float width = 0.0f;
     float height = 0.0f;
     bool isTitle = false;  // true when this is the media-title fallback, not a lyric line
+    // "Lyrics that perform": `text` is the line without its ad-libs, `source` the line as written.
+    std::wstring source;
+    std::vector<uint32_t> shownAt;          // for each char of source (and its end), where it is in text; empty = same
+    std::vector<MusicSense::AdLib> adlibs;  // in source
+    std::vector<bool> adlibGone;            // each ad-lib has floated away
+    std::vector<DWRITE_TEXT_RANGE> words;   // in text
+    std::vector<float> loud;                // per word: the loudest the singer sang it, 0..1
+    std::vector<double> litAt;              // per word: when the wipe reached it, -1 = not yet
+    std::vector<float> weight;              // per word: the weight last set on the layout
+    bool performing = false;
+    int heldWord = -1;                      // the word drawn stretched (a held note), -1 = none
+    float stretch = 1.0f;
+    int glowWord = -1;                      // a word sung loud, lit for a moment
+    float glowAmt = 0.0f;
+    bool effectSet = false;                 // the held word's range is hidden in the layout
+    int shoutWord = -1;                     // a word belted out far above the rest of the line, now in capitals
+    int planShout = -2;                     // the word the timing says will be belted (-1 none, -2 not worked out)
+    std::vector<double> adlibShownAt;       // when each ad-lib started waiting at the end of the line
+    // Room: the line never grows past limitW (the pill's width, or its own boldest width when it is long).
+    float boldW = 0.0f;                     // the line with every word at full weight
+    float limitW = 0.0f;
+    std::vector<float> capsDelta;           // per word: how much wider it is in capitals, at full weight
+    std::vector<float> wordW;               // per word: its width at full weight
+    float shoutDelta = 0.0f;                // room the word in capitals takes
+    int spacedWord = -1;                    // the word that has grown (a held note)
+    float spacedExtra = 0.0f;               // how much wider it has made the line
+    float baseline = 0.0f, baseShift = 0.0f;  // the line's baseline as built, and how far it has moved since
+    float x = 0.0f;                         // where the line was last drawn
+    double xAt = -1.0;
 };
 
 class Renderer {
@@ -23148,11 +27765,15 @@ class Renderer {
 
         // Region that can contain pixels this frame: the pill plus its shadow and
         // nudge slack, unioned with where it was last frame so the old pixels get erased.
+        // Effects that reach past the padding (the chorus bloom's rings, floating ad-libs) ask for more room;
+        // they start small, so last frame's ask is enough.
+        fxPad_ = fxPadNext_;
+        fxPadNext_ = 0.0f;
         RECT bounds;
-        bounds.left = std::max(0, static_cast<int>(std::floor(left - kRenderPadX - 4.0f)));
-        bounds.top = std::max(0, static_cast<int>(std::floor(top - kRenderPadY - 12.0f)));
-        bounds.right = std::min(pixelWidth, static_cast<int>(std::ceil(left + extentW + kRenderPadX + 4.0f)));
-        bounds.bottom = std::min(pixelHeight, static_cast<int>(std::ceil(top + extentH + kRenderPadY + 12.0f)));
+        bounds.left = std::max(0, static_cast<int>(std::floor(left - kRenderPadX - 4.0f - fxPad_)));
+        bounds.top = std::max(0, static_cast<int>(std::floor(top - kRenderPadY - 12.0f - fxPad_)));
+        bounds.right = std::min(pixelWidth, static_cast<int>(std::ceil(left + extentW + kRenderPadX + 4.0f + fxPad_)));
+        bounds.bottom = std::min(pixelHeight, static_cast<int>(std::ceil(top + extentH + kRenderPadY + 12.0f + fxPad_)));
 
         RECT dirty = {0, 0, pixelWidth, pixelHeight};
         if (!fullPaint) {
@@ -23243,6 +27864,16 @@ class Renderer {
                 DrawPill(state, settings, primary,
                          D2D1::RectF(left, top, left + width, top + height), scale, now);
             }
+            // Hover intent: a faint ring in the accent while the pointer rests on the collapsed island.
+            const float swell = g_hoverSwell.load(std::memory_order_relaxed);
+            if (swell > 0.01f && !secondary) {
+                const D2D1_COLOR_F accent = state.media.art ? state.media.art->sampledAccent : settings.textPrimaryColor;
+                if (ID2D1SolidColorBrush* ring = AcquireBrush(WithAlpha(accent, 0.35f * swell))) {
+                    const float r = height * 0.5f;
+                    target_->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(left, top, left + width, top + height), r, r),
+                                                  ring, 2.0f * settings.sizeScale);
+                }
+            }
         }
 
         target_->PopAxisAlignedClip();
@@ -23253,6 +27884,8 @@ class Renderer {
                 g_layoutDirty = true;
             }
             stageValid_ = false;
+            // The graphics device went away (driver update, GPU reset, remote desktop): everything made from the
+            // render target is dead. The window thread builds a fresh renderer.
             return false;
         }
 
@@ -23309,12 +27942,20 @@ class Renderer {
         marqueeClipboardCache_.layout.Reset();
         marqueeNotificationCache_.layout.Reset();
         scratchColorBrush_.Reset();
-        lyricsActiveTextFormat_.Reset();
-        lyricsActiveFitTextFormat_.Reset();
         karaokeCache_.layout.Reset();
 
         artBitmap_.Reset();
+        ambientBitmap_.Reset();
+        ambientOld_.Reset();
+        ambientGeneration_ = ~0ull;
         notificationIconBitmap_.Reset();
+        soundIconCache_.clear();
+        awayIconCache_.clear();
+        quickSourceIcons_.clear();
+        quickFade_ = {};
+        soundNoteIconBitmap_.Reset();
+        callIconBitmap_.Reset();
+        uiFormats_.clear();
         mediaSourceIconBitmap_.Reset();
         clipboardIconBitmap_.Reset();
         clipboardImageBitmap_.Reset();
@@ -23337,6 +27978,21 @@ class Renderer {
         target_.Reset();
         textFormat_.Reset();
         smallTextFormat_.Reset();
+        songChipFormat_.Reset();
+        performFormat_.Reset();
+        adlibFormat_.Reset();
+        clearBrush_.Reset();
+        liquidRoundStroke_.Reset();
+        collapsedLyricCur_ = CollapsedLyricLine{};
+        collapsedLyricPrev_ = CollapsedLyricLine{};
+        collapsedLyricIdx_ = -2;
+        adlibSprites_.clear();
+        adlibLayouts_.clear();
+        songTipHeadFormat_.Reset();
+        songTipBodyFormat_.Reset();
+        glowSlot_ = {};
+        dropletGlossSlot_ = {};
+        dropletBodyGrad_ = LinearGradientSlot{};
         boldTextFormat_.Reset();
         hugeTextFormat_.Reset();
         clockFormat_.Reset();
@@ -23368,6 +28024,7 @@ class Renderer {
         }
         if (dib_) {
             DeleteObject(dib_);
+            dibBits_ = nullptr;
             dib_ = nullptr;
         }
         if (memDc_) {
@@ -23447,6 +28104,9 @@ class Renderer {
         }
         if (metrics.hasPrivacy) {
             total += IdleStripLayout::kPrivacyReserve;
+        }
+        if (g_keepAwakeUntil.load(std::memory_order_relaxed) > 0.0) {
+            total += IdleStripLayout::kAwakeReserve;  // the Keep awake cup on the left
         }
 
         total = std::ceil(total / IdleStripLayout::kWidthQuantum) * IdleStripLayout::kWidthQuantum;
@@ -23568,6 +28228,7 @@ class Renderer {
         }
         if (dib_) {
             DeleteObject(dib_);
+            dibBits_ = nullptr;
             dib_ = nullptr;
         }
         if (!memDc_) {
@@ -23594,6 +28255,7 @@ class Renderer {
         }
 
         oldBitmap_ = static_cast<HBITMAP>(SelectObject(memDc_, dib_));
+        dibBits_ = static_cast<const uint8_t*>(bits);
         bitmapCapW_ = width;
         bitmapCapH_ = height;
         bitmapWidth_ = logicalW;
@@ -23615,6 +28277,9 @@ class Renderer {
         }
         lastTextScale_ = textScale;
         const float ts = Clamp(textScale, 0.7f, 1.6f);
+        uiFormats_.clear();
+        uiTextScale_ = ts;
+        uiFamily_ = fontFamily;
 
         // Every format below is about to be recreated at a new size, so any
         // width measured against the old ones is stale.
@@ -23626,6 +28291,11 @@ class Renderer {
 
         textFormat_ = nullptr;
         smallTextFormat_ = nullptr;
+        songChipFormat_ = nullptr;
+        performFormat_ = nullptr;
+        adlibFormat_ = nullptr;
+        songTipHeadFormat_ = nullptr;
+        songTipBodyFormat_ = nullptr;
         clockFormat_ = nullptr;
         boldTextFormat_ = nullptr;
         hugeTextFormat_ = nullptr;
@@ -23667,6 +28337,62 @@ class Renderer {
         createFormat(smallFamily, defaultSmall,
                      DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL,
                      DWRITE_FONT_STRETCH_NORMAL, 11.0f * ts, smallTextFormat_);
+        createFormat(smallFamily, defaultSmall, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_FONT_STYLE_NORMAL,
+                     DWRITE_FONT_STRETCH_NORMAL, 11.5f * ts, songChipFormat_);
+        createFormat(mainFamily, defaultDisplay, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL,
+                     DWRITE_FONT_STRETCH_NORMAL, 13.5f * ts, performFormat_);
+        createFormat(mainFamily, defaultDisplay, DWRITE_FONT_WEIGHT_SEMI_LIGHT, DWRITE_FONT_STYLE_ITALIC,
+                     DWRITE_FONT_STRETCH_NORMAL, 11.5f * ts, adlibFormat_);
+        for (IDWriteTextFormat* f : {performFormat_.Get(), adlibFormat_.Get()}) {
+            if (f) f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+        }
+        performAxis_ = false;
+        if (performFormat_) {
+            // Does the lyric font have a weight axis? Ask the font itself.
+            wchar_t family[128] = {};
+            ComPtr<IDWriteFontCollection> fonts;
+            UINT32 index = 0;
+            BOOL exists = FALSE;
+            ComPtr<IDWriteFontFamily> fam;
+            ComPtr<IDWriteFont> font;
+            ComPtr<IDWriteFontFace> face;
+            ComPtr<IDWriteFontFace5> face5;
+            if (SUCCEEDED(performFormat_->GetFontFamilyName(family, 128)) &&
+                SUCCEEDED(performFormat_->GetFontCollection(&fonts)) && fonts &&
+                SUCCEEDED(fonts->FindFamilyName(family, &index, &exists)) && exists &&
+                SUCCEEDED(fonts->GetFontFamily(index, &fam)) &&
+                SUCCEEDED(fam->GetFirstMatchingFont(DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL, &font)) &&
+                SUCCEEDED(font->CreateFontFace(&face)) && SUCCEEDED(face.As(&face5)) && face5 && face5->HasVariations()) {
+                ComPtr<IDWriteFontResource> res;
+                if (SUCCEEDED(face5->GetFontResource(&res)) && res) {
+                    std::vector<DWRITE_FONT_AXIS_RANGE> ranges(res->GetFontAxisCount());
+                    if (!ranges.empty() && SUCCEEDED(res->GetFontAxisRanges(ranges.data(), static_cast<UINT32>(ranges.size())))) {
+                        for (const DWRITE_FONT_AXIS_RANGE& r : ranges) {
+                            if (r.axisTag == DWRITE_FONT_AXIS_TAG_WEIGHT && r.maxValue > r.minValue) performAxis_ = true;
+                        }
+                    }
+                }
+            }
+        }
+        createFormat(smallFamily, defaultSmall, DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_FONT_STYLE_NORMAL,
+                     DWRITE_FONT_STRETCH_NORMAL, 11.0f * ts, songTipHeadFormat_);
+        createFormat(smallFamily, defaultSmall, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL,
+                     DWRITE_FONT_STRETCH_NORMAL, 11.0f * ts, songTipBodyFormat_);
+        if (songChipFormat_) {
+            songChipFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            songChipFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            songChipFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+        }
+        for (IDWriteTextFormat* f : {songTipHeadFormat_.Get(), songTipBodyFormat_.Get()}) {
+            if (!f) continue;
+            f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+            static const DWRITE_TRIMMING kEllipsis = {DWRITE_TRIMMING_GRANULARITY_CHARACTER, 0, 0};
+            ComPtr<IDWriteInlineObject> sign;
+            if (SUCCEEDED(dwriteFactory_->CreateEllipsisTrimmingSign(f, &sign))) f->SetTrimming(&kEllipsis, sign.Get());
+        }
+        songChipWidthCache_ = {};
+        songTipHeadCache_ = {};
+        songTipBodyCache_ = {};
         createFormat(mainFamily, defaultDisplay,
                      DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_STYLE_NORMAL,
                      DWRITE_FONT_STRETCH_NORMAL, 18.0f * ts, clockFormat_);
@@ -23810,12 +28536,6 @@ class Renderer {
             weatherDescFormatSize_ = -1.0f;
         }
 
-        // The lyrics formats are built lazily in DrawLyricsDashboard; throw them
-        // away so they pick up a new font / text size.
-        lyricsActiveTextFormat_.Reset();
-        lyricsActiveTextFormatSize_ = -1.0f;
-        lyricsActiveFitTextFormat_.Reset();
-        lyricsActiveFitTextFormatSize_ = -1.0f;
         karaokeCache_.layout.Reset();
         karaokeCache_.valid = false;
 
@@ -23929,6 +28649,16 @@ class Renderer {
     // ── Cached Direct2D resources ───────────────────────────────────────────
     // Nothing below is created per frame once it has warmed up. Render thread only.
     struct LinearGradientSlot { ComPtr<ID2D1LinearGradientBrush> brush; uint64_t key = 0; };
+    // One scrolling lyrics list (DrawLyricZone): its spring, the song it is on, its line layouts.
+    struct LyricScrollView {
+        double lastDrawn = -1.0;
+        float scroll = 0.0f;
+        float vel = 0.0f;
+        std::wstring trackKey;
+        std::unordered_map<int, CollapsedLyricLine> cache;
+        LinearGradientSlot karaokeGrad;
+        LinearGradientSlot edgeGrad;
+    };
     struct RadialGradientSlot { ComPtr<ID2D1RadialGradientBrush> brush; uint64_t key = 0; };
 
     struct ShapeKey {
@@ -24105,6 +28835,13 @@ class Renderer {
         clockHalo_ = {};
         clockFur_ = {};
         for (auto& path : clockPaths_) path.Reset();
+        // Brushes belong to the render target that made them: drop them all with it.
+        for (LinearGradientSlot* slot : {&ambientScrimGrad_, &immView_.karaokeGrad, &immView_.edgeGrad,
+                                      &tabView_.karaokeGrad, &tabView_.edgeGrad, &pillEdgeGrad_,
+                                         &pillKaraokeGrad_, &songSlideGrad_, &peekEdgeGrad_, &peekWipeGrad_}) {
+            *slot = LinearGradientSlot{};
+        }
+        marqueeFade_.clear();
         swapGroupLayer_.Reset();
         for (ShapeEntry& e : shapeCache_) e = ShapeEntry{};
     }
@@ -24149,8 +28886,12 @@ class Renderer {
                   D2D1_RECT_F rect, float scale, double now) {
         const float cx = (rect.left + rect.right) * 0.5f;
         const float cy = (rect.top + rect.bottom) * 0.5f;
-        const float w = (rect.right - rect.left) * scale;
-        const float h = (rect.bottom - rect.top) * scale;
+        float kw = 1.0f, kh = 1.0f;
+        if (activity.kind == IslandKind::Media) SignatureMotion(state, settings, rect, now, &kw, &kh);
+        if (activity.kind == IslandKind::Media) LiquidDropletMotion(state, settings, rect, now, &kw, &kh);
+        const bool firstPill = pillCount_ == 0;
+        const float w = (rect.right - rect.left) * scale * kw;
+        const float h = (rect.bottom - rect.top) * scale * kh;
         rect = D2D1::RectF(cx - w * 0.5f, cy - h * 0.5f, cx + w * 0.5f, cy + h * 0.5f);
 
         float radius = settings.w11Style ? 8.0f * settings.sizeScale : (rect.bottom - rect.top) * 0.5f;
@@ -24203,6 +28944,7 @@ class Renderer {
         float unH = (rect.bottom - rect.top) * invScale;
         D2D1_RECT_F unscaledRect = D2D1::RectF(pillCenter.x - unW * 0.5f, pillCenter.y - unH * 0.5f, pillCenter.x + unW * 0.5f, pillCenter.y + unH * 0.5f);
 
+        UpdateSongSwipe(state, now);
         // The strip itself draws no content; it fades in while the island opens.
         const bool drawContent = contentAlpha > 0.01f;
         ID2D1Layer* stripFadeLayer = nullptr;
@@ -24220,12 +28962,31 @@ class Renderer {
         if (drawContent) switch (activity.kind) {
             case IslandKind::Media:
                 DrawMedia(state, unscaledRect, settings, now);
+                DrawSongTip();
                 break;
             case IslandKind::Clipboard:
                 DrawClipboard(state, unscaledRect);
                 break;
             case IslandKind::Notification:
-                DrawNotification(state, unscaledRect);
+                DrawNotification(state, unscaledRect, now);
+                break;
+            case IslandKind::SoundNote:
+                DrawSoundNote(state, unscaledRect);
+                break;
+            case IslandKind::Call:
+                DrawCall(state, unscaledRect, now);
+                break;
+            case IslandKind::Status:
+                DrawStatusPill(state, unscaledRect);
+                break;
+            case IslandKind::Quick:
+                DrawQuickSettings(state, settings, unscaledRect, now);
+                break;
+            case IslandKind::Away:
+                DrawAwayCard(state, unscaledRect, now);
+                break;
+            case IslandKind::Phone:
+                DrawPhonePill(state, unscaledRect, now);
                 break;
             case IslandKind::Volume:
                 DrawVolume(state, unscaledRect);
@@ -24274,12 +29035,664 @@ class Renderer {
         // Drawn in top-right corner of pill, outside content area.
         if (drawContent) {
             DrawPrivacyDots(state, settings, unscaledRect, now);
+            if (activity.kind == IslandKind::Media) DrawAdLibSprites(unscaledRect, now);
+            // The page stays during a song swipe: a chip names the song instead (the player itself slides).
+            if (activity.kind == IslandKind::Idle ||
+                (activity.kind == IslandKind::Media && NormalizedTabIndex(settings) != MediaTabIndex(settings))) {
+                DrawSongChip(state, unscaledRect, now);
+            }
+            if (firstPill) DrawEdgeCapsule(unscaledRect, radius * invScale, settings.notchStyle, now);
         }
         if (stripFadeLayer) {
             target_->PopLayer();
         }
 
         target_->SetTransform(oldTransform);
+        if (activity.kind == IslandKind::Media) {
+            DrawMusicPulse(state, settings, rect, radius, now);
+            DrawBloomRings(settings, rect, radius);
+            DrawLiquidDroplet(settings, rect, radius, now);
+        }
+        if (firstPill) DrawEdgeLights(state, settings, rect, radius, now);
+    }
+
+    // ── Liquid island ────────────────────────────────────────────────────────
+    // A download that runs while music plays splits off the collapsed pill as its own droplet, with its
+    // progress inside; when it ends the droplet shows a tick, flows back in and the pill wobbles.
+    void LiquidDropletMotion(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, double now, float* kw,
+                             float* kh) {
+        const bool tracked = settings.transfers && !state.traffic.items.empty();
+        const bool transfer = settings.liquidIsland && tracked;
+        if (transfer) {
+            if (dropletBorn_ < 0.0 || dropletDoneAt_ >= 0.0) {
+                if (dropletBorn_ < 0.0 || now - dropletDoneAt_ > 1.2) {  // a new one (or the old one has merged)
+                    dropletBorn_ = now;
+                    dropletDoneAt_ = -1.0;
+                } else {
+                    dropletDoneAt_ = -1.0;  // it came back before merging: keep it out
+                }
+            }
+            dropletProgress_ = state.traffic.items[0].progress;
+            dropletUpload_ = state.traffic.items[0].upload;
+        } else if (dropletBorn_ >= 0.0 && dropletDoneAt_ < 0.0) {
+            dropletDoneAt_ = now;
+            dropletProgress_ = 1.0f;
+        }
+        if (dropletDoneAt_ >= 0.0 && now - dropletDoneAt_ > 1.2) {
+            if (dropletShown_) mergeAt_ = dropletDoneAt_ + 1.2;
+            dropletBorn_ = dropletDoneAt_ = -1.0;
+        }
+        const bool collapsed = (rect.bottom - rect.top) / std::max(0.1f, settings.sizeScale) <= MediaLayout::kExpandedMinHeight;
+        // The droplet is made of what the pill is made of: its colour near the right end, as last drawn (fill,
+        // album tint and all), sampled while no droplet covers it.
+        // A few times a second is plenty for a colour that follows the album tint (GdiFlush waits on the GPU).
+        if (!dropletShown_ && collapsed && dibBits_ && dib_ && std::fabs(now - liquidSampledAt_) > 0.25) {
+            liquidSampledAt_ = now;
+            const float h = rect.bottom - rect.top;
+            const int sx = static_cast<int>(rect.right - h * 0.5f * 0.6f);
+            const float mid = (rect.top + rect.bottom) * 0.5f;
+            GdiFlush();
+            const auto sample = [&](float y, D2D1_COLOR_F* out, bool* ok) {
+                const int sy = static_cast<int>(y);
+                if (sx < 0 || sy < 0 || sx >= bitmapCapW_ || sy >= bitmapCapH_) return;
+                const uint8_t* px = dibBits_ + (static_cast<size_t>(sy) * bitmapCapW_ + sx) * 4;
+                if (px[3] <= 200) return;
+                const float a = px[3] / 255.0f;
+                *out = D2D1::ColorF(px[2] / 255.0f / a, px[1] / 255.0f / a, px[0] / 255.0f / a, 1.0f);
+                *ok = true;
+            };
+            sample(mid + h * 0.18f, &liquidBody_, &liquidBodyOk_);
+            sample(mid - h * 0.3f, &liquidTop_, &liquidTopOk_);
+            sample(mid + h * 0.33f, &liquidBot_, &liquidBotOk_);
+        }
+        dropletShown_ = dropletBorn_ >= 0.0 && collapsed && state.media.playing && !TransferReducedMotion();
+        if (dropletShown_) {
+            const float h = rect.bottom - rect.top;
+            fxPadNext_ = std::max(fxPadNext_, h * 0.5f + h * 0.42f * 3.5f + 16.0f * settings.sizeScale);
+        }
+        // The merge's wobble.
+        const float a = static_cast<float>(now - mergeAt_);
+        if (mergeAt_ >= 0.0 && a >= 0.0f && a < 1.2f && collapsed && !TransferReducedMotion()) {
+            const float wob = std::exp(-a / 0.22f) * std::sin(a * 2.0f * 3.14159265f * 2.2f);
+            *kw *= 1.0f + 0.05f * wob;
+            *kh *= 1.0f - 0.04f * wob;
+        }
+    }
+
+    // While the droplet is out, the pill's own transfer ring stays hidden.
+    bool LiquidDropletOut() const { return dropletShown_; }
+
+    // The gooey bridge between two circles (a "metaball"), filled.
+    void FillMetaball(D2D1_POINT_2F c1, float r1, D2D1_POINT_2F c2, float r2, D2D1_COLOR_F col) {
+        constexpr float kPiF = 3.14159265f, v = 0.5f, handle = 2.4f;
+        const float dx = c2.x - c1.x, dy = c2.y - c1.y, dist = std::sqrt(dx * dx + dy * dy);
+        if (r1 <= 0 || r2 <= 0 || dist > r1 + r2 * 2.5f || dist <= std::fabs(r1 - r2)) return;
+        float u1 = 0, u2 = 0;
+        if (dist < r1 + r2) {
+            u1 = std::acos(Clamp((r1 * r1 + dist * dist - r2 * r2) / (2 * r1 * dist), -1.0f, 1.0f));
+            u2 = std::acos(Clamp((r2 * r2 + dist * dist - r1 * r1) / (2 * r2 * dist), -1.0f, 1.0f));
+        }
+        const float between = std::atan2(dy, dx);
+        const float spread = std::acos(Clamp((r1 - r2) / dist, -1.0f, 1.0f));
+        const float a1 = between + u1 + (spread - u1) * v, a2 = between - u1 - (spread - u1) * v;
+        const float a3 = between + kPiF - u2 - (kPiF - u2 - spread) * v, a4 = between - kPiF + u2 + (kPiF - u2 - spread) * v;
+        const auto vec = [](D2D1_POINT_2F c, float a, float r) { return D2D1::Point2F(c.x + r * std::cos(a), c.y + r * std::sin(a)); };
+        const D2D1_POINT_2F p1 = vec(c1, a1, r1), p2 = vec(c1, a2, r1), p3 = vec(c2, a3, r2), p4 = vec(c2, a4, r2);
+        const float pd = std::hypot(p1.x - p3.x, p1.y - p3.y);
+        const float d2 = std::min(v * handle, pd / (r1 + r2)) * std::min(1.0f, dist * 2 / (r1 + r2));
+        const float hr1 = r1 * d2, hr2 = r2 * d2;
+        const D2D1_POINT_2F h1 = vec(p1, a1 - kPiF / 2, hr1), h2 = vec(p2, a2 + kPiF / 2, hr1);
+        const D2D1_POINT_2F h3 = vec(p3, a3 + kPiF / 2, hr2), h4 = vec(p4, a4 - kPiF / 2, hr2);
+        ComPtr<ID2D1PathGeometry> g;
+        ComPtr<ID2D1GeometrySink> sink;
+        if (FAILED(d2dFactory_->CreatePathGeometry(&g)) || FAILED(g->Open(&sink))) return;
+        sink->BeginFigure(p1, D2D1_FIGURE_BEGIN_FILLED);
+        sink->AddBezier(D2D1::BezierSegment(h1, h3, p3));
+        sink->AddLine(p4);
+        sink->AddBezier(D2D1::BezierSegment(h4, h2, p2));
+        sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+        if (FAILED(sink->Close())) return;
+        target_->FillGeometry(g.Get(), AcquireBrush(col));
+    }
+
+    void StrokeArc(D2D1_POINT_2F c, float r, float from, float sweep, D2D1_COLOR_F col, float width) {
+        if (sweep <= 0.001f) return;
+        sweep = std::min(sweep, 6.2830f);
+        ComPtr<ID2D1PathGeometry> g;
+        ComPtr<ID2D1GeometrySink> sk;
+        if (FAILED(d2dFactory_->CreatePathGeometry(&g)) || FAILED(g->Open(&sk))) return;
+        const float to = from + sweep;
+        sk->BeginFigure(D2D1::Point2F(c.x + r * std::cos(from), c.y + r * std::sin(from)), D2D1_FIGURE_BEGIN_HOLLOW);
+        sk->AddArc(D2D1::ArcSegment(D2D1::Point2F(c.x + r * std::cos(to), c.y + r * std::sin(to)), D2D1::SizeF(r, r), 0.0f,
+                                    D2D1_SWEEP_DIRECTION_CLOCKWISE, sweep > 3.14159265f ? D2D1_ARC_SIZE_LARGE : D2D1_ARC_SIZE_SMALL));
+        sk->EndFigure(D2D1_FIGURE_END_OPEN);
+        if (FAILED(sk->Close())) return;
+        target_->DrawGeometry(g.Get(), AcquireBrush(col), width, RoundCapStroke());
+    }
+
+    ID2D1StrokeStyle* RoundCapStroke() {
+        if (!liquidRoundStroke_ && d2dFactory_) {
+            d2dFactory_->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                                                       D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+                                           nullptr, 0, &liquidRoundStroke_);
+        }
+        return liquidRoundStroke_.Get();
+    }
+
+    // The droplet is the island dividing like a cell. Its end swells, a waist pinches in and a drop of the same stuff
+    // comes away, springing free; when the transfer is done it swims back, a bridge snaps across, and it is drawn in.
+    // Pill and drop are one body: the outline of a smooth union of the two shapes, traced as a profile along the
+    // pill's axis (the shape is mirror-symmetric about it), so there is never a seam, a disc on a stick, or a ring
+    // where the two meet.
+    void DrawLiquidDroplet(const Settings& settings, D2D1_RECT_F rect, float radius, double now) {
+        if (!dropletShown_) return;
+        const float s = settings.sizeScale;
+        const float h = rect.bottom - rect.top, w = rect.right - rect.left;
+        const float r1 = h * 0.5f, r2 = h * 0.42f;
+        const float away = r1 + r2 * 2.5f + 6.0f * s;
+        // Out to the right, or to the left when the island sits against the right of its window.
+        const bool left = rect.right + away + r2 + 8.0f * s > static_cast<float>(bitmapWidth_);
+        const float dir = left ? -1.0f : 1.0f;
+        const float capX = left ? rect.left + r1 : rect.right - r1, cy = (rect.top + rect.bottom) * 0.5f;
+        const float t = static_cast<float>(now - dropletBorn_);
+        const float since = dropletDoneAt_ >= 0.0 ? static_cast<float>(now - dropletDoneAt_) : -1.0f;
+        const auto ease = [](float x) { x = Clamp(x, 0.0f, 1.0f); return x * x * (3.0f - 2.0f * x); };
+        constexpr float kPiF = 3.14159265f;
+
+        // How soft the union is: two bodies closer than half of this are joined by a neck.
+        const float k0 = r1 * 0.9f;
+        const float dist0 = r1 * 0.25f;            // where the drop starts and ends, inside the pill's end
+        const float dPinch = r1 + r2 + k0 * 0.55f;  // just past where the neck breaks
+        const auto distAt = [&](float tt, float ss) {
+            float d;
+            if (tt < 0.7f) {
+                // Pulled out slowly while the waist thins...
+                const float u = Clamp(tt / 0.7f, 0.0f, 1.0f);
+                const float e = u < 0.5f ? 4.0f * u * u * u : 1.0f - std::pow(-2.0f * u + 2.0f, 3.0f) * 0.5f;
+                d = dist0 + (dPinch - dist0) * e;
+            } else {
+                // ...then, free, it springs out and settles.
+                const float tau = tt - 0.7f, wn = 2.0f * kPiF * 2.2f, z = 0.45f, wd = wn * std::sqrt(1.0f - z * z);
+                d = away - (away - dPinch) * std::exp(-z * wn * tau) * (std::cos(wd * tau) + z * wn / wd * std::sin(wd * tau));
+            }
+            if (ss >= 0.6f) {
+                const float m = Clamp((ss - 0.6f) / 0.45f, 0.0f, 1.0f);
+                d = d + (dist0 - d) * (m * m * (2.0f - m));  // swims back, quickening, and is drawn in
+            }
+            return d;
+        };
+        const float dist = distAt(t, since);
+        float rr = r2 * (0.6f + 0.4f * ease(t / 0.6f));
+        if (since >= 0.6f) rr *= 1.0f - 0.4f * ease((since - 0.75f) / 0.3f);
+        // Free, it wobbles like jelly, wide then tall, until it is round.
+        float jelly = 0.0f;
+        if (t > 0.7f && t < 2.4f) jelly = 0.09f * std::exp(-(t - 0.7f) / 0.3f) * std::sin((t - 0.7f) * 2.0f * kPiF * 2.4f);
+        if (since >= 0.6f) jelly = 0.0f;
+        const float rx = rr * (1.0f + jelly), ry = rr * (1.0f - jelly);
+        // The union fades in as it starts and out as it ends, so the swelling neither pops in nor pops away.
+        float kk = k0 * ease(t / 0.25f);
+        if (since >= 0.0f) kk *= 1.0f - ease((since - 1.0f) / 0.2f);
+
+        // Signed distance (negative inside), in the drop's frame: u runs outward from the end cap's centre.
+        const float rad = std::min({std::max(radius, 0.5f), h * 0.5f, w * 0.5f});
+        const float uc = r1 - w * 0.5f;  // the pill's centre
+        const auto pillSd = [&](float u, float y) {
+            const float qx = std::fabs(u - uc) - (w * 0.5f - rad), qy = std::fabs(y) - (h * 0.5f - rad);
+            return std::hypot(std::max(qx, 0.0f), std::max(qy, 0.0f)) + std::min(std::max(qx, qy), 0.0f) - rad;
+        };
+        // Once the two have parted, the pill's side lets go of its swelling within a few pixels (the drop keeps its
+        // point, reaching back), so the pill is never left with a pointed stub; it reaches out again just before they touch.
+        const float pillPull = kk > 1e-3f ? 1.0f - ease((dist - rx - r1 - kk * 0.47f) / (kk * 0.08f)) : 0.0f;
+        const auto unionSd = [&](float u, float y) {
+            const float a = pillSd(u, y);
+            const float du = (u - dist) / rx, dy = y / ry;
+            const float bd = (std::sqrt(du * du + dy * dy) - 1.0f) * std::min(rx, ry);
+            if (kk <= 1e-3f) return std::min(a, bd);
+            const float hk = std::max(kk - std::fabs(a - bd), 0.0f) / kk;
+            return std::min(a, bd) - (a < bd ? pillPull : 1.0f) * hk * hk * kk * 0.25f;
+        };
+        // Half the body's height at u for the contour `iso` (−1 when the body does not reach u).
+        const float yMax = std::max(h * 0.5f, ry) + kk * 0.3f + 2.0f;
+        const auto halfAt = [&](float u, float iso) {
+            if (unionSd(u, 0.0f) > iso) return -1.0f;
+            float lo = 0.0f, hi = yMax;
+            for (int i = 0; i < 18; ++i) {
+                const float mid = (lo + hi) * 0.5f;
+                (unionSd(u, mid) <= iso ? lo : hi) = mid;
+            }
+            return lo;
+        };
+        // Only the end that changes is traced; further in, the pill is left exactly as it drew itself.
+        const float uStart = std::max(uc, -(r1 * 1.6f + 4.0f * s));
+        const float uEnd = std::max(dist + rx, r1) + kk * 0.3f + 2.0f;
+        struct Run { std::vector<D2D1_POINT_2F> top; bool cut; };
+        const auto trace = [&](float iso) {
+            std::vector<Run> runs;
+            const float step = 0.6f;
+            float prevU = uStart;
+            float prevH = halfAt(uStart, iso);
+            const auto toPt = [&](float u, float y) { return D2D1::Point2F(capX + dir * u, cy - y); };
+            const auto edge = [&](float uIn, float uOut) {  // where the body ends between two samples
+                for (int i = 0; i < 14; ++i) {
+                    const float mid = (uIn + uOut) * 0.5f;
+                    (unionSd(mid, 0.0f) <= iso ? uIn : uOut) = mid;
+                }
+                return uIn;
+            };
+            if (prevH >= 0.0f) runs.push_back({{toPt(uStart, prevH)}, true});
+            for (float u = uStart + step; u <= uEnd + step; u += step) {
+                const float hh = halfAt(u, iso);
+                if (hh >= 0.0f && prevH < 0.0f) {  // a body begins: fill in its rounded start finely
+                    const float ub = edge(u, prevU);
+                    runs.push_back({{toPt(ub, 0.0f)}, false});
+                    for (const float f : {0.03f, 0.1f, 0.25f, 0.5f}) {
+                        const float uu = ub + (u - ub) * f;
+                        runs.back().top.push_back(toPt(uu, std::max(0.0f, halfAt(uu, iso))));
+                    }
+                }
+                if (hh >= 0.0f) runs.back().top.push_back(toPt(u, hh));
+                if (hh < 0.0f && prevH >= 0.0f && !runs.empty()) {  // it ends
+                    const float ub = edge(prevU, u);
+                    for (const float f : {0.5f, 0.75f, 0.9f, 0.97f}) {
+                        const float uu = prevU + (ub - prevU) * f;
+                        runs.back().top.push_back(toPt(uu, std::max(0.0f, halfAt(uu, iso))));
+                    }
+                    runs.back().top.push_back(toPt(ub, 0.0f));
+                }
+                prevU = u;
+                prevH = hh;
+            }
+            return runs;
+        };
+        // A run as a shape: along the top, then back along the mirrored bottom.
+        const auto build = [&](const Run& run, bool closed, ID2D1GeometrySink* sink) {
+            if (run.top.size() < 2) return;
+            sink->BeginFigure(run.top.front(), closed ? D2D1_FIGURE_BEGIN_FILLED : D2D1_FIGURE_BEGIN_HOLLOW);
+            for (size_t i = 1; i < run.top.size(); ++i) sink->AddLine(run.top[i]);
+            for (size_t i = run.top.size(); i-- > 0;) sink->AddLine(D2D1::Point2F(run.top[i].x, 2.0f * cy - run.top[i].y));
+            sink->EndFigure(closed || !run.cut ? D2D1_FIGURE_END_CLOSED : D2D1_FIGURE_END_OPEN);
+        };
+
+        // The drop's shadow, as it comes free.
+        const float free = Clamp((dist - rr - r1) / (k0 * 0.5f), 0.0f, 1.0f);
+        const D2D1_POINT_2F c2 = D2D1::Point2F(capX + dir * dist, cy);
+        SoftGlow(D2D1::Point2F(c2.x, c2.y + 5.0f * s), std::max(rx, ry) * 1.45f, D2D1::ColorF(0, 0, 0, 0.32f * settingsOpacity_ * ease(free)));
+
+        // The body: what lies outside the pill, plus the strip of the pill's own edge that is now deep inside the
+        // joined body (so its outline there is covered); everywhere else the pill is left exactly as it drew itself.
+        const auto shape = [&](float iso, ComPtr<ID2D1PathGeometry>* out) {
+            const std::vector<Run> runs = trace(iso);
+            ComPtr<ID2D1GeometrySink> sk;
+            if (runs.empty() || FAILED(d2dFactory_->CreatePathGeometry(out->ReleaseAndGetAddressOf())) || FAILED((*out)->Open(&sk))) return false;
+            sk->SetFillMode(D2D1_FILL_MODE_WINDING);
+            for (const Run& run : runs) build(run, true, sk.Get());
+            return SUCCEEDED(sk->Close());
+        };
+        const auto combine = [&](ID2D1Geometry* a, ID2D1Geometry* bb, D2D1_COMBINE_MODE mode, ComPtr<ID2D1PathGeometry>* out) {
+            ComPtr<ID2D1GeometrySink> sk;
+            return SUCCEEDED(d2dFactory_->CreatePathGeometry(out->ReleaseAndGetAddressOf())) && SUCCEEDED((*out)->Open(&sk)) &&
+                   SUCCEEDED(a->CombineWithGeometry(bb, mode, nullptr, sk.Get())) && SUCCEEDED(sk->Close());
+        };
+        const float band = 1.6f * s;
+        ComPtr<ID2D1PathGeometry> bodyGeo, deepGeo, partA, rimKept, fillGeo;
+        ComPtr<ID2D1RoundedRectangleGeometry> inner, pillGeo;
+        const D2D1_RECT_F in = D2D1::RectF(rect.left + band, rect.top + band, rect.right - band, rect.bottom - band);
+        if (!shape(0.0f, &bodyGeo) ||
+            FAILED(d2dFactory_->CreateRoundedRectangleGeometry(D2D1::RoundedRect(in, std::max(0.0f, rad - band), std::max(0.0f, rad - band)), &inner)) ||
+            FAILED(d2dFactory_->CreateRoundedRectangleGeometry(D2D1::RoundedRect(rect, rad, rad), &pillGeo)) ||
+            !combine(bodyGeo.Get(), inner.Get(), D2D1_COMBINE_MODE_EXCLUDE, &partA)) {
+            return;
+        }
+        // A thin neck is thinner than that deep body, which would leave the pill's end-cap rim drawn across it: the
+        // strip of the rim the neck runs through is always covered, up to just short of the neck's walls.
+        const bool deepOk = shape(-band - 0.4f * s, &deepGeo);
+        if (deepOk) {
+            float neckHalf = 1e9f;
+            for (float u = r1 - band - 1.5f * s; u <= r1 + 1.5f * s; u += 0.25f) neckHalf = std::min(neckHalf, halfAt(u, 0.0f));
+            const float half = std::max(neckHalf - 0.6f * s, neckHalf * 0.5f);
+            ComPtr<ID2D1RectangleGeometry> strip;
+            ComPtr<ID2D1PathGeometry> deeper;
+            const float xa = capX + dir * (r1 - band - 1.5f * s), xb = capX + dir * (r1 + 1.5f * s);
+            if (neckHalf > 0.3f && neckHalf < 1e8f &&
+                SUCCEEDED(d2dFactory_->CreateRectangleGeometry(D2D1::RectF(std::min(xa, xb), cy - half, std::max(xa, xb), cy + half), &strip)) &&
+                combine(deepGeo.Get(), strip.Get(), D2D1_COMBINE_MODE_UNION, &deeper)) {
+                deepGeo = deeper;
+            }
+        }
+        if (deepOk && combine(pillGeo.Get(), deepGeo.Get(), D2D1_COMBINE_MODE_EXCLUDE, &rimKept)) {
+            if (!combine(partA.Get(), rimKept.Get(), D2D1_COMBINE_MODE_EXCLUDE, &fillGeo)) return;
+        } else {
+            if (!combine(bodyGeo.Get(), pillGeo.Get(), D2D1_COMBINE_MODE_EXCLUDE, &fillGeo)) return;
+        }
+        // The pill's own colours at its end, top to bottom, so the new body is the same material.
+        D2D1_COLOR_F fill = liquidBodyOk_ ? liquidBody_ : pillBgColor_;
+        fill.a = std::max(0.9f, Clamp(pillBgColor_.a * settingsOpacity_, 0.0f, 1.0f));
+        D2D1_COLOR_F topC = liquidTopOk_ ? liquidTop_ : fill, botC = liquidBotOk_ ? liquidBot_ : fill;
+        topC.a = botC.a = fill.a;
+        const D2D1_GRADIENT_STOP stops[] = {{0.2f, topC}, {0.68f, fill}, {0.85f, botC}};
+        if (ID2D1LinearGradientBrush* br = UseLinearGradient(dropletBodyGrad_, stops, 3, D2D1::Point2F(0, rect.top),
+                                                             D2D1::Point2F(0, rect.bottom))) {
+            target_->FillGeometry(fillGeo.Get(), br);
+        } else {
+            target_->FillGeometry(fillGeo.Get(), AcquireBrush(fill));
+        }
+        // The outline, exactly as the pill draws its own.
+        D2D1_COLOR_F borderColor;
+        float strokeWidth = 1.0f;
+        if (PillBorder(IslandKind::Media, settings, &borderColor, &strokeWidth)) {
+            ComPtr<ID2D1PathGeometry> lineGeo;
+            ComPtr<ID2D1GeometrySink> ls;
+            if (SUCCEEDED(d2dFactory_->CreatePathGeometry(&lineGeo)) && SUCCEEDED(lineGeo->Open(&ls))) {
+                // Only where the outline leaves the pill's own (which is already drawn).
+                for (const Run& run : trace(-0.5f)) {
+                    Run part{{}, true};
+                    const auto flush = [&]() {
+                        if (part.top.size() >= 2) {
+                            ls->BeginFigure(part.top.front(), D2D1_FIGURE_BEGIN_HOLLOW);
+                            for (size_t i = 1; i < part.top.size(); ++i) ls->AddLine(part.top[i]);
+                            ls->EndFigure(D2D1_FIGURE_END_OPEN);
+                            ls->BeginFigure(D2D1::Point2F(part.top.front().x, 2.0f * cy - part.top.front().y), D2D1_FIGURE_BEGIN_HOLLOW);
+                            for (size_t i = 1; i < part.top.size(); ++i) ls->AddLine(D2D1::Point2F(part.top[i].x, 2.0f * cy - part.top[i].y));
+                            ls->EndFigure(D2D1_FIGURE_END_OPEN);
+                        }
+                        part.top.clear();
+                    };
+                    bool prevOwn = false;
+                    D2D1_POINT_2F prev{};
+                    for (size_t i = 0; i < run.top.size(); ++i) {
+                        const D2D1_POINT_2F pt = run.top[i];
+                        const bool own = pillSd(dir * (pt.x - capX), cy - pt.y) < -0.5f + 0.12f;
+                        if (own) {
+                            if (!part.top.empty()) { part.top.push_back(pt); flush(); }
+                        } else {
+                            if (part.top.empty() && i > 0 && prevOwn) part.top.push_back(prev);
+                            part.top.push_back(pt);
+                        }
+                        prevOwn = own;
+                        prev = pt;
+                    }
+                    flush();
+                }
+                if (SUCCEEDED(ls->Close())) target_->DrawGeometry(lineGeo.Get(), AcquireBrush(borderColor), strokeWidth);
+            }
+        }
+        // Once it is its own body, a faint gleam on its top.
+        if (free > 0.01f) {
+            const D2D1_GRADIENT_STOP gloss[] = {{0.0f, D2D1::ColorF(1, 1, 1, 0.16f * free)}, {1.0f, D2D1::ColorF(1, 1, 1, 0.0f)}};
+            const D2D1_POINT_2F hl = D2D1::Point2F(c2.x, c2.y - ry * 0.55f);
+            if (ID2D1RadialGradientBrush* br = UseRadialGradient(dropletGlossSlot_, gloss, 2, hl, rx * 0.62f, ry * 0.3f)) {
+                target_->FillEllipse(D2D1::Ellipse(hl, rx * 0.62f, ry * 0.3f), br);
+            }
+        }
+
+        // The transfer inside it.
+        const float show = ease((t - 0.68f) / 0.25f) * (since >= 0.0f ? 1.0f - ease((since - 0.65f) / 0.25f) : 1.0f);
+        if (show <= 0.01f) return;
+        const float rr2 = rr * 0.66f;
+        const bool done = since >= 0.0f;
+        const D2D1_COLOR_F blue = dropletUpload_ ? D2D1::ColorF(0.55f, 0.45f, 1.0f) : D2D1::ColorF(0.04f, 0.52f, 1.0f);
+        const D2D1_COLOR_F green = D2D1::ColorF(0.2f, 0.84f, 0.35f);
+        target_->DrawEllipse(D2D1::Ellipse(c2, rr2, rr2), AcquireBrush(D2D1::ColorF(1, 1, 1, 0.16f * show)), 2.6f * s);
+        constexpr float kTop = -3.14159265f / 2.0f;
+        if (done || dropletProgress_ >= 0.0f) {
+            const float p = done ? 1.0f : Clamp(dropletProgress_, 0.0f, 1.0f);
+            StrokeArc(c2, rr2, kTop, 6.2830f * std::min(p, 0.9999f), WithAlpha(done ? green : blue, show), 2.6f * s);
+        } else {
+            // Size unknown: a quarter arc goes round.
+            StrokeArc(c2, rr2, kTop + static_cast<float>(std::fmod(now * 4.0, 6.2831853)), 1.5f, WithAlpha(blue, show), 2.6f * s);
+        }
+        ID2D1SolidColorBrush* br = AcquireBrush(D2D1::ColorF(1, 1, 1, 0.92f * show));
+        if (!done) {
+            const float up = dropletUpload_ ? -1.0f : 1.0f;  // the arrow points where the bytes go
+            const D2D1_POINT_2F tip = D2D1::Point2F(c2.x, c2.y + 5.0f * s * up);
+            target_->DrawLine(D2D1::Point2F(c2.x, c2.y - 6.0f * s * up), tip, br, 1.8f * s, RoundCapStroke());
+            target_->DrawLine(D2D1::Point2F(c2.x - 4.0f * s, c2.y + 1.0f * s * up), tip, br, 1.8f * s, RoundCapStroke());
+            target_->DrawLine(D2D1::Point2F(c2.x + 4.0f * s, c2.y + 1.0f * s * up), tip, br, 1.8f * s, RoundCapStroke());
+        } else {
+            target_->DrawLine(D2D1::Point2F(c2.x - 5.0f * s, c2.y), D2D1::Point2F(c2.x - 1.5f * s, c2.y + 4.0f * s), br, 2.0f * s,
+                              RoundCapStroke());
+            target_->DrawLine(D2D1::Point2F(c2.x - 1.5f * s, c2.y + 4.0f * s), D2D1::Point2F(c2.x + 5.5f * s, c2.y - 4.0f * s), br,
+                              2.0f * s, RoundCapStroke());
+        }
+    }
+
+    // ── Edge lights ──────────────────────────────────────────────────────────
+    // When the charger goes in a
+    // green light laps it and the edge fills to the battery level, then fades.
+    static float OutlineLength(D2D1_RECT_F r, float rad) {
+        rad = std::min(rad, std::min(r.right - r.left, r.bottom - r.top) * 0.5f);
+        return 2.0f * std::max(0.0f, (r.right - r.left) - 2 * rad) + 2.0f * std::max(0.0f, (r.bottom - r.top) - 2 * rad) +
+               2.0f * 3.14159265f * rad;
+    }
+    // The point `dist` along the outline, clockwise from the top centre.
+    static D2D1_POINT_2F OutlineAt(D2D1_RECT_F r, float rad, float dist) {
+        constexpr float kPiF = 3.14159265f;
+        rad = std::min(rad, std::min(r.right - r.left, r.bottom - r.top) * 0.5f);
+        const float L = OutlineLength(r, rad);
+        dist = std::fmod(std::fmod(dist, L) + L, L);
+        const float sw = std::max(0.0f, (r.right - r.left) - 2 * rad), sh = std::max(0.0f, (r.bottom - r.top) - 2 * rad);
+        const float cx = (r.left + r.right) * 0.5f, arc = kPiF * 0.5f * rad;
+        if (dist < sw * 0.5f) return {cx + dist, r.top};
+        dist -= sw * 0.5f;
+        if (dist < arc) { const float a = -kPiF * 0.5f + dist / rad; return {r.right - rad + rad * std::cos(a), r.top + rad + rad * std::sin(a)}; }
+        dist -= arc;
+        if (dist < sh) return {r.right, r.top + rad + dist};
+        dist -= sh;
+        if (dist < arc) { const float a = dist / rad; return {r.right - rad + rad * std::cos(a), r.bottom - rad + rad * std::sin(a)}; }
+        dist -= arc;
+        if (dist < sw) return {r.right - rad - dist, r.bottom};
+        dist -= sw;
+        if (dist < arc) { const float a = kPiF * 0.5f + dist / rad; return {r.left + rad + rad * std::cos(a), r.bottom - rad + rad * std::sin(a)}; }
+        dist -= arc;
+        if (dist < sh) return {r.left, r.bottom - rad - dist};
+        dist -= sh;
+        if (dist < arc) { const float a = kPiF + dist / rad; return {r.left + rad + rad * std::cos(a), r.top + rad + rad * std::sin(a)}; }
+        dist -= arc;
+        return {r.left + rad + dist, r.top};
+    }
+    void StrokeOutline(D2D1_RECT_F r, float rad, float from, float to, D2D1_COLOR_F col, float width) {
+        if (to <= from || col.a <= 0.003f) return;
+        ComPtr<ID2D1PathGeometry> g;
+        ComPtr<ID2D1GeometrySink> sink;
+        if (FAILED(d2dFactory_->CreatePathGeometry(&g)) || FAILED(g->Open(&sink))) return;
+        const int n = std::clamp(static_cast<int>((to - from) / 3.0f), 2, 600);
+        sink->BeginFigure(OutlineAt(r, rad, from), D2D1_FIGURE_BEGIN_HOLLOW);
+        for (int i = 1; i <= n; ++i) sink->AddLine(OutlineAt(r, rad, from + (to - from) * i / n));
+        sink->EndFigure(D2D1_FIGURE_END_OPEN);
+        if (FAILED(sink->Close())) return;
+        target_->DrawGeometry(g.Get(), AcquireBrush(col), width, RoundCapStroke());
+    }
+    void DrawComet(D2D1_RECT_F r, float rad, float head, D2D1_COLOR_F col, float tail, float alpha, float s) {
+        constexpr int n = 36;
+        for (int k = n; k >= 1; --k) {
+            const float f = static_cast<float>(k) / n;
+            const D2D1_POINT_2F p = OutlineAt(r, rad, head - tail * f);
+            const float cr = s * (2.6f - 1.6f * f);
+            target_->FillEllipse(D2D1::Ellipse(p, cr, cr), AcquireBrush(WithAlpha(col, alpha * 0.75f * (1 - f) * (1 - f))));
+        }
+        const D2D1_POINT_2F p = OutlineAt(r, rad, head);
+        SoftGlow(p, 14.0f * s, WithAlpha(col, 0.55f * alpha));
+        target_->FillEllipse(D2D1::Ellipse(p, 2.8f * s, 2.8f * s), AcquireBrush(D2D1::ColorF(1, 1, 1, alpha)));
+    }
+
+    void DrawEdgeLights(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, float radius, double now) {
+        // The charger went in (polled once a second).
+        if (now - edgePowerPolledAt_ > 1.0) {
+            edgePowerPolledAt_ = now;
+            SYSTEM_POWER_STATUS ps{};
+            if (GetSystemPowerStatus(&ps)) {
+                const bool battery = ps.BatteryFlag != 128 && ps.BatteryFlag != 255 && ps.BatteryLifePercent <= 100;
+                if (edgeAcKnown_ && !edgeAcOnline_ && ps.ACLineStatus == 1 && battery) {
+                    g_chargeInLevel.store(ps.BatteryLifePercent / 100.0f, std::memory_order_relaxed);
+                    g_chargeInAt.store(now, std::memory_order_relaxed);
+                }
+                edgeAcKnown_ = ps.ACLineStatus != 255;
+                edgeAcOnline_ = ps.ACLineStatus == 1;
+            }
+        }
+        if (!settings.liquidIsland || TransferReducedMotion()) return;
+        const float s = settings.sizeScale;
+        const D2D1_RECT_F o = D2D1::RectF(rect.left + 0.8f * s, rect.top + 0.8f * s, rect.right - 0.8f * s, rect.bottom - 0.8f * s);
+        const float rad = std::max(0.0f, radius - 0.8f * s);
+        const float L = OutlineLength(o, rad);
+        const auto ease = [](float x) { x = Clamp(x, 0.0f, 1.0f); return x * x * (3.0f - 2.0f * x); };
+        const auto easeOut = [](float x) { x = Clamp(x, 0.0f, 1.0f); return 1.0f - (1.0f - x) * (1.0f - x) * (1.0f - x); };
+        const D2D1_COLOR_F green = D2D1::ColorF(0.19f, 0.82f, 0.35f);
+        const double edgeChargeAt_ = g_chargeInAt.load(std::memory_order_relaxed);
+        const float edgeChargeLevel_ = g_chargeInLevel.load(std::memory_order_relaxed);
+        const float ga = static_cast<float>(now - edgeChargeAt_);
+        if (edgeChargeAt_ >= 0.0 && ga >= 0.0f && ga < 2.6f) {
+            if (ga < 0.45f) DrawComet(o, rad, L * (ga / 0.45f), green, L * 0.35f, 1.0f - ease((ga / 0.45f - 0.8f) / 0.2f), s);
+            if (ga > 0.4f) {
+                const float fill = easeOut((ga - 0.4f) / 0.9f) * edgeChargeLevel_;
+                const float a = 1.0f - ease((ga - 2.0f) / 0.6f);
+                StrokeOutline(o, rad, 0.0f, L * fill, WithAlpha(green, 0.28f * a), 7.5f * s);
+                StrokeOutline(o, rad, 0.0f, L * fill, WithAlpha(green, a), 2.4f * s);
+                const D2D1_POINT_2F p = OutlineAt(o, rad, L * fill);
+                target_->FillEllipse(D2D1::Ellipse(p, 2.6f * s, 2.6f * s), AcquireBrush(D2D1::ColorF(1, 1, 1, a)));
+            }
+        }
+        if (edgeChargeAt_ >= 0.0 && ga >= 0.0f && ga < 2.6f) {
+            fxPadNext_ = std::max(fxPadNext_, 16.0f * s);
+        }
+    }
+
+    // The chorus bloom and the beat. Before each chorus the pill draws in and its glow dims, like a held
+    // breath; on the chorus's first word it springs open and rings of the album's colour leave it. With a
+    // confident tempo it also swells a hair on every beat. Collapsed pill only.
+    void SignatureMotion(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, double now, float* kw,
+                         float* kh) {
+        bloomGlow_ = 1.0f;
+        bloomFlash_ = 0.0f;
+        bloomRingAge_ = -1.0f;
+        const bool collapsed = (rect.bottom - rect.top) / std::max(0.1f, settings.sizeScale) <= MediaLayout::kExpandedMinHeight;
+        if (!collapsed || !state.media.playing) return;
+        const bool still = TransferReducedMotion();  // Windows' "show animations" is off: fades only
+        if (settings.chorusBloom && CollapsedLyricsActive(state, settings)) {
+            const auto& map = SongMapFor(state);
+            const LyricsCursor cur = CurrentLyrics(state);
+            int64_t chorus = -1;
+            for (const MusicSense::Section& s : map) {
+                if (s.part == MusicSense::Part::Chorus && s.startMs > cur.posMs - 1300) {
+                    chorus = s.startMs;
+                    break;
+                }
+            }
+            if (chorus >= 0 && cur.usable) {
+                double before = (chorus - cur.posMs) / 1000.0;
+                // With a known tempo, the burst lands on the nearest beat.
+                const double period = g_beatPeriod.load(std::memory_order_relaxed);
+                if (period > 0.25) {
+                    const double at = now + before, anchor = g_beatAnchor.load(std::memory_order_relaxed);
+                    const double beat = anchor + std::round((at - anchor) / period) * period;
+                    if (std::fabs(beat - at) < 0.12) before = beat - now;
+                }
+                if (before > 0.0 && before < 1.6) bloomArmed_ = chorus;  // it breathed in, so it may bloom
+                if (before > -1.3 && before < 1.6) fxPadNext_ = std::max(fxPadNext_, 40.0f * settings.sizeScale);
+                if (before > 0.0 && before < 1.5) {
+                    const float in = SmoothStep01(static_cast<float>(1.0 - before / 1.5));
+                    if (!still) *kw *= 1.0f - 0.04f * in, *kh *= 1.0f - 0.03f * in;
+                    bloomGlow_ = 1.0f - 0.8f * in;
+                } else if (before <= 0.0 && before > -1.2 && bloomArmed_ == chorus) {
+                    const float a = static_cast<float>(-before);
+                    const float wob = std::exp(-a / 0.28f);
+                    const float ph = a * 2.0f * 3.14159265f * 1.5f;
+                    if (!still) {
+                        *kw *= 1.0f + wob * (-0.04f * std::cos(ph) + 0.11f * std::sin(ph));
+                        *kh *= 1.0f + wob * (-0.03f * std::cos(ph) + 0.07f * std::sin(ph));
+                        bloomRingAge_ = a;
+                    }
+                    bloomFlash_ = a < 0.6f ? 1.0f : 0.0f;
+                }
+            }
+        }
+        if (settings.beatLocked && !still) {
+            const double ph = MusicSense::BeatPhase(g_beatPeriod.load(std::memory_order_relaxed),
+                                                    g_beatAnchor.load(std::memory_order_relaxed), now);
+            if (ph >= 0.0) {
+                const float pump = std::exp(-static_cast<float>(ph) * 6.0f);
+                *kw *= 1.0f + 0.012f * pump;
+                *kh *= 1.0f + 0.03f * pump;
+            }
+        }
+    }
+
+    void DrawBloomRings(const Settings& settings, D2D1_RECT_F rect, float radius) {
+        if (bloomRingAge_ < 0.0f) return;
+        const D2D1_COLOR_F hero = VividColor(currentAccent_.a > 0.0f ? currentAccent_ : D2D1::ColorF(0x4cc9f0), 0.0f, 0.8f, 1.0f);
+        const float s = settings.sizeScale;
+        for (int i = 0; i < 2; ++i) {
+            const float u = (bloomRingAge_ - i * 0.14f) / 0.85f;
+            if (u <= 0.0f || u >= 1.0f) continue;
+            const float grow = (1.0f - (1.0f - u) * (1.0f - u) * (1.0f - u)) * 34.0f * s * (i ? 0.8f : 1.0f);
+            const float a = (1.0f - u) * (1.0f - u) * (i ? 0.45f : 0.85f) * settingsOpacity_;
+            const D2D1_RECT_F r = D2D1::RectF(rect.left - grow, rect.top - grow * 0.55f, rect.right + grow, rect.bottom + grow * 0.55f);
+            const float rad = std::min(radius + grow * 0.55f, (r.bottom - r.top) * 0.5f);
+            target_->DrawRoundedRectangle(D2D1::RoundedRect(r, rad, rad), AcquireBrush(WithAlpha(hero, a * 0.35f)),
+                                          (7.0f - 5.0f * u) * s * 2.2f);
+            target_->DrawRoundedRectangle(D2D1::RoundedRect(r, rad, rad), AcquireBrush(WithAlpha(hero, a)), (3.2f - 2.4f * u) * s);
+        }
+    }
+
+    // The media island's edge glows in the album's colour and breathes with the music: a soft halo that
+    // swells on each beat over a quiet rim. Drawn last, over everything, only while music plays.
+    void DrawMusicPulse(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, float radius,
+                        double now) {
+        const bool fresh = pulseLast_ >= 0.0 && now - pulseLast_ < 0.25;
+        const float dt = fresh ? Clamp(static_cast<float>(now - pulseLast_), 0.001f, 0.05f) : 0.016f;
+        pulseLast_ = now;
+        const bool on = settings.mediaBorderPulse && state.media.playing && !TransferReducedMotion();
+        // Follow exactly what the visualiser shows: the bass and beat kick for the frequency styles
+        // (Pulse Orb, Plasma Thread), the level the bars draw otherwise.
+        float target = 0.0f;
+        if (on) {
+            if (settings.spectrumStyle == SpectrumStyle::Orb || settings.spectrumStyle == SpectrumStyle::Plasma) {
+                target = Clamp(0.55f * specBass_ + 0.85f * specKick_, 0.0f, 1.0f);
+            } else if (!state.waveform.empty()) {
+                const size_t n = state.waveform.size();
+                const float level = Clamp(state.waveform[(state.waveformWrite + n - 1) % n], 0.0f, 1.0f);
+                pulseSlow_ += (level - pulseSlow_) * (1.0f - std::exp(-dt / 1.2f));
+                // The bars' height, with extra lift when it jumps above the recent average.
+                target = Clamp(0.55f * level + 2.0f * std::max(0.0f, level - pulseSlow_), 0.0f, 1.0f);
+            }
+        }
+        // Move on the beat: with a confident tempo the glow follows the predicted beat, softer in quiet bars
+        // but never lost. Without one it stays the plain pulse above.
+        if (on && settings.beatLocked) {
+            beatLoud_ += (target - beatLoud_) * (1.0f - std::exp(-dt / 1.5f));
+            const double ph = MusicSense::BeatPhase(g_beatPeriod.load(std::memory_order_relaxed),
+                                                    g_beatAnchor.load(std::memory_order_relaxed), now);
+            if (ph >= 0.0) {
+                const float loud = Clamp(beatLoud_ * 2.0f, 0.0f, 1.0f);
+                target = 0.33f + (0.45f + 0.23f * loud) * std::exp(-static_cast<float>(ph) * 7.0f);
+            }
+        }
+        // The chorus bloom: held breath before it, a flash on it.
+        target = std::max(target * bloomGlow_, bloomFlash_);
+        pulseGlow_ += (target - pulseGlow_) * (1.0f - std::exp(-dt / (target > pulseGlow_ ? 0.02f : 0.16f)));
+        pulseOn_ += ((on ? 1.0f : 0.0f) - pulseOn_) * (1.0f - std::exp(-dt / 0.4f));
+        if (pulseOn_ < 0.01f) return;
+
+        D2D1_COLOR_F c = currentAccent_;
+        const float s = std::max(0.5f, settings.sizeScale);
+        const float g = pulseGlow_;
+        // Halo: three strokes centred ever further outside the edge, fading out.
+        for (int k = 2; k >= 0; --k) {
+            const float width = (1.6f + 2.2f * k) * s * (0.7f + 0.6f * g);
+            const float out = width * 0.5f;
+            c.a = Clamp(pulseOn_ * g * (0.30f - 0.08f * k) * settingsOpacity_, 0.0f, 1.0f);
+            if (c.a < 0.004f) continue;
+            if (ID2D1SolidColorBrush* b = AcquireBrush(c)) {
+                const D2D1_RECT_F r = D2D1::RectF(rect.left - out, rect.top - out, rect.right + out, rect.bottom + out);
+                DrawIslandShape(r, radius + out, settings.w11Style, settings.notchStyle, b, width);
+            }
+        }
+        // Rim: always there while playing, brighter on the beat.
+        c.a = Clamp(pulseOn_ * (0.22f + 0.55f * g) * settingsOpacity_, 0.0f, 1.0f);
+        if (ID2D1SolidColorBrush* b = AcquireBrush(c)) {
+            const D2D1_RECT_F r = D2D1::RectF(rect.left + 0.6f, rect.top + 0.6f, rect.right - 0.6f, rect.bottom - 0.6f);
+            DrawIslandShape(r, std::max(0.0f, radius - 0.6f), settings.w11Style, settings.notchStyle, b, 1.2f * s);
+        }
     }
 
     // A real soft shadow, approximated by stacking concentric rounded shapes
@@ -24569,6 +29982,23 @@ class Renderer {
     // Each layer is individually subtle; together they give the pill depth
     // instead of the flat single-fill look it had before. Deliberately absent:
     // any bright rim, hairline or sheen tracing the island's edge.
+    // The island's outline colour and width (false when it has none).
+    bool PillBorder(IslandKind kind, const Settings& settings, D2D1_COLOR_F* color, float* width) const {
+        if (settings.contourBorderMode == ContourBorderMode::Borderless || !settings.contourBorderEnabled) return false;
+        D2D1_COLOR_F borderColor = settings.contourBorderColor;
+        float strokeWidth = settings.w11Style ? 1.0f : 0.8f;
+        if (settings.contourBorderMode == ContourBorderMode::Auto && currentAccent_.a > 0.0f) {
+            borderColor = currentAccent_;
+            borderColor.a = std::min(1.0f, (kind == IslandKind::Idle ? 0.35f : 0.60f) * settingsOpacity_);
+            strokeWidth = 1.0f;
+        } else {
+            borderColor.a = std::min(1.0f, borderColor.a * settingsOpacity_);
+        }
+        *color = borderColor;
+        *width = strokeWidth;
+        return true;
+    }
+
     void DrawPillSurface(D2D1_RECT_F rect, float radius, IslandKind kind, const Settings& settings) {
         // The dark tint scrim exists to deepen an opaque background. With a real
         // backdrop enabled it would just mud up the blur, so it is skipped.
@@ -24603,22 +30033,9 @@ class Renderer {
             FillAccentBloom(rect, radius, bloom * settings.accentBloom);
         }
 
-        if (settings.contourBorderMode != ContourBorderMode::Borderless && settings.contourBorderEnabled) {
-            D2D1_COLOR_F borderColor = settings.contourBorderColor;
-            float strokeWidth = settings.w11Style ? 1.0f : 0.8f;
-
-            if (settings.contourBorderMode == ContourBorderMode::Auto) {
-                if (currentAccent_.a > 0.0f) {
-                    borderColor = currentAccent_;
-                    borderColor.a = std::min(1.0f, (kind == IslandKind::Idle ? 0.35f : 0.60f) * settingsOpacity_);
-                    strokeWidth = 1.0f;
-                } else {
-                    borderColor.a = std::min(1.0f, borderColor.a * settingsOpacity_);
-                }
-            } else {
-                borderColor.a = std::min(1.0f, borderColor.a * settingsOpacity_);
-            }
-
+        D2D1_COLOR_F borderColor;
+        float strokeWidth = 1.0f;
+        if (PillBorder(kind, settings, &borderColor, &strokeWidth)) {
             if (ID2D1SolidColorBrush* border = AcquireBrush(borderColor)) {
                 D2D1_RECT_F borderRect = D2D1::RectF(rect.left + 0.5f, rect.top + 0.5f,
                                                      rect.right - 0.5f, rect.bottom - 0.5f);
@@ -25968,7 +31385,7 @@ class Renderer {
         DrawLine(d.subtitle, smallTextFormat_.Get(), tx, textRight - tx, cy + 9.0f, mutedBrush_.Get());
 
 
-        static const wchar_t* kThree[] = {L"Copy", L"Open", L"Show"};
+        static const wchar_t* kThree[] = {L"Copy", L"Open", L"Folder"};
         for (int i = 0; i < buttons; ++i) {
             const float left = rect.left + DropLayout::BtnLeft(w, buttons, i);
             const D2D1_RECT_F b = D2D1::RectF(left, cy - DropLayout::kBtnH * 0.5f, left + DropLayout::kBtnW,
@@ -26119,7 +31536,7 @@ class Renderer {
 
             wchar_t sizeBuf[40] = {};
             if (item.isText) {
-                swprintf_s(sizeBuf, L"%zu ch", item.text.size());
+                swprintf_s(sizeBuf, L"%zu chars", item.text.size());
             } else if (item.isDirectory) {
                 wcscpy_s(sizeBuf, L"—");
             } else if (item.sizeBytes >= 1073741824ull) {
@@ -26527,7 +31944,7 @@ class Renderer {
 
         if (static_cast<int>(devices.size()) > capacity && smallTextFormat_) {
             wchar_t moreBuf[32] = {};
-            swprintf_s(moreBuf, L"+%d", static_cast<int>(devices.size()) - capacity);
+            swprintf_s(moreBuf, L"%d more", static_cast<int>(devices.size()) - capacity);
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
             mutedBrush_->SetOpacity(0.65f);
             target_->DrawTextW(moreBuf, static_cast<UINT32>(wcslen(moreBuf)), smallTextFormat_.Get(),
@@ -26842,51 +32259,74 @@ class Renderer {
         }
     }
 
+    // The Lyrics tab: the song's cover, title and artist with the live visualizer on top, the album colours
+    // behind, and the same scrolling karaoke lines as the full lyrics view (clickable to sync or seek).
     void DrawLyricsDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings,
                              float scale) {
         const double now = NowSeconds();
-
-        // If the tab wasn't on screen a moment ago (island was collapsed), its scroll
-        // position, highlight and visualizer fade are stale. Snap them to the current
-        // state instead of animating them while the island is still expanding.
         {
             const bool lyricsFresh = lyricsLastDrawn_ >= 0.0 && (now - lyricsLastDrawn_) < 0.25;
             lyricsLastDrawn_ = now;
             g_lastLyricsViewTime.store(now, std::memory_order_relaxed);
             if (!lyricsFresh) {
-                lyricsScrollAnimStartTime_ = -1.0;  // triggers the snap branch below
-                lyricsWaveformFadeTime_ = -1.0;     // snaps the visualizer alpha
+                lyricsWaveformFadeTime_ = -1.0;  // snaps the visualizer alpha
             }
         }
 
-        // Lyric effects ramp: 0 while the island is still resizing, then eases to 1 over 0.3s.
-        // A fresh open of the tab on an already-settled island goes straight to 1 (old behaviour).
+        // Album colours behind the lyrics, as on the player (dark themes only); while they show, the dim
+        // text is see-through white instead of grey.
+        struct MutedColorGuard {
+            ID2D1SolidColorBrush* brush = nullptr;
+            D2D1_COLOR_F color{};
+            ~MutedColorGuard() {
+                if (brush) brush->SetColor(color);
+            }
+        } mutedGuard;
         {
-            const bool fxRecent = lyricsFxLast_ >= 0.0 && (now - lyricsFxLast_) < 0.25;
-            const float fxDt = fxRecent ? Clamp(static_cast<float>(now - lyricsFxLast_), 0.001f, 0.05f) : 0.0f;
-            lyricsFxLast_ = now;
-            if (!islandSettled_) {
-                lyricsFxMix_ = 0.0f;
-            } else if (!fxRecent) {
-                lyricsFxMix_ = 1.0f;
-            } else {
-                lyricsFxMix_ = std::min(1.0f, lyricsFxMix_ + fxDt / 0.30f);
-            }
-            if (!islandSettled_ || lyricsFxMix_ < 1.0f) {
-                g_layoutDirty = true;  // keep frames coming until the effects are fully in
+            const D2D1_COLOR_F textColor = textBrush_->GetColor();
+            const bool darkTheme = textColor.r + textColor.g + textColor.b > 1.8f;
+            if (settings.mediaAmbientCover && darkTheme && state.media.art) {
+                DrawAmbientCover(state.media, rect, now, 1.0f);
+                mutedGuard.brush = mutedBrush_.Get();
+                mutedGuard.color = mutedBrush_->GetColor();
+                mutedBrush_->SetColor(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.78f));
             }
         }
 
-        // ── Header: title on the left, tiny live visualizer on the right ─────
-        textBrush_->SetOpacity(0.96f);
-        if (boldTextFormat_) {
-            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-            const wchar_t* title = Loc(L"Lyrics");
-            target_->DrawTextW(title, static_cast<UINT32>(wcslen(title)), boldTextFormat_.Get(),
-                               D2D1::RectF(rect.left + 26.0f * scale, rect.top + 14.0f * scale,
-                                           rect.right - 96.0f * scale, rect.top + 36.0f * scale),
-                               textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-            boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        // ── Header: small cover, title over artist, the live visualizer on the right ──
+        {
+            const float art = 30.0f * scale;
+            const D2D1_RECT_F artRect = D2D1::RectF(rect.left + 24.0f * scale, rect.top + 12.0f * scale,
+                                                    rect.left + 24.0f * scale + art, rect.top + 12.0f * scale + art);
+            DrawAlbumArt(state.media, artRect, now, 7.0f * scale, false);
+            const float textLeft = artRect.right + 10.0f * scale;
+            const float textRight = rect.right - 92.0f * scale;
+            const std::wstring title = state.media.title.empty() ? std::wstring(Loc(L"Unknown")) : state.media.title;
+            // (A marquee layout takes the format's alignment when it is built: these must be leading.)
+            IDWriteTextFormat* titleFmt = boldTextFormat_ ? boldTextFormat_.Get() : textFormat_.Get();
+            const DWRITE_TEXT_ALIGNMENT titleAlign = titleFmt ? titleFmt->GetTextAlignment() : DWRITE_TEXT_ALIGNMENT_LEADING;
+            const DWRITE_TEXT_ALIGNMENT subAlign = smallTextFormat_ ? smallTextFormat_->GetTextAlignment()
+                                                                    : DWRITE_TEXT_ALIGNMENT_LEADING;
+            if (titleFmt) titleFmt->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            if (smallTextFormat_) smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            textBrush_->SetOpacity(0.96f);
+            DrawMarqueeText(title, D2D1::RectF(textLeft, rect.top + 10.0f * scale, textRight, rect.top + 27.0f * scale),
+                            titleFmt, textBrush_.Get(), now, 30.0f,
+                            lyricsTabTitleCache_);
+            std::wstring sub = state.media.artist;
+            if (now < g_lyricSyncNoteUntil.load(std::memory_order_relaxed)) {
+                // Just synced by a tap or the menu: say so, with the correction for this song.
+                wchar_t note[64] = {};
+                swprintf_s(note, L"%s · %+d ms", Loc(L"Lyrics synced"), g_lyricsSongOffsetMs.load());
+                sub = note;
+            }
+            if (!sub.empty()) {
+                mutedBrush_->SetOpacity(0.85f);
+                DrawMarqueeText(sub, D2D1::RectF(textLeft, rect.top + 28.0f * scale, textRight, rect.top + 43.0f * scale),
+                                smallTextFormat_.Get(), mutedBrush_.Get(), now, 30.0f, lyricsTabArtistCache_);
+            }
+            if (titleFmt) titleFmt->SetTextAlignment(titleAlign);
+            if (smallTextFormat_) smallTextFormat_->SetTextAlignment(subAlign);
         }
 
         {
@@ -26902,9 +32342,9 @@ class Renderer {
 
             if (lyricsWaveformAlpha_ > 0.01f) {
                 const D2D1_RECT_F waveRect = D2D1::RectF(rect.right - 24.0f * scale - 56.0f * scale,
-                                                         rect.top + 17.0f * scale,
+                                                         rect.top + 18.0f * scale,
                                                          rect.right - 24.0f * scale,
-                                                         rect.top + 35.0f * scale);
+                                                         rect.top + 36.0f * scale);
                 ID2D1Layer* waveFadeLayer = AcquireLayer();
                 if (waveFadeLayer) {
                     target_->PushLayer(D2D1::LayerParameters(waveRect, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
@@ -26917,376 +32357,18 @@ class Renderer {
             }
         }
 
-        const D2D1_RECT_F bodyRect = D2D1::RectF(rect.left + 24.0f * scale, rect.top + 44.0f * scale,
-                                                 rect.right - 24.0f * scale, rect.bottom - 14.0f * scale);
-
-        if (textFormat_) {
-            textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-            textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        // ── Lines ── the sung one about a third of the way down, five still to come below it.
+        {
+            const D2D1_RECT_F zone = D2D1::RectF(rect.left + 14.0f * scale, rect.top + 50.0f * scale,
+                                                 rect.right - 14.0f * scale, rect.bottom - 12.0f * scale);
+            const float anchorY = zone.top + std::min((zone.bottom - zone.top) * 0.30f, 64.0f * scale);
+            const float availW = (rect.right - rect.left) - ImmersiveLayout::kPadX * 2.0f * scale;
+            std::vector<LyricHitLine> hits;
+            DrawLyricZone(state, settings, tabView_, zone, anchorY, availW, 5, now, rect.top, &hits);
+            PublishLyricHits(std::move(hits), 1);
         }
-
-        if (state.lyrics.fetching) {
-            const float pulse = 0.55f + 0.25f * std::sin(static_cast<float>(now * 2.0 * 3.14159265 * 0.6));
-            mutedBrush_->SetOpacity(pulse);
-            const wchar_t* msg = Loc(L"Fetching lyrics...");
-            target_->DrawTextW(msg, static_cast<UINT32>(wcslen(msg)), textFormat_.Get(), bodyRect,
-                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
-            mutedBrush_->SetOpacity(0.75f);
-            return;
-        }
-
-        if (!state.lyrics.hasData || state.lyrics.lines.empty()) {
-            mutedBrush_->SetOpacity(0.55f);
-            const wchar_t* msg = Loc(L"No lyrics found for this track.");
-            target_->DrawTextW(msg, static_cast<UINT32>(wcslen(msg)), textFormat_.Get(), bodyRect,
-                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
-            mutedBrush_->SetOpacity(0.75f);
-            return;
-        }
-
-        if (state.lyrics.synced) {
-            double currentPositionSec = state.media.positionTicks / 10000000.0;
-            if (state.media.playing && state.media.lastUpdatedTicks > 0) {
-                currentPositionSec += (GetTickCount64() - state.media.lastUpdatedTicks) / 1000.0;
-            }
-
-            // The reported position lags what you hear by a bit; nudge it forward.
-            // Raise this if lyrics feel late, lower it if they feel early.
-            const double kLyricsLookaheadSec = LyricsLookaheadSec();  // 0.49 baseline + speaker/Bluetooth offset
-            if (state.media.playing) {
-                currentPositionSec += kLyricsLookaheadSec;
-            }
-            const int64_t posMs = std::max<int64_t>(0, static_cast<int64_t>(currentPositionSec * 1000.0));
-
-            int currentIndex = 0;
-            for (size_t i = 0; i < state.lyrics.lines.size(); ++i) {
-                if (state.lyrics.lines[i].timeMs <= posMs) {
-                    currentIndex = static_cast<int>(i);
-                } else {
-                    break;
-                }
-            }
-
-            // Fixed-duration ease-in-out scroll toward the active line.
-            constexpr float kScrollAnimDurationSec = 0.55f;
-            constexpr float kHighlightFadeDurationSec = 0.65f;
-            const std::wstring trackKey = state.lyrics.matchedArtist + L"|" + state.lyrics.matchedTitle;
-            // While the island is resizing, keep scroll/highlight snapped to the current line
-            // (same snap as a fresh open). Animations resume once it settles, and the glow
-            // decay starts from that moment.
-            if (trackKey != lyricsScrollTrackKey_ || lyricsScrollAnimStartTime_ < 0.0 ||
-                lyricsFxMix_ <= 0.0f) {
-                lyricsScrollPos_ = static_cast<float>(currentIndex);
-                lyricsScrollAnimStartPos_ = lyricsScrollPos_;
-                lyricsScrollAnimTargetPos_ = lyricsScrollPos_;
-                lyricsScrollAnimStartTime_ = now;
-                lyricsScrollTrackKey_ = trackKey;
-                lyricsHighlightIndex_ = currentIndex;
-                lyricsHighlightPrevIndex_ = currentIndex;
-                lyricsHighlightFadeStartTime_ = now - kHighlightFadeDurationSec;
-            } else {
-                if (static_cast<float>(currentIndex) != lyricsScrollAnimTargetPos_) {
-                    lyricsScrollAnimStartPos_ = lyricsScrollPos_;
-                    lyricsScrollAnimTargetPos_ = static_cast<float>(currentIndex);
-                    lyricsScrollAnimStartTime_ = now;
-
-                    lyricsHighlightPrevIndex_ = lyricsHighlightIndex_;
-                    lyricsHighlightIndex_ = currentIndex;
-                    lyricsHighlightFadeStartTime_ = now;
-                }
-
-                const float elapsed = static_cast<float>(now - lyricsScrollAnimStartTime_);
-                const float t = Clamp(elapsed / kScrollAnimDurationSec, 0.0f, 1.0f);
-                lyricsScrollPos_ = lyricsScrollAnimStartPos_ +
-                    (lyricsScrollAnimTargetPos_ - lyricsScrollAnimStartPos_) * SmoothStep01(t);
-            }
-
-            constexpr int kContextLines = 2;
-            const float lineHeight = 42.0f * scale;
-            const float centerY = (bodyRect.top + bodyRect.bottom) * 0.5f;
-            const int baseIndex = static_cast<int>(std::floor(lyricsScrollPos_));
-
-            // Larger, heavier type for the focused line. Honors the Font family
-            // and Text size settings.
-            constexpr float kLyricsActiveFontSize = 19.5f;
-            const float activeFontSize = kLyricsActiveFontSize * scale * settings.textScale;
-            const wchar_t* activeFamily =
-                settings.fontFamily.empty() ? L"Segoe UI Variable Display" : settings.fontFamily.c_str();
-
-            auto makeActiveFormat = [&](float size, ComPtr<IDWriteTextFormat>& out) {
-                out.Reset();
-                if (!dwriteFactory_) {
-                    return;
-                }
-                HRESULT hr = dwriteFactory_->CreateTextFormat(
-                    activeFamily, nullptr, DWRITE_FONT_WEIGHT_BLACK, DWRITE_FONT_STYLE_NORMAL,
-                    DWRITE_FONT_STRETCH_NORMAL, size, L"", &out);
-                if (FAILED(hr) || !out) {
-                    out.Reset();
-                    dwriteFactory_->CreateTextFormat(
-                        L"Segoe UI", nullptr, DWRITE_FONT_WEIGHT_BLACK, DWRITE_FONT_STYLE_NORMAL,
-                        DWRITE_FONT_STRETCH_NORMAL, size, L"", &out);
-                }
-                if (out) {
-                    out->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
-                    out->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-                }
-                karaokeCache_.layout.Reset();  // cache is keyed by format pointer
-            };
-
-            if (std::fabs(lyricsActiveTextFormatSize_ - activeFontSize) > 0.01f || !lyricsActiveTextFormat_) {
-                makeActiveFormat(activeFontSize, lyricsActiveTextFormat_);
-                lyricsActiveTextFormatSize_ = activeFontSize;
-            }
-            IDWriteTextFormat* activeFormat =
-                lyricsActiveTextFormat_ ? lyricsActiveTextFormat_.Get() : boldTextFormat_.Get();
-
-            const float kMaxNeighborOpacity = settings.lyricsNeighborLinesVisible ? 0.55f : 0.22f;
-            const bool instantHighlightSwitch = settings.lyricsNeighborLinesVisible;
-            constexpr float kKaraokeUnsungOpacity = 0.6f;
-            constexpr float kKaraokeGlowTrailWidth = 46.0f;
-            constexpr float kKaraokeGlowLeadWidth = 6.0f;
-            constexpr float kKaraokeGlowPeakAlpha = 0.30f;
-
-            constexpr float kFocusFalloffLines = 2.2f;
-            auto EdgeFade = [&](float distanceFromCenter) -> float {
-                const float t = 1.0f - Clamp(std::fabs(distanceFromCenter) / kFocusFalloffLines, 0.0f, 1.0f);
-                return SmoothStep01(t);
-            };
-
-            for (int offset = -kContextLines; offset <= kContextLines; ++offset) {
-                const int idx = baseIndex + offset;
-                if (idx < 0 || idx >= static_cast<int>(state.lyrics.lines.size())) continue;
-
-                const float distance = static_cast<float>(idx) - lyricsScrollPos_;
-                const float y = centerY + distance * lineHeight;
-
-                const float edgeFade = EdgeFade(distance);
-                if (edgeFade <= 0.01f) continue;
-
-                D2D1_RECT_F lineRect = D2D1::RectF(
-                    bodyRect.left, y - lineHeight * 0.5f,
-                    bodyRect.right, y + lineHeight * 0.5f);
-
-                const std::wstring& line = state.lyrics.lines[idx].text;
-                const wchar_t* toDraw = line.empty() ? L"\u266A" : line.c_str();
-                const UINT32 toDrawLen = static_cast<UINT32>(line.empty() ? 1 : line.size());
-
-                float activeBlend = 0.0f;
-                float glowPulse = 0.0f;
-                float karaokeProgress = -1.0f;  // -1 = not the karaoke-wiped line right now
-                double karaokeLitChars = 0.0;   // sung characters of `toDraw` (KaraokeTiming)
-                if (idx == lyricsHighlightIndex_) {
-                    const double sinceBecameActive = now - lyricsHighlightFadeStartTime_;
-                    const float fadeT = Clamp(static_cast<float>(sinceBecameActive) / kHighlightFadeDurationSec, 0.0f, 1.0f);
-                    activeBlend = instantHighlightSwitch ? 1.0f : SmoothStep01(fadeT);
-
-                    constexpr float kGlowHoldSec = 0.15f;
-                    constexpr float kGlowDecaySec = 0.85f;
-                    if (sinceBecameActive < kHighlightFadeDurationSec) {
-                        glowPulse = fadeT;
-                    } else {
-                        const double afterHold = sinceBecameActive - kHighlightFadeDurationSec - kGlowHoldSec;
-                        if (afterHold < 0.0) {
-                            glowPulse = 1.0f;
-                        } else {
-                            glowPulse = 1.0f - SmoothStep01(Clamp(static_cast<float>(afterHold / kGlowDecaySec), 0.0f, 1.0f));
-                        }
-                    }
-
-                    if (settings.karaokeLyrics) {
-                        const int64_t lineStartMs = state.lyrics.lines[idx].timeMs;
-                        int64_t lineEndMs = lineStartMs + 4000;  // fallback for the last line
-                        if (idx + 1 < static_cast<int>(state.lyrics.lines.size())) {
-                            lineEndMs = state.lyrics.lines[idx + 1].timeMs;
-                        } else if (state.media.endTicks > 0) {
-                            lineEndMs = state.media.endTicks / 10000;
-                        }
-                        if (line.empty()) {
-                            karaokeLitChars = toDrawLen;  // the note glyph: nothing to sing
-                        } else {
-                            karaokeLitChars = KaraokeTiming::LitChars(state.lyrics.lines[idx], lineEndMs,
-                                                                      KaraokePace(state), posMs);
-                        }
-                        karaokeProgress = static_cast<float>(karaokeLitChars / toDrawLen);
-                    }
-                } else if (idx == lyricsHighlightPrevIndex_) {
-                    if (instantHighlightSwitch) {
-                        activeBlend = 0.0f;
-                        glowPulse = 0.0f;
-                    } else {
-                        const float fadeT = Clamp(static_cast<float>(now - lyricsHighlightFadeStartTime_) / kHighlightFadeDurationSec, 0.0f, 1.0f);
-                        activeBlend = std::pow(1.0f - SmoothStep01(fadeT), 1.4f);
-                        glowPulse = 1.0f - SmoothStep01(fadeT);
-                    }
-                }
-
-                // ── Bright / active pass ─────────────────────────────────────
-                if (activeBlend > 0.01f) {
-                    D2D1_RECT_F activeLineRect = D2D1::RectF(
-                        lineRect.left, y - lineHeight * 0.66f,
-                        lineRect.right, y + lineHeight * 0.66f);
-
-                    const float availableWidth = activeLineRect.right - activeLineRect.left;
-                    IDWriteTextFormat* drawFormat = activeFormat;
-
-                    ComPtr<IDWriteTextLayout> measureLayout;
-                    dwriteFactory_->CreateTextLayout(toDraw, toDrawLen, activeFormat,
-                                                     availableWidth, lineHeight, &measureLayout);
-                    float textWidth = availableWidth;
-                    if (measureLayout) {
-                        DWRITE_TEXT_METRICS metrics{};
-                        measureLayout->GetMetrics(&metrics);
-                        textWidth = metrics.widthIncludingTrailingWhitespace;
-                    }
-
-                    // Too wide for the active size: shrink just enough to fit.
-                    if (textWidth > availableWidth && textWidth > 0.0f) {
-                        const float fitFontSize = std::max(
-                            9.0f, kLyricsActiveFontSize * scale * settings.textScale *
-                                      (availableWidth / textWidth) * 0.96f);
-                        if (std::fabs(lyricsActiveFitTextFormatSize_ - fitFontSize) > 0.1f ||
-                            !lyricsActiveFitTextFormat_) {
-                            makeActiveFormat(fitFontSize, lyricsActiveFitTextFormat_);
-                            lyricsActiveFitTextFormatSize_ = fitFontSize;
-                        }
-                        if (lyricsActiveFitTextFormat_) {
-                            drawFormat = lyricsActiveFitTextFormat_.Get();
-                        }
-                    }
-
-                    if (karaokeProgress >= 0.0f) {
-                        const float renderedTextWidth =
-                            (drawFormat == lyricsActiveFitTextFormat_.Get())
-                                ? availableWidth * 0.96f
-                                : std::min(textWidth, availableWidth);
-                        // measureLayout is the same text on one line in the active face, so its
-                        // hit-test gives the sung fraction of the width at any fitted size.
-                        const float sungFraction = (measureLayout && textWidth > 0.0f)
-                            ? Clamp(KaraokeTiming::LitCharsToX(measureLayout.Get(), karaokeLitChars,
-                                                               toDrawLen, textWidth) / textWidth,
-                                    0.0f, 1.0f)
-                            : karaokeProgress;
-                        const float wipeX = activeLineRect.left + sungFraction * renderedTextWidth;
-
-                        if (settings.karaokeLetterGlow) {
-                            DrawKaraokeLetterPop(toDraw, toDrawLen, drawFormat, activeLineRect,
-                                                 wipeX, activeBlend * edgeFade, kKaraokeUnsungOpacity,
-                                                 settings.karaokeLetterGlow, lyricsFxMix_);
-                        } else {
-                            mutedBrush_->SetOpacity(activeBlend * edgeFade * kKaraokeUnsungOpacity);
-                            target_->DrawTextW(toDraw, toDrawLen, drawFormat, activeLineRect,
-                                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-
-                            if (wipeX > activeLineRect.left) {
-                                D2D1_RECT_F sungClip = D2D1::RectF(
-                                    activeLineRect.left, activeLineRect.top,
-                                    std::min(wipeX, activeLineRect.right), activeLineRect.bottom);
-                                target_->PushAxisAlignedClip(sungClip, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-                                textBrush_->SetOpacity(activeBlend * edgeFade);
-                                target_->DrawTextW(toDraw, toDrawLen, drawFormat, activeLineRect,
-                                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-                                target_->PopAxisAlignedClip();
-                            }
-                        }
-
-                        // Moving glow riding the wipe edge, drawn as text so it
-                        // only lights actual glyph pixels.
-                        if (karaokeProgress < 1.0f && lyricsFxMix_ > 0.01f) {
-                            const float trailWidth = kKaraokeGlowTrailWidth * scale;
-                            const float leadWidth = kKaraokeGlowLeadWidth * scale;
-                            const float peakAlpha = kKaraokeGlowPeakAlpha * activeBlend * edgeFade * lyricsFxMix_;
-                            const float peakOffset = trailWidth / (trailWidth + leadWidth);
-                            D2D1_GRADIENT_STOP glowStops[3] = {
-                                {0.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.0f)},
-                                {peakOffset, D2D1::ColorF(1.0f, 1.0f, 1.0f, peakAlpha)},
-                                {1.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.0f)},
-                            };
-                            ComPtr<ID2D1GradientStopCollection> glowStopCollection;
-                            target_->CreateGradientStopCollection(glowStops, 3, &glowStopCollection);
-                            if (glowStopCollection) {
-                                ComPtr<ID2D1LinearGradientBrush> glowBrush;
-                                target_->CreateLinearGradientBrush(
-                                    D2D1::LinearGradientBrushProperties(
-                                        D2D1::Point2F(wipeX - trailWidth, y),
-                                        D2D1::Point2F(wipeX + leadWidth, y)),
-                                    glowStopCollection.Get(), &glowBrush);
-                                if (glowBrush) {
-                                    target_->DrawTextW(toDraw, toDrawLen, drawFormat, activeLineRect,
-                                                       glowBrush.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-                                }
-                            }
-                        }
-                    } else {
-                        // Whole-line highlight (karaoke off, or the line fading out).
-                        const float glowStrength = glowPulse * edgeFade * lyricsFxMix_;
-                        if (glowStrength > 0.02f) {
-                            constexpr int kGlowStampCount = 8;
-                            constexpr float kGlowRadiusInner = 0.9f;
-                            constexpr float kGlowRadiusOuter = 2.0f;
-                            constexpr float kGlowRadiusBloom = 4.2f;
-                            const float innerAlpha = 0.05f * glowStrength;
-                            const float outerAlpha = 0.028f * glowStrength;
-                            const float bloomAlpha = 0.016f * glowStrength;
-
-                            for (int ring = 0; ring < 3; ++ring) {
-                                const float radius = (ring == 0 ? kGlowRadiusInner
-                                                       : ring == 1 ? kGlowRadiusOuter
-                                                                   : kGlowRadiusBloom) * scale;
-                                const float alpha = (ring == 0 ? innerAlpha
-                                                      : ring == 1 ? outerAlpha
-                                                                  : bloomAlpha);
-                                if (alpha <= 0.002f) continue;
-
-                                textBrush_->SetOpacity(alpha);
-                                for (int i = 0; i < kGlowStampCount; ++i) {
-                                    const float a = (2.0f * 3.14159265f * i) / kGlowStampCount;
-                                    const float ox = std::cos(a) * radius;
-                                    const float oy = std::sin(a) * radius;
-                                    D2D1_RECT_F stampRect = D2D1::RectF(
-                                        activeLineRect.left + ox, activeLineRect.top + oy,
-                                        activeLineRect.right + ox, activeLineRect.bottom + oy);
-                                    target_->DrawTextW(toDraw, toDrawLen, drawFormat, stampRect,
-                                                       textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-                                }
-                            }
-                        }
-
-                        textBrush_->SetOpacity(activeBlend * edgeFade);
-                        target_->DrawTextW(toDraw, toDrawLen, drawFormat, activeLineRect,
-                                           textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-                    }
-                }
-
-                // ── Dim / neighbor pass ──────────────────────────────────────
-                const float dimOpacity = kMaxNeighborOpacity * (1.0f - activeBlend) * edgeFade;
-                if (dimOpacity > 0.01f) {
-                    mutedBrush_->SetOpacity(dimOpacity);
-                    target_->DrawTextW(toDraw, toDrawLen, textFormat_.Get(), lineRect,
-                                       mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-                }
-            }
-
-            textBrush_->SetOpacity(0.96f);
-            mutedBrush_->SetOpacity(0.75f);
-        } else {
-            // Unsynced (plain) lyrics: a simple static list.
-            const float lineHeight = 19.0f * scale;
-            const size_t maxLines = std::min<size_t>(
-                state.lyrics.lines.size(),
-                static_cast<size_t>((bodyRect.bottom - bodyRect.top) / lineHeight));
-
-            textBrush_->SetOpacity(0.82f);
-            for (size_t i = 0; i < maxLines; ++i) {
-                D2D1_RECT_F lineRect = D2D1::RectF(
-                    bodyRect.left, bodyRect.top + i * lineHeight,
-                    bodyRect.right, bodyRect.top + (i + 1) * lineHeight);
-                const std::wstring& line = state.lyrics.lines[i].text;
-                target_->DrawTextW(line.c_str(), static_cast<UINT32>(line.size()), textFormat_.Get(),
-                                   lineRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-            }
-            textBrush_->SetOpacity(0.96f);
-        }
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
     }
 
 
@@ -27838,9 +32920,11 @@ class Renderer {
             // its lane rather than shrinking the text box out from under the clock.
             const float privacyReserve =
                 idleMetrics.hasPrivacy ? IdleStripLayout::kPrivacyReserve * scale : 0.0f;
-            const float innerLeft = rect.left + IdleStripLayout::kPadX * scale;
+            const bool awake = g_keepAwakeUntil.load(std::memory_order_relaxed) > 0.0;
+            const float innerLeft = rect.left + IdleStripLayout::kPadX * scale + (awake ? IdleStripLayout::kAwakeReserve * scale : 0.0f);
             const float innerRight =
                 rect.right - IdleStripLayout::kPadX * scale - privacyReserve;
+            if (awake) DrawCup(D2D1::Point2F(rect.left + 15.0f * scale, (rect.top + rect.bottom) * 0.5f + 1.0f), 13.0f, D2D1::ColorF(0xFF9F0A));
 
             float blockWidth = idleMetrics.clockWidth;
             if (idleMetrics.hasWeather) {
@@ -27941,6 +33025,7 @@ class Renderer {
             if (settings.fileTrayModule) activeTabs.push_back(4);
             if (settings.clipboardTab) activeTabs.push_back(9);       // Clipboard
             if (settings.bluetoothTab) activeTabs.push_back(6);
+            if (settings.soundTab) activeTabs.push_back(10);          // Sound
 
             int maxTabs = static_cast<int>(activeTabs.size());
             int tabIdx = NormalizedTabIndex(settings);
@@ -27963,11 +33048,12 @@ class Renderer {
                 else if (activeTabId == 4) DrawFileTrayDashboard(state, fullRect, settings, scale);
                 else if (activeTabId == 9) DrawClipboardDashboard(state, fullRect, scale);
                 else if (activeTabId == 6) DrawBluetoothDashboard(state, fullRect, settings, scale);
+                else if (activeTabId == 10) DrawSoundDashboard(state, fullRect, now);
                 else if (activeTabId == 7) DrawAirQualityDashboard(state, fullRect, settings, now, scale);
                 else if (activeTabId == 8) DrawTransfersDashboard(state, fullRect, settings, now, scale);
             });
 
-            DrawTabPagination(fullRect, maxTabs);
+            DrawTabPagination(fullRect, activeTabs, false);
 
             if (dashFadeLayer) {
                 target_->PopLayer();
@@ -28131,7 +33217,129 @@ class Renderer {
 
     // Vertical pagination dots on the right edge. The active dot stretches into a
     // pill and slides with the transition instead of jumping.
-    void DrawTabPagination(D2D1_RECT_F rect, int tabCount) {
+    // ── UI text for the 1.5 surfaces (notifications, Sound tab, Quick settings, away card, call pill...) ──
+    // One format per (size, weight, alignment, icon font), made on first use: no wrapping, an ellipsis when it
+    // doesn't fit, centred vertically. Sizes are design px, like the rest of the island.
+    IDWriteTextFormat* UiFormat(float px, DWRITE_FONT_WEIGHT weight, DWRITE_TEXT_ALIGNMENT align, bool icon = false,
+                                DWRITE_FONT_STYLE style = DWRITE_FONT_STYLE_NORMAL) {
+        if (!dwriteFactory_) return nullptr;
+        const long long key = (static_cast<long long>(std::lround(px * 10.0f)) << 20) | (static_cast<long long>(weight) << 8) |
+                              (static_cast<long long>(align) << 4) | (icon ? 2 : 0) | (style != DWRITE_FONT_STYLE_NORMAL ? 1 : 0);
+        if (auto it = uiFormats_.find(key); it != uiFormats_.end()) return it->second.Get();
+        const float size = icon ? px : px * uiTextScale_;
+        const wchar_t* family = icon ? (usingFluentIcons_ ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets")
+                                     : (uiFamily_.empty() ? L"Segoe UI Variable Display" : uiFamily_.c_str());
+        ComPtr<IDWriteTextFormat> f;
+        if (FAILED(dwriteFactory_->CreateTextFormat(family, nullptr, weight, style, DWRITE_FONT_STRETCH_NORMAL, size, L"", &f)) &&
+            FAILED(dwriteFactory_->CreateTextFormat(L"Segoe UI", nullptr, weight, style, DWRITE_FONT_STRETCH_NORMAL, size, L"", &f))) {
+            return nullptr;
+        }
+        f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+        f->SetTextAlignment(align);
+        f->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+        ComPtr<IDWriteInlineObject> ellipsis;
+        if (!icon && SUCCEEDED(dwriteFactory_->CreateEllipsisTrimmingSign(f.Get(), &ellipsis))) {
+            DWRITE_TRIMMING trim = {DWRITE_TRIMMING_GRANULARITY_CHARACTER, 0, 0};
+            f->SetTrimming(&trim, ellipsis.Get());
+        }
+        uiFormats_[key] = f;
+        return f.Get();
+    }
+
+    // Text on a line centred at cy: from x to the right (leading), ending at x (trailing) or centred on x, in at
+    // most maxW. The box is 1.6 x the size tall.
+    void UiText(const std::wstring& t, float x, float cy, float px, DWRITE_FONT_WEIGHT weight, D2D1_COLOR_F color,
+                float maxW = 600.0f, DWRITE_TEXT_ALIGNMENT align = DWRITE_TEXT_ALIGNMENT_LEADING,
+                DWRITE_FONT_STYLE style = DWRITE_FONT_STYLE_NORMAL) {
+        if (t.empty() || color.a <= 0.003f) return;
+        IDWriteTextFormat* f = UiFormat(px, weight, align, false, style);
+        ID2D1SolidColorBrush* b = AcquireBrush(color);
+        if (!f || !b) return;
+        const float h = px * 1.6f;
+        float left = x, right = x + maxW;
+        if (align == DWRITE_TEXT_ALIGNMENT_TRAILING) left = x - maxW, right = x;
+        if (align == DWRITE_TEXT_ALIGNMENT_CENTER) left = x - maxW * 0.5f, right = x + maxW * 0.5f;
+        target_->DrawTextW(t.c_str(), static_cast<UINT32>(t.size()), f, D2D1::RectF(left, cy - h * 0.5f, right, cy + h * 0.5f), b);
+    }
+
+    // Text centred in a rect (button labels, chips).
+    void UiTextIn(const std::wstring& t, D2D1_RECT_F r, float px, DWRITE_FONT_WEIGHT weight, D2D1_COLOR_F color) {
+        if (t.empty() || color.a <= 0.003f) return;
+        IDWriteTextFormat* f = UiFormat(px, weight, DWRITE_TEXT_ALIGNMENT_CENTER);
+        ID2D1SolidColorBrush* b = AcquireBrush(color);
+        if (f && b) target_->DrawTextW(t.c_str(), static_cast<UINT32>(t.size()), f, r, b);
+    }
+
+    float UiTextWidth(const std::wstring& t, float px, DWRITE_FONT_WEIGHT weight) {
+        IDWriteTextFormat* f = UiFormat(px, weight, DWRITE_TEXT_ALIGNMENT_LEADING);
+        if (!f || t.empty()) return 0.0f;
+        ComPtr<IDWriteTextLayout> layout;
+        if (FAILED(dwriteFactory_->CreateTextLayout(t.c_str(), static_cast<UINT32>(t.size()), f, 4000.0f, 200.0f, &layout))) return 0.0f;
+        DWRITE_TEXT_METRICS m = {};
+        layout->GetMetrics(&m);
+        return m.widthIncludingTrailingWhitespace;
+    }
+
+    // A Fluent Icons glyph centred at c (the island's icon font).
+    void UiGlyph(const wchar_t* glyph, D2D1_POINT_2F c, float px, D2D1_COLOR_F color) {
+        if (color.a <= 0.003f) return;
+        IDWriteTextFormat* f = UiFormat(px, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_TEXT_ALIGNMENT_CENTER, true);
+        ID2D1SolidColorBrush* b = AcquireBrush(color);
+        if (f && b) target_->DrawTextW(glyph, static_cast<UINT32>(wcslen(glyph)), f, D2D1::RectF(c.x - px, c.y - px, c.x + px, c.y + px), b);
+    }
+
+    // An app's icon on a rounded tile (or its first letter on a coloured tile when there's no icon).
+    void UiAppTile(const PixelsRef& icon, D2D1_RECT_F r, const std::wstring& name, D2D1_COLOR_F fallback, float alpha,
+                   ComPtr<ID2D1Bitmap>& cache, uint64_t& cacheGen) {
+        const float rad = (r.bottom - r.top) * 0.26f;
+        if (icon) {
+            FillRound(r, rad, WithAlpha(material_.raisedStrong, material_.raisedStrong.a * alpha));
+            DrawRoundedBitmapPixels(*icon, r, rad, cache, cacheGen, alpha);
+            return;
+        }
+        FillRound(r, rad, WithAlpha(fallback, alpha));
+        const std::wstring letter = name.empty() ? L"?" : std::wstring(1, static_cast<wchar_t>(towupper(name[0])));
+        UiTextIn(letter, r, (r.bottom - r.top) * 0.52f, DWRITE_FONT_WEIGHT_BOLD, D2D1::ColorF(1, 1, 1, 0.95f * alpha));
+    }
+
+    // A tab's name for the strip's label. Ids differ between the idle view and the media view (see the lists in
+    // DrawIdleDashboard / DrawMedia).
+    static const wchar_t* TabName(int id, bool mediaView) {
+        if (mediaView) {
+            switch (id) {
+                case 5: return Loc(L"Lyrics");
+                case 0: return Loc(L"Now playing");
+                case 1: return Loc(L"Calendar");
+                case 2: return Loc(L"Weather");
+                case 3: return Loc(L"Hardware");
+                default: break;
+            }
+        } else {
+            switch (id) {
+                case 3: return Loc(L"Clock");
+                case 0: return Loc(L"Calendar");
+                case 1: return Loc(L"Weather");
+                case 2: return Loc(L"Hardware");
+                default: break;
+            }
+        }
+        switch (id) {
+            case 7: return Loc(L"Air quality");
+            case 8: return Loc(L"Transfers");
+            case 4: return Loc(L"File Tray");
+            case 9: return Loc(L"Clipboard");
+            case 6: return Loc(L"Bluetooth");
+            case 10: return Loc(L"Sound");
+            default: return L"";
+        }
+    }
+
+    // The tab strip: a dot per tab down the right edge and a pill that travels to the open one. Pointing at the
+    // column lights it and names the dot under the pointer; a click opens that tab (TabDotHitTest). After a page
+    // change the page's name and place ("Weather \u00b7 3/8") show for 1.6 s.
+    void DrawTabPagination(D2D1_RECT_F rect, const std::vector<int>& ids, bool mediaView) {
+        const int tabCount = static_cast<int>(ids.size());
+        g_tabDotCount.store(tabCount, std::memory_order_relaxed);
         if (tabCount <= 1) {
             return;
         }
@@ -28140,18 +33348,32 @@ class Renderer {
             return;
         }
 
-        const float dotX = rect.right - 10.0f;
-        const float spacing = 9.0f;
-        const float r = 2.5f;
+        const float dotX = rect.right - 11.0f;
+        const float spacing = 11.0f;
+        const float r = 3.0f;
         const float startY = (rect.top + rect.bottom) * 0.5f - spacing * (tabCount - 1) * 0.5f;
+        const int hovered = std::min(g_tabDotHover.load(std::memory_order_relaxed), tabCount - 1);
+        const double now = NowSeconds();
+        const float dt = tabHoverLast_ >= 0.0 ? Clamp(static_cast<float>(now - tabHoverLast_), 0.0f, 0.1f) : 0.016f;
+        tabHoverLast_ = now;
+        tabHoverAmt_ += ((hovered >= 0 ? 1.0f : 0.0f) - tabHoverAmt_) * std::min(1.0f, dt * 14.0f);
+        if (hovered >= 0 || tabHoverAmt_ > 0.01f) g_layoutDirty = true;  // keep fading
+
+        // The column lights up under the pointer.
+        if (tabHoverAmt_ > 0.01f) {
+            FillRound(D2D1::RectF(dotX - 8.0f, startY - 11.0f, dotX + 8.0f, startY + spacing * (tabCount - 1) + 11.0f), 8.0f,
+                      WithAlpha(material_.textPrimary, 0.08f * tabHoverAmt_));
+        }
 
         // Resting dots. The one under the indicator fades out, so the pill reads
         // as travelling over the track instead of sitting on top of a dot.
         for (int i = 0; i < tabCount; ++i) {
             const float under = SmoothStep01(Clamp(1.0f - std::fabs(tabPos_ - static_cast<float>(i)), 0.0f, 1.0f));
-            dotBrush->SetOpacity(0.22f * (1.0f - under) * settingsOpacity_);
+            const bool isHovered = i == hovered;
+            dotBrush->SetOpacity((isHovered ? 0.85f : 0.40f) * (1.0f - under) * settingsOpacity_);
+            const float rr = isHovered ? 4.0f : r;
             target_->FillEllipse(
-                D2D1::Ellipse(D2D1::Point2F(dotX, startY + spacing * static_cast<float>(i)), r, r),
+                D2D1::Ellipse(D2D1::Point2F(dotX, startY + spacing * static_cast<float>(i)), rr, rr),
                 dotBrush);
         }
 
@@ -28159,12 +33381,35 @@ class Renderer {
         // at the ends) and stretches slightly with speed.
         const float pos = Clamp(tabPos_, -0.3f, static_cast<float>(tabCount) - 0.7f);
         const float stretch = Clamp(std::fabs(tabVel_) * 0.55f, 0.0f, 3.5f);
-        const float halfH = r + 2.2f + stretch;
+        const float halfH = r + 2.4f + stretch;
         const float cy = startY + spacing * pos;
-        dotBrush->SetOpacity(0.90f * settingsOpacity_);
+        dotBrush->SetOpacity(0.95f * settingsOpacity_);
         target_->FillRoundedRectangle(
             D2D1::RoundedRect(D2D1::RectF(dotX - r, cy - halfH, dotX + r, cy + halfH), r, r),
             dotBrush);
+
+        // The name: of the dot under the pointer, or of the page for 1.6 s after it changed.
+        std::wstring label;
+        float labelY = 0.0f;
+        const int open = std::clamp(static_cast<int>(std::lround(tabTarget_)), 0, tabCount - 1);
+        const double since = now - g_tabLabelAt.load(std::memory_order_relaxed);
+        if (hovered >= 0) {
+            label = TabName(ids[static_cast<size_t>(hovered)], mediaView);
+            labelY = startY + spacing * hovered;
+        } else if (since >= 0.0 && since < 1.6) {
+            wchar_t place[32];
+            swprintf_s(place, L" \u00b7 %d/%d", open + 1, tabCount);
+            label = std::wstring(TabName(ids[static_cast<size_t>(open)], mediaView)) + place;
+            labelY = cy;
+            g_layoutDirty = true;  // until it goes
+        }
+        if (!label.empty() && songChipFormat_) {
+            const float w = MeasureTextWidthCached(label, songChipFormat_.Get(), tabLabelWidthCache_) + 18.0f;
+            const D2D1_RECT_F lr = D2D1::RectF(dotX - 14.0f - w, labelY - 11.0f, dotX - 14.0f, labelY + 11.0f);
+            FillRound(lr, 11.0f, D2D1::ColorF(0.17f, 0.17f, 0.19f, 0.96f * settingsOpacity_));
+            target_->DrawTextW(label.c_str(), static_cast<UINT32>(label.size()), songChipFormat_.Get(), lr,
+                               AcquireBrush(D2D1::ColorF(1, 1, 1, 0.97f)));
+        }
     }
 
     // Publishes the content-space rect currently being painted so
@@ -28227,13 +33472,14 @@ class Renderer {
         }
 
         expandedAnim_ = settings.expandedMediaAnim;
-        pillCoverAnim_ = settings.pillCoverAnim;
+        pillCoverAnim_ = settings.pillCoverAnim && !TransferReducedMotion();
 
         // The old side panel is replaced by the immersive lyrics view, so the island never widens.
         const bool sideLyricsOn = false;
         // 0 = normal player, 1 = immersive lyrics (always 0 unless "Lyrics in the media tab" is on).
         const float immersiveMix = UpdateImmersiveMix(settings, height, now);
         g_immersiveMixPub.store(immersiveMix, std::memory_order_relaxed);
+        g_immersiveShiftPub.store(ImmersivePlayerShift(height), std::memory_order_relaxed);
         const float sideLyricsExtra =
             sideLyricsOn ? std::max(0.0f, (rect.right - rect.left) - MediaLayout::kExpandedWidth)
                          : 0.0f;
@@ -28343,6 +33589,7 @@ class Renderer {
             if (settings.fileTrayModule) activeTabs.push_back(4);
             if (settings.clipboardTab) activeTabs.push_back(9);       // Clipboard
             if (settings.bluetoothTab) activeTabs.push_back(6);
+            if (settings.soundTab) activeTabs.push_back(10);          // Sound
             if (settings.lyrics && !lyricsFirst) activeTabs.push_back(5);  // Lyrics (last)
 
             // Same settings object as the list above, so the index can't be
@@ -28362,6 +33609,28 @@ class Renderer {
                 // Source switch envelope for everything that changes with the source.
                 float swapAlpha = 1.0f, swapDx = 0.0f;
                 UpdateSourceSwap(state, now, &swapAlpha, &swapDx);
+                // Album colours behind the player (dark themes only: the scrim is made for white text).
+                // While they show, the dim text is see-through white instead of grey, which looks muddy
+                // on colour; put back when this tab is done.
+                struct MutedColorGuard {
+                    ID2D1SolidColorBrush* brush = nullptr;
+                    D2D1_COLOR_F color{};
+                    bool* flag = nullptr;
+                    ~MutedColorGuard() {
+                        if (brush) brush->SetColor(color);
+                        if (flag) *flag = false;
+                    }
+                } mutedGuard;
+                const D2D1_COLOR_F textColor = textBrush_->GetColor();
+                const bool darkTheme = textColor.r + textColor.g + textColor.b > 1.8f;
+                if (settings.mediaAmbientCover && darkTheme && state.media.art) {
+                    DrawAmbientCover(state.media, fullIslandRect, now, swapAlpha);
+                    mutedGuard.brush = mutedBrush_.Get();
+                    mutedGuard.color = mutedBrush_->GetColor();
+                    mutedBrush_->SetColor(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.78f));
+                    ambientTextOn_ = true;
+                    mutedGuard.flag = &ambientTextOn_;
+                }
 
                 // Art, text and spectrum slide + fade as one group (closed in 13c).
                 const bool contentGrouped = BeginSwapGroup(swapAlpha, swapDx);
@@ -28374,10 +33643,16 @@ class Renderer {
                                                   rect.top + MediaLayout::kArtInsetY + artSize);
                 // Until the morph has finished, the shared art pass at the bottom of
                 // DrawMedia owns the cover, so it is never drawn twice.
+                // After a swipe the cover and the words slide; the spectrum, the bar and the buttons stay.
+                float songDx = 0.0f, songAlpha = 1.0f;
+                const bool songSlides = immersiveMix < 0.01f && artMorph >= 1.0f && SongSlide(now, &songDx, &songAlpha);
+                const D2D1_RECT_F songBox = D2D1::RectF(rect.left + 8, rect.top + 8, rect.right - 62, rect.top + 101);
+                bool songLayer = songSlides && BeginSongSlide(songBox, songDx, songAlpha);
                 if (artMorph >= 1.0f) {
                     DrawAlbumArtFlip(state.media, expandedArtRect, now, expandedArtRadius,
                                      immersiveMix < 0.01f);
                 }
+                EndSongSlide(songLayer);
 
                 // Immersive: title / artist / spectrum / source line cross-fade out.
                 const bool normalFaded = BeginImmersiveFade(1.0f - immersiveMix);
@@ -28393,6 +33668,7 @@ class Renderer {
                 const float textLeft = artRect.right + 18.0f;
                 const float textRight = waveRect.left - 16.0f;
 
+                songLayer = songSlides && BeginSongSlide(songBox, songDx, songAlpha);
                 // Title — bold, prominent.
                 D2D1_RECT_F titleRect = D2D1::RectF(textLeft, rect.top + 34.0f, textRight, rect.top + 54.0f);
                 const std::wstring titleText =
@@ -28416,6 +33692,7 @@ class Renderer {
                                     mutedBrush_.Get(), now, 28.0f, marqueeAlbumCache_, 0.12f);
                     mutedBrush_->SetOpacity(0.75f);
                 }
+                EndSongSlide(songLayer);
 
                 if (state.media.playing) {
                     DrawSpectrum(state, waveRect, settings, now);
@@ -28432,9 +33709,31 @@ class Renderer {
                     }
                 }
 
-                // Source line, under the artist (or under the album when there is one).
+                // The Like heart (Spotify only, once a Client ID is set), under the small visualizer.
+                if (SpotifyLike::Shown(state, settings)) {
+                    const D2D1_POINT_2F hc = LikeHeartCenter(rect.right - rect.left);
+                    DrawLikeHeart(D2D1::Point2F(rect.left + hc.x, rect.top + hc.y), now);
+                    SpotifyLike::g_shownPub = true;
+                } else {
+                    SpotifyLike::g_shownPub = false;
+                }
+
+                // Source line, under the artist (or under the album when there is one). With lyrics on, the
+                // line being sung takes its place while there is one.
                 const float srcLineTop = rect.top + (state.media.albumTitle.empty() ? 70.0f : 85.0f);
-                DrawSourceLine(state.media, D2D1::RectF(textLeft, srcLineTop, textRight, srcLineTop + 14.0f), now);
+                const bool lyricPeek = settings.mediaLyricPeek && settings.media &&
+                                       (settings.lyrics || settings.collapsedLyrics || settings.mediaTabLyrics);
+                // Under an album line, this line sits level with the Song Map's "Chorus" button: stop short of it.
+                const float srcRight = (!state.media.albumTitle.empty() && songChipWidth_ > 0.0f)
+                                           ? std::min(textRight, rect.right - MediaLayout::kScrubMargin -
+                                                                     MediaLayout::kScrubBarRightInset - songChipWidth_ - 8.0f)
+                                           : textRight;
+                songLayer = songSlides && BeginSongSlide(songBox, songDx, songAlpha);
+                if (!lyricPeek ||
+                    !DrawLyricPeek(state, D2D1::RectF(textLeft, srcLineTop - 2.0f, srcRight, srcLineTop + 17.0f), now)) {
+                    DrawSourceLine(state.media, D2D1::RectF(textLeft, srcLineTop, srcRight, srcLineTop + 14.0f), now);
+                }
+                EndSongSlide(songLayer);
                 }  // end of `if (immersiveMix < 0.999f)`
                 EndImmersiveFade(normalFaded);
                 DrawImmersiveLyricsView(state, rect, settings, now, immersiveMix);
@@ -28445,14 +33744,15 @@ class Renderer {
                 // lyrics get the room. Restored after the lyrics button below.
                 D2D1_MATRIX_3X2_F playerZoneOldTransform;
                 target_->GetTransform(&playerZoneOldTransform);
-                if (immersiveMix > 0.001f) {
+                const float playerShift = ImmersivePlayerShift(height);
+                if (immersiveMix > 0.001f || playerShift > 0.01f) {
                     const float ps = 1.0f + (ImmersiveLayout::kPlayerScale - 1.0f) * immersiveMix;
                     target_->SetTransform(
                         D2D1::Matrix3x2F::Scale(
                             ps, ps,
                             D2D1::Point2F((rect.left + rect.right) * 0.5f,
                                           rect.top + ImmersiveLayout::kPlayerPivotY)) *
-                        playerZoneOldTransform);
+                        D2D1::Matrix3x2F::Translation(0.0f, playerShift) * playerZoneOldTransform);
                 }
 
                 // Scrubber + time labels fade (no slide).
@@ -28460,11 +33760,8 @@ class Renderer {
 
                 // Timeline (Scrubber)
                 const float scrubberY = rect.top + MediaLayout::kScrubberY;
-                double currentPosition = state.media.positionTicks / 10000000.0;
+                double currentPosition = MediaPositionMs(state.media) / 1000.0;
                 double duration = state.media.endTicks / 10000000.0;
-                if (state.media.playing && state.media.lastUpdatedTicks > 0) {
-                    currentPosition += (GetTickCount64() - state.media.lastUpdatedTicks) / 1000.0;
-                }
                 currentPosition = std::max(0.0, std::min(currentPosition, duration));
 
                 const bool isDraggingThisBar = g_scrubbing.load(std::memory_order_relaxed);
@@ -28514,7 +33811,10 @@ class Renderer {
                 // The scrubber uses the shared accent track, so it matches the
                 // volume, battery and timer bars exactly. The bar thickens while
                 // dragging, which is the standard cue that it is grabbable.
-                if (settings.progressStyle != ProgressStyle::Slim) {
+                if (DrawSongMap(state, settings, rect, barLeft, barRight, scrubberY, progress, isDraggingThisBar,
+                                immersiveMix < 0.01f, now)) {
+                    // The Song Map is the bar.
+                } else if (settings.progressStyle != ProgressStyle::Slim) {
                     DrawStyledProgress(settings.progressStyle, barLeft, barRight, scrubberY, progress,
                                        isDraggingThisBar, state.media.playing, now);
                 } else {
@@ -28567,6 +33867,25 @@ class Renderer {
                                   D2D1::Point2F(cx + MediaLayout::kControlSpacing, cy),
                                   now);
                 DrawSourceDock(state, rect, now);  // stays still during a switch
+                // Continue on phone (Spotify, signed in or not: a click signs in), where the dock would be.
+                // While the music is on the phone it is filled, and a click brings the music back.
+                if (SpotifyLike::Shown(state, settings) && g_dockSlotsPub.load(std::memory_order_relaxed) == 0) {
+                    const D2D1_POINT_2F pb = D2D1::Point2F(rect.left + kPhoneButtonX, cy);
+                    const bool onPhone = state.phoneMusic.stage == 2 || state.phoneMusic.stage == 3;
+                    FillCircle(pb, kPhoneButtonR, onPhone ? WithAlpha(material_.accent, 0.9f) : WithAlpha(material_.textPrimary, 0.12f));
+                    UiGlyph(L"\xE8EA", pb, 13.0f, WithAlpha(material_.textPrimary, 0.97f));
+                    g_phoneBtnShownPub = true;
+                } else {
+                    g_phoneBtnShownPub = false;
+                }
+                // Shuffle and repeat (the hit test reads the same "shown" answers).
+                if (MediaShuffleShown() && state.media.canShuffle) {
+                    DrawModeButton(D2D1::Point2F(cx - MediaLayout::kModeSpacing, cy), 3, state.media.shuffle, false);
+                }
+                if (MediaRepeatShown() && state.media.canRepeat) {
+                    DrawModeButton(D2D1::Point2F(cx + MediaLayout::kModeSpacing, cy), 4, state.media.repeat != 0,
+                                   state.media.repeat == 1);
+                }
                 if (settings.mediaTabLyrics) {
                     DrawImmersiveLyricsButton(rect, immersiveMix);
                 }
@@ -28596,6 +33915,8 @@ class Renderer {
                 DrawClipboardDashboard(state, rect, 1.0f);
             } else if (activeTabId == 6) {
                 DrawBluetoothDashboard(state, rect, settings, 1.0f);
+            } else if (activeTabId == 10) {
+                DrawSoundDashboard(state, rect, now);
             } else if (activeTabId == 7) {
                 DrawAirQualityDashboard(state, rect, settings, now, 1.0f);
             } else if (activeTabId == 8) {
@@ -28603,10 +33924,10 @@ class Renderer {
             } else if (activeTabId == 5) {
                 // Laid out at the final expanded size and pinned to the top, so growing
                 // the island only reveals the lyrics instead of sliding them around.
-                // Resting expanded size (380x184 times the hover scale), so the layout never
-                // follows the spring's overshoot. At rest this equals the old max() result.
+                // Resting expanded size (380 x 276, the lyrics height, times the hover scale), so the
+                // layout never follows the spring's overshoot.
                 const float lyricsW = MediaLayout::kExpandedWidth * hoverScale_;
-                const float lyricsH = MediaLayout::kExpandedHeight * hoverScale_;
+                const float lyricsH = (MediaLayout::kExpandedHeight + ImmersiveLayout::kExtraHeight) * hoverScale_;
                 const float lyricsCx = (rect.left + rect.right) * 0.5f;
                 DrawLyricsDashboard(state,
                                     D2D1::RectF(lyricsCx - lyricsW * 0.5f, rect.top,
@@ -28616,7 +33937,7 @@ class Renderer {
             };  // end drawTabContent
 
             DrawTabTransition(0, tabIdx, activeTabs, rect, now, drawTabContent);
-            DrawTabPagination(rect, maxTabs);
+            DrawTabPagination(rect, activeTabs, true);
 
             target_->PopLayer();
         }
@@ -28628,6 +33949,18 @@ class Renderer {
             g_idleTab = transferRing ? std::max(0, TransfersTabIndexIn(settings, true)) : 0;
             ResetTabTransition();
             target_->PushLayer(D2D1::LayerParameters(rect, mask.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), collapsedAlpha, nullptr, D2D1_LAYER_OPTIONS_NONE), layer);;
+
+            // The album's colours in the pill too (dark themes; see the media tab).
+            {
+                const D2D1_COLOR_F textColor = textBrush_->GetColor();
+                if (settings.mediaAmbientCover && state.media.art && textColor.r + textColor.g + textColor.b > 1.8f) {
+                    DrawAmbientCover(state.media, rect, now, 1.0f);
+                    // A little extra shade: the pill's text is small.
+                    if (ID2D1SolidColorBrush* shade = AcquireBrush(D2D1::ColorF(0.0f, 0.0f, 0.0f, 0.16f * ambientShown_))) {
+                        target_->FillRectangle(rect, shade);
+                    }
+                }
+            }
 
             const float cy = (rect.top + rect.bottom) * 0.5f;
 
@@ -28650,7 +33983,21 @@ class Renderer {
 
             D2D1_RECT_F waveRect = D2D1::RectF(rect.right - 42.0f - shiftX, cy - 10.0f,
                                                rect.right - 14.0f - shiftX, cy + 10.0f);
-            if (state.media.playing) {
+            // Song peek: the title takes the pill; the visualiser fades out as it widens (design: "qol-peek").
+            const float peekBarsFade = now < g_songPeekUntil.load(std::memory_order_relaxed)
+                                           ? Clamp(((rect.right - rect.left) - clockSection - MediaPillLayout::kBaseWidth) /
+                                                       (kSongPeekWidth - MediaPillLayout::kBaseWidth), 0.0f, 1.0f)
+                                           : 0.0f;
+            ID2D1Layer* barsLayer = peekBarsFade > 0.01f && peekBarsFade < 0.99f ? AcquireLayer() : nullptr;
+            if (barsLayer) {
+                target_->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                                         D2D1::IdentityMatrix(), 1.0f - peekBarsFade, nullptr,
+                                                         D2D1_LAYER_OPTIONS_NONE),
+                                   barsLayer);
+            }
+            if (peekBarsFade >= 0.99f) {
+                // hidden while the title shows
+            } else if (state.media.playing) {
                 DrawSpectrum(state, waveRect, settings, now);
             } else {
                 const float gap = 2.5f;
@@ -28663,10 +34010,11 @@ class Renderer {
                     target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(dotX, cy), 1.2f, 1.2f), mutedBrush_.Get());
                 }
             }
+            if (barsLayer) target_->PopLayer();
 
             // While something downloads or uploads: its ring beside the visualiser.
             float ringLeft = waveRect.left;
-            if (settings.transfers && settings.transfersInPill && !state.traffic.items.empty()) {
+            if (settings.transfers && settings.transfersInPill && !state.traffic.items.empty() && !LiquidDropletOut()) {
                 const float d = 16.0f;
                 const float rx = waveRect.left - 9.0f - d;
                 if (rx > artRect.right + 8.0f) {
@@ -28675,9 +34023,33 @@ class Renderer {
                 }
             }
 
+            // A swipe that skipped: this song slides out to the left, the next slides in from the right.
+            float slideAlpha = 1.0f;
+            const float slideX = CollapsedSlide(state, rect.right - rect.left, now, &slideAlpha);
+            const bool peek = now < g_songPeekUntil.load(std::memory_order_relaxed);
+            if (peek || slideX != 0.0f) {
+                // Song peek: the new song's title and artist between the cover and the visualiser, revealed as the
+                // pill widens.
+                const float reveal = Clamp(((rect.right - rect.left) - clockSection - MediaPillLayout::kBaseWidth) /
+                                           (kSongPeekWidth - MediaPillLayout::kBaseWidth), 0.0f, 1.0f);
+                const bool lyricsPill = CollapsedLyricsActive(state, settings);
+                const float a = (peek ? (lyricsPill ? 1.0f : reveal) : 0.0f) * slideAlpha;
+                if (a > 0.05f) {
+                    const float textLeft = artRect.right + 10.0f + slideX;
+                    const float maxW = std::max(0.0f, ringLeft - 10.0f - (artRect.right + 10.0f));
+                    target_->PushAxisAlignedClip(D2D1::RectF(artRect.right + 4.0f, rect.top, ringLeft - 4.0f, rect.bottom),
+                                                 D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+                    UiText(state.media.title, textLeft, cy - 7.0f, 13.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD,
+                           WithAlpha(material_.textPrimary, 0.97f * a), maxW);
+                    UiText(state.media.artist, textLeft, cy + 8.0f, 11.5f, DWRITE_FONT_WEIGHT_NORMAL,
+                           WithAlpha(material_.textPrimary, 0.62f * a), maxW);
+                    target_->PopAxisAlignedClip();
+                }
+            }
+
             // Lyrics between the album art and the visualiser. Fades in as the
             // pill widens, so there is no pop while the spring is still moving.
-            if (CollapsedLyricsActive(state, settings)) {
+            if (CollapsedLyricsActive(state, settings) && !peek) {
                 const float lyricsAlpha =
                     SmoothStep01(((rect.right - rect.left) - 175.0f) / 60.0f);
                 if (lyricsAlpha > 0.01f) {
@@ -28685,7 +34057,7 @@ class Renderer {
                     const float textRight = ringLeft - 10.0f;
                     DrawCollapsedLyrics(state,
                                         D2D1::RectF(textLeft, rect.top + 4.0f, textRight, rect.bottom - 4.0f),
-                                        now, lyricsAlpha, settings.karaokeLyrics);
+                                        now, lyricsAlpha * slideAlpha, settings.karaokeLyrics);
                 }
             }
 
@@ -28773,7 +34145,13 @@ class Renderer {
                 artDrawRect = D2D1::RectF(ncx - hw, ncy - hh, ncx + hw, ncy + hh);
                 artDrawRadius = artBaseRadius * hideS;
             }
-            const float artAlphaEff = artOuterAlpha_ * hideS;
+            float slideAlpha = 1.0f;
+            const float slideX = artMorph < 0.01f ? CollapsedSlide(state, rect.right - rect.left, now, &slideAlpha) : 0.0f;
+            if (slideX != 0.0f) {
+                artDrawRect.left += slideX;
+                artDrawRect.right += slideX;
+            }
+            const float artAlphaEff = artOuterAlpha_ * hideS * slideAlpha;
 
             if (artMorph < 1.0f && artAlphaEff > 0.01f) {
                 ID2D1Layer* artLayer = (artAlphaEff < 0.99f) ? AcquireLayer() : nullptr;
@@ -28785,12 +34163,165 @@ class Renderer {
                                               D2D1_LAYER_OPTIONS_NONE),
                         artLayer);
                 }
+                // Sliding after a swipe: the cover stays inside the pill.
+                if (slideX != 0.0f) target_->PushAxisAlignedClip(rect, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
                 DrawAlbumArtDrop(state.media, artDrawRect, now, artDrawRadius);
+                if (slideX != 0.0f) target_->PopAxisAlignedClip();
                 if (artLayer) {
                     target_->PopLayer();
                 }
             }
         }
+    }
+
+    // ── Song swipe with the island open ──
+    // On the player the cover and the words slide away with the fingers and the new song slides in; on other pages the
+    // page stays and a chip says what plays now. Both wait for the player to hand over the new song and its cover.
+    struct SongSwipe {
+        double at = -100.0, titleAt = -1.0, landedAt = -1.0;
+        std::wstring title;
+        uint64_t art = 0;
+        double position = 0.0;
+    };
+
+    void UpdateSongSwipe(const SharedState& state, double now) {
+        const double at = g_swipeSkipAt.load(std::memory_order_relaxed);
+        const double position = MediaPositionMs(state.media);
+        if (at != songSwipe_.at) songSwipe_ = {at, -1.0, -1.0, state.media.title, ArtContentHash(state.media), position};
+        if (songSwipe_.landedAt >= 0.0 || now - at > 3.0) return;
+        g_layoutDirty = true;
+        if (songSwipe_.titleAt < 0.0 && state.media.title != songSwipe_.title) songSwipe_.titleAt = now;
+        const bool complete = songSwipe_.titleAt >= 0.0 &&
+                              (ArtContentHash(state.media) != songSwipe_.art || now - songSwipe_.titleAt > 0.45);
+        // "Previous" well into a song starts the same song over.
+        const bool restarted = songSwipe_.titleAt < 0.0 && now - at > 0.35 && position < songSwipe_.position - 1500.0;
+        if (complete || restarted || now - at > 1.4) songSwipe_.landedAt = now;
+    }
+
+    // The player: how far the song has slid and how visible it is. False when nothing slides.
+    bool SongSlide(double now, float* dx, float* alpha) {
+        constexpr double kOut = 0.20, kIn = 0.28;
+        constexpr float kTravel = 130.0f;
+        if (now - songSwipe_.at > 3.0 || TransferReducedMotion()) return false;
+        const float dir = static_cast<float>(g_swipeDir.load(std::memory_order_relaxed));
+        const double inAt = std::max(songSwipe_.landedAt, songSwipe_.at + kOut);
+        if (songSwipe_.landedAt < 0.0 || now < inAt) {
+            const float k = SmoothStep01(Clamp(static_cast<float>((now - songSwipe_.at) / kOut), 0.0f, 1.0f));
+            *dx = -dir * kTravel * k;
+            *alpha = 1.0f - k;
+        } else {
+            const float k = SmoothStep01(Clamp(static_cast<float>((now - inAt) / kIn), 0.0f, 1.0f));
+            if (k >= 1.0f) return false;
+            *dx = dir * kTravel * (1.0f - k);
+            *alpha = k;
+        }
+        g_layoutDirty = true;
+        // The slide is the change of song: no letters morphing or cover flipping on top of it.
+        titleLastDrawn_ = swapArtist_.lastDrawn = swapAlbum_.lastDrawn = artFlipLastDrawn_ = -1.0;
+        return true;
+    }
+
+    // Draws what follows slid by dx inside `box`, fading at the box's sides.
+    bool BeginSongSlide(D2D1_RECT_F box, float dx, float alpha) {
+        ID2D1Layer* layer = AcquireLayer();
+        if (!layer) return false;
+        const float f = 16.0f / std::max(40.0f, box.right - box.left);
+        const D2D1_GRADIENT_STOP stops[4] = {{0.0f, D2D1::ColorF(1, 1, 1, 0.0f)}, {f, D2D1::ColorF(1, 1, 1, 1.0f)},
+                                             {1.0f - f, D2D1::ColorF(1, 1, 1, 1.0f)}, {1.0f, D2D1::ColorF(1, 1, 1, 0.0f)}};
+        ID2D1LinearGradientBrush* mask = UseLinearGradient(songSlideGrad_, stops, 4, D2D1::Point2F(box.left, box.top), D2D1::Point2F(box.right, box.top));
+        target_->GetTransform(&songSlideOld_);
+        target_->PushLayer(D2D1::LayerParameters(box, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(),
+                                                  Clamp(alpha, 0.0f, 1.0f), mask, D2D1_LAYER_OPTIONS_NONE), layer);
+        target_->SetTransform(D2D1::Matrix3x2F::Translation(dx, 0.0f) * songSlideOld_);
+        return true;
+    }
+    void EndSongSlide(bool began) {
+        if (!began) return;
+        target_->SetTransform(songSlideOld_);
+        target_->PopLayer();
+    }
+
+    // Other pages: "Golden Hour · Kavi & the Coast" with its cover, at the bottom for 1.8 s.
+    void DrawSongChip(const SharedState& state, D2D1_RECT_F rect, double now) {
+        const double at = songSwipe_.landedAt;
+        if (at < 0.0 || now - at > 1.8 || rect.bottom - rect.top < 130.0f || state.media.title.empty()) return;
+        g_layoutDirty = true;
+        const float k = SmoothStep01(Clamp(static_cast<float>((now - at) / 0.2), 0.0f, 1.0f)) *
+                        SmoothStep01(Clamp(static_cast<float>((at + 1.8 - now) / 0.2), 0.0f, 1.0f));
+        if (k <= 0.01f) return;
+        const std::wstring name = state.media.artist.empty() ? state.media.title : state.media.title + L" \u00b7 " + state.media.artist;
+        const float room = rect.right - rect.left - 48.0f;
+        const float w = std::min(room, UiTextWidth(name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 66.0f);
+        const float l = (rect.left + rect.right) * 0.5f - w * 0.5f, y = rect.bottom - 8.0f - 28.0f + 10.0f * (1.0f - k);
+        const D2D1_COLOR_F white = D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.97f * k);
+        FillRound(D2D1::RectF(l, y, l + w, y + 28), 14.0f, D2D1::ColorF(0.17f, 0.17f, 0.18f, 0.98f * k));
+        const D2D1_RECT_F cover = D2D1::RectF(l + 4, y + 4, l + 24, y + 24);
+        if (state.media.art) DrawRoundedBitmapPixels(*state.media.art, cover, 10.0f, songChipBitmap_, songChipGeneration_, k);
+        else UiGlyph(L"\xE8D6", D2D1::Point2F(l + 14, y + 14), 11.0f, white);
+        UiText(name, l + 32, y + 14, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, white, w - 62.0f);
+        UiGlyph(g_swipeDir.load(std::memory_order_relaxed) > 0 ? L"\xE893" : L"\xE892", D2D1::Point2F(l + w - 17, y + 14), 10.0f, white);
+    }
+
+    // The level of an edge slide: a capsule from the side the finger is on (design: "qol-edge").
+    void DrawEdgeCapsule(D2D1_RECT_F rect, float radius, bool notch, double now) {
+        const int side = g_edgeSide.load(std::memory_order_relaxed);
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        if (side == 0 || !g_edgeOnOpen.load(std::memory_order_relaxed) || H < 130.0f) return;
+        const bool sliding = g_edgeSliding.load(std::memory_order_relaxed);
+        const double began = g_edgeBeganAt.load(std::memory_order_relaxed), out = g_edgeEndedAt.load(std::memory_order_relaxed) + 0.4;
+        if (!sliding && now > out + 0.22) return;
+        g_layoutDirty = true;
+        const bool still = TransferReducedMotion();
+        const float k = SmoothStep01(Clamp(static_cast<float>((now - began) / 0.2), 0.0f, 1.0f)) *
+                        (sliding ? 1.0f : 1.0f - SmoothStep01(Clamp(static_cast<float>((now - out) / 0.22), 0.0f, 1.0f)));
+        if (k < 0.01f) return;
+        const float v = g_edgeLevel.load(std::memory_order_relaxed), slide = still ? 1.0f : k;
+        const float w = 32.0f, h = H - 44.0f, y = rect.top + 22.0f;
+        const float x = rect.left + (side == 2 ? W - (w + 8) * slide : 10 * slide - w * (1 - slide));
+        // It comes out from behind the island's outline, rounded corners included.
+        ComPtr<ID2D1Geometry> outline = GetShapeGeometry(D2D1::RectF(rect.left + 1, rect.top + 1, rect.right - 1, rect.bottom - 1), radius, notch);
+        ID2D1Layer* layer = AcquireLayer();
+        if (!outline || !layer) return;
+        target_->PushLayer(D2D1::LayerParameters(rect, outline.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), 1.0f, nullptr,
+                                                  D2D1_LAYER_OPTIONS_NONE), layer);
+        FillRound(D2D1::RectF(x - 2, y - 2, x + w + 2, y + h + 2), 18.0f, D2D1::ColorF(0.03f, 0.03f, 0.035f, 0.9f * k));
+        FillRound(D2D1::RectF(x, y, x + w, y + h), 16.0f, D2D1::ColorF(0.23f, 0.23f, 0.25f, k));
+        const float fy = y + h * (1.0f - v);
+        target_->PushAxisAlignedClip(D2D1::RectF(x, fy, x + w, y + h), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        FillRound(D2D1::RectF(x, y, x + w, y + h), 16.0f, D2D1::ColorF(0.96f, 0.96f, 0.97f, k));
+        target_->PopAxisAlignedClip();
+        const D2D1_COLOR_F dark = D2D1::ColorF(0.1f, 0.1f, 0.12f, k), white = D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.97f * k);
+        const int percent = static_cast<int>(std::lround(v * 100.0f));
+        UiText(std::to_wstring(percent), x + w * 0.5f, y + 15, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fy < y + 10 ? dark : white, 40.0f,
+               DWRITE_TEXT_ALIGNMENT_CENTER);
+        UiGlyph(side == 2 ? (percent < 1 ? L"\xE74F" : L"\xE767") : L"\xE706", D2D1::Point2F(x + w * 0.5f, y + h - 16), 13.0f,
+                fy < y + h - 18 ? dark : white);
+        target_->PopLayer();
+    }
+
+    // A swipe on the collapsed pill skipped a song (g_swipeSkipAt): this song slides out with the fingers and fades;
+    // when the new one arrives it slides in from the other side. Returns the x offset and sets the alpha.
+    float CollapsedSlide(const SharedState& state, float width, double now, float* alpha) {
+        *alpha = 1.0f;
+        const double at = g_swipeSkipAt.load(std::memory_order_relaxed);
+        if (at != swipeSeenAt_) {
+            swipeSeenAt_ = at;
+            swipeTitle_ = state.media.title;
+            slideInAt_ = -1.0;
+        }
+        if (now - at > 3.0 || TransferReducedMotion()) return 0.0f;
+        const float travel = width * 0.6f * static_cast<float>(g_swipeDir.load(std::memory_order_relaxed));
+        if (state.media.title != swipeTitle_) {
+            if (slideInAt_ < 0.0) slideInAt_ = now;
+            const float k = SmoothStep01(Clamp(static_cast<float>((now - slideInAt_) / 0.30), 0.0f, 1.0f));
+            if (k < 1.0f) g_layoutDirty = true;
+            *alpha = k;
+            return travel * (1.0f - k);
+        }
+        const float k = SmoothStep01(Clamp(static_cast<float>((now - at) / 0.25), 0.0f, 1.0f));
+        g_layoutDirty = true;
+        *alpha = 1.0f - k;
+        return -travel * k;
     }
 
     // ═══ Immersive lyrics (Modules.MediaTabLyrics) ═══════════════════════════
@@ -28903,17 +34434,18 @@ class Renderer {
             return;
         }
         immFormat_.Reset();
-        immCache_.clear();
+        immView_.cache.clear();
+        tabView_.cache.clear();
         const wchar_t* family =
             settings.fontFamily.empty() ? L"Segoe UI Variable Display" : settings.fontFamily.c_str();
         HRESULT hr = dwriteFactory_->CreateTextFormat(
             family, nullptr, DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_STYLE_NORMAL,
-            DWRITE_FONT_STRETCH_NORMAL, 15.0f * ts, L"", &immFormat_);
+            DWRITE_FONT_STRETCH_NORMAL, 19.0f * ts, L"", &immFormat_);
         if (FAILED(hr) || !immFormat_) {
             immFormat_.Reset();
             dwriteFactory_->CreateTextFormat(
                 L"Segoe UI", nullptr, DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_STYLE_NORMAL,
-                DWRITE_FONT_STRETCH_NORMAL, 15.0f * ts, L"", &immFormat_);
+                DWRITE_FONT_STRETCH_NORMAL, 19.0f * ts, L"", &immFormat_);
         }
         if (immFormat_) {
             immFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
@@ -28932,7 +34464,7 @@ class Renderer {
         const float width = rect.right - rect.left;
         const float cx = (rect.left + rect.right) * 0.5f;
         const float zoneTop = rect.top + ImmersiveLayout::kLyricsTop;
-        const float zoneBottom = rect.top + ImmersiveLayout::kLyricsBottom;
+        const float zoneBottom = rect.top + ImmersiveLayout::kLyricsBottom + ImmersivePlayerShift(rect.bottom - rect.top);
         const float cy = (zoneTop + zoneBottom) * 0.5f;
         const float availW = width - ImmersiveLayout::kPadX * 2.0f;
 
@@ -28982,28 +34514,89 @@ class Renderer {
             if (!state.media.artist.empty()) {
                 head += L"  \u00b7  " + state.media.artist;
             }
+            if (now < g_lyricSyncNoteUntil.load(std::memory_order_relaxed)) {
+                // Just synced by a tap or the menu: say so, with the correction for this song.
+                wchar_t note[64] = {};
+                swprintf_s(note, L"%s \u00b7 %+d ms", Loc(L"Lyrics synced"), g_lyricsSongOffsetMs.load());
+                head = note;
+            }
             textBrush_->SetOpacity(0.70f);
             DrawMarqueeText(head, D2D1::RectF(textLeft, midY - 8.0f, textRight, midY + 8.0f),
                             smallTextFormat_.Get(), textBrush_.Get(), now, 30.0f,
                             marqueeImmersiveCache_);
         }
 
-        // ── Lyrics ──
-        target_->PushAxisAlignedClip(D2D1::RectF(rect.left + 18.0f, zoneTop, rect.right - 18.0f, zoneBottom),
-                                     D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        // ── Lyrics ── between the header and the player, the sung line about a third of the way down.
+        {
+            const D2D1_RECT_F zone = D2D1::RectF(rect.left + 18.0f, zoneTop, rect.right - 18.0f, zoneBottom);
+            const float anchorY = zoneTop + std::min((zoneBottom - zoneTop) * 0.34f, 54.0f);
+            std::vector<LyricHitLine> hits;
+            DrawLyricZone(state, settings, immView_, zone, anchorY, availW, 3, now, rect.top, &hits);
+            PublishLyricHits(std::move(hits), 0);
+        }
+        if (fadeLayer) {
+            target_->PopLayer();
+        }
+        textBrush_->SetOpacity(0.96f);
+        mutedBrush_->SetOpacity(0.75f);
+    }
+
+    // The scrolling lyric lines, shared by the full lyrics view and the Lyrics tab: the sung line large and
+    // bright at anchorY, two before it and `ahead` after it smaller and dimmer, long lines wrapped, a karaoke
+    // wipe, breathing dots in breaks, soft fades at the zone's top and bottom. Plain (unsynced) lyrics scroll
+    // through with the song instead. Clickable lines go to *hits*, with y relative to hitTop.
+    void DrawLyricZone(const SharedState& state, const Settings& settings, LyricScrollView& v, D2D1_RECT_F zone,
+                       float anchorY, float availW, int ahead, double now, float hitTop,
+                       std::vector<LyricHitLine>* hits) {
+        if (!textFormat_ || !dwriteFactory_) return;
+        const float cx = (zone.left + zone.right) * 0.5f;
+        const float zoneTop = zone.top;
+        const float zoneBottom = zone.bottom;
+        const float cy = (zoneTop + zoneBottom) * 0.5f;
+        const bool fresh = v.lastDrawn >= 0.0 && (now - v.lastDrawn) < 0.25;
+        const float dt = fresh ? Clamp(static_cast<float>(now - v.lastDrawn), 0.001f, 0.05f) : 0.016f;
+        v.lastDrawn = now;
+
+        ID2D1Layer* zoneLayer = AcquireLayer();
+        {
+            // A soft edge as deep as about half a line, so a line leaving under the header fades instead of
+            // being cut through (it follows the island's size, as the lines do).
+            const float f = Clamp(30.0f * std::max(1.0f, settings.sizeScale) / std::max(1.0f, zoneBottom - zoneTop), 0.0f, 0.45f);
+            const D2D1_GRADIENT_STOP edgeStops[5] = {
+                {0.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.0f)},
+                {f * 0.4f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.0f)},  // clear right under the header: no sliver of a line
+                {f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f)},
+                {1.0f - f * 1.4f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f)},
+                {1.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.0f)},
+            };
+            ID2D1LinearGradientBrush* edgeMask =
+                zoneLayer ? UseLinearGradient(v.edgeGrad, edgeStops, 5, D2D1::Point2F(cx, zoneTop),
+                                              D2D1::Point2F(cx, zoneBottom))
+                          : nullptr;
+            if (edgeMask) {
+                edgeMask->SetStartPoint(D2D1::Point2F(cx, zoneTop));
+                edgeMask->SetEndPoint(D2D1::Point2F(cx, zoneBottom));
+                target_->PushLayer(D2D1::LayerParameters(zone, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                                          D2D1::IdentityMatrix(), 1.0f, edgeMask,
+                                                          D2D1_LAYER_OPTIONS_NONE),
+                                   zoneLayer);
+            } else {
+                zoneLayer = nullptr;
+                target_->PushAxisAlignedClip(zone, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            }
+        }
 
         const auto& lines = state.lyrics.lines;
-        const bool usable =
-            state.lyrics.hasData && state.lyrics.synced && !lines.empty() &&
-            state.lyrics.matchedTitle == state.media.title &&
-            state.lyrics.matchedArtist == state.media.artist;
+        const bool sameSong = state.lyrics.hasData && !lines.empty() &&
+                              state.lyrics.matchedTitle == state.media.title &&
+                              state.lyrics.matchedArtist == state.media.artist;
+        constexpr float kRestScale = 0.84f;   // lines that aren't being sung
+        constexpr float kGap = 9.0f;
 
-        if (!usable) {
-            immCache_.clear();
-            immTrackKey_.clear();
-            const wchar_t* msg = state.lyrics.fetching ? Loc(L"Fetching lyrics...")
-                                 : (state.lyrics.hasData ? Loc(L"No synced lyrics")
-                                                         : Loc(L"No lyrics found"));
+        if (!sameSong) {
+            v.cache.clear();
+            v.trackKey.clear();
+            const wchar_t* msg = state.lyrics.fetching ? Loc(L"Fetching lyrics...") : Loc(L"No lyrics found");
             const float opacity = state.lyrics.fetching
                 ? 0.50f + 0.25f * std::sin(static_cast<float>(now * 2.0 * 3.14159265 * 0.6))
                 : 0.60f;
@@ -29013,81 +34606,123 @@ class Renderer {
                 target_->DrawTextLayout(D2D1::Point2F(cx - tm.width * 0.5f, cy - tm.height * 0.5f),
                                         layout.Get(), mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
             }
+        } else if (!state.lyrics.synced) {
+            // Plain lyrics (no timing): all of them, a little dim, scrolling through as the song plays.
+            EnsureImmersiveFormat(settings);
+            const std::wstring trackKey = L"plain|" + state.lyrics.matchedArtist + L"|" + state.lyrics.matchedTitle;
+            if (trackKey != v.trackKey) {
+                v.trackKey = trackKey;
+                v.cache.clear();
+            }
+            const int n = static_cast<int>(lines.size());
+            auto plainLine = [&](int i) -> CollapsedLyricLine& {
+                auto it = v.cache.find(i);
+                if (it == v.cache.end()) {
+                    CollapsedLyricLine built;
+                    if (!lines[i].text.empty()) BuildWrappedLyricLine(built, lines[i].text, immFormat_.Get(), availW);
+                    it = v.cache.emplace(i, std::move(built)).first;
+                }
+                return it->second;
+            };
+            auto plainHeight = [&](int i) {
+                const CollapsedLyricLine& L = plainLine(i);
+                return (L.layout ? L.height : 12.0f) * kRestScale;  // an empty line is a verse break
+            };
+            float total = 0.0f;
+            for (int i = 0; i < n; ++i) total += plainHeight(i) + kGap;
+            const double durMs = state.media.clock.durationMs;
+            const float progress = durMs > 0.0
+                ? Clamp(static_cast<float>(MediaPositionMs(state.media) / durMs), 0.0f, 1.0f)
+                : 0.0f;
+            const float travel = std::max(0.0f, total - (zoneBottom - zoneTop) + 24.0f);
+            float y = zoneTop + 12.0f - travel * progress;
+            D2D1_MATRIX_3X2_F oldTransform;
+            target_->GetTransform(&oldTransform);
+            textBrush_->SetOpacity(0.74f);
+            for (int i = 0; i < n && y < zoneBottom + 2.0f; ++i) {
+                const float h = plainHeight(i);
+                CollapsedLyricLine& L = plainLine(i);
+                if (L.layout && y + h > zoneTop - 2.0f) {
+                    const float yc = y + h * 0.5f;
+                    target_->SetTransform(D2D1::Matrix3x2F::Scale(kRestScale, kRestScale, D2D1::Point2F(cx, yc)) *
+                                          oldTransform);
+                    target_->DrawTextLayout(D2D1::Point2F(cx - availW * 0.5f, yc - L.height * 0.5f), L.layout.Get(),
+                                            textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                }
+                y += h + kGap;
+            }
+            target_->SetTransform(oldTransform);
         } else {
             EnsureImmersiveFormat(settings);
 
-            // Same position math as the Lyrics tab, including the sync offset.
-            double posSec = state.media.positionTicks / 10000000.0;
-            if (state.media.playing && state.media.lastUpdatedTicks > 0) {
-                posSec += (GetTickCount64() - state.media.lastUpdatedTicks) / 1000.0;
-            }
-            if (state.media.playing) {
-                posSec += LyricsLookaheadSec();
-            }
-            const int64_t posMs = std::max<int64_t>(0, static_cast<int64_t>(posSec * 1000.0));
-
-            int lo = 0;
-            int hi = static_cast<int>(lines.size());
-            while (lo < hi) {
-                const int mid = (lo + hi) / 2;
-                if (lines[mid].timeMs <= posMs) lo = mid + 1; else hi = mid;
-            }
-            const int idx = lo - 1;  // -1 = intro, before the first line
+            const LyricsCursor cursor = CurrentLyrics(state);
+            const int64_t posMs = cursor.posMs;
+            const int idx = cursor.line;  // -1 = intro, before the first line
 
             // Spring-eased scroll toward the active line.
             const std::wstring trackKey = state.lyrics.matchedArtist + L"|" + state.lyrics.matchedTitle;
-            if (!fresh || trackKey != immTrackKey_) {
-                immTrackKey_ = trackKey;
-                immCache_.clear();
-                immScroll_ = static_cast<float>(idx);
-                immVel_ = 0.0f;
+            if (!fresh || trackKey != v.trackKey) {
+                v.trackKey = trackKey;
+                v.cache.clear();
+                v.scroll = static_cast<float>(idx);
+                v.vel = 0.0f;
             }
             const float target = static_cast<float>(idx);
-            if (std::fabs(immScroll_ - target) > 8.0f) {  // big seek: don't scroll through every line
-                immScroll_ = target;
-                immVel_ = 0.0f;
+            if (std::fabs(v.scroll - target) > 8.0f) {  // big seek: don't scroll through every line
+                v.scroll = target;
+                v.vel = 0.0f;
             }
             float remaining = dt;
             while (remaining > 0.0f) {
                 const float h = std::min(remaining, 0.004f);
-                immVel_ += (-ImmersiveLayout::kSpringStiffness * (immScroll_ - target) -
-                            ImmersiveLayout::kSpringDamping * immVel_) * h;
-                immScroll_ += immVel_ * h;
+                v.vel += (-ImmersiveLayout::kSpringStiffness * (v.scroll - target) -
+                            ImmersiveLayout::kSpringDamping * v.vel) * h;
+                v.scroll += v.vel * h;
                 remaining -= h;
             }
-            if (std::fabs(immScroll_ - target) < 0.0015f && std::fabs(immVel_) < 0.01f) {
-                immScroll_ = target;
-                immVel_ = 0.0f;
+            if (std::fabs(v.scroll - target) < 0.0015f && std::fabs(v.vel) < 0.01f) {
+                v.scroll = target;
+                v.vel = 0.0f;
             }
 
+            // ── Lines: the sung one large and bright near the top third, two before it and up to
+            // three after it smaller and dimmer, long lines wrapped, soft fades at the zone edges.
+            constexpr float kBreakH = 20.0f;      // an instrumental break: three dots
+
+            auto isBreak = [&](int i) {
+                return i < 0 || i >= static_cast<int>(lines.size()) || lines[i].text.empty();
+            };
             auto lineFor = [&](int i) -> CollapsedLyricLine& {
-                auto it = immCache_.find(i);
-                if (it == immCache_.end()) {
-                    if (immCache_.size() > 16) immCache_.clear();
+                auto it = v.cache.find(i);
+                if (it == v.cache.end()) {
+                    if (v.cache.size() > 24) v.cache.clear();
                     CollapsedLyricLine built;
-                    const std::wstring text =
-                        (i >= 0 && i < static_cast<int>(lines.size()) && !lines[i].text.empty())
-                            ? lines[i].text : std::wstring(L"\u266A");
-                    BuildCollapsedLyricLine(built, text, immFormat_.Get());
-                    it = immCache_.emplace(i, std::move(built)).first;
+                    if (!isBreak(i)) BuildWrappedLyricLine(built, lines[i].text, immFormat_.Get(), availW);
+                    it = v.cache.emplace(i, std::move(built)).first;
                 }
                 return it->second;
             };
+            auto heightOf = [&](int i) {
+                if (isBreak(i)) return kBreakH;
+                const CollapsedLyricLine& L = lineFor(i);
+                return L.layout ? L.height : kBreakH;
+            };
+            // The intro only gets dots when the singing starts a while in.
+            const bool introDots = !lines.empty() && lines[0].timeMs > 3500;
+            const int lowest = introDots ? -1 : 0;
 
-            const float neighbour = settings.lyricsNeighborLinesVisible ? 0.62f : 0.40f;
-            auto alphaFor = [&](float ad) {
-                if (ad <= 1.0f) return 1.0f + (neighbour - 1.0f) * SmoothStep01(ad);
-                // Past the neighbours: fade fully out instead of leaving ghost lines
-                // crammed against the zone edge.
-                return neighbour * (1.0f - SmoothStep01((ad - 1.0f) / 0.45f));
-            };
-            auto offsetFor = [&](float d) {
-                const float ad = std::fabs(d);
-                const float y = ad <= 1.0f
-                    ? ImmersiveLayout::kLinePitch * ad
-                    : ImmersiveLayout::kLinePitch + ImmersiveLayout::kOuterPitch * (ad - 1.0f);
-                return d < 0.0f ? -y : y;
-            };
+            // Centre of each line relative to line `base`, spaced by the lines' real heights.
+            const int base = static_cast<int>(std::floor(v.scroll));
+            float centre[10] = {};  // lines base-4 .. base+5
+            auto C = [&](int i) -> float& { return centre[i - base + 4]; };
+            for (int i = base + 1; i <= base + 5; ++i) {
+                C(i) = C(i - 1) + (heightOf(i - 1) + heightOf(i)) * 0.5f * kRestScale + kGap;
+            }
+            for (int i = base - 1; i >= base - 4; --i) {
+                C(i) = C(i + 1) - (heightOf(i + 1) + heightOf(i)) * 0.5f * kRestScale - kGap;
+            }
+            const float frac = v.scroll - static_cast<float>(base);
+            const float scrollY = C(base) + (C(base + 1) - C(base)) * frac;
 
             const D2D1_COLOR_F tc = textBrush_->GetColor();
             const D2D1_GRADIENT_STOP wipeStops[2] = {
@@ -29098,77 +34733,99 @@ class Renderer {
             D2D1_MATRIX_3X2_F oldTransform;
             target_->GetTransform(&oldTransform);
 
-            const int first = static_cast<int>(std::floor(immScroll_)) - 3;
-            for (int i = first; i <= first + 7; ++i) {
-                if (i < -1 || i >= static_cast<int>(lines.size())) continue;
-                const float d = static_cast<float>(i) - immScroll_;
+            for (int i = base - 4; i <= base + 5; ++i) {
+                if (i < lowest || i >= static_cast<int>(lines.size())) continue;
+                const float d = static_cast<float>(i) - v.scroll;
                 const float ad = std::fabs(d);
-                if (ad > 1.6f) continue;
-                const float alpha = alphaFor(ad);
+                const float focus = 1.0f - SmoothStep01(Clamp(ad, 0.0f, 1.0f));
+                const float s = kRestScale + (1.0f - kRestScale) * focus;
+                const float h = heightOf(i) * s;
+                const float yc = anchorY + C(i) - scrollY;
+                if (yc + h * 0.5f < zoneTop - 2.0f || yc - h * 0.5f > zoneBottom + 2.0f) continue;
+
+                // Sung lines step back further than the ones still to come.
+                const float rest = d < 0.0f ? 0.30f : (settings.lyricsNeighborLinesVisible ? 0.55f : 0.42f);
+                float alpha = rest + (1.0f - rest) * focus;
+                const float keep = d < 0.0f ? 2.0f : static_cast<float>(ahead);  // two lines back, `ahead` ahead
+                if (ad > keep) alpha *= 1.0f - SmoothStep01((ad - keep) / 1.0f);
+                // Soft edges instead of a hard cut where the zone ends.
+                // (The zone's mask fades the edges; this only drops lines that are nearly out of view.)
+                const float edge = std::min(yc - zoneTop, zoneBottom - yc);
+                alpha *= SmoothStep01(Clamp((edge + 6.0f) / 14.0f, 0.0f, 1.0f));
                 if (alpha <= 0.01f) continue;
 
-                CollapsedLyricLine& L = lineFor(i);
-                if (!L.layout || L.width <= 0.0f) continue;
-
-                const float focus = 1.0f - SmoothStep01(Clamp(ad, 0.0f, 1.0f));
-                float s = 0.80f + 0.28f * focus;
-                if (L.width * s > availW) {
-                    s = std::max(availW / L.width, s * 0.62f);
+                if (hits && i >= 0 && alpha > 0.15f) {
+                    hits->push_back({i, yc - h * 0.5f - 3.0f - hitTop, yc + h * 0.5f + 3.0f - hitTop});
                 }
-                const float yc = cy + offsetFor(d);
-                const D2D1_POINT_2F origin = D2D1::Point2F(cx - L.width * 0.5f, yc - L.height * 0.5f);
 
-                target_->SetTransform(D2D1::Matrix3x2F::Scale(s, s, D2D1::Point2F(cx, yc)) * oldTransform);
-
-                if (settings.karaokeLyrics && i == idx && idx >= 0) {
-                    // Dim base, then a soft-edged bright wipe following the song.
-                    mutedBrush_->SetOpacity(alpha * (0.62f + 0.38f * (1.0f - focus)));
-                    target_->DrawTextLayout(origin, L.layout.Get(), mutedBrush_.Get(),
-                                            D2D1_DRAW_TEXT_OPTIONS_NONE);
-
-                    int64_t startMs = lines[i].timeMs;
-                    int64_t endMs = startMs + 4000;
-                    if (i + 1 < static_cast<int>(lines.size())) {
-                        endMs = lines[i + 1].timeMs;
-                    } else if (state.media.endTicks > 0) {
-                        endMs = state.media.endTicks / 10000;
-                    }
-                    const int64_t span = endMs - startMs;
-                    const float p = span > 0
-                        ? Clamp(static_cast<float>(posMs - startMs) / static_cast<float>(span), 0.0f, 1.0f)
-                        : 1.0f;
-                    const float wipeX = origin.x - 8.0f + (L.width + 16.0f) * p;
-                    if (focus > 0.01f) {
-                        if (ID2D1LinearGradientBrush* wipe = UseLinearGradient(
-                                immKaraokeGrad_, wipeStops, 2,
-                                D2D1::Point2F(wipeX - 8.0f, yc), D2D1::Point2F(wipeX + 8.0f, yc))) {
-                            wipe->SetOpacity(alpha * focus);
-                            target_->DrawTextLayout(origin, L.layout.Get(), wipe,
-                                                    D2D1_DRAW_TEXT_OPTIONS_NONE);
+                if (isBreak(i)) {
+                    // Three dots that breathe and fill up until the singing comes back.
+                    const int64_t from = i < 0 ? 0 : lines[i].timeMs;
+                    const int64_t to = i + 1 < static_cast<int>(lines.size()) ? lines[i + 1].timeMs : from + 4000;
+                    const float p = i == idx
+                        ? Clamp(static_cast<float>(posMs - from) / std::max(1.0f, static_cast<float>(to - from)),
+                                0.0f, 1.0f)
+                        : (d < 0.0f ? 1.0f : 0.0f);
+                    const float breathe = 1.0f + 0.10f * focus *
+                        std::sin(static_cast<float>(now * 2.0 * 3.14159265 * 0.55));
+                    for (int k = 0; k < 3; ++k) {
+                        const float lit = Clamp(p * 3.0f - static_cast<float>(k), 0.0f, 1.0f);
+                        const float r = (3.0f + 1.6f * focus) * breathe;
+                        const D2D1_POINT_2F c = D2D1::Point2F(cx + (k - 1) * (r * 2.0f + 6.0f), yc);
+                        textBrush_->SetOpacity(alpha * 0.30f);
+                        target_->FillEllipse(D2D1::Ellipse(c, r, r), textBrush_.Get());
+                        if (lit > 0.0f) {
+                            textBrush_->SetOpacity(alpha * lit);
+                            target_->FillEllipse(D2D1::Ellipse(c, r, r), textBrush_.Get());
                         }
                     }
+                    continue;
+                }
+
+                CollapsedLyricLine& L = lineFor(i);
+                if (!L.layout) continue;
+                const D2D1_POINT_2F origin = D2D1::Point2F(cx - availW * 0.5f, yc - L.height * 0.5f);
+                target_->SetTransform(D2D1::Matrix3x2F::Scale(s, s, D2D1::Point2F(cx, yc)) * oldTransform);
+
+                if (settings.karaokeLyrics && i == idx) {
+                    // Dim base, then the sung part bright: whole rows already sung, and a soft-edged
+                    // wipe on the row being sung.
+                    // (See-through white rather than grey: it stays clean over the album colours.)
+                    textBrush_->SetOpacity(alpha * 0.38f);
+                    target_->DrawTextLayout(origin, L.layout.Get(), textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                    const UINT32 len = static_cast<UINT32>(L.text.size());
+                    const double lit = KaraokeTiming::LitChars(lines[i], cursor.lineEndMs, KaraokePace(state), posMs);
+                    const KaraokeTiming::WipeEdge e = KaraokeTiming::WipeEdgeAt(L.layout.Get(), lit, len);
+                    for (const KaraokeTiming::WipeRow& row : e.rows) {
+                        const D2D1_RECT_F clip = D2D1::RectF(origin.x - 4.0f, origin.y + row.top,
+                                                             origin.x + availW + 4.0f, origin.y + row.bottom);
+                        target_->PushAxisAlignedClip(clip, D2D1_ANTIALIAS_MODE_ALIASED);
+                        if (row.full) {
+                            textBrush_->SetOpacity(alpha);
+                            target_->DrawTextLayout(origin, L.layout.Get(), textBrush_.Get(),
+                                                    D2D1_DRAW_TEXT_OPTIONS_NONE);
+                        } else if (ID2D1LinearGradientBrush* wipe = UseLinearGradient(
+                                       v.karaokeGrad, wipeStops, 2,
+                                       D2D1::Point2F(origin.x + e.x - 8.0f, yc),
+                                       D2D1::Point2F(origin.x + e.x + 8.0f, yc))) {
+                            wipe->SetOpacity(alpha);
+                            target_->DrawTextLayout(origin, L.layout.Get(), wipe, D2D1_DRAW_TEXT_OPTIONS_NONE);
+                        }
+                        target_->PopAxisAlignedClip();
+                    }
                 } else {
-                    if (focus < 0.999f) {
-                        mutedBrush_->SetOpacity(alpha * (1.0f - focus));
-                        target_->DrawTextLayout(origin, L.layout.Get(), mutedBrush_.Get(),
-                                                D2D1_DRAW_TEXT_OPTIONS_NONE);
-                    }
-                    if (focus > 0.001f) {
-                        textBrush_->SetOpacity(alpha * focus);
-                        target_->DrawTextLayout(origin, L.layout.Get(), textBrush_.Get(),
-                                                D2D1_DRAW_TEXT_OPTIONS_NONE);
-                    }
+                    textBrush_->SetOpacity(alpha * (focus > 0.5f ? 1.0f : 0.80f));
+                    target_->DrawTextLayout(origin, L.layout.Get(), textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
                 }
             }
             target_->SetTransform(oldTransform);
         }
 
-        target_->PopAxisAlignedClip();
-        if (fadeLayer) {
+        if (zoneLayer) {
             target_->PopLayer();
+        } else {
+            target_->PopAxisAlignedClip();
         }
-        textBrush_->SetOpacity(0.96f);
-        mutedBrush_->SetOpacity(0.75f);
     }
 
     // Builds a wrapped lyric line for the media-tab lyrics panel, shrinking the font
@@ -29295,27 +34952,7 @@ class Renderer {
                     layout.Get(), mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
             }
         } else {
-            // Same position math as the Lyrics tab, including the lookahead nudge.
-            double posSec = state.media.positionTicks / 10000000.0;
-            if (state.media.playing && state.media.lastUpdatedTicks > 0) {
-                posSec += (GetTickCount64() - state.media.lastUpdatedTicks) / 1000.0;
-            }
-            if (state.media.playing) {
-                posSec += LyricsLookaheadSec();
-                            }
-                            const int64_t posMs = std::max<int64_t>(0, static_cast<int64_t>(posSec * 1000.0));
-
-            int lo = 0;
-            int hi = static_cast<int>(lines.size());
-            while (lo < hi) {
-                const int mid = (lo + hi) / 2;
-                if (lines[mid].timeMs <= posMs) {
-                    lo = mid + 1;
-                } else {
-                    hi = mid;
-                }
-            }
-            const int idx = lo - 1;  // -1 = before the first line
+            const int idx = CurrentLyrics(state).line;  // -1 = before the first line
 
             const float midTop = area.top + 46.0f;
             const float midH = std::max(20.0f, (area.bottom - 46.0f) - midTop);
@@ -29420,6 +35057,25 @@ class Renderer {
         return karaokePace_;
     }
 
+    // A lyric line wrapped to `width` and centred in it, for the full lyrics view.
+    void BuildWrappedLyricLine(CollapsedLyricLine& out, const std::wstring& text, IDWriteTextFormat* fmt,
+                               float width) {
+        out = CollapsedLyricLine{};
+        out.text = text;
+        if (!fmt || !dwriteFactory_ || text.empty()) return;
+        if (SUCCEEDED(dwriteFactory_->CreateTextLayout(text.c_str(), static_cast<UINT32>(text.size()), fmt,
+                                                       std::max(40.0f, width), 400.0f, &out.layout)) &&
+            out.layout) {
+            out.layout->SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
+            out.layout->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+            out.layout->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            DWRITE_TEXT_METRICS tm{};
+            out.layout->GetMetrics(&tm);
+            out.width = tm.width;
+            out.height = tm.height;
+        }
+    }
+
     void BuildCollapsedLyricLine(CollapsedLyricLine& out, const std::wstring& text,
                                  IDWriteTextFormat* fmt) {
         out.text = text;
@@ -29438,6 +35094,348 @@ class Renderer {
             out.width = tm.widthIncludingTrailingWhitespace;
             out.height = tm.height;
         }
+        out.source = text;
+        out.shownAt.clear();
+        out.adlibs.clear();
+        out.adlibGone.clear();
+        out.words.clear();
+        for (UINT32 i = 0; i < text.size();) {
+            while (i < text.size() && iswspace(text[i])) ++i;
+            const UINT32 start = i;
+            while (i < text.size() && !iswspace(text[i])) ++i;
+            if (i > start) out.words.push_back(DWRITE_TEXT_RANGE{start, i - start});
+        }
+        out.loud.assign(out.words.size(), 0.0f);
+        out.litAt.assign(out.words.size(), -1.0);
+        out.weight.assign(out.words.size(), -1.0f);
+        out.performing = false;
+        out.heldWord = -1;
+        out.stretch = 1.0f;
+        out.glowWord = -1;
+        out.glowAmt = 0.0f;
+        out.effectSet = false;
+        out.shoutWord = -1;
+        out.planShout = -2;
+        out.adlibShownAt.clear();
+        out.boldW = out.width;
+        out.limitW = 1.0e6f;
+        out.capsDelta.assign(out.words.size(), 0.0f);
+        out.wordW.assign(out.words.size(), 0.0f);
+        out.shoutDelta = 0.0f;
+        out.spacedWord = -1;
+        out.spacedExtra = 0.0f;
+        out.baseline = out.baseShift = 0.0f;
+        out.x = 0.0f;
+        out.xAt = -1.0;
+    }
+
+    // Width of a range of a layout, as laid out now.
+    static float RangeWidth(IDWriteTextLayout* layout, DWRITE_TEXT_RANGE r) {
+        DWRITE_HIT_TEST_METRICS hm[8];
+        UINT32 count = 0;
+        if (!layout || FAILED(layout->HitTestTextRange(r.startPosition, r.length, 0.0f, 0.0f, hm, 8, &count))) return 0.0f;
+        float w = 0.0f;
+        for (UINT32 i = 0; i < count && i < 8; ++i) w += hm[i].width;
+        return w;
+    }
+
+    // The line without its ad-libs (and the spaces they leave), and where each source char ends up.
+    static std::wstring StripAdLibs(const std::wstring& s, const std::vector<MusicSense::AdLib>& ads,
+                                    std::vector<uint32_t>* shownAt) {
+        std::vector<bool> keep(s.size(), true);
+        for (const MusicSense::AdLib& a : ads) {
+            for (size_t k = a.start; k < static_cast<size_t>(a.start) + a.length && k < s.size(); ++k) keep[k] = false;
+        }
+        std::wstring out;
+        std::vector<size_t> srcOf;
+        for (size_t i = 0; i < s.size(); ++i) {
+            if (!keep[i]) continue;
+            if (iswspace(s[i]) && (out.empty() || iswspace(out.back()))) {
+                keep[i] = false;
+                continue;
+            }
+            out.push_back(s[i]);
+            srcOf.push_back(i);
+        }
+        while (!out.empty() && iswspace(out.back())) {
+            keep[srcOf.back()] = false;
+            out.pop_back();
+            srcOf.pop_back();
+        }
+        shownAt->assign(s.size() + 1, 0);
+        uint32_t kept = 0;
+        for (size_t i = 0; i < s.size(); ++i) {
+            (*shownAt)[i] = kept;
+            if (keep[i]) ++kept;
+        }
+        (*shownAt)[s.size()] = kept;
+        return out;
+    }
+
+    // Sung characters of the source line, as characters of the shown text.
+    static double ShownChars(const CollapsedLyricLine& c, double lit) {
+        if (c.shownAt.empty()) return lit;
+        const size_t n = c.shownAt.size() - 1;
+        const double cl = std::clamp(lit, 0.0, static_cast<double>(n));
+        const size_t i = static_cast<size_t>(cl);
+        if (i >= n) return c.shownAt[n];
+        return c.shownAt[i] + (c.shownAt[i + 1] > c.shownAt[i] ? cl - i : 0.0);
+    }
+
+    static DWRITE_FONT_WEIGHT NamedWeight(float weight) {
+        return static_cast<DWRITE_FONT_WEIGHT>(std::clamp(static_cast<int>(std::lround(weight / 50.0f)) * 50, 100, 900));
+    }
+
+    // Sets a word's weight on its layout: any weight on a variable font's weight axis (Segoe UI Variable, the
+    // default), the nearest named weight on a font without one. (A named weight would snap a variable font to
+    // its few named instances, so the two are never mixed.)
+    void SetRangeWeight(IDWriteTextLayout* layout, DWRITE_TEXT_RANGE range, float weight) {
+        ComPtr<IDWriteTextLayout4> l4;
+        if (performAxis_ && SUCCEEDED(layout->QueryInterface(IID_PPV_ARGS(&l4))) && l4) {
+            const DWRITE_FONT_AXIS_VALUE ax = {DWRITE_FONT_AXIS_TAG_WEIGHT, weight};
+            l4->SetFontAxisValues(&ax, 1, range);
+        } else {
+            layout->SetFontWeight(NamedWeight(weight), range);
+        }
+    }
+    static constexpr float kPerformSungWeight = 590.0f, kPerformMaxWeight = 760.0f;
+    void SetWordWeight(CollapsedLyricLine& c, size_t i, float weight) {
+        if (!c.layout || i >= c.words.size()) return;
+        c.weight[i] = weight;
+        SetRangeWeight(c.layout.Get(), c.words[i], weight);
+    }
+
+    // Lyrics that perform: how hard each word is sung (the live vocal level while the wipe is on it) sets its
+    // weight, and a long word sung while the voice holds stretches. litSrc: sung chars of the source line.
+    void UpdatePerformance(CollapsedLyricLine& c, const LyricsLine& line, double litSrc, int64_t posMs,
+                           int64_t lineEndMs, double now) {
+        const float dt = Clamp(static_cast<float>(now - performLastAt_), 0.0f, 0.05f);
+        performLastAt_ = now;
+        if (!c.performing || c.words.empty() || !c.layout) return;
+        const double litShown = ShownChars(c, litSrc);
+        int cur = -1;
+        for (size_t i = 0; i < c.words.size(); ++i) {
+            if (litShown >= c.words[i].startPosition - 0.01 && litShown > 0.0) cur = static_cast<int>(i);
+        }
+        for (int i = 0; i <= cur; ++i) {
+            if (c.litAt[size_t(i)] < 0.0) {
+                if (i < cur) c.loud[size_t(i)] = std::max(c.loud[size_t(i)], 0.5f);  // sung before we saw it
+                c.litAt[size_t(i)] = i < cur ? now - 1.0 : now;
+            }
+        }
+        const bool voiceFresh = now - g_vocalAt.load(std::memory_order_relaxed) < 0.25;
+        const float level = voiceFresh ? g_vocalLevel.load(std::memory_order_relaxed) : 0.0f;
+        // A word's loudness is what the singer puts into it after its first moment (so the word before it,
+        // still ringing out, doesn't lend it its level).
+        if (cur >= 0 && voiceFresh && now - c.litAt[size_t(cur)] > 0.06) {
+            c.loud[size_t(cur)] = std::max(c.loud[size_t(cur)], level);
+        }
+        // The belted word, known before it is sung: with word timing, a word held far longer than the rest of the
+        // line is the one the singer leans on. It goes to capitals the moment it starts, so the emphasis lands
+        // with the voice rather than after it.
+        if (c.planShout == -2) {
+            c.planShout = -1;
+            if (line.words.size() >= 2) {
+                std::vector<int64_t> dur(c.words.size(), 0);
+                for (size_t k = 0; k < line.words.size(); ++k) {
+                    const int64_t start = line.words[k].startMs;
+                    int64_t end = k + 1 < line.words.size() ? line.words[k + 1].startMs : lineEndMs;
+                    if (k + 1 == line.words.size()) end = std::min(end, start + 2500);  // the line's tail may be silence
+                    const double at = ShownChars(c, line.words[k].charStart);
+                    for (size_t i = 0; i < c.words.size(); ++i) {
+                        if (at >= c.words[i].startPosition - 0.01 && at < c.words[i].startPosition + c.words[i].length) {
+                            dur[i] += std::max<int64_t>(0, end - start);
+                        }
+                    }
+                }
+                std::vector<int64_t> sorted;
+                for (const int64_t d : dur) if (d > 0) sorted.push_back(d);
+                if (sorted.size() >= 2) {
+                    std::sort(sorted.begin(), sorted.end());
+                    const int64_t median = sorted[sorted.size() / 2];
+                    int best = -1;
+                    for (size_t i = 0; i < c.words.size(); ++i) {
+                        if (c.words[i].length >= 3 && (best < 0 || dur[i] > dur[size_t(best)])) best = static_cast<int>(i);
+                    }
+                    if (best >= 0 && dur[size_t(best)] >= 650 && dur[size_t(best)] >= 2 * median) c.planShout = best;
+                }
+            }
+        }
+        if (c.shoutWord < 0 && cur >= 0 && cur == c.planShout && size_t(cur) < c.capsDelta.size() && voiceFresh &&
+            level > 0.2f && c.boldW + c.capsDelta[size_t(cur)] + c.spacedExtra <= c.limitW) {
+            // Only in a line sung with some force: the words before it carried weight.
+            float sum = 0.0f;
+            int n = 0;
+            for (int i = 0; i < cur; ++i) sum += c.loud[size_t(i)], ++n;
+            if (n == 0 ? level >= 0.45f : sum / n >= 0.35f) Shout(c, cur);
+        }
+        // Belted, live: a word sung at the top of the singer's range and well above the rest of the line goes to
+        // capitals as soon as that is clear. Once a line at most, so it stays a moment.
+        if (c.shoutWord < 0 && cur >= 0 && c.words[size_t(cur)].length >= 2 && now - c.litAt[size_t(cur)] > 0.05 &&
+            c.loud[size_t(cur)] >= 0.9f && size_t(cur) < c.capsDelta.size() &&
+            c.boldW + c.capsDelta[size_t(cur)] + c.spacedExtra <= c.limitW) {
+            float sum = 0.0f;
+            int n = 0;
+            for (size_t i = 0; i < c.words.size(); ++i) {
+                if (static_cast<int>(i) != cur && c.litAt[i] >= 0.0) sum += c.loud[i], ++n;
+            }
+            if (n == 0 || c.loud[size_t(cur)] - sum / n >= 0.22f) Shout(c, cur);
+        }
+        for (size_t i = 0; i < c.words.size(); ++i) {
+            const float sung = c.litAt[i] < 0.0 ? 0.0f : SmoothStep01(static_cast<float>((now - c.litAt[i]) / 0.16));
+            // Sung words are all clearly bold (an even line, like a karaoke wipe); only the words leaned on go
+            // heavier still, so the emphasis reads as emphasis rather than as uneven type.
+            const float lean = Clamp((c.loud[i] - 0.55f) / 0.4f, 0.0f, 1.0f);
+            const float w = 360.0f + ((kPerformSungWeight - 360.0f) + (kPerformMaxWeight - kPerformSungWeight) * lean) * sung;
+            if (std::fabs(w - c.weight[i]) > 1.5f) SetWordWeight(c, i, w);
+        }
+        // A loud word throws a little light around itself as it is sung.
+        c.glowWord = -1;
+        c.glowAmt = 0.0f;
+        if (cur >= 0 && c.loud[size_t(cur)] > 0.75f) {
+            c.glowWord = cur;
+            c.glowAmt = 1.0f - Clamp(static_cast<float>((now - c.litAt[size_t(cur)]) / 0.5), 0.0f, 1.0f);
+        }
+        // A held note: needs word timing, to know how long the word lasts.
+        float target = 1.0f;
+        int held = -1;
+        if (!line.words.empty()) {
+            int k = -1;
+            for (size_t j = 0; j < line.words.size(); ++j) {
+                if (line.words[j].charStart <= litSrc + 0.01) k = static_cast<int>(j);
+            }
+            if (k >= 0) {
+                const int64_t start = line.words[size_t(k)].startMs;
+                const int64_t end = size_t(k) + 1 < line.words.size() ? line.words[size_t(k) + 1].startMs : lineEndMs;
+                if (end - start >= 900 && posMs >= start && posMs < end) {
+                    const double at = ShownChars(c, line.words[size_t(k)].charStart);
+                    for (size_t i = 0; i < c.words.size(); ++i) {
+                        if (at >= c.words[i].startPosition - 0.01 && at < c.words[i].startPosition + c.words[i].length) {
+                            held = static_cast<int>(i);
+                        }
+                    }
+                    const float pr = Clamp(static_cast<float>((posMs - start - 100) / static_cast<double>(end - start - 100)), 0.0f, 1.0f);
+                    // Only while the voice holds the note.
+                    if (held >= 0 && level > 0.18f) target = 1.0f + 0.30f * SmoothStep01(pr);
+                }
+            }
+        }
+        if (held >= 0 && held != c.heldWord && c.stretch < 1.003f) c.heldWord = held;
+        c.stretch += (target - c.stretch) * (1.0f - std::exp(-dt / (target > c.stretch ? 0.15f : 0.12f)));
+        if (target <= 1.0f && c.stretch < 1.003f) {
+            c.stretch = 1.0f;
+            c.heldWord = -1;
+        }
+        // The held word grows, the type itself getting bigger in the line, so the words after it move along
+        // with it (and never get covered). Only as far as the line has room for.
+        float extra = 0.0f;
+        if (c.heldWord >= 0 && size_t(c.heldWord) < c.wordW.size()) {
+            const float room = std::max(0.0f, c.limitW - c.boldW - c.shoutDelta);
+            extra = std::min((c.stretch - 1.0f) * c.wordW[size_t(c.heldWord)], room);
+            if (extra < 0.5f) extra = 0.0f;
+        }
+        GrowWord(c, extra > 0.0f ? c.heldWord : -1, extra);
+    }
+
+    // Grows word `w` so the line gets `extra` wider (-1 or 0: back to normal). Text width goes with type size.
+    void GrowWord(CollapsedLyricLine& c, int w, float extra) {
+        if (!c.layout || !performFormat_) return;
+        const float size = performFormat_->GetFontSize();
+        if (c.spacedWord >= 0 && (c.spacedWord != w || extra <= 0.0f) && size_t(c.spacedWord) < c.words.size()) {
+            c.layout->SetFontSize(size, c.words[size_t(c.spacedWord)]);
+            c.spacedWord = -1;
+            c.spacedExtra = 0.0f;
+        }
+        if (w < 0 || extra <= 0.0f || size_t(w) >= c.words.size() || size_t(w) >= c.wordW.size()) return;
+        if (c.spacedWord == w && std::fabs(c.spacedExtra - extra) < 0.2f) return;
+        const float wordW = std::max(1.0f, c.wordW[size_t(w)] + (w == c.shoutWord ? c.shoutDelta : 0.0f));
+        c.layout->SetFontSize(size * (1.0f + extra / wordW), c.words[size_t(w)]);
+        c.spacedWord = w;
+        c.spacedExtra = extra;
+    }
+
+    // Rebuilds the line with word `w` in capitals, keeping every word's weight.
+    void Shout(CollapsedLyricLine& c, int w) {
+        std::wstring t = c.text;
+        const DWRITE_TEXT_RANGE r = c.words[size_t(w)];
+        for (UINT32 k = r.startPosition; k < r.startPosition + r.length && k < t.size(); ++k) t[k] = static_cast<wchar_t>(towupper(t[k]));
+        ComPtr<IDWriteTextLayout> layout;
+        if (FAILED(dwriteFactory_->CreateTextLayout(t.c_str(), static_cast<UINT32>(t.size()), performFormat_.Get(), 4096.0f, 40.0f,
+                                                    &layout)) || !layout) {
+            return;
+        }
+        layout->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+        layout->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        for (size_t i = 0; i < c.words.size(); ++i) {
+            if (c.weight[i] >= 0.0f) SetRangeWeight(layout.Get(), c.words[i], c.weight[i]);
+        }
+        c.layout = layout;
+        c.text = std::move(t);
+        c.shoutWord = w;
+        c.shoutDelta = size_t(w) < c.capsDelta.size() ? c.capsDelta[size_t(w)] : 0.0f;
+        // The new layout has no word grown yet.
+        const int spaced = c.spacedWord;
+        const float extra = c.spacedExtra;
+        c.spacedWord = -1;
+        c.spacedExtra = 0.0f;
+        if (spaced >= 0) GrowWord(c, spaced, extra);
+    }
+
+    // The ad-libs that have left the line: each drips out of the bottom of the pill as a little drop of the
+    // island, with the ad-lib written in it, hangs there a moment and fades. The drop is made of the pill's
+    // own colour, so the words read on any background. `rect`: the pill, in the space the lyrics are drawn in.
+    void DrawAdLibSprites(D2D1_RECT_F rect, double now) {
+        constexpr double kLife = 1.75;
+        for (size_t i = 0; i < adlibSprites_.size();) {
+            if (now - adlibSprites_[i].born > kLife) adlibSprites_.erase(adlibSprites_.begin() + static_cast<ptrdiff_t>(i));
+            else ++i;
+        }
+        if (adlibSprites_.empty()) return;
+        D2D1_COLOR_F body = liquidBodyOk_ ? liquidBody_ : pillBgColor_;
+        body.a = 1.0f;
+        float lowest = rect.bottom;
+        for (const AdLibSprite& s : adlibSprites_) {
+            if (!s.layout) continue;
+            const float u = static_cast<float>(now - s.born);
+            const float bw = s.width + 16.0f, bh = s.height + 6.0f;
+            // Falls from where it was sung to just under the pill, with a little overshoot, then sinks slowly.
+            const float k = Clamp(u / 0.55f, 0.0f, 1.0f);
+            const float c1 = 1.70158f * 0.6f, c3 = c1 + 1.0f;
+            const float drop = 1.0f + c3 * std::pow(k - 1.0f, 3.0f) + c1 * std::pow(k - 1.0f, 2.0f);
+            const float restY = rect.bottom + 7.0f + bh * 0.5f;
+            const float cy = s.y + (restY - s.y) * drop + std::max(0.0f, u - 0.55f) * 7.0f;
+            const float cx = Clamp(s.x + s.width * 0.5f, rect.left + bw * 0.5f + 6.0f, rect.right - bw * 0.5f - 6.0f);
+            const float fade = 1.0f - SmoothStep01((u - 1.15f) / 0.6f);
+            const float a = s.alpha * fade;
+            if (a < 0.01f) continue;
+            const float sc = 0.86f + 0.14f * SmoothStep01(u / 0.3f);
+            // Inside the pill the drop is the pill itself; it gets its own body as it comes out.
+            const float out = SmoothStep01((cy - (rect.bottom - bh * 0.5f)) / bh);
+            const D2D1_RECT_F bubble = D2D1::RectF(cx - bw * 0.5f * sc, cy - bh * 0.5f * sc, cx + bw * 0.5f * sc, cy + bh * 0.5f * sc);
+            if (out > 0.01f) {
+                // The neck that joins it to the pill while it pulls away, thinning and gone before it is a stick.
+                const float r1 = 12.0f, r2 = bh * 0.5f * sc;
+                const D2D1_POINT_2F c1 = D2D1::Point2F(cx, rect.bottom - r1);
+                const float dist = cy - c1.y;
+                const float neck = 1.0f - SmoothStep01((dist - (r1 + r2)) / (r2 * 0.8f));
+                if (neck > 0.01f) FillMetaball(c1, r1, D2D1::Point2F(cx, cy), r2, WithAlpha(body, a * out * neck));
+                target_->FillRoundedRectangle(D2D1::RoundedRect(bubble, bh * 0.5f * sc, bh * 0.5f * sc), AcquireBrush(WithAlpha(body, a * out)));
+                target_->DrawRoundedRectangle(D2D1::RoundedRect(bubble, bh * 0.5f * sc, bh * 0.5f * sc),
+                                              AcquireBrush(WithAlpha(s.hero, 0.45f * a * out)), 1.0f);
+            }
+            const float tint = SmoothStep01(u / 0.6f);
+            const D2D1_COLOR_F col = D2D1::ColorF(s.base.r + (s.hero.r - s.base.r) * tint, s.base.g + (s.hero.g - s.base.g) * tint,
+                                                  s.base.b + (s.hero.b - s.base.b) * tint, a * (s.shownInLine ? 1.0f : out));
+            D2D1_MATRIX_3X2_F old;
+            target_->GetTransform(&old);
+            target_->SetTransform(D2D1::Matrix3x2F::Scale(sc, sc, D2D1::Point2F(cx, cy)) * old);
+            target_->DrawTextLayout(D2D1::Point2F(cx - s.width * 0.5f, cy - s.height * 0.5f), s.layout.Get(), AcquireBrush(col),
+                                    D2D1_DRAW_TEXT_OPTIONS_NONE);
+            target_->SetTransform(old);
+            lowest = std::max(lowest, cy + bh * 0.5f + 2.0f);
+        }
+        // Make sure the window redraws all the way down to the lowest drop (next frame on).
+        fxPadNext_ = std::max(fxPadNext_, (lowest - rect.bottom + 20.0f) * CurrentSettings()->sizeScale);
     }
 
     // Draws the current synced lyric line inside `area`. When the line changes,
@@ -29445,6 +35443,7 @@ class Renderer {
     void DrawCollapsedLyrics(const SharedState& state, D2D1_RECT_F area, double now, float alpha,
                              bool karaoke) {
         g_lastLyricsViewTime.store(now, std::memory_order_relaxed);
+        lastLyricArea_ = area;
         IDWriteTextFormat* fmt = textFormat_.Get();
         if (!fmt || !dwriteFactory_ || alpha <= 0.01f) {
             return;
@@ -29456,40 +35455,13 @@ class Renderer {
 
         const auto& lines = state.lyrics.lines;
 
-        // Lyrics only count if they belong to the track that is playing right now.
-        // This also stops the previous song's lyrics showing while the lyrics
-        // thread has not noticed the track change yet.
-        const bool lyricsUsable =
-            state.lyrics.hasData && state.lyrics.synced && !lines.empty() &&
-            state.lyrics.matchedTitle == state.media.title &&
-            state.lyrics.matchedArtist == state.media.artist;
-
-        int idx = -1;  // -1 = before the first line, or no usable lyrics
-        int64_t posMs = 0;
-        if (lyricsUsable) {
-            // Same position math as the Lyrics tab, including the lookahead nudge.
-            double posSec = state.media.positionTicks / 10000000.0;
-            if (state.media.playing && state.media.lastUpdatedTicks > 0) {
-                posSec += (GetTickCount64() - state.media.lastUpdatedTicks) / 1000.0;
-            }
-            if (state.media.playing) {
-                posSec += LyricsLookaheadSec();
-                            }
-                            posMs = std::max<int64_t>(0, static_cast<int64_t>(posSec * 1000.0));
-
-            // Binary search for the last line whose timestamp has passed.
-            int lo = 0;
-            int hi = static_cast<int>(lines.size());
-            while (lo < hi) {
-                const int mid = (lo + hi) / 2;
-                if (lines[mid].timeMs <= posMs) {
-                    lo = mid + 1;
-                } else {
-                    hi = mid;
-                }
-            }
-            idx = lo - 1;
-        }
+        // Lyrics only count if they belong to the track that is playing right now (CurrentLyrics
+        // checks). This also stops the previous song's lyrics showing while the lyrics thread has
+        // not noticed the track change yet.
+        const LyricsCursor cursor = CurrentLyrics(state);
+        const bool lyricsUsable = cursor.usable;
+        const int idx = cursor.line;  // -1 = before the first line, or no usable lyrics
+        const int64_t posMs = cursor.posMs;
 
         // The media title is only a fallback for when there are no usable lyrics
         // (still loading, not found, unsynced). Once lyrics are usable, the intro
@@ -29511,9 +35483,15 @@ class Renderer {
                 // New track or first draw: snap, no animation.
                 collapsedLyricPrev_ = CollapsedLyricLine{};
                 collapsedLyricAnimStart_ = now - 10.0;
+                adlibSprites_.clear();
             } else {
                 collapsedLyricPrev_ = std::move(collapsedLyricCur_);
                 collapsedLyricAnimStart_ = now;
+                if (collapsedLyricPrev_.effectSet && collapsedLyricPrev_.layout) {  // show the held word again
+                    collapsedLyricPrev_.layout->SetDrawingEffect(
+                        nullptr, DWRITE_TEXT_RANGE{0, static_cast<UINT32>(collapsedLyricPrev_.text.size())});
+                    collapsedLyricPrev_.effectSet = false;
+                }
             }
             collapsedLyricTitle_ = state.media.title;
             collapsedLyricArtist_ = state.media.artist;
@@ -29523,8 +35501,59 @@ class Renderer {
                 ? fallback
                 : ((idx >= 0 && !lines[idx].text.empty()) ? lines[idx].text
                                                           : std::wstring(L"\u266A"));
-            BuildCollapsedLyricLine(collapsedLyricCur_, text, fmt);
+            // Lyrics that perform: ad-libs leave the line (they float off when sung), words get their weight.
+            const bool perform = karaoke && CurrentSettings()->performingLyrics && !showTitle && idx >= 0 &&
+                                 !lines[idx].text.empty() && performFormat_;
+            std::vector<MusicSense::AdLib> ads;
+            std::vector<uint32_t> shownAt;
+            std::wstring shown = text;
+            if (perform) {
+                ads = MusicSense::FindAdLibs(text);
+                if (!ads.empty()) shown = StripAdLibs(text, ads, &shownAt);
+                if (shown.empty()) {
+                    shown = text;
+                    ads.clear();
+                    shownAt.clear();
+                }
+            }
+            BuildCollapsedLyricLine(collapsedLyricCur_, shown, perform ? performFormat_.Get() : fmt);
             collapsedLyricCur_.isTitle = showTitle;
+            collapsedLyricCur_.source = text;
+            if (perform && collapsedLyricCur_.layout) {
+                CollapsedLyricLine& cl = collapsedLyricCur_;
+                cl.shownAt = std::move(shownAt);
+                cl.adlibs = std::move(ads);
+                cl.adlibGone.assign(cl.adlibs.size(), false);
+                cl.performing = true;
+                // How wide the line can get: every word at full weight, and each word in capitals.
+                for (size_t i = 0; i < cl.words.size(); ++i) SetWordWeight(cl, i, kPerformMaxWeight);
+                DWRITE_TEXT_METRICS tm{};
+                cl.layout->GetMetrics(&tm);
+                cl.boldW = tm.widthIncludingTrailingWhitespace;
+                cl.height = tm.height;
+                {
+                    DWRITE_LINE_METRICS lm[2]{};
+                    UINT32 n = 0;
+                    if (SUCCEEDED(cl.layout->GetLineMetrics(lm, 2, &n)) && n >= 1) cl.baseline = lm[0].baseline;
+                }
+                std::wstring up = cl.text;
+                for (wchar_t& ch : up) ch = static_cast<wchar_t>(towupper(ch));
+                ComPtr<IDWriteTextLayout> caps;
+                const bool capsOk = SUCCEEDED(dwriteFactory_->CreateTextLayout(up.c_str(), static_cast<UINT32>(up.size()),
+                                                                               performFormat_.Get(), 4096.0f, 40.0f, &caps)) && caps;
+                if (capsOk) SetRangeWeight(caps.Get(), DWRITE_TEXT_RANGE{0, static_cast<UINT32>(up.size())}, kPerformMaxWeight);
+                for (size_t i = 0; i < cl.words.size(); ++i) {
+                    cl.wordW[i] = RangeWidth(cl.layout.Get(), cl.words[i]);
+                    cl.capsDelta[i] = capsOk ? std::max(0.0f, RangeWidth(caps.Get(), cl.words[i]) - cl.wordW[i]) : 1.0e6f;
+                }
+                // A line that fits stays inside the pill whatever it does; a long one (it pans) inside its own
+                // boldest width.
+                // (A long line pans by what it measures, so it has room to grow: up to a held note and a word
+                // in capitals more.)
+                cl.limitW = cl.boldW <= availW - 4.0f ? availW - 4.0f : cl.boldW + 60.0f;
+                cl.width = cl.boldW;
+                for (size_t i = 0; i < cl.words.size(); ++i) SetWordWeight(cl, i, 360.0f);
+            }
         }
         if (!collapsedLyricCur_.layout) {
             return;
@@ -29538,87 +35567,238 @@ class Renderer {
         const float e = 1.0f - inv * inv * inv;
 
         const float cy = (area.top + area.bottom) * 0.5f;
-        target_->PushAxisAlignedClip(area, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        // Where the current line sits (worked out first: the edge fades depend on it).
+        const CollapsedLyricLine& c = collapsedLyricCur_;
+        float x = area.left + (availW - c.width) * 0.5f;  // centred when it fits
+        float overflow = c.width - availW;
+        float titleCycle = 0.0f;  // > 0 only when the title is scrolling as a marquee
+
+        // Karaoke: where the sung part ends, in layout coordinates (-1 = no wipe).
+        float wipeLocal = -1.0f;
+        double litSrc = -1.0;
+        if (karaoke && !c.isTitle && showIdx >= 0 && !lines[showIdx].text.empty() &&
+            c.source == lines[showIdx].text) {
+            litSrc = KaraokeTiming::LitChars(lines[showIdx], cursor.lineEndMs, KaraokePace(state), posMs);
+            UpdatePerformance(collapsedLyricCur_, lines[showIdx], litSrc, posMs, cursor.lineEndMs, now);
+            double litShown = ShownChars(c, litSrc);
+            // A performing line lights whole words, each as it is sung.
+            if (c.performing) {
+                for (const DWRITE_TEXT_RANGE& r : c.words) {
+                    if (litShown > r.startPosition && litShown < r.startPosition + r.length) litShown = r.startPosition + r.length;
+                }
+            }
+            wipeLocal = KaraokeTiming::LitCharsToX(c.layout.Get(), litShown, static_cast<UINT32>(c.text.size()), c.width);
+            if (c.performing && litShown >= c.text.size()) wipeLocal = 1.0e5f;  // all sung
+        }
+        // A performing line's width changes as it is sung (bolder words, capitals, a held note). It is centred
+        // on what it measures now, gliding there, and a long one pans by what it measures now.
+        float liveW = c.width;
+        if (c.performing) {
+            DWRITE_TEXT_METRICS tm{};
+            if (SUCCEEDED(c.layout->GetMetrics(&tm))) liveW = tm.widthIncludingTrailingWhitespace;
+            // A grown word deepens the line; the baseline stays where it was, so nothing else moves.
+            DWRITE_LINE_METRICS lm[2]{};
+            UINT32 nl = 0;
+            if (c.baseline > 0.0f && SUCCEEDED(c.layout->GetLineMetrics(lm, 2, &nl)) && nl >= 1) {
+                collapsedLyricCur_.baseShift = lm[0].baseline - c.baseline;
+            }
+            overflow = liveW - availW;
+            if (overflow <= 0.0f) {
+                const float want = area.left + (availW - liveW) * 0.5f;
+                const float dtx = Clamp(static_cast<float>(now - c.xAt), 0.0f, 0.05f);
+                x = (c.xAt < 0.0 || now - c.xAt > 0.25 || t < 1.0f) ? want : c.x + (want - c.x) * (1.0f - std::exp(-dtx / 0.14f));
+                collapsedLyricCur_.xAt = now;
+            }
+        }
+
+        bool panOnWord = false;  // the pan rests with a word start at the pill's left edge
+        if (overflow > 0.0f && wipeLocal >= 0.0f) {
+            // Long lyric: glide so the word being sung and the one after it are both in view, and
+            // the wipe stays a little right of centre. Never rests with a word cut at the edge.
+            const double lit = ShownChars(c, litSrc);
+            const float wordsEnd = NextWordEndX(c, lit);
+            float need = std::min(wordsEnd - availW + 16.0f, overflow);  // least pan that shows the next word whole
+            float want = Clamp(std::max(wipeLocal - availW * 0.62f, need), 0.0f, overflow);
+            // The word being sung comes first: while it fits, the pan never passes its start (showing the next word
+            // whole, or a word growing as it is held, would otherwise push its first letters out of the pill).
+            float panCap = 1.0e9f;
+            if (c.performing) {
+                int cur = -1;
+                for (size_t i = 0; i < c.litAt.size() && i < c.words.size(); ++i) {
+                    if (c.litAt[i] >= 0.0) cur = static_cast<int>(i);
+                }
+                if (cur < 0 && !c.words.empty()) cur = 0;  // nothing sung yet: the first word is next
+                DWRITE_HIT_TEST_METRICS hm[8];
+                UINT32 n = 0;
+                if (cur >= 0 && SUCCEEDED(c.layout->HitTestTextRange(c.words[cur].startPosition, c.words[cur].length, 0, 0, hm, 8, &n)) && n) {
+                    const float wl = hm[0].left, wr = hm[n - 1].left + hm[n - 1].width;
+                    if (wr - wl <= availW - 16.0f) {
+                        panCap = std::max(0.0f, wl - 2.0f);
+                        need = std::min(need, panCap);
+                        want = std::min(want, panCap);
+                    }
+                }
+            }
+            // Rest with the left edge exactly on a word (just inside the pill), never mid-word: the
+            // furthest word start that doesn't overshoot, else the nearest one that shows enough.
+            {
+                float below = -1.0f, above = -1.0f;
+                for (float ws : WordStartsX(c)) {
+                    const float pan = ws - 2.0f;
+                    if (pan > overflow + 0.5f) break;
+                    if (pan <= want + 0.5f && pan >= need - 0.5f) below = pan;
+                    if (pan >= need - 0.5f && pan <= panCap + 0.5f && above < 0.0f) above = pan;
+                }
+                if (want > 0.5f) {
+                    if (below >= 0.0f) want = below, panOnWord = true;
+                    else if (above >= 0.0f) want = above, panOnWord = true;
+                }
+            }
+            const bool freshPan = pillPanLast_ >= 0.0 && now - pillPanLast_ < 0.25 && t >= 1.0f;
+            const float dtPan = freshPan ? Clamp(static_cast<float>(now - pillPanLast_), 0.0f, 0.05f) : 0.0f;
+            // The further behind the pan is (a fast rap line), the quicker it catches up, so it never trails the singer.
+            const float tauPan = 0.22f / (1.0f + std::fabs(want - pillPan_) / 40.0f);
+            if (freshPan) {
+                // Eases in, but never creeps: the last pixels go at a steady pace, so it arrives (and the word it
+                // comes to rest on turns crisp) instead of lingering a pixel short with that word in the edge's fade.
+                const float gap = want - pillPan_;
+                float step = gap * (1.0f - std::exp(-dtPan / tauPan));
+                const float minStep = 45.0f * dtPan;
+                if (std::fabs(step) < minStep) step = std::copysign(std::min(std::fabs(gap), minStep), gap);
+                pillPan_ += step;
+            } else {
+                pillPan_ = want;
+            }
+            // At the end of a line that is still growing (a held note, a word in capitals), the pan keeps exactly
+            // to its end instead of chasing it, so the last letters are never left in the edge's fade.
+            if (c.performing && want >= overflow - 0.5f && std::fabs(pillPan_ - want) < 24.0f) pillPan_ = want;
+            pillPan_ = std::max(pillPan_, 0.0f);
+            pillPanLast_ = now;
+            x = area.left - pillPan_;
+            pillPanAtRest_ = std::fabs(pillPan_ - want) < 0.75f;
+            if (pillPanAtRest_) x = area.left - want;
+        } else if (overflow > 0.0f) {
+            if (c.isTitle) {
+                // Long title: scroll it in a loop, like the other marquees.
+                titleCycle = c.width + 38.0f;
+                x = area.left - std::fmod(static_cast<float>(now) * 30.0f, titleCycle);
+            } else if (showIdx >= 0) {
+                // Long lyric: start at the left edge and pan across as it is sung (the same
+                // word timing as the wipe, so the pan follows the singer).
+                const double lit = KaraokeTiming::LitChars(lines[showIdx], cursor.lineEndMs,
+                                                           KaraokePace(state), posMs);
+                const float prog = c.text.empty() ? 1.0f
+                    : Clamp(static_cast<float>(lit / static_cast<double>(c.text.size())), 0.0f, 1.0f);
+                x = area.left - overflow * SmoothStep01((prog - 0.08f) / 0.80f);
+            }
+        }
+        if (c.performing) collapsedLyricCur_.x = x;
+        // Text that runs past the pill's ends fades out instead of being cut off, but only on a side where
+        // it really does run past: a line that starts at the edge keeps its first letters crisp.
+        bool cutLeft = x < area.left - 0.5f || titleCycle > 0.0f;
+        // A pan resting on a word start shows that word crisp: what comes before it is clipped off (it
+        // ends at least a space's width outside the pill), not faded over the first letters.
+        // (Resting anywhere else, as at the end of a line too long to start on a word, the cut letters fade.)
+        const bool restOnWord = overflow > 0.0f && wipeLocal >= 0.0f && pillPanAtRest_ && panOnWord && x < area.left - 0.5f;
+        if (restOnWord) cutLeft = false;
+        bool cutRight = x + liveW > area.right + 0.5f || titleCycle > 0.0f;
+        if (t < 1.0f && collapsedLyricPrev_.layout && collapsedLyricPrev_.width > availW) {
+            cutLeft = cutLeft || !collapsedLyricPrev_.isTitle;  // the outgoing line rests at its panned end
+            cutRight = cutRight || collapsedLyricPrev_.isTitle;
+        }
+        ID2D1Layer* edgeLayer = AcquireLayer();
+        {
+            const float f = Clamp(12.0f / std::max(1.0f, availW), 0.0f, 0.3f);
+            const D2D1_GRADIENT_STOP edgeStops[4] = {
+                {0.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, cutLeft ? 0.0f : 1.0f)},
+                {f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f)},
+                {1.0f - f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f)},
+                {1.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, cutRight ? 0.0f : 1.0f)},
+            };
+            ID2D1LinearGradientBrush* mask =
+                edgeLayer ? UseLinearGradient(pillEdgeGrad_, edgeStops, 4, D2D1::Point2F(area.left, cy),
+                                              D2D1::Point2F(area.right, cy))
+                          : nullptr;
+            if (mask) {
+                mask->SetStartPoint(D2D1::Point2F(area.left, cy));
+                mask->SetEndPoint(D2D1::Point2F(area.right, cy));
+                target_->PushLayer(D2D1::LayerParameters(area, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                                          D2D1::IdentityMatrix(), 1.0f, mask,
+                                                          D2D1_LAYER_OPTIONS_NONE),
+                                   edgeLayer);
+            } else {
+                edgeLayer = nullptr;
+                target_->PushAxisAlignedClip(area, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            }
+        }
+
 
         // Outgoing line: rises and fades a bit faster than the new one arrives.
         if (t < 1.0f && collapsedLyricPrev_.layout) {
             const CollapsedLyricLine& p = collapsedLyricPrev_;
-            float x = area.left;
-            if (p.width <= availW) {
-                x = area.left + (availW - p.width) * 0.5f;
+            float px = area.left;
+            if (p.performing) {
+                px = p.x;  // where it was last drawn
+            } else if (p.width <= availW) {
+                px = area.left + (availW - p.width) * 0.5f;
             } else if (!p.isTitle) {
-                x = area.left - (p.width - availW);  // lyric rests at its panned end
+                px = area.left - (p.width - availW);  // lyric rests at its panned end
             }
-            const float y = cy - p.height * 0.5f - e * kSlidePx;
+            const float y = cy - p.height * 0.5f - e * kSlidePx - p.baseShift;
             textBrush_->SetOpacity(alpha * (1.0f - Clamp(t * 1.6f, 0.0f, 1.0f)) * 0.9f);
-            target_->DrawTextLayout(D2D1::Point2F(x, y), p.layout.Get(), textBrush_.Get(),
+            target_->DrawTextLayout(D2D1::Point2F(px, y), p.layout.Get(), textBrush_.Get(),
                                     D2D1_DRAW_TEXT_OPTIONS_NONE);
         }
 
         // Incoming / current line.
+        const D2D1_COLOR_F performHero = VividColor(currentAccent_.a > 0.0f ? currentAccent_ : D2D1::ColorF(0x4cc9f0),
+                                                    0.0f, 0.55f, 1.0f);
         {
-            const CollapsedLyricLine& c = collapsedLyricCur_;
-            float x = area.left + (availW - c.width) * 0.5f;  // centred when it fits
-            const float overflow = c.width - availW;
-            float titleCycle = 0.0f;  // > 0 only when the title is scrolling as a marquee
-
-            // Karaoke: where the sung part ends, in layout coordinates (-1 = no wipe).
-            float wipeLocal = -1.0f;
-            if (karaoke && !c.isTitle && showIdx >= 0 && !lines[showIdx].text.empty() &&
-                c.text == lines[showIdx].text) {
-                const int64_t startMs = lines[showIdx].timeMs;
-                int64_t endMs = startMs + 4000;
-                if (showIdx + 1 < static_cast<int>(lines.size())) {
-                    endMs = lines[showIdx + 1].timeMs;
-                } else if (state.media.endTicks > 0) {
-                    endMs = state.media.endTicks / 10000;
-                }
-                const double lit = KaraokeTiming::LitChars(lines[showIdx], endMs, KaraokePace(state), posMs);
-                wipeLocal = KaraokeTiming::LitCharsToX(c.layout.Get(), lit,
-                                                       static_cast<UINT32>(c.text.size()), c.width);
-            }
-
-            if (overflow > 0.0f && wipeLocal >= 0.0f) {
-                // Long lyric: keep the wipe edge in view, a little right of centre.
-                x = area.left - Clamp(wipeLocal - availW * 0.62f, 0.0f, overflow);
-            } else if (overflow > 0.0f) {
-                if (c.isTitle) {
-                    // Long title: scroll it in a loop, like the other marquees.
-                    titleCycle = c.width + 38.0f;
-                    x = area.left - std::fmod(static_cast<float>(now) * 30.0f, titleCycle);
-                } else if (showIdx >= 0) {
-                    // Long lyric: start at the left edge and pan across as it is sung.
-                    const int64_t startMs = lines[showIdx].timeMs;
-                    int64_t endMs = startMs + 4000;
-                    if (showIdx + 1 < static_cast<int>(lines.size())) {
-                        endMs = lines[showIdx + 1].timeMs;
-                    } else if (state.media.endTicks > 0) {
-                        endMs = state.media.endTicks / 10000;
-                    }
-                    const int64_t span = endMs - startMs;
-                    const float prog = span > 0
-                        ? Clamp(static_cast<float>(posMs - startMs) / static_cast<float>(span), 0.0f, 1.0f)
-                        : 1.0f;
-                    x = area.left - overflow * SmoothStep01((prog - 0.12f) / 0.70f);
-                }
-            }
-            const float y = cy - c.height * 0.5f + (1.0f - e) * kSlidePx;
+            const float y = cy - c.height * 0.5f + (1.0f - e) * kSlidePx - c.baseShift;
             const float lineOpacity = alpha * e * (c.isTitle ? 0.90f : 0.97f);
+            // A held note glows, more the longer it is held.
+            if (c.performing && c.heldWord >= 0 && size_t(c.heldWord) < c.words.size() && c.stretch > 1.0f) {
+                DWRITE_HIT_TEST_METRICS hm[4];
+                UINT32 count = 0;
+                const DWRITE_TEXT_RANGE r = c.words[size_t(c.heldWord)];
+                if (SUCCEEDED(c.layout->HitTestTextRange(r.startPosition, r.length, x, y, hm, 4, &count)) && count) {
+                    SoftGlow(D2D1::Point2F(hm[0].left + hm[0].width * 0.5f, hm[0].top + hm[0].height * 0.5f),
+                             Clamp(hm[0].width * 0.6f, 8.0f, 18.0f),
+                             WithAlpha(performHero, Clamp(0.4f * (c.stretch - 1.0f) / 0.22f, 0.0f, 0.4f) * lineOpacity));
+                }
+            }
+            if (c.performing && c.glowWord >= 0 && c.glowAmt > 0.0f && size_t(c.glowWord) < c.words.size()) {
+                DWRITE_HIT_TEST_METRICS hm[4];
+                UINT32 count = 0;
+                const DWRITE_TEXT_RANGE r = c.words[size_t(c.glowWord)];
+                if (SUCCEEDED(c.layout->HitTestTextRange(r.startPosition, r.length, x, y, hm, 4, &count)) && count) {
+                    SoftGlow(D2D1::Point2F(hm[0].left + hm[0].width * 0.5f, hm[0].top + hm[0].height * 0.5f),
+                             Clamp(hm[0].width * 0.6f, 8.0f, 18.0f), WithAlpha(performHero, 0.45f * c.glowAmt * lineOpacity));
+                }
+            }
             if (wipeLocal >= 0.0f) {
                 // Unsung part dimmed, sung part at full strength.
-                constexpr float kUnsungOpacity = 0.42f;
+                const float kUnsungOpacity = c.performing ? 0.38f : 0.42f;
                 textBrush_->SetOpacity(lineOpacity * kUnsungOpacity);
                 target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
                                         D2D1_DRAW_TEXT_OPTIONS_NONE);
                 if (wipeLocal > 0.0f) {
-                    const D2D1_RECT_F sung = D2D1::RectF(area.left, area.top,
-                                                         std::min(area.right, x + wipeLocal), area.bottom);
-                    if (sung.right > sung.left) {
-                        target_->PushAxisAlignedClip(sung, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
-                        textBrush_->SetOpacity(lineOpacity);
-                        target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
+                    // Sung part bright, with a soft edge where the singer is.
+                    const D2D1_COLOR_F tc = textBrush_->GetColor();
+                    const D2D1_GRADIENT_STOP wipeStops[2] = {
+                        {0.0f, D2D1::ColorF(tc.r, tc.g, tc.b, 1.0f)},
+                        {1.0f, D2D1::ColorF(tc.r, tc.g, tc.b, 0.0f)},
+                    };
+                    const float edgeX = x + (wipeLocal >= liveW - 0.5f ? liveW + 8.0f : wipeLocal);
+                    // A performing line lights whole words: its soft edge sits in the space after the word.
+                    const float e0 = c.performing ? edgeX + 1.0f : edgeX - 7.0f, e1 = c.performing ? edgeX + 9.0f : edgeX + 7.0f;
+                    if (ID2D1LinearGradientBrush* wipe = UseLinearGradient(
+                            pillKaraokeGrad_, wipeStops, 2, D2D1::Point2F(e0, cy), D2D1::Point2F(e1, cy))) {
+                        wipe->SetStartPoint(D2D1::Point2F(e0, cy));
+                        wipe->SetEndPoint(D2D1::Point2F(e1, cy));
+                        wipe->SetOpacity(lineOpacity);
+                        target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), wipe,
                                                 D2D1_DRAW_TEXT_OPTIONS_NONE);
-                        target_->PopAxisAlignedClip();
                     }
                 }
             } else {
@@ -29632,8 +35812,117 @@ class Renderer {
             }
         }
 
-        target_->PopAxisAlignedClip();
+        // Ad-libs: one at the end of the line waits there, dim; each floats away when the singing reaches it.
+        if (c.performing && !c.adlibs.empty() && adlibFormat_) {
+            const D2D1_COLOR_F base = textBrush_->GetColor();
+            const float ly = cy + (1.0f - e) * kSlidePx;
+            for (size_t j = 0; j < c.adlibs.size(); ++j) {
+                const MusicSense::AdLib& a = c.adlibs[j];
+                const std::wstring word = c.source.substr(a.start, a.length);
+                const bool atEnd = c.source.find_first_not_of(L" \t", a.start + a.length) == std::wstring::npos;
+                float ax = -1.0f;
+                if (atEnd) {
+                    ax = x + liveW + 8.0f;
+                } else {
+                    const UINT32 at = std::min<UINT32>(c.shownAt.empty() ? a.start : c.shownAt[a.start],
+                                                       static_cast<UINT32>(c.text.size()));
+                    FLOAT hx = 0.0f, hy = 0.0f;
+                    DWRITE_HIT_TEST_METRICS hm{};
+                    if (SUCCEEDED(c.layout->HitTestTextPosition(at, FALSE, &hx, &hy, &hm))) ax = x + hx;
+                }
+                if (ax < 0.0f) continue;
+                const bool spawn = !c.adlibGone[j] && litSrc >= a.start;
+                // An ad-lib at the end shows up, dim, once the word before it is being sung.
+                bool waits = false;
+                if (!c.adlibGone[j] && !spawn && atEnd) {
+                    const double at = c.shownAt.empty() ? a.start : c.shownAt[a.start];
+                    double lastWord = 0.0;
+                    for (const DWRITE_TEXT_RANGE& r : c.words) {
+                        if (r.startPosition < at) lastWord = r.startPosition;
+                    }
+                    waits = ShownChars(c, litSrc) >= lastWord && litSrc >= 0.0;
+                }
+                if (collapsedLyricCur_.adlibShownAt.size() != c.adlibs.size()) {
+                    collapsedLyricCur_.adlibShownAt.assign(c.adlibs.size(), -1.0);
+                }
+                if (waits && c.adlibShownAt[j] < 0.0) collapsedLyricCur_.adlibShownAt[j] = now;
+                if (!spawn && !waits) continue;
+                // A waiting ad-lib is drawn every frame: make its layout once.
+                ComPtr<IDWriteTextLayout> al;
+                for (const auto& [text, layout] : adlibLayouts_) {
+                    if (text == word) al = layout;
+                }
+                if (!al) {
+                    if (FAILED(dwriteFactory_->CreateTextLayout(word.c_str(), static_cast<UINT32>(word.size()), adlibFormat_.Get(),
+                                                                4096.0f, 40.0f, &al)) || !al) {
+                        continue;
+                    }
+                    if (adlibLayouts_.size() >= 16) adlibLayouts_.clear();
+                    adlibLayouts_.emplace_back(word, al);
+                }
+                DWRITE_TEXT_METRICS am{};
+                al->GetMetrics(&am);
+                if (spawn) {
+                    collapsedLyricCur_.adlibGone[j] = true;
+                    AdLibSprite s;
+                    s.layout = al;
+                    s.born = now;
+                    s.x = atEnd ? std::min(ax, area.right - am.width) : ax - am.width * 0.5f;
+                    s.y = ly;
+                    s.width = am.width;
+                    s.height = am.height;
+                    s.base = base;
+                    s.hero = performHero;
+                    s.alpha = alpha;
+                    // Only an ad-lib that was already readable after the line starts as text there; any other
+                    // would be written over the words, so it shows only as its drop comes out of the pill.
+                    s.shownInLine = atEnd && ax + am.width <= area.right + 2.0f;
+                    if (adlibSprites_.size() < 8) adlibSprites_.push_back(std::move(s));
+                } else if (ax + am.width <= area.right + 2.0f) {
+                    textBrush_->SetOpacity(alpha * e * 0.45f * SmoothStep01(static_cast<float>((now - c.adlibShownAt[j]) / 0.3)));
+                    target_->DrawTextLayout(D2D1::Point2F(ax, ly - am.height * 0.5f), al.Get(), textBrush_.Get(),
+                                            D2D1_DRAW_TEXT_OPTIONS_NONE);
+                }
+            }
+        }
+
+        if (edgeLayer) {
+            target_->PopLayer();
+        } else {
+            target_->PopAxisAlignedClip();
+        }
         textBrush_->SetOpacity(0.96f);
+    }
+
+    // x (layout coordinates) where the word after the one being sung ends, for `lit` sung characters.
+    // Where each word after the first starts (layout x), for resting a panned line on a word.
+    static std::vector<float> WordStartsX(const CollapsedLyricLine& c) {
+        std::vector<float> out;
+        const UINT32 len = static_cast<UINT32>(c.text.size());
+        if (!c.layout) return out;
+        for (UINT32 k = 1; k < len; ++k) {
+            const bool space = c.text[k - 1] == L' ' || c.text[k - 1] == L'	';
+            if (!space || c.text[k] == L' ' || c.text[k] == L'	') continue;
+            FLOAT x = 0.0f, y = 0.0f;
+            DWRITE_HIT_TEST_METRICS hm{};
+            if (SUCCEEDED(c.layout->HitTestTextPosition(k, FALSE, &x, &y, &hm))) out.push_back(x);
+        }
+        return out;
+    }
+
+    static float NextWordEndX(const CollapsedLyricLine& c, double lit) {
+        const UINT32 len = static_cast<UINT32>(c.text.size());
+        if (!c.layout || len == 0) return 0.0f;
+        UINT32 j = std::min<UINT32>(static_cast<UINT32>(std::max(0.0, lit)), len);
+        auto space = [&](UINT32 k) { return c.text[k] == L' ' || c.text[k] == L'\t'; };
+        while (j < len && !space(j)) ++j;  // rest of the word being sung
+        while (j < len && space(j)) ++j;
+        while (j < len && !space(j)) ++j;  // the next word
+        if (j == 0) return 0.0f;
+        FLOAT x = 0.0f, y = 0.0f;
+        DWRITE_HIT_TEST_METRICS hm{};
+        if (FAILED(c.layout->HitTestTextPosition(j - 1, TRUE, &x, &y, &hm))) return c.width;
+        return x;
     }
 
     // ── Source switch animation + source dock ────────────────────────────────
@@ -29762,6 +36051,130 @@ class Renderer {
     }
 
     // "Playing from Brave" / "Paused in Spotify", 11px, tertiary text.
+    // The line being sung, small, under the artist in the expanded player. Lit word by word like the pill,
+    // a long line glides so the word being sung stays in view, and an edge fades only where text runs
+    // past it. Returns false (draws nothing) when there is no line to show: no lyrics yet, before the
+    // first line, or lyrics for another song.
+    bool DrawLyricPeek(const SharedState& state, D2D1_RECT_F area, double now) {
+        IDWriteTextFormat* fmt = smallTextFormat_.Get();
+        const float availW = area.right - area.left;
+        if (!fmt || !dwriteFactory_ || availW < 30.0f) return false;
+        g_lastLyricsViewTime.store(now, std::memory_order_relaxed);  // keeps this song's lyrics fetched
+        const LyricsCursor cursor = CurrentLyrics(state);
+        const auto& lines = state.lyrics.lines;
+        if (!cursor.usable || cursor.line < 0 || static_cast<size_t>(cursor.line) >= lines.size()) {
+            peekIdx_ = -2;
+            return false;
+        }
+        const int idx = cursor.line;
+        const LyricsLine& line = lines[idx];
+        const std::wstring text = line.text.empty() ? std::wstring(L"♪") : line.text;
+        if (idx != peekIdx_ || state.media.title != peekTitle_ || peekLine_.text != text) {
+            const bool snap = peekIdx_ == -2 || state.media.title != peekTitle_;
+            peekPrev_ = snap ? CollapsedLyricLine{} : std::move(peekLine_);
+            peekPrevX_ = snap ? area.left : area.left - peekPan_;
+            peekChangedAt_ = snap ? now - 10.0 : now;
+            peekIdx_ = idx;
+            peekTitle_ = state.media.title;
+            peekLine_ = CollapsedLyricLine{};
+            BuildCollapsedLyricLine(peekLine_, text, fmt);
+            peekPan_ = 0.0f;
+            peekPanLast_ = -1.0;
+        }
+        const CollapsedLyricLine& c = peekLine_;
+        if (!c.layout) return false;
+
+        const float t = Clamp(static_cast<float>((now - peekChangedAt_) / 0.34), 0.0f, 1.0f);
+        // The old line leaves first and the new one follows, so the two are never piled on each other.
+        const float out = SmoothStep01(t / 0.45f);
+        const float e = SmoothStep01((t - 0.3f) / 0.7f);
+        const float cy = (area.top + area.bottom) * 0.5f;
+
+        float wipe = -1.0f;
+        double lit = 0.0;
+        if (!line.text.empty()) {
+            lit = KaraokeTiming::LitChars(line, cursor.lineEndMs, KaraokePace(state), cursor.posMs);
+            wipe = KaraokeTiming::LitCharsToX(c.layout.Get(), lit, static_cast<UINT32>(c.text.size()), c.width);
+        }
+        float x = area.left;
+        const float overflow = c.width - availW;
+        if (overflow > 0.0f && wipe >= 0.0f) {
+            const float want = Clamp(std::max(wipe - availW * 0.62f, NextWordEndX(c, lit) - availW + 12.0f),
+                                     0.0f, overflow);
+            const bool freshPan = peekPanLast_ >= 0.0 && now - peekPanLast_ < 0.25;
+            const float dt = freshPan ? Clamp(static_cast<float>(now - peekPanLast_), 0.0f, 0.05f) : 0.0f;
+            peekPan_ = freshPan ? peekPan_ + (want - peekPan_) * (1.0f - std::exp(-dt / 0.22f)) : want;
+            x = area.left - peekPan_;
+        }
+        peekPanLast_ = now;
+
+        const bool prevOn = t < 1.0f && peekPrev_.layout;
+        const bool cutLeft = x < area.left - 0.5f || (prevOn && peekPrevX_ < area.left - 0.5f);
+        const bool cutRight = x + c.width > area.right + 0.5f ||
+                              (prevOn && peekPrevX_ + peekPrev_.width > area.right + 0.5f);
+        ID2D1Layer* layer = AcquireLayer();
+        {
+            const float f = Clamp(10.0f / availW, 0.0f, 0.3f);
+            const D2D1_GRADIENT_STOP stops[4] = {
+                {0.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, cutLeft ? 0.0f : 1.0f)},
+                {f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f)},
+                {1.0f - f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f)},
+                {1.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, cutRight ? 0.0f : 1.0f)},
+            };
+            ID2D1LinearGradientBrush* mask =
+                layer ? UseLinearGradient(peekEdgeGrad_, stops, 4, D2D1::Point2F(area.left, cy),
+                                          D2D1::Point2F(area.right, cy))
+                      : nullptr;
+            if (mask) {
+                target_->PushLayer(D2D1::LayerParameters(area, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                                          D2D1::IdentityMatrix(), 1.0f, mask,
+                                                          D2D1_LAYER_OPTIONS_NONE),
+                                   layer);
+            } else {
+                layer = nullptr;
+                target_->PushAxisAlignedClip(area, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            }
+        }
+
+        if (prevOn) {  // the old line lifts away as the new one settles in
+            textBrush_->SetOpacity(0.70f * (1.0f - out));
+            target_->DrawTextLayout(D2D1::Point2F(peekPrevX_, cy - peekPrev_.height * 0.5f - 4.0f * out),
+                                    peekPrev_.layout.Get(), textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        }
+        const float y = cy - c.height * 0.5f + 5.0f * (1.0f - e);
+        if (wipe >= 0.0f) {
+            textBrush_->SetOpacity(0.42f * e);
+            target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
+                                    D2D1_DRAW_TEXT_OPTIONS_NONE);
+            if (wipe > 0.0f) {
+                const D2D1_COLOR_F tc = textBrush_->GetColor();
+                const D2D1_GRADIENT_STOP wipeStops[2] = {
+                    {0.0f, D2D1::ColorF(tc.r, tc.g, tc.b, 1.0f)},
+                    {1.0f, D2D1::ColorF(tc.r, tc.g, tc.b, 0.0f)},
+                };
+                const float edgeX = x + (wipe >= c.width - 0.5f ? c.width + 6.0f : wipe);
+                if (ID2D1LinearGradientBrush* wb = UseLinearGradient(peekWipeGrad_, wipeStops, 2,
+                                                                     D2D1::Point2F(edgeX - 5.0f, cy),
+                                                                     D2D1::Point2F(edgeX + 5.0f, cy))) {
+                    wb->SetOpacity(0.97f * e);
+                    target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), wb, D2D1_DRAW_TEXT_OPTIONS_NONE);
+                }
+            }
+        } else {
+            textBrush_->SetOpacity(0.70f * e);  // the note in a gap between lines
+            target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
+                                    D2D1_DRAW_TEXT_OPTIONS_NONE);
+        }
+
+        if (layer) {
+            target_->PopLayer();
+        } else {
+            target_->PopAxisAlignedClip();
+        }
+        textBrush_->SetOpacity(0.96f);
+        return true;
+    }
+
     void DrawSourceLine(const MediaSnapshot& media, D2D1_RECT_F area, double now) {
         if (media.sourceName.empty() || !smallTextFormat_) return;
         const std::wstring text =
@@ -29769,7 +36182,8 @@ class Renderer {
         if (!scratchColorBrush_) {
             target_->CreateSolidColorBrush(material_.textTertiary, &scratchColorBrush_);
         } else {
-            scratchColorBrush_->SetColor(material_.textTertiary);
+            scratchColorBrush_->SetColor(ambientTextOn_ ? D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.55f)
+                                                        : material_.textTertiary);
         }
         if (!scratchColorBrush_) return;
         DrawMarqueeText(text, area, smallTextFormat_.Get(), scratchColorBrush_.Get(), now, 26.0f,
@@ -29781,11 +36195,13 @@ class Renderer {
         const int sourceCount = static_cast<int>(state.mediaSources.size());
         if (sourceCount < 2) {
             dockInit_ = false;
+            g_dockSlotsPub.store(0, std::memory_order_relaxed);
             return;
         }
 
         const int liveIdx = ActiveMediaSourceIndex(state);
         const DockSlots slots = ComputeDockSlots(sourceCount, liveIdx);  // same inputs as the hit test
+        g_dockSlotsPub.store(slots.count, std::memory_order_relaxed);
         if (slots.count < 2) return;
 
         // During a switch the ring already points at the source being switched to.
@@ -29939,7 +36355,7 @@ class Renderer {
         const int pressedCmd = g_pressedMediaButton.load();
         bool isStillAnimating = false;
 
-        for (int i = 0; i < 3; ++i) {
+        for (int i = 0; i < 5; ++i) {
             const float target = (pressedCmd == i) ? 1.0f : 0.0f;
             const float tau = (target > mediaBtnPress_[i]) ? 0.025f : 0.075f;
             const float k = 1.0f - std::exp(-dt / tau);
@@ -30149,20 +36565,142 @@ class Renderer {
         DrawMediaButton(next, MediaLayout::kNavButtonRadius, 3, false);
     }
 
+    // The Like heart: a white outline while the song isn't in Liked Songs (dim until signed in), filled in the
+    // album's colour once it is, with a little pop. It breathes while signing in or saving.
+    void DrawLikeHeart(D2D1_POINT_2F c, double now) {
+        if (!d2dFactory_ || !EnsureRoundJoinStyle()) return;
+        const bool signedIn = SpotifyLike::g_signedIn.load();
+        const int liked = SpotifyLike::g_liked.load();
+        const bool busy = SpotifyLike::g_busy.load();
+        const bool hovered = SpotifyLike::g_hovered.load();
+        const float sincePop = static_cast<float>(now - SpotifyLike::g_poppedAt.load());
+        float scale = 1.0f;
+        if (sincePop >= 0.0f && sincePop < 0.36f) {
+            scale += 0.32f * std::sin(3.14159265f * sincePop / 0.36f);
+            g_layoutDirty = true;
+        }
+        if (busy) g_layoutDirty = true;
+        if (hovered) {
+            if (ID2D1SolidColorBrush* disc = AcquireBrush(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.12f * settingsOpacity_))) {
+                target_->FillEllipse(D2D1::Ellipse(c, 12.0f, 12.0f), disc);
+            }
+        }
+        const float breathe = busy ? 0.62f + 0.38f * std::sin(static_cast<float>(now * 2.0 * 3.14159265 * 1.1)) : 1.0f;
+        const bool on = liked == 1;
+        D2D1_COLOR_F ink = on ? MixColor(currentAccent_, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f), 0.2f)
+                              : D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f);
+        ink.a = (on ? 1.0f : (!signedIn ? 0.45f : (hovered ? 0.9f : 0.62f))) * breathe * settingsOpacity_;
+        ID2D1SolidColorBrush* brush = AcquireBrush(ink);
+        if (!brush) return;
+        const float k = 0.92f * scale;
+        auto P = [&](float x, float y) { return D2D1::Point2F(c.x + x * k, c.y + y * k); };
+        ComPtr<ID2D1PathGeometry> path;
+        ComPtr<ID2D1GeometrySink> sink;
+        if (FAILED(d2dFactory_->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) return;
+        sink->BeginFigure(P(0.0f, 6.2f), on ? D2D1_FIGURE_BEGIN_FILLED : D2D1_FIGURE_BEGIN_HOLLOW);
+        sink->AddBezier(D2D1::BezierSegment(P(-2.2f, 4.4f), P(-7.2f, 1.0f), P(-7.2f, -2.3f)));
+        sink->AddBezier(D2D1::BezierSegment(P(-7.2f, -4.9f), P(-5.2f, -6.6f), P(-3.3f, -6.6f)));
+        sink->AddBezier(D2D1::BezierSegment(P(-1.8f, -6.6f), P(-0.6f, -5.8f), P(0.0f, -4.5f)));
+        sink->AddBezier(D2D1::BezierSegment(P(0.6f, -5.8f), P(1.8f, -6.6f), P(3.3f, -6.6f)));
+        sink->AddBezier(D2D1::BezierSegment(P(5.2f, -6.6f), P(7.2f, -4.9f), P(7.2f, -2.3f)));
+        sink->AddBezier(D2D1::BezierSegment(P(7.2f, 1.0f), P(2.2f, 4.4f), P(0.0f, 6.2f)));
+        sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+        if (FAILED(sink->Close())) return;
+        if (on) target_->FillGeometry(path.Get(), brush);
+        target_->DrawGeometry(path.Get(), brush, 1.5f, roundJoinStyle_.Get());
+    }
+
+    // Shuffle (cmd 3) or repeat (cmd 4): a white outline icon, dim while off. On, it takes the album's
+    // colour with a small dot under it; repeat-this-song adds a "1" inside the loop.
+    void DrawModeButton(D2D1_POINT_2F c, int cmd, bool on, bool one) {
+        if (!EnsureRoundJoinStyle() || !d2dFactory_) return;
+        const bool hovered = g_hoveredMediaButton.load() == cmd;
+        const float press = mediaBtnPress_[cmd];
+        const float r = MediaLayout::kModeButtonRadius * (1.0f - 0.12f * press);
+        const float discA = (hovered ? 0.12f : 0.0f) + 0.14f * press;
+        if (discA > 0.003f) {
+            if (ID2D1SolidColorBrush* disc = AcquireBrush(D2D1::ColorF(1.0f, 1.0f, 1.0f, discA * settingsOpacity_))) {
+                target_->FillEllipse(D2D1::Ellipse(c, r, r), disc);
+            }
+        }
+        D2D1_COLOR_F ink = on ? MixColor(currentAccent_, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f), 0.25f)
+                              : D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f);
+        ink.a = (on ? 1.0f : (hovered ? 0.85f : 0.55f)) * settingsOpacity_;
+        ID2D1SolidColorBrush* brush = AcquireBrush(ink);
+        if (!brush) return;
+        const float s = r / MediaLayout::kModeButtonRadius;
+        auto P = [&](float x, float y) { return D2D1::Point2F(c.x + x * s, c.y + y * s); };
+        const float w = 1.5f;
+        ComPtr<ID2D1PathGeometry> path;
+        ComPtr<ID2D1GeometrySink> sink;
+        if (FAILED(d2dFactory_->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) return;
+        if (cmd == 3) {
+            // Two crossing paths, each ending in an arrowhead on the right.
+            sink->BeginFigure(P(-6.0f, -3.5f), D2D1_FIGURE_BEGIN_HOLLOW);
+            sink->AddBezier(D2D1::BezierSegment(P(-1.5f, -3.5f), P(1.0f, 3.5f), P(5.5f, 3.5f)));
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            sink->BeginFigure(P(-6.0f, 3.5f), D2D1_FIGURE_BEGIN_HOLLOW);
+            sink->AddBezier(D2D1::BezierSegment(P(-1.5f, 3.5f), P(1.0f, -3.5f), P(5.5f, -3.5f)));
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            const D2D1_POINT_2F up[3] = {P(3.5f, -5.5f), P(5.8f, -3.5f), P(3.5f, -1.5f)};
+            sink->BeginFigure(up[0], D2D1_FIGURE_BEGIN_HOLLOW);
+            sink->AddLines(up + 1, 2);
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            const D2D1_POINT_2F dn[3] = {P(3.5f, 1.5f), P(5.8f, 3.5f), P(3.5f, 5.5f)};
+            sink->BeginFigure(dn[0], D2D1_FIGURE_BEGIN_HOLLOW);
+            sink->AddLines(dn + 1, 2);
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+        } else {
+            // A loop with an arrowhead on its top edge.
+            sink->BeginFigure(P(1.0f, -4.0f), D2D1_FIGURE_BEGIN_HOLLOW);
+            sink->AddLine(P(-3.5f, -4.0f));
+            sink->AddArc(D2D1::ArcSegment(P(-6.5f, -1.0f), D2D1::SizeF(3.0f * s, 3.0f * s), 0.0f,
+                                          D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+            sink->AddLine(P(-6.5f, 1.0f));
+            sink->AddArc(D2D1::ArcSegment(P(-3.5f, 4.0f), D2D1::SizeF(3.0f * s, 3.0f * s), 0.0f,
+                                          D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+            sink->AddLine(P(3.5f, 4.0f));
+            sink->AddArc(D2D1::ArcSegment(P(6.5f, 1.0f), D2D1::SizeF(3.0f * s, 3.0f * s), 0.0f,
+                                          D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+            sink->AddLine(P(6.5f, -1.0f));
+            sink->AddArc(D2D1::ArcSegment(P(3.5f, -4.0f), D2D1::SizeF(3.0f * s, 3.0f * s), 0.0f,
+                                          D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+            sink->AddLine(P(1.0f, -4.0f));
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            const D2D1_POINT_2F head[3] = {P(-0.6f, -6.0f), P(1.4f, -4.0f), P(-0.6f, -2.0f)};
+            sink->BeginFigure(head[0], D2D1_FIGURE_BEGIN_HOLLOW);
+            sink->AddLines(head + 1, 2);
+            sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            if (one) {
+                const D2D1_POINT_2F digit[3] = {P(-0.9f, 0.2f), P(0.3f, -0.7f), P(0.3f, 2.2f)};
+                sink->BeginFigure(digit[0], D2D1_FIGURE_BEGIN_HOLLOW);
+                sink->AddLines(digit + 1, 2);
+                sink->EndFigure(D2D1_FIGURE_END_OPEN);
+            }
+        }
+        if (FAILED(sink->Close())) return;
+        target_->DrawGeometry(path.Get(), brush, w * s, roundJoinStyle_.Get());
+        if (on) {
+            target_->FillEllipse(D2D1::Ellipse(P(0.0f, 9.0f), 1.3f * s, 1.3f * s), brush);
+        }
+    }
+
     void DrawMediaButton(D2D1_POINT_2F center, float radius, int kind, bool primary) {
         int buttonCmd = (kind == 0) ? 0 : ((kind == 1 || kind == 2) ? 1 : 2);
         bool isHovered = (g_hoveredMediaButton.load() == buttonCmd);
-        const float press = (buttonCmd >= 0 && buttonCmd < 3) ? mediaBtnPress_[buttonCmd] : 0.0f;
+        const float press = (buttonCmd >= 0 && buttonCmd < 5) ? mediaBtnPress_[buttonCmd] : 0.0f;
 
         const float r = radius * (1.0f - 0.13f * press);
 
+        // Play/pause is a white disc with a dark icon; the skips are white icons on a faint disc. The
+        // accent colour shows when a button is pressed.
         const D2D1_COLOR_F restingBg = D2D1::ColorF(
             1.0f, 1.0f, 1.0f,
-            primary ? (isHovered ? 0.16f : 0.080f) : (isHovered ? 0.09f : 0.040f)
+            primary ? (isHovered ? 1.0f : 0.92f) : (isHovered ? 0.12f : 0.0f)
         );
         const D2D1_COLOR_F pressedBg = D2D1::ColorF(
             currentAccent_.r, currentAccent_.g, currentAccent_.b,
-            primary ? 0.28f : 0.18f
+            primary ? 0.95f : 0.22f
         );
 
         const D2D1_COLOR_F currentBg = D2D1::ColorF(
@@ -30176,21 +36714,27 @@ class Renderer {
             target_->FillEllipse(D2D1::Ellipse(center, r, r), bg);
         }
 
-        const float baseOpacity = primary ? (isHovered ? 1.0f : 0.88f) : (isHovered ? 0.92f : 0.62f);
+        const float baseOpacity = primary ? 1.0f : (isHovered ? 1.0f : 0.90f);
         const float iconOpacity = Clamp(baseOpacity + (1.0f - baseOpacity) * press, 0.0f, 1.0f);
+        // The icons are drawn with the accent brush; lend it the icon colour for this button.
+        const D2D1_COLOR_F accentColor = accentBrush_->GetColor();
+        accentBrush_->SetColor(primary ? D2D1::ColorF(0.07f, 0.07f, 0.09f, 1.0f) : D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f));
         accentBrush_->SetOpacity(iconOpacity);
 
         if (kind == 0 || kind == 3) {
             DrawSkipIcon(center, kind == 3, skipProgress_[kind == 3 ? 1 : 0], iconOpacity, press);
+            accentBrush_->SetColor(accentColor);
             accentBrush_->SetOpacity(1.0f);
             return;
         }
 
         if (kind == 1 || kind == 2) {
             DrawPlayPauseIcon(center, iconOpacity, press);
+            accentBrush_->SetColor(accentColor);
             accentBrush_->SetOpacity(1.0f);
             return;
         }
+        accentBrush_->SetColor(accentColor);
 
         const wchar_t* glyph = nullptr;
         IDWriteTextFormat* fmt = nullptr;
@@ -30613,6 +37157,289 @@ class Renderer {
         return true;
     }
 
+    // ── Song Map ─────────────────────────────────────────────────────────────
+    // The album colour, brighter and more saturated, turned round the colour wheel by hueShift degrees.
+    static D2D1_COLOR_F VividColor(D2D1_COLOR_F c, float hueShift, float minSat, float val) {
+        const float mx = std::max({c.r, c.g, c.b}), mn = std::min({c.r, c.g, c.b}), d = mx - mn;
+        float h = 0.0f;
+        if (d > 1e-5f) {
+            if (mx == c.r) h = std::fmod((c.g - c.b) / d, 6.0f);
+            else if (mx == c.g) h = (c.b - c.r) / d + 2.0f;
+            else h = (c.r - c.g) / d + 4.0f;
+        }
+        const float s = std::max(mx > 0.0f ? d / mx : 0.0f, minSat);
+        h = std::fmod(std::fmod(h * 60.0f + hueShift, 360.0f) + 360.0f, 360.0f) / 60.0f;
+        const int i = static_cast<int>(h);
+        const float f = h - i, p = val * (1 - s), q = val * (1 - s * f), u = val * (1 - s * (1 - f));
+        switch (i) {
+            case 0: return D2D1::ColorF(val, u, p);
+            case 1: return D2D1::ColorF(q, val, p);
+            case 2: return D2D1::ColorF(p, val, u);
+            case 3: return D2D1::ColorF(p, q, val);
+            case 4: return D2D1::ColorF(u, p, val);
+            default: return D2D1::ColorF(val, p, q);
+        }
+    }
+
+    // The song's parts for the lyrics showing now, worked out once per song. Empty without a map.
+    const std::vector<MusicSense::Section>& SongMapFor(const SharedState& state) {
+        const bool usable = CurrentLyrics(state).usable;
+        const int64_t dur = state.media.endTicks / 10000;
+        // Same lines object (held, so its address can't be reused), same song: nothing to work out. Saves
+        // hashing every lyric character on every frame.
+        if (usable && &state.lyrics.lines.vec() == &songMapLines_.vec() && dur == songMapDurMs_ &&
+            state.media.title == songMapTitle_) {
+            return songMap_;
+        }
+        songMapLines_ = usable ? state.lyrics.lines : LyricsLines{};
+        songMapTitle_ = state.media.title;
+        // Keyed by what the lyrics say, not where they live: the same lyrics published again keep their map.
+        uint64_t key = 0;
+        if (usable) {
+            key = 1469598103934665603ull;
+            const auto mix = [&key](uint64_t v) { key = (key ^ v) * 1099511628211ull; };
+            for (const LyricsLine& l : state.lyrics.lines.vec()) {
+                mix(static_cast<uint64_t>(l.timeMs));
+                mix(l.text.size());
+                for (wchar_t ch : l.text) mix(ch);
+            }
+            mix(std::hash<std::wstring>{}(state.media.title));
+        }
+        if (key != songMapKey_ || dur != songMapDurMs_) {
+            songMapKey_ = key;
+            songMapDurMs_ = dur;
+            songMap_.clear();
+            if (key && dur > 0) songMap_ = MusicSense::BuildMap(state.lyrics.lines.vec(), dur, state.media.title);
+            songMapBornAt_ = -1.0;
+        }
+        return songMap_;
+    }
+
+    static const wchar_t* SongPartName(MusicSense::Part p) {
+        switch (p) {
+            case MusicSense::Part::Intro: return Loc(L"Intro");
+            case MusicSense::Part::Verse: return Loc(L"Verse");
+            case MusicSense::Part::Chorus: return Loc(L"Chorus");
+            case MusicSense::Part::Bridge: return Loc(L"Bridge");
+            case MusicSense::Part::Break: return Loc(L"Break");
+            case MusicSense::Part::Outro: return Loc(L"Outro");
+        }
+        return L"";
+    }
+
+    void FillRound(D2D1_RECT_F r, float radius, D2D1_COLOR_F c) {
+        if (c.a <= 0.002f || r.right <= r.left) return;
+        target_->FillRoundedRectangle(D2D1::RoundedRect(r, radius, radius), AcquireBrush(c));
+    }
+    void FillCircle(D2D1_POINT_2F c, float radius, D2D1_COLOR_F col) {
+        if (col.a <= 0.002f) return;
+        if (ID2D1SolidColorBrush* b = AcquireBrush(col)) target_->FillEllipse(D2D1::Ellipse(c, radius, radius), b);
+    }
+    void SoftGlow(D2D1_POINT_2F c, float radius, D2D1_COLOR_F col) {
+        if (col.a <= 0.002f) return;
+        const D2D1_GRADIENT_STOP stops[] = {{0.0f, col}, {0.45f, WithAlpha(col, col.a * 0.45f)}, {1.0f, WithAlpha(col, 0.0f)}};
+        if (ID2D1RadialGradientBrush* br = UseRadialGradient(glowSlot_, stops, 3, c, radius, radius)) {
+            target_->FillEllipse(D2D1::Ellipse(c, radius, radius), br);
+        }
+    }
+
+    // The player's bar as a map of the song: verse, chorus, bridge, with the choruses in the album's
+    // colour; hovering a part shows its first line, and the "Chorus" button jumps to the next one.
+    // Returns false (draw the plain bar) when the song has no map.
+    bool DrawSongMap(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, float barLeft,
+                     float barRight, float y, float progress, bool dragging, bool chipAllowed, double now) {
+        const auto& map = settings.songMap ? SongMapFor(state) : songMapNone_;
+        const int64_t durMs = state.media.endTicks / 10000;
+        if (map.empty() || durMs <= 0 || barRight - barLeft < 40.0f) {
+            g_chorusChipMs.store(-1, std::memory_order_relaxed);
+            return false;
+        }
+        if (songMapBornAt_ < 0.0) songMapBornAt_ = now;
+        const float age = static_cast<float>(now - songMapBornAt_);
+        const float dt = Clamp(static_cast<float>(now - songMapLastAt_), 0.0f, 0.1f);
+        songMapLastAt_ = now;
+        const auto span = [](float t, float a, float b) { return SmoothStep01((t - a) / (b - a)); };
+
+        // The playhead flies to the chorus after a jump, instead of teleporting.
+        float shown = progress;
+        const double jumpAge = now - g_chorusJumpAt.load(std::memory_order_relaxed);
+        if (!dragging && jumpAge >= 0.0 && jumpAge < 0.45) {
+            const float k = 1.0f - std::pow(1.0f - static_cast<float>(jumpAge / 0.45), 3.0f);
+            shown = g_chorusJumpFrom.load(std::memory_order_relaxed) + (progress - g_chorusJumpFrom.load(std::memory_order_relaxed)) * k;
+        }
+        g_songMapProgressPub.store(shown, std::memory_order_relaxed);
+
+        const double offset = LyricsOffsetMs();
+        const auto X = [&](int64_t lyricMs) {
+            return barLeft + Clamp(static_cast<float>((lyricMs - offset) / static_cast<double>(durMs)), 0.0f, 1.0f) *
+                                 (barRight - barLeft);
+        };
+        const int64_t pos = static_cast<int64_t>(shown * durMs + offset);
+        const D2D1_COLOR_F accent = currentAccent_.a > 0.0f ? currentAccent_ : D2D1::ColorF(0x4cc9f0);
+        const D2D1_COLOR_F hero = VividColor(accent, 0.0f, 0.8f, 1.0f);
+        const D2D1_COLOR_F bridge = VividColor(accent, 150.0f, 0.6f, 0.95f);
+        const D2D1_COLOR_F white = D2D1::ColorF(1.0f, 1.0f, 1.0f);
+        const auto colorOf = [&](MusicSense::Part p) {
+            switch (p) {
+                case MusicSense::Part::Chorus: return hero;
+                case MusicSense::Part::Bridge: return bridge;
+                case MusicSense::Part::Verse: return WithAlpha(white, 0.34f);
+                case MusicSense::Part::Break: return WithAlpha(white, 0.08f);
+                default: return WithAlpha(white, 0.16f);
+            }
+        };
+
+        int playing = -1, hovered = -1;
+        for (size_t i = 0; i < map.size(); ++i) {
+            if (pos >= map[i].startMs && pos < map[i].endMs + 500) playing = static_cast<int>(i);
+        }
+        const float hoverFrac = g_songMapHoverFrac.load(std::memory_order_relaxed);
+        if (hoverFrac >= 0.0f && !dragging) {
+            const int64_t at = static_cast<int64_t>(hoverFrac * durMs + offset);
+            for (size_t i = 0; i < map.size(); ++i) {
+                if (at >= map[i].startMs && at < map[i].endMs) hovered = static_cast<int>(i);
+            }
+        }
+        if (hovered >= 0) songMapHoverIdx_ = hovered;
+        songMapHoverAmt_ += ((hovered >= 0 ? 1.0f : 0.0f) - songMapHoverAmt_) * std::min(1.0f, dt * 14.0f);
+        const float hoverIn = songMapHoverAmt_;
+
+        for (size_t i = 0; i < map.size(); ++i) {
+            const MusicSense::Section& sec = map[i];
+            const float appear = span(age, 0.06f * i, 0.06f * i + 0.35f);
+            if (appear <= 0.0f) continue;
+            D2D1_COLOR_F col = colorOf(sec.part);
+            if (pos < sec.endMs && static_cast<int>(i) != playing) col.a *= 0.62f;
+            float half = sec.part == MusicSense::Part::Chorus ? 3.2f : 2.6f;
+            if (static_cast<int>(i) == songMapHoverIdx_) half += 2.0f * hoverIn;
+            const float x0 = X(sec.startMs) + 1.2f;
+            const float x1 = x0 + (X(sec.endMs) - 1.2f - x0) * appear;
+            if (x1 - x0 < 0.5f) continue;
+            // The chorus being sung breathes in the album's colour.
+            if (static_cast<int>(i) == playing && sec.part == MusicSense::Part::Chorus) {
+                const float in = Clamp(static_cast<float>(pos - sec.startMs) / 330.0f, 0.0f, 1.0f);
+                const float glow = 0.5f + 0.5f * std::sin(static_cast<float>(now) * 2.0f * 3.14159265f * 0.9f);
+                FillRound(D2D1::RectF(x0 - 3.0f, y - half - 4.0f, x1 + 3.0f, y + half + 4.0f), half + 4.0f,
+                          WithAlpha(hero, (0.16f + 0.14f * glow) * in));
+            }
+            FillRound(D2D1::RectF(x0, y - half, x1, y + half), half, WithAlpha(col, col.a * appear));
+        }
+
+        // Playhead.
+        const float px = barLeft + Clamp(shown, 0.0f, 1.0f) * (barRight - barLeft);
+        SoftGlow(D2D1::Point2F(px, y), dragging ? 15.0f : 12.0f, WithAlpha(white, 0.35f));
+        const float pr = dragging ? 7.5f : 6.2f;
+        target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(px, y), pr, pr), AcquireBrush(white));
+
+        const auto fmtTime = [](int64_t ms) {
+            wchar_t buf[16];
+            const int sec = static_cast<int>(std::max<int64_t>(0, ms) / 1000);
+            swprintf_s(buf, L"%d:%02d", sec / 60, sec % 60);
+            return std::wstring(buf);
+        };
+
+        // "→ Chorus 1:22": jumps to the next chorus.
+        const int64_t next = chipAllowed ? MusicSense::NextChorus(map, pos) : -1;
+        songChipWidth_ = 0.0f;
+        if (next >= 0 && songChipFormat_) {
+            const int64_t mediaMs = static_cast<int64_t>(next - offset);
+            const std::wstring chip = std::wstring(L"→  ") + Loc(L"Chorus") + L" " + fmtTime(mediaMs);
+            const float cw = MeasureTextWidthCached(chip, songChipFormat_.Get(), songChipWidthCache_) + 20.0f;
+            const float chipIn = span(age, 0.55f, 0.85f);
+            songChipHoverAmt_ += ((g_chorusChipHover.load(std::memory_order_relaxed) ? 1.0f : 0.0f) - songChipHoverAmt_) *
+                                 std::min(1.0f, dt * 16.0f);
+            const D2D1_RECT_F r = D2D1::RectF(barRight - cw, y - 28.0f, barRight, y - 10.0f);
+            const float ccx = (r.left + r.right) * 0.5f, ccy = (r.top + r.bottom) * 0.5f;
+            D2D1_MATRIX_3X2_F old;
+            target_->GetTransform(&old);
+            const float sc = (0.9f + 0.1f * chipIn) * (1.0f + 0.04f * songChipHoverAmt_);
+            target_->SetTransform(D2D1::Matrix3x2F::Scale(sc, sc, D2D1::Point2F(ccx, ccy)) * old);
+            // A solid pill in the album's colour (it gives way while the hover card is up).
+            const float ca = chipIn * (1.0f - hoverIn);
+            const D2D1_COLOR_F deep = D2D1::ColorF(hero.r * 0.78f, hero.g * 0.78f, hero.b * 0.78f);
+            const D2D1_COLOR_F lit = D2D1::ColorF(std::min(1.0f, hero.r * 0.92f + 0.06f), std::min(1.0f, hero.g * 0.92f + 0.06f),
+                                                  std::min(1.0f, hero.b * 0.92f + 0.06f));
+            const D2D1_COLOR_F body = D2D1::ColorF(deep.r + (lit.r - deep.r) * songChipHoverAmt_, deep.g + (lit.g - deep.g) * songChipHoverAmt_,
+                                                   deep.b + (lit.b - deep.b) * songChipHoverAmt_);
+            FillRound(D2D1::RectF(r.left, r.top + 1.5f, r.right, r.bottom + 1.5f), 9.0f, D2D1::ColorF(0, 0, 0, 0.16f * ca));
+            FillRound(r, 9.0f, WithAlpha(body, 0.92f * ca));
+            target_->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.left + 0.5f, r.top + 0.5f, r.right - 0.5f, r.bottom - 0.5f), 8.5f, 8.5f),
+                                          AcquireBrush(D2D1::ColorF(1, 1, 1, 0.18f * ca)), 1.0f);
+            target_->DrawTextW(chip.c_str(), static_cast<UINT32>(chip.size()), songChipFormat_.Get(), r,
+                               AcquireBrush(WithAlpha(white, 0.97f * ca)));
+            target_->SetTransform(old);
+            songChipWidth_ = cw;
+            // A moment before its first word, so the chorus is heard from its start.
+            g_chorusChipMs.store(std::max<int64_t>(0, mediaMs - 250), std::memory_order_relaxed);
+            g_chorusChipL.store(r.left - rect.left, std::memory_order_relaxed);
+            g_chorusChipR.store(r.right - rect.left, std::memory_order_relaxed);
+            g_chorusChipT.store(r.top - rect.top, std::memory_order_relaxed);
+            g_chorusChipB.store(r.bottom - rect.top, std::memory_order_relaxed);
+            g_chorusChipSeenAt.store(now, std::memory_order_relaxed);
+        } else {
+            g_chorusChipMs.store(-1, std::memory_order_relaxed);
+        }
+
+        // The hovered part's name, where it starts and its first line.
+        if (hoverIn > 0.01f && songMapHoverIdx_ >= 0 && songMapHoverIdx_ < static_cast<int>(map.size()) &&
+            songTipHeadFormat_ && songTipBodyFormat_) {
+            const MusicSense::Section& s = map[static_cast<size_t>(songMapHoverIdx_)];
+            const auto& lines = state.lyrics.lines;
+            const std::wstring head = std::wstring(SongPartName(s.part)) + L" · " +
+                                      fmtTime(static_cast<int64_t>(s.startMs - offset));
+            std::wstring body;
+            if (s.firstLine >= 0 && s.firstLine < static_cast<int>(lines.size())) {
+                body = L"“" + lines[static_cast<size_t>(s.firstLine)].text + L"”";
+            }
+            const float hw = MeasureTextWidthCached(head, songTipHeadFormat_.Get(), songTipHeadCache_);
+            const float bw = body.empty() ? 0.0f : MeasureTextWidthCached(body, songTipBodyFormat_.Get(), songTipBodyCache_);
+            const float tw = std::min(std::max(hw, bw) + 22.0f, std::max(80.0f, rect.right - rect.left - 20.0f));
+            const float th = body.empty() ? 24.0f : 44.0f;
+            const float cx = (X(s.startMs) + X(s.endMs)) * 0.5f;
+            const float lift = (1.0f - hoverIn) * 6.0f;
+            D2D1_RECT_F tip = D2D1::RectF(cx - tw * 0.5f, y - 18.0f - th + lift, cx + tw * 0.5f, y - 18.0f + lift);
+            if (tip.left < rect.left + 10.0f) { const float dx = rect.left + 10.0f - tip.left; tip.left += dx, tip.right += dx; }
+            if (tip.right > rect.right - 10.0f) { const float dx = tip.right - (rect.right - 10.0f); tip.left -= dx, tip.right -= dx; }
+            D2D1_COLOR_F tint = colorOf(s.part);
+            tint.a = 1.0f;
+            if (s.part != MusicSense::Part::Chorus && s.part != MusicSense::Part::Bridge) tint = WithAlpha(white, 0.85f);
+            // Drawn last, over everything in the player (see DrawSongTip).
+            songTip_ = {true, tip, head, body, tint, hoverIn};
+        }
+        return true;
+    }
+
+    // The Song Map's hover card: solid, with a soft shadow, on top of the whole player.
+    struct SongTip {
+        bool on = false;
+        D2D1_RECT_F rect{};
+        std::wstring head, body;
+        D2D1_COLOR_F tint{};
+        float alpha = 0.0f;
+    } songTip_;
+    void DrawSongTip() {
+        if (!songTip_.on) return;
+        songTip_.on = false;
+        const D2D1_RECT_F tip = songTip_.rect;
+        const float a = songTip_.alpha;
+        for (int k = 3; k >= 1; --k) {  // shadow
+            const float g = 2.5f * k;
+            FillRound(D2D1::RectF(tip.left - g, tip.top - g + 3.0f, tip.right + g, tip.bottom + g + 3.0f), 10.0f + g,
+                      D2D1::ColorF(0, 0, 0, 0.07f * a));
+        }
+        FillRound(tip, 10.0f, D2D1::ColorF(0.11f, 0.11f, 0.13f, a));
+        target_->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(tip.left + 0.5f, tip.top + 0.5f, tip.right - 0.5f, tip.bottom - 0.5f), 9.5f, 9.5f),
+                                      AcquireBrush(WithAlpha(songTip_.tint, 0.45f * a)), 1.0f);
+        target_->DrawTextW(songTip_.head.c_str(), static_cast<UINT32>(songTip_.head.size()), songTipHeadFormat_.Get(),
+                           D2D1::RectF(tip.left + 11.0f, tip.top + 4.0f, tip.right - 8.0f, tip.top + 22.0f),
+                           AcquireBrush(WithAlpha(songTip_.tint, a)));
+        if (!songTip_.body.empty()) {
+            target_->DrawTextW(songTip_.body.c_str(), static_cast<UINT32>(songTip_.body.size()), songTipBodyFormat_.Get(),
+                               D2D1::RectF(tip.left + 11.0f, tip.top + 21.0f, tip.right - 8.0f, tip.bottom - 4.0f),
+                               AcquireBrush(D2D1::ColorF(1, 1, 1, 0.88f * a)));
+        }
+    }
+
     // ── Progress bar styles (Wavy / Squiggle / Bar) ──────────────────────────
     // Slim is the original bar and keeps its own code path in DrawMedia. The
     // hit test is untouched: every shape here stays inside the scrubber's hit area.
@@ -30920,6 +37747,77 @@ class Renderer {
     // away while the new one drops in from above, spinning fast, then springs onto
     // the pill and slows to rest. Skipping backwards spins the other way. Same
     // cover, new track: a short press-and-rebound with the ring and glint.
+    // ── Ambient cover: the blurred album colours behind the expanded player ──
+    void UpdateAmbientCover(const MediaSnapshot& media, double now) {
+        const uint64_t gen = media.art ? media.art->generation : 0;
+        if (gen == ambientGeneration_) return;
+        ambientGeneration_ = gen;
+        ambientOld_ = ambientBitmap_;
+        ambientOldAlpha_ = ambientShown_;
+        ambientBitmap_.Reset();
+        ambientChangedAt_ = now;
+        if (!media.art) return;
+        const BitmapPixels& art = *media.art;
+        const std::vector<uint8_t> px = AmbientCover::Build(art.bgra.data(), static_cast<int>(art.width),
+                                                            static_cast<int>(art.height));
+        if (px.empty()) return;
+        const D2D1_BITMAP_PROPERTIES props = D2D1::BitmapProperties(
+            D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED));
+        target_->CreateBitmap(D2D1::SizeU(AmbientCover::kSize, AmbientCover::kSize), px.data(),
+                              AmbientCover::kSize * 4, &props, &ambientBitmap_);
+    }
+
+    // Fills `rect` (inside the island's shape) with the cover's colours: two slowly drifting, oversized
+    // copies, a cross-fade from the last song's colours, and a scrim that keeps the text readable.
+    void DrawAmbientCover(const MediaSnapshot& media, D2D1_RECT_F rect, double now, float alpha) {
+        if (alpha <= 0.01f) return;
+        UpdateAmbientCover(media, now);
+        constexpr double kFadeSec = 0.7;
+        const float t = Clamp(static_cast<float>((now - ambientChangedAt_) / kFadeSec), 0.0f, 1.0f);
+        const float fadeIn = t * t * (3.0f - 2.0f * t);
+        const float w = rect.right - rect.left, h = rect.bottom - rect.top;
+        auto layer = [&](ID2D1Bitmap* bmp, float opacity) {
+            if (!bmp || opacity <= 0.01f) return;
+            for (int k = 0; k < 2; ++k) {
+                // Two oversized copies that turn slowly in opposite directions and wander about the
+                // centre, so the colours flow without ever repeating.
+                const double drift = TransferReducedMotion() ? 0.0 : now;  // held still with animations off
+                const double ph = drift * (k == 0 ? 0.050 : 0.034) + k * 2.1;
+                const float dx = static_cast<float>(std::sin(ph)) * w * 0.12f;
+                const float dy = static_cast<float>(std::cos(ph * 1.3)) * h * 0.12f;
+                const float side = std::max(w, h) * (k == 0 ? 1.55f : 2.1f);  // square: the cover isn't stretched
+                const float cx = (rect.left + rect.right) * 0.5f + dx, cy = (rect.top + rect.bottom) * 0.5f + dy;
+                const D2D1_RECT_F dst = D2D1::RectF(cx - side * 0.5f, cy - side * 0.5f, cx + side * 0.5f, cy + side * 0.5f);
+                const float angle = static_cast<float>(std::fmod(drift * (k == 0 ? 3.0 : -2.2), 360.0));
+                D2D1_MATRIX_3X2_F old;
+                target_->GetTransform(&old);
+                D2D1_MATRIX_3X2_F m = D2D1::Matrix3x2F::Rotation(angle, D2D1::Point2F(cx, cy));
+                if (k == 1) m = D2D1::Matrix3x2F::Scale(-1.0f, 1.0f, D2D1::Point2F(cx, cy)) * m;  // mirrored
+                target_->SetTransform(m * old);
+                target_->DrawBitmap(bmp, dst, opacity * (k == 0 ? 1.0f : 0.5f),
+                                    D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
+                target_->SetTransform(old);
+            }
+        };
+        layer(ambientOld_.Get(), alpha * ambientOldAlpha_ * (1.0f - fadeIn));
+        layer(ambientBitmap_.Get(), alpha * fadeIn);
+        ambientShown_ = ambientBitmap_ ? fadeIn : 0.0f;
+        const float oldShown = ambientOld_ ? ambientOldAlpha_ * (1.0f - fadeIn) : 0.0f;
+        if (t >= 1.0f) ambientOld_.Reset();
+        // Scrim: darker at the bottom, where the controls sit.
+        const D2D1_GRADIENT_STOP stops[2] = {
+            {0.0f, D2D1::ColorF(0.0f, 0.0f, 0.0f, 0.10f)},
+            {1.0f, D2D1::ColorF(0.0f, 0.0f, 0.0f, 0.42f)},
+        };
+        if (ID2D1LinearGradientBrush* scrim = UseLinearGradient(ambientScrimGrad_, stops, 2,
+                                                                D2D1::Point2F(rect.left, rect.top),
+                                                                D2D1::Point2F(rect.left, rect.bottom))) {
+            scrim->SetOpacity(alpha * std::max(ambientShown_, oldShown));
+            target_->FillRectangle(rect, scrim);
+        }
+        if (t < 1.0f) g_layoutDirty = true;  // keep frames coming through the cross-fade
+    }
+
     void EnsureArtBitmap(const MediaSnapshot& media) {
         if (!media.art) return;
         const BitmapPixels& art = *media.art;
@@ -31732,20 +38630,50 @@ class Renderer {
         D2D1_RECT_F clipRect = rect;
         clipRect.top -= 10.0f;
         clipRect.bottom += 10.0f;
-        target_->PushAxisAlignedClip(clipRect, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
 
         if (cache.metrics.widthIncludingTrailingWhitespace <= available) {
+            target_->PushAxisAlignedClip(clipRect, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
             target_->DrawTextLayout(D2D1::Point2F(rect.left, rect.top), cache.layout.Get(), brush,
                                     D2D1_DRAW_TEXT_OPTIONS_NONE);
-        } else {
-            const float cycle = cache.metrics.widthIncludingTrailingWhitespace + 38.0f;
-            const float offset = std::fmod(static_cast<float>(now) * speed, cycle);
-            target_->DrawTextLayout(D2D1::Point2F(rect.left - offset, rect.top), cache.layout.Get(),
-                                    brush, D2D1_DRAW_TEXT_OPTIONS_NONE);
-            target_->DrawTextLayout(D2D1::Point2F(rect.left - offset + cycle, rect.top),
-                                    cache.layout.Get(), brush, D2D1_DRAW_TEXT_OPTIONS_NONE);
+            target_->PopAxisAlignedClip();
+            return;
         }
-        target_->PopAxisAlignedClip();
+        // Too long: rest at the start for a moment so it can be read, then scroll round. The far end fades
+        // out instead of being cut mid-letter, and the near end only while the text is moving.
+        constexpr double kRestSec = 1.6;
+        const float cycle = cache.metrics.widthIncludingTrailingWhitespace + 38.0f;
+        const double period = kRestSec + cycle / std::max(1.0f, speed);
+        const double phase = std::fmod(std::max(0.0, now), period);
+        const float offset = phase < kRestSec ? 0.0f : std::min(cycle, static_cast<float>((phase - kRestSec) * speed));
+        const float cy = (rect.top + rect.bottom) * 0.5f;
+        const float f = Clamp(10.0f / std::max(1.0f, available), 0.0f, 0.3f);
+        const D2D1_GRADIENT_STOP stops[4] = {
+            {0.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, offset > 0.5f ? 0.0f : 1.0f)},
+            {f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f)},
+            {1.0f - f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 1.0f)},
+            {1.0f, D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.0f)},
+        };
+        ID2D1Layer* layer = AcquireLayer();
+        ID2D1LinearGradientBrush* mask =
+            layer ? UseLinearGradient(marqueeFade_[&cache], stops, 4, D2D1::Point2F(rect.left, cy),
+                                      D2D1::Point2F(rect.right, cy))
+                  : nullptr;
+        if (mask) {
+            target_->PushLayer(D2D1::LayerParameters(clipRect, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE,
+                                                      D2D1::IdentityMatrix(), 1.0f, mask, D2D1_LAYER_OPTIONS_NONE),
+                               layer);
+        } else {
+            target_->PushAxisAlignedClip(clipRect, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        }
+        target_->DrawTextLayout(D2D1::Point2F(rect.left - offset, rect.top), cache.layout.Get(),
+                                brush, D2D1_DRAW_TEXT_OPTIONS_NONE);
+        target_->DrawTextLayout(D2D1::Point2F(rect.left - offset + cycle, rect.top),
+                                cache.layout.Get(), brush, D2D1_DRAW_TEXT_OPTIONS_NONE);
+        if (mask) {
+            target_->PopLayer();
+        } else {
+            target_->PopAxisAlignedClip();
+        }
     }
 
     void DrawWaveform(const SharedState& state, D2D1_RECT_F rect) {
@@ -31887,78 +38815,1007 @@ class Renderer {
         mutedBrush_->SetOpacity(0.58f);
     }
 
-    void DrawNotification(const SharedState& state, D2D1_RECT_F rect) {
-        if (rect.bottom - rect.top < 48.0f || rect.right - rect.left < 120.0f) return;
-        const double now = NowSeconds();
-        const float ttl = 4.0f;
-        const float remaining = Clamp(static_cast<float>(state.notification.expiresAt - now), 0.0f, ttl);
-        const float progress = remaining / ttl;
+    // ── Sound tab ──────────────────────────────────────────────────────
+    // "Sound" and the PC's volume; the outputs as chips (the default lit); then a row per app: its icon and name,
+    // its volume slider with what it plays right now as a thin line under it, the percentage and a mute button.
+    void DrawSoundDashboard(const SharedState& state, D2D1_RECT_F rect, double now) {
+        g_soundTabSeenAt.store(now, std::memory_order_relaxed);
+        g_soundHits.clear();
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        const auto Rc = [&](float l, float t, float r, float b) { return D2D1::RectF(rect.left + l, rect.top + t, rect.left + r, rect.top + b); };
+        const D2D1_COLOR_F white = WithAlpha(material_.textPrimary, 0.97f);
+        const D2D1_COLOR_F grey = WithAlpha(material_.textPrimary, 0.62f);
+        const D2D1_COLOR_F faint = WithAlpha(material_.textPrimary, 0.09f);
+        const D2D1_COLOR_F accent = material_.accent;
+        const SoundSnapshot& snd = state.sound;
 
-        const float cy = (rect.top + rect.bottom) * 0.5f;
-        // Apple DI: app icon is a large iOS-style rounded square.
-        const float iconSz = (rect.bottom - rect.top) - 16.0f;
-        D2D1_RECT_F badge = D2D1::RectF(rect.left + 14, cy - iconSz * 0.5f,
-                                        rect.left + 14 + iconSz, cy + iconSz * 0.5f);
-        const float br = iconSz * 0.35f;  // Softer iOS superellipse-like squircle.
-
-        // Icon background plate.
-        ComPtr<ID2D1SolidColorBrush> plateBrush;
-        target_->CreateSolidColorBrush(material_.raisedStrong, &plateBrush);
-        target_->FillRoundedRectangle(D2D1::RoundedRect(badge, br, br), plateBrush.Get());
-
-        if (state.notification.icon) {
-            DrawRoundedBitmapPixels(*state.notification.icon, badge, br,
-                                    notificationIconBitmap_, notificationIconGeneration_, 1.0f);
-
-            // Draw a red dot (badge) at the top-right of the app icon
-            ComPtr<ID2D1SolidColorBrush> badgeColor;
-            target_->CreateSolidColorBrush(D2D1::ColorF(1.0f, 0.23f, 0.18f, 1.0f), &badgeColor);
-
-            const float dotR = iconSz * 0.13f;
-            const float dotX = badge.right - dotR * 0.5f;
-            const float dotY = badge.top + dotR * 0.5f;
-
-            target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(dotX, dotY), dotR, dotR), badgeColor.Get());
-
-            ComPtr<ID2D1SolidColorBrush> badgeBorder;
-            target_->CreateSolidColorBrush(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.95f), &badgeBorder);
-            target_->DrawEllipse(D2D1::Ellipse(D2D1::Point2F(dotX, dotY), dotR, dotR), badgeBorder.Get(), 0.9f);
-        } else {
-            const wchar_t* glyph = usingFluentIcons_ ? L"\uEA8F" : L"\uE7E7";
-            textBrush_->SetOpacity(0.95f);
-            if (iconFormat_) {
-                iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
-                iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-                target_->DrawTextW(glyph,
-                                   static_cast<UINT32>(wcslen(glyph)), iconFormat_.Get(), badge,
-                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
-                iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-                iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+        // Eased 0..1 switches (a chip lighting up, an app moving). Just opened: no animation, everything is in place.
+        const double soundGap = now - soundMeterLast_;
+        const float dt = soundMeterLast_ > 0.0 ? Clamp(static_cast<float>(soundGap), 0.0f, 0.1f) : 0.016f;
+        if (soundGap > 0.3) {
+            soundEase_.clear();
+            g_soundRouteAsk = {};
+        }
+        soundMeterLast_ = now;
+        const auto ease = [&](const std::wstring& id, bool on, float seconds) {
+            auto [it, fresh] = soundEase_.try_emplace(id, on ? 1.0f : 0.0f);
+            if (!fresh) {
+                const float to = on ? 1.0f : 0.0f;
+                if (it->second != to) g_layoutDirty = true;
+                it->second = to > it->second ? std::min(to, it->second + dt / seconds) : std::max(to, it->second - dt / seconds);
             }
-            textBrush_->SetOpacity(0.90f);
+            return SmoothStep01(it->second);
+        };
+        // Each app can have its own output once there are two (design: "qol-route"). With three or more, its button
+        // asks, and the chips are the answer ("qol-route-three").
+        const bool canRoute = snd.canRoute && snd.outputs.size() >= 2;
+        const SoundAppRow* askApp = nullptr;
+        if (!canRoute || now - g_soundRouteAsk.at > 8.0) g_soundRouteAsk = {};
+        for (const SoundAppRow& a : snd.apps) {
+            if (!g_soundRouteAsk.key.empty() && a.key == g_soundRouteAsk.key) askApp = &a;
+        }
+        const float asking = ease(L"ask", askApp != nullptr, 0.2f);
+        if (askApp) soundAskName_ = askApp->name, soundAskKey_ = askApp->key, g_layoutDirty = true;
+
+        UiText(Loc(L"Sound"), rect.left + 24, rect.top + 22, 15.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD, WithAlpha(white, white.a * (1.0f - asking)));
+        if (asking > 0.01f) {
+            UiText(FormatWithName(Loc(L"Play %s on\u2026"), soundAskName_), rect.left + 24, rect.top + 22, 15.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD,
+                   WithAlpha(white, white.a * asking), W - 48);
+        }
+        if (snd.master >= 0.0f) {
+            wchar_t vol[48];
+            if (snd.masterMuted) wcscpy_s(vol, Loc(L"Muted"));
+            else swprintf_s(vol, Loc(L"Volume %d%%"), static_cast<int>(std::lround(snd.master * 100.0f)));
+            UiText(vol, rect.left + W - 28, rect.top + 22, 12.0f, DWRITE_FONT_WEIGHT_NORMAL, WithAlpha(grey, grey.a * (1.0f - asking)), 200.0f,
+                   DWRITE_TEXT_ALIGNMENT_TRAILING);
         }
 
-        const float tx = badge.right + 14.0f;
-        const bool showBar = CurrentSettings()->statusCountdownProgress;
-        D2D1_RECT_F appRect = showBar
-            ? D2D1::RectF(tx, cy - 18.0f, rect.right - 14.0f, cy - 2.0f)
-            : D2D1::RectF(tx, cy - 16.0f, rect.right - 14.0f, cy - 1.0f);
-        mutedBrush_->SetOpacity(0.75f);
-        target_->DrawTextW(state.notification.app.c_str(),
-                           static_cast<UINT32>(state.notification.app.size()),
-                           smallTextFormat_.Get(), appRect, mutedBrush_.Get(),
-                           D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        const auto outputGlyph = [](int kind) { return kind == 1 ? L"\xE7F6" : kind == 2 ? L"\xE7F4" : L"\xE7F5"; };
 
-        D2D1_RECT_F titleRect = showBar
-            ? D2D1::RectF(tx, cy - 2.0f, rect.right - 14.0f, cy + 15.0f)
-            : D2D1::RectF(tx, cy - 1.0f, rect.right - 14.0f, cy + 16.0f);
-        textBrush_->SetOpacity(0.95f);
-        DrawMarqueeText(state.notification.title.empty() ? L"Notification" : state.notification.title,
-                        titleRect, textFormat_.Get(), textBrush_.Get(), now, 28.0f, marqueeNotificationCache_);
-        textBrush_->SetOpacity(0.90f);
+        // Outputs: as many as fit, the default always among them.
+        {
+            // Up to four long names share the width instead of one of them dropping out.
+            float widest = W - 48.0f;
+            if (snd.outputs.size() <= 4) {
+                std::vector<float> widths;
+                for (const SoundOutput& o : snd.outputs) widths.push_back(UiTextWidth(o.name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
+                const auto total = [&](float cap) {
+                    float sum = -6.0f;
+                    for (float w : widths) sum += std::min(cap, w) + 6.0f;
+                    return sum;
+                };
+                while (widest > 70.0f && total(widest) > W - 48.0f) widest -= 2.0f;
+            }
+            std::vector<const SoundOutput*> outs;
+            for (const SoundOutput& o : snd.outputs) {
+                if (o.isDefault) outs.insert(outs.begin(), &o);
+            }
+            for (const SoundOutput& o : snd.outputs) {
+                if (!o.isDefault) outs.push_back(&o);
+            }
+            // Keep Windows' own order when the default fits anyway (chips don't jump around on a switch).
+            float x = 24.0f;
+            std::vector<std::pair<const SoundOutput*, float>> placed;
+            for (const SoundOutput* o : outs) {
+                const float w = std::min(widest, UiTextWidth(o->name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
+                if (x + w > W - 24.0f) {
+                    if (placed.empty()) placed.push_back({o, W - 48.0f});
+                    continue;
+                }
+                placed.push_back({o, w});
+                x += w + 6.0f;
+            }
+            std::stable_sort(placed.begin(), placed.end(), [&](const auto& a, const auto& b) {
+                return std::distance(snd.outputs.data(), a.first) < std::distance(snd.outputs.data(), b.first);
+            });
+            float spare = W - 24.0f - 24.0f + 6.0f;  // room for the small icons of the apps sent to an output
+            for (const auto& p : placed) spare -= p.second + 6.0f;
+            x = 24.0f;
+            for (const auto& [o, base] : placed) {
+                const float on = ease(L"on:" + o->id, o->isDefault, 0.25f);
+                // The apps that play here on their own: a small icon each, and an accent outline.
+                std::vector<std::pair<const SoundAppRow*, float>> minis;
+                float w = base, here = 0.0f;
+                for (const SoundAppRow& a : snd.apps) {
+                    const float k = canRoute ? ease(L"pin:" + a.key + L"@" + o->id, a.pinned && a.output == o->id, 0.25f) : 0.0f;
+                    here = std::max(here, k);
+                    const float more = minis.empty() ? 20.0f : 17.0f;
+                    if (k <= 0.0f || spare < more) continue;
+                    spare -= more;
+                    w += more * k;
+                    minis.push_back({&a, k});
+                }
+                const D2D1_RECT_F r = Rc(x, 38, x + w, 62);
+                const float cy = (r.top + r.bottom) * 0.5f;
+                FillRound(r, 12.0f, WithAlpha(faint, faint.a * (1.0f - on)));
+                FillRound(r, 12.0f, WithAlpha(accent, 0.85f * on));
+                const D2D1_ROUNDED_RECT ring = D2D1::RoundedRect(D2D1::RectF(r.left + 0.75f, r.top + 0.75f, r.right - 0.75f, r.bottom - 0.75f), 11.2f, 11.2f);
+                if (here * (1.0f - on) > 0.01f) {
+                    if (ID2D1SolidColorBrush* b = AcquireBrush(WithAlpha(accent, 0.85f * here * (1.0f - on)))) target_->DrawRoundedRectangle(ring, b, 1.5f);
+                }
+                if (asking > 0.01f) {  // "pick one of these"
+                    const float pulse = TransferReducedMotion() ? 0.7f : 0.55f + 0.3f * std::sin(static_cast<float>(std::fmod(now * 7.0, 6.283185307)));
+                    if (ID2D1SolidColorBrush* b = AcquireBrush(WithAlpha(material_.textPrimary, asking * pulse))) target_->DrawRoundedRectangle(ring, b, 1.5f);
+                }
+                UiGlyph(outputGlyph(o->kind), D2D1::Point2F(r.left + 15, cy), 11.0f, white);
+                UiText(o->name, r.left + 27, cy, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, white, r.left + base - 6 - (r.left + 27));
+                float mx = base - 5.0f;
+                for (const auto& [a, k] : minis) {
+                    if (k > 0.5f) {
+                        auto& cache = soundIconCache_[a->key];
+                        UiAppTile(a->icon, Rc(x + mx, 42.5f, x + mx + 15, 57.5f), a->name, D2D1::ColorF(0x3A3F4B), k * 2.0f - 1.0f, cache.first, cache.second);
+                    }
+                    mx += 17.0f;
+                }
+                if (!o->isDefault || askApp) g_soundHits.push_back({D2D1::RectF(x, 38, x + w, 62), SoundHitKind::Output, o->id});
+                x += w + 6.0f;
+            }
+        }
 
-        DrawCountdownProgress(tx, rect.right - 14.0f, rect.bottom - 6.0f, progress);
-        mutedBrush_->SetOpacity(0.50f);
+        // Apps: the three that played most recently.
+        std::vector<const SoundAppRow*> rows;
+        for (const SoundAppRow& a : snd.apps) rows.push_back(&a);
+        std::stable_sort(rows.begin(), rows.end(), [](const SoundAppRow* a, const SoundAppRow* b) {
+            if (a->music != b->music) return a->music;
+            return a->lastAudible > b->lastAudible;
+        });
+        if (rows.size() > 3) rows.resize(3);
+        if (rows.empty()) {
+            UiText(Loc(L"No app is playing sound"), rect.left + W * 0.5f, rect.top + 116, 12.0f, DWRITE_FONT_WEIGHT_NORMAL, grey, 300.0f,
+                   DWRITE_TEXT_ALIGNMENT_CENTER);
+        }
+        for (size_t i = 0; i < rows.size(); ++i) {
+            const SoundAppRow& ap = *rows[i];
+            const float y = 86.0f + static_cast<float>(i) * 31.0f;
+            const bool asked = ap.key == soundAskKey_;
+            const float dim = asked ? 1.0f : 1.0f - 0.65f * asking;  // while one app is being placed, the others wait
+            const D2D1_COLOR_F rowWhite = WithAlpha(white, white.a * dim), rowGrey = WithAlpha(grey, grey.a * dim);
+            auto& cache = soundIconCache_[ap.key];
+            UiAppTile(ap.icon, Rc(24, y - 11, 46, y + 11), ap.name, D2D1::ColorF(0x3A3F4B), dim, cache.first, cache.second);
+            UiText(ap.name, rect.left + 56, rect.top + y, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, rowWhite, 70.0f);
+            const bool dragging = g_soundDrag.active && g_soundDrag.key == ap.key;
+            const float vol = dragging ? g_soundDrag.value : ap.volume;
+            const bool muted = ap.muted;
+            const float x0 = 132.0f, x1 = canRoute ? W - 126.0f : W - 92.0f;
+            FillRound(Rc(x0, y - 2.5f, x1, y + 2.5f), 2.5f, WithAlpha(material_.textPrimary, 0.09f * 1.4f * dim));
+            const float fx = x0 + (x1 - x0) * vol;
+            FillRound(Rc(x0, y - 2.5f, fx, y + 2.5f), 2.5f,
+                      muted ? WithAlpha(material_.textPrimary, 0.62f * 0.35f * dim) : WithAlpha(material_.textPrimary, 0.9f * 0.97f * dim));
+            // What it plays right now: rises at once, falls over a moment.
+            float& level = soundLevels_[ap.key];
+            const float target = muted ? 0.0f : std::min(vol, ap.peak);
+            level = target > level ? target : level + (target - level) * (1.0f - std::exp(-dt / 0.15f));
+            if (level > 0.003f) {
+                const D2D1_COLOR_F lc = ap.music && state.media.art ? state.media.art->sampledAccent : accent;
+                FillRound(Rc(x0, y + 5, x0 + (x1 - x0) * level, y + 7), 1.0f, WithAlpha(lc, 0.8f * dim));
+                g_layoutDirty = true;
+            }
+            FillCircle(D2D1::Point2F(rect.left + fx, rect.top + y), 6.5f, rowWhite);
+            std::wstring pct = muted ? std::wstring(Loc(L"Muted")) : std::to_wstring(static_cast<int>(std::lround(vol * 100.0f))) + L"%";
+            UiText(pct, rect.left + (canRoute ? W - 116 : W - 84), rect.top + y, 11.5f, DWRITE_FONT_WEIGHT_NORMAL, rowGrey, canRoute ? 40.0f : 50.0f);
+            if (canRoute) {  // where it plays; lit when it was sent there
+                const D2D1_POINT_2F rb = D2D1::Point2F(rect.left + W - 64, rect.top + y);
+                const float lit = std::max(ease(L"lit:" + ap.key, ap.pinned, 0.25f), asked ? asking : 0.0f);
+                FillCircle(rb, 12.0f, WithAlpha(faint, faint.a * dim * (1.0f - lit)));
+                FillCircle(rb, 12.0f, WithAlpha(accent, 0.85f * dim * lit));
+                int kind = 0;
+                for (const SoundOutput& o : snd.outputs) {
+                    if (ap.output.empty() ? o.isDefault : o.id == ap.output) kind = o.kind;
+                }
+                UiGlyph(outputGlyph(kind), rb, 11.0f, rowWhite);
+                g_soundHits.push_back({D2D1::RectF(W - 78, y - 14, W - 49, y + 14), SoundHitKind::Route, ap.key});
+            }
+            const D2D1_POINT_2F mb = D2D1::Point2F(rect.left + W - 34, rect.top + y);
+            FillCircle(mb, 12.0f, muted ? WithAlpha(D2D1::ColorF(0xFF453A), 0.30f * dim) : WithAlpha(faint, faint.a * dim));
+            UiGlyph(muted ? L"\xE74F" : L"\xE767", mb, 11.0f, rowWhite);
+            g_soundHits.push_back({D2D1::RectF(x0 - 8, y - 12, x1 + 8, y + 12), SoundHitKind::Slider, ap.key, x0, x1});
+            g_soundHits.push_back({D2D1::RectF(W - 48, y - 14, W - 20, y + 14), SoundHitKind::Mute, ap.key});
+        }
+        const bool routed = snd.routeChangedAt > snd.outputChangedAt;
+        const double saidAt = routed ? snd.routeChangedAt : snd.outputChangedAt;
+        if (now - saidAt < 1.7) {
+            const float k = SmoothStep01(Clamp(static_cast<float>((now - saidAt) / 0.2), 0.0f, 1.0f)) *
+                            SmoothStep01(Clamp(static_cast<float>((saidAt + 1.7 - now) / 0.2), 0.0f, 1.0f));
+            const std::wstring said = !routed ? FormatWithName(Loc(L"Output: %s"), snd.outputChangedTo)
+                                      : snd.routeTo.empty() ? FormatWithName(Loc(L"%s follows the main output"), snd.routeApp)
+                                                            : FormatWithName(FormatWithName(Loc(L"%s plays on %s"), snd.routeApp).c_str(), snd.routeTo);
+            UiText(said, rect.left + W * 0.5f, rect.top + H - 13, 11.0f,
+                   DWRITE_FONT_WEIGHT_NORMAL, WithAlpha(grey, grey.a * k), 300.0f, DWRITE_TEXT_ALIGNMENT_CENTER);
+            g_layoutDirty = true;
+        }
+    }
+
+    // Smart audio's pill: the music app stepped aside for another
+    // app's sound, or is back.
+    void DrawSoundNote(const SharedState& state, D2D1_RECT_F rect) {
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        const float a = SmoothStep01((W - 220.0f) / 60.0f);
+        if (a <= 0.01f) return;
+        const SoundNoteSnapshot& n = state.soundNote;
+        const D2D1_COLOR_F white = WithAlpha(material_.textPrimary, 0.97f * a);
+        const D2D1_COLOR_F grey = WithAlpha(material_.textPrimary, 0.62f * a);
+        UiAppTile(n.icon, D2D1::RectF(rect.left + 12, rect.top + H * 0.5f - 13, rect.left + 38, rect.top + H * 0.5f + 13), n.music,
+                  D2D1::ColorF(0x1DB954), a, soundNoteIconBitmap_, soundNoteIconGeneration_);
+        std::wstring line1, line2;
+        if (n.kind == 1) {
+            UiGlyph(L"\xE993", D2D1::Point2F(rect.left + 44, rect.top + H * 0.5f + 9), 8.0f, white);
+            line1 = FormatWithName(Loc(L"%s stepped aside"), n.music);
+            line2 = FormatWithName(CurrentSettings()->smartAudio == 2 ? Loc(L"%s is playing sound · music paused")
+                                                              : Loc(L"%s is playing sound · music at 20%"), n.other);
+        } else {
+            line1 = FormatWithName(Loc(L"%s is back"), n.music);
+            line2 = n.kind == 3 ? std::wstring(Loc(L"the call ended · playing again"))
+                                : FormatWithName(CurrentSettings()->smartAudio == 2 ? Loc(L"%s stopped · playing again")
+                                                                            : Loc(L"%s stopped · full volume"), n.other);
+        }
+        UiText(line1, rect.left + 50, rect.top + H * 0.5f - 7, 13.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD, white, W - 66);
+        UiText(line2, rect.left + 50, rect.top + H * 0.5f + 8, 11.0f, DWRITE_FONT_WEIGHT_NORMAL, grey, W - 66);
+    }
+
+    // The call pill: the call app, how long the call has run, what the
+    // island did about it, and a button that mutes the PC's microphone.
+    void DrawCall(const SharedState& state, D2D1_RECT_F rect, double now) {
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        const float a = SmoothStep01((W - 220.0f) / 60.0f);
+        if (a <= 0.01f) {
+            g_callHit.stamp = 0;
+            return;
+        }
+        const CallSnapshot& c = state.call;
+        const D2D1_COLOR_F white = WithAlpha(material_.textPrimary, 0.97f * a);
+        const D2D1_COLOR_F grey = WithAlpha(material_.textPrimary, 0.62f * a);
+        UiAppTile(c.icon, D2D1::RectF(rect.left + 12, rect.top + H * 0.5f - 15, rect.left + 42, rect.top + H * 0.5f + 15), c.app,
+                  D2D1::ColorF(0x5865F2), a, callIconBitmap_, callIconGeneration_);
+        const int secs = std::max(0, static_cast<int>(now - c.since));
+        wchar_t clock[48];
+        if (secs >= 3600) swprintf_s(clock, Loc(L"Call · %d:%02d:%02d"), secs / 3600, secs / 60 % 60, secs % 60);
+        else swprintf_s(clock, Loc(L"Call · %02d:%02d"), secs / 60, secs % 60);
+        UiText(clock, rect.left + 54, rect.top + H * 0.5f - 8, 14.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD, white, W - 54 - 80);
+        std::wstring sub = c.app;
+        if (c.musicPaused) sub += std::wstring(L" · ") + Loc(L"music paused");
+        sub += std::wstring(L" · ") + Loc(L"alerts held");
+        UiText(sub, rect.left + 54, rect.top + H * 0.5f + 9, 11.0f, DWRITE_FONT_WEIGHT_NORMAL, grey, W - 54 - 80);
+        const bool muted = state.micMute.muted;
+        const D2D1_POINT_2F mb = D2D1::Point2F(rect.left + W - 54, rect.top + H * 0.5f);
+        FillCircle(mb, 15.0f, muted ? WithAlpha(D2D1::ColorF(0xFF453A), 0.85f * a) : WithAlpha(material_.textPrimary, 0.14f * a));
+        UiGlyph(muted ? L"\xEC54" : L"\xE720", mb, 12.0f, white);
+        g_callHit.rect = rect;
+        g_callHit.scale = CurrentSettings()->sizeScale;
+        g_callHit.stamp = GetTickCount64();
+    }
+
+    // Quick settings' Lyrics section: where they show, and their timing. The drawing helpers are
+    // DrawQuickSettings' own (page coordinates in, scrolled and faded out).
+    template <typename Seen, typename Hit, typename Text, typename RectFn, typename PointFn, typename Card, typename Round, typename Bar, typename Outline,
+              typename Header>
+    void DrawQuickLyrics(const SharedState& state, const Settings& settings, double now, float W, float a, const Seen& seen, const Hit& hit, const Text& text,
+                         const RectFn& Rc, const PointFn& P, const Card& card, const Round& round, const Bar& bar, const Outline& outline, const Header& header,
+                         D2D1_COLOR_F fg, D2D1_COLOR_F sec, D2D1_COLOR_F lift, D2D1_COLOR_F accent, D2D1_COLOR_F white, D2D1_COLOR_F green) {
+        (void)state;
+        const auto fade = [](D2D1_COLOR_F c, float k) { c.a *= k; return c; };
+        constexpr auto kTrailing = DWRITE_TEXT_ALIGNMENT_TRAILING;
+        constexpr auto kCenter = DWRITE_TEXT_ALIGNMENT_CENTER;
+        const wchar_t* kOn = Loc(L"On");
+        const wchar_t* kOff = Loc(L"Off");
+        const float c1 = 22.0f;
+
+        // Where they show, as small pictures.
+        header(Loc(L"Lyrics"), 558);
+        const float half = (W - 44.0f - 8.0f) / 2.0f;
+        for (int i = 0; i < 2 && seen(574, 654); ++i) {
+            const float x = i ? c1 + half + 8.0f : c1;
+            const bool isOn = i ? settings.lyricsPinnedFirst : settings.mediaTabLyrics;
+            const float dim = i && !settings.lyrics ? 0.45f : 1.0f;  // the Lyrics tab is off in the mod's settings
+            const float on = QuickEase(30 + i, isOn ? 1.0f : 0.0f, now);
+            card(x, 574, x + half, 654);
+            outline(Rc(x + 0.75f, 574.75f, x + half - 0.75f, 653.25f), 12.0f, fade(accent, on * dim), 1.5f);
+            FillRound(Rc(x + 12, 582, x + half - 12, 626), 9.0f, D2D1::ColorF(0, 0, 0, 0.55f * a * dim));
+            if (i == 0) {  // the player; the lyrics come in beside the cover
+                FillRound(Rc(x + 20, 589, x + 40, 609), 4.0f, fade(accent, 0.8f));
+                bar(x + 20, 616, 34, 3, fade(white, 0.36f));
+                bar(x + 66, 592, 62, 4, fade(white, 0.155f + 0.155f * on));
+                bar(x + 66, 602, 70, 4, fade(white, 0.155f + 0.845f * on));
+                bar(x + 66, 612, 50, 4, fade(white, 0.155f + 0.155f * on));
+            } else {  // the first tab: big lines, the first dot lit
+                bar(x + 22, 592, 74, 4, fade(white, (0.26f + 0.05f * on) * dim));
+                bar(x + 22, 602, 92, 4, fade(white, (0.57f + 0.43f * on) * dim));
+                bar(x + 22, 612, 60, 4, fade(white, (0.26f + 0.05f * on) * dim));
+                for (int k = 0; k < 4; ++k) FillCircle(P(x + half - 20, 592.0f + k * 8.0f), k ? 1.6f : 2.6f, fade(white, (k ? 0.31f : 0.93f) * dim));
+            }
+            text(i ? Loc(L"As the first tab") : Loc(L"In the player"), x + 12, 641, 11.5f, fade(fg, dim), 110);
+            text(isOn ? kOn : kOff, x + half - 12, 641, 10.5f, fade(sec, dim), 40, false, kTrailing);
+            if (dim >= 1.0f) hit(x, 574, x + half, 654, QuickHitKind::Command, i ? 14 : 15);
+        }
+
+        const bool haveSong = g_lyricsSongKey.load() != 0;
+        const int songMs = g_quickTape.which == 1 && g_quickTape.moved ? g_quickTape.ms : g_lyricsSongOffsetMs.load();
+        const bool byUser = g_lyricsSongOffsetUser.load();
+
+        // Timing: a tape dragged under a fixed needle. Plus = earlier.
+        const auto tape = [&](const wchar_t* name, const wchar_t* who, int ms, float y, float h, bool usable, QuickHitKind kind, UINT less, UINT more, UINT reset) {
+            if (!seen(y, y + h)) return;
+            const float dim = usable ? 1.0f : 0.45f;
+            card(c1, y, W - 22, y + h);
+            wchar_t v[32] = {};
+            if (ms) swprintf_s(v, L"%d ms %s", std::abs(ms), ms > 0 ? Loc(L"earlier") : Loc(L"later"));
+            else swprintf_s(v, L"0 ms");
+            const float x0 = 62.0f, x1 = W - 90.0f, mid = (x0 + x1) * 0.5f;
+            text(name, 34, y + 15, 11.5f, fade(fg, dim), 80);
+            text(v, mid, y + 15, 12.5f, fade(accent, dim), 120, true, kCenter);
+            text(who, W - 34, y + 15, 10.5f, fade(sec, dim), 100, false, kTrailing);
+            round(L"\xE738", 42, y + 40, 11, dim);
+            round(L"\xE710", W - 70, y + 40, 11, dim);
+            round(L"\xE7A7", W - 42, y + 40, 11, dim);
+            const int centre = ms / 20;
+            for (int k = centre - 15; k <= centre + 15; ++k) {  // a tick every 20 ms
+                if (std::abs(k * 20) > kLyricsOffsetLimitMs) continue;
+                const float x = mid + (k * 20 - ms) * kQuickTapePxPerMs;
+                if (x < x0 || x > x1) continue;
+                const float edge = Clamp(std::min(x - x0, x1 - x) / 30.0f, 0.0f, 1.0f), th = k == 0 ? 9.0f : k % 5 == 0 ? 7.0f : 4.0f;
+                FillRound(Rc(x - 0.75f, y + 40 - th, x + 0.75f, y + 40 + th), 0.75f, fade(fg, (k % 5 == 0 ? 0.6f : 0.28f) * edge * dim));
+            }
+            FillRound(Rc(mid - 1.25f, y + 28, mid + 1.25f, y + 52), 1.25f, fade(accent, dim));
+            if (!usable) return;
+            hit(29, y + 27, 55, y + 53, QuickHitKind::Command, static_cast<int>(less));
+            hit(W - 83, y + 27, W - 57, y + 53, QuickHitKind::Command, static_cast<int>(more));
+            hit(W - 55, y + 27, W - 29, y + 53, QuickHitKind::Command, static_cast<int>(reset));
+            hit(x0 - 4, y + 24, x1 + 4, y + 56, kind, 0);
+        };
+        tape(Loc(L"This song"), !haveSong ? Loc(L"no lyrics yet") : byUser ? Loc(L"set by you") : L"", songMs, 662, 60, haveSong,
+             QuickHitKind::SongTape, kLyricsSongMenuIdBase + 1, kLyricsSongMenuIdBase, kLyricsSongMenuIdBase + 2);
+        const int deviceMs = g_quickTape.which == 2 && g_quickTape.moved ? g_quickTape.ms : LyricsDeviceOffsetMs();
+        tape(MusicOutputIsBluetooth() ? Loc(L"Bluetooth") : Loc(L"Speakers"), Loc(L"all songs"), deviceMs, 730, 92, true,
+             QuickHitKind::DeviceTape, kLyricsSyncMenuIdBase + 4, kLyricsSyncMenuIdBase + 1, kLyricsSyncMenuIdBase + 7);
+        if (seen(792, 813)) {
+            const wchar_t* steps[] = {L"−250", L"−50", L"−10", L"+10", L"+50", L"+250"};
+            const int commands[] = {6, 5, 4, 1, 2, 3};
+            const float w = (W - 68.0f - 25.0f) / 6.0f;
+            for (int i = 0; i < 6; ++i) {
+                const float x = 34.0f + i * (w + 5.0f);
+                FillRound(Rc(x, 792, x + w, 813), 10.5f, fade(lift, 1.3f));
+                UiTextIn(steps[i], Rc(x, 792, x + w, 813), 11.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fg);
+                hit(x, 790, x + w, 815, QuickHitKind::Command, static_cast<int>(kLyricsSyncMenuIdBase) + commands[i]);
+            }
+        }
+    }
+
+    // A value that eases to `target` in 0.2 s (Quick settings' switches and outlines). The first frame starts there.
+    float QuickEase(int id, float target, double now) {
+        QuickAnim& q = quickAnims_[id];
+        if (q.target != target) {
+            q.from = q.target < -0.5f ? target : q.At(now);
+            q.target = target;
+            q.at = now;
+        }
+        if (now - q.at < 0.2) g_layoutDirty = true;
+        return q.At(now);
+    }
+
+    // An arc of `part` of a full turn, clockwise from the top.
+    void QuickArc(D2D1_POINT_2F c, float r, float part, float width, D2D1_COLOR_F col) {
+        part = Clamp(part, 0.0f, 0.999f);
+        ComPtr<ID2D1PathGeometry> path;
+        ComPtr<ID2D1GeometrySink> sink;
+        if (part < 0.002f || !d2dFactory_ || FAILED(d2dFactory_->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) return;
+        const float a = part * 6.2831853f;
+        sink->BeginFigure(D2D1::Point2F(c.x, c.y - r), D2D1_FIGURE_BEGIN_HOLLOW);
+        sink->AddArc(D2D1::ArcSegment(D2D1::Point2F(c.x + r * std::sin(a), c.y - r * std::cos(a)), D2D1::SizeF(r, r), 0.0f,
+                                      D2D1_SWEEP_DIRECTION_CLOCKWISE, part > 0.5f ? D2D1_ARC_SIZE_LARGE : D2D1_ARC_SIZE_SMALL));
+        sink->EndFigure(D2D1_FIGURE_END_OPEN);
+        sink->Close();
+        if (ID2D1SolidColorBrush* b = AcquireBrush(col)) target_->DrawGeometry(path.Get(), b, width);
+    }
+
+    // A File Tray item's glyph and colour on the Quick settings page, by kind.
+    static const wchar_t* QuickFileLook(const FileTrayItem& item, D2D1_COLOR_F* col) {
+        const auto is = [&](std::initializer_list<const wchar_t*> exts) {
+            const size_t dot = item.name.find_last_of(L'.');
+            if (dot == std::wstring::npos) return false;
+            for (const wchar_t* e : exts) {
+                if (_wcsicmp(item.name.c_str() + dot + 1, e) == 0) return true;
+            }
+            return false;
+        };
+        struct Look { const wchar_t* glyph; UINT32 rgb; };
+        Look look = {L"\xE8A5", 0x8B8D98};
+        if (item.isText) look = {L"\xE8D2", 0x8B8D98};
+        else if (item.isDirectory) look = {L"\xE8B7", 0xD9962B};
+        else if (is({L"png", L"jpg", L"jpeg", L"gif", L"webp", L"bmp", L"heic", L"svg", L"tif", L"tiff"})) look = {L"\xEB9F", 0x3B82F6};
+        else if (is({L"pdf"})) look = {L"\xEA90", 0xE5484D};
+        else if (is({L"mp4", L"mkv", L"mov", L"avi", L"webm"})) look = {L"\xE714", 0x8E4EC6};
+        else if (is({L"mp3", L"flac", L"wav", L"m4a", L"ogg", L"opus"})) look = {L"\xE8D6", 0xD6409F};
+        *col = D2D1::ColorF(look.rgb);
+        return look.glyph;
+    }
+
+    // Quick settings: everything the right-click menu has, as one page that
+    // scrolls under its title. Every control runs the same command the menu does. Positions are design px on the whole page: `Y()`
+    // takes them to the screen, `lower` is how far a section sits below its own numbers.
+    void DrawQuickSettings(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, double now) {
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        g_quickHits.clear();
+        g_quickRect = rect;
+        g_quickScale = settings.sizeScale;
+        g_quickStamp = GetTickCount64();
+        if (W < 330.0f || H < 250.0f) return;
+        const float a = SmoothStep01(Clamp(static_cast<float>((now - g_quickOpenedAt.load() - 0.25) / 0.25), 0.0f, 1.0f));
+        if (a < 1.0f) g_layoutDirty = true;
+        const auto fade = [](D2D1_COLOR_F c, float k) { c.a *= k; return c; };
+        const D2D1_COLOR_F fg = WithAlpha(settings.textPrimaryColor, 0.97f * a);
+        const D2D1_COLOR_F sec = WithAlpha(settings.textSecondaryColor, 0.9f * a);
+        const D2D1_COLOR_F lift = WithAlpha(settings.textPrimaryColor, 0.085f * a);
+        const D2D1_COLOR_F accent = WithAlpha(material_.accent, a);
+        const D2D1_COLOR_F white = D2D1::ColorF(1, 1, 1, 0.97f * a);  // on pictures that are dark in every theme
+        const D2D1_COLOR_F green = D2D1::ColorF(0.188f, 0.82f, 0.345f, a), amber = D2D1::ColorF(1.0f, 0.624f, 0.039f, a);
+        constexpr float kTop = 38.0f, kBottom = 296.0f;
+
+        UiText(Loc(L"Quick settings"), rect.left + 22, rect.top + 22, 15.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fg);
+        UiGlyph(L"\xE713", D2D1::Point2F(rect.left + W - 112, rect.top + 22), 11.0f, sec);
+        UiText(Loc(L"All settings ›"), rect.left + W - 24, rect.top + 22, 12.0f, DWRITE_FONT_WEIGHT_NORMAL, sec, 100.0f,
+               DWRITE_TEXT_ALIGNMENT_TRAILING);
+        g_quickHits.push_back({D2D1::RectF(W - 124, 10, W - 16, 34), QuickHitKind::AllSettings, 0});
+
+        // What can make the page longer or shorter: a problem (its row comes first), more music apps, no File Tray.
+        std::wstring problem;
+        if (g_notifAccess.load() == 2) problem = Loc(L"Notifications: Windows permission is off");
+        else if (settings.weather && state.weather.lastUpdated > 0.0 && now - state.weather.lastUpdated > 3 * 3600.0)
+            problem = Loc(L"Weather: no update for 3 hours");
+        const bool fixable = !problem.empty() && g_notifAccess.load() == 2;
+        const float problemH = problem.empty() ? 0.0f : 36.0f;
+        const int sourceCount = std::min<int>(8, static_cast<int>(state.mediaSources.size()));
+        const float sourcesH = 56.0f * ((1 + sourceCount + 2) / 3 - 1);
+        const float trayH = settings.fileTrayModule ? 0.0f : -90.0f;
+        const float contentH = 1112.0f + 32.0f + problemH + sourcesH + trayH;
+        g_quickMaxScroll = contentH - kBottom;
+        g_quickScrollTarget = Clamp(g_quickScrollTarget, 0.0f, g_quickMaxScroll);
+        if (std::fabs(g_quickScrollTarget - g_quickScroll) > 0.3f) {
+            const float dt = Clamp(static_cast<float>(now - quickScrollAt_), 0.0f, 0.05f);
+            g_quickScroll += (g_quickScrollTarget - g_quickScroll) * (1.0f - std::exp(-dt * 16.0f));
+            g_layoutDirty = true;
+        } else {
+            g_quickScroll = g_quickScrollTarget;
+        }
+        quickScrollAt_ = now;
+        const float scroll = g_quickScroll;
+
+        float lower = problemH;
+        const auto Y = [&](float y) { return y - scroll + lower; };
+        const auto Rc = [&](float l, float t, float r, float b) { return D2D1::RectF(rect.left + l, rect.top + Y(t), rect.left + r, rect.top + Y(b)); };
+        const auto P = [&](float x, float y) { return D2D1::Point2F(rect.left + x, rect.top + Y(y)); };
+        const auto seen = [&](float t, float b) { return Y(b) > kTop && Y(t) < kBottom; };
+        const auto hit = [&](float l, float t, float r, float b, QuickHitKind kind, int value) {
+            const D2D1_RECT_F h = D2D1::RectF(l, std::max(Y(t), kTop), r, std::min(Y(b), kBottom));
+            if (h.bottom - h.top > 3.0f) g_quickHits.push_back({h, kind, value});
+        };
+        const auto text = [&](const std::wstring& t, float x, float y, float px, D2D1_COLOR_F c, float maxW = 600.0f, bool bold = true,
+                              DWRITE_TEXT_ALIGNMENT align = DWRITE_TEXT_ALIGNMENT_LEADING) {
+            UiText(t, rect.left + x, rect.top + Y(y), px, bold ? DWRITE_FONT_WEIGHT_SEMI_BOLD : DWRITE_FONT_WEIGHT_NORMAL, c, maxW, align);
+        };
+        constexpr auto kTrailing = DWRITE_TEXT_ALIGNMENT_TRAILING;
+        constexpr auto kCenter = DWRITE_TEXT_ALIGNMENT_CENTER;
+        const auto header = [&](const wchar_t* t, float y) {
+            if (seen(y - 10, y + 10)) text(t, 22, y, 11.5f, accent, 200.0f);
+        };
+        const auto outline = [&](D2D1_RECT_F r, float radius, D2D1_COLOR_F c, float width) {
+            if (c.a <= 0.003f) return;
+            if (ID2D1SolidColorBrush* b = AcquireBrush(c)) target_->DrawRoundedRectangle(D2D1::RoundedRect(r, radius, radius), b, width);
+        };
+        // A picture tile: icon, name, and its state in the corner. on: 0..1, filled with the accent.
+        const auto tile = [&](const wchar_t* glyph, const std::wstring& name, const std::wstring& st, float x, float y, float w, float h, float on,
+                              float dim = 1.0f, float glyphPx = 13.0f) {
+            if (!seen(y, y + h)) return;
+            const D2D1_RECT_F r = Rc(x, y, x + w, y + h);
+            FillRound(r, 12.0f, fade(lift, dim * (1.0f - on)));
+            FillRound(r, 12.0f, fade(accent, 0.88f * on));
+            if (glyph) UiGlyph(glyph, P(x + 18, y + 16), glyphPx, fade(fg, dim));
+            text(name, x + 10, y + h - 15.5f, 11.5f, fade(fg, dim), w - 14);
+            text(st, x + w - 10, y + 16, 10.5f, fade(on > 0.5f ? fg : sec, 0.85f * dim), w - 36, false, kTrailing);
+        };
+        const auto card = [&](float l, float t, float r, float b) { FillRound(Rc(l, t, r, b), 12.0f, lift); };
+        const auto round = [&](const wchar_t* glyph, float x, float y, float r, float dim = 1.0f) {
+            FillCircle(P(x, y), r, fade(lift, 1.4f * dim));
+            UiGlyph(glyph, P(x, y), 11.0f, fade(fg, dim));
+        };
+        const auto bar = [&](float x, float y, float w, float h, D2D1_COLOR_F c) { FillRound(Rc(x, y, x + w, y + h), h * 0.5f, c); };
+        const wchar_t* kOn = Loc(L"On");
+        const wchar_t* kOff = Loc(L"Off");
+
+        // Both ends of the view fade out, so it reads as a list that goes on.
+        ID2D1Layer* layer = AcquireLayer();
+        const D2D1_RECT_F view = D2D1::RectF(rect.left + 8, rect.top + kTop, rect.right - 4, rect.top + kBottom);
+        if (layer) {
+            const float span = kBottom - kTop, up = Clamp(scroll / 20.0f, 0.0f, 1.0f), down = Clamp((g_quickMaxScroll - scroll) / 20.0f, 0.0f, 1.0f);
+            const D2D1_GRADIENT_STOP stops[] = {{0.0f, D2D1::ColorF(1, 1, 1, 1 - up)}, {14.0f / span, D2D1::ColorF(1, 1, 1, 1)},
+                                                {1.0f - 26.0f / span, D2D1::ColorF(1, 1, 1, 1)}, {1.0f, D2D1::ColorF(1, 1, 1, 1 - down)}};
+            D2D1_LAYER_PARAMETERS lp = D2D1::LayerParameters(view);
+            lp.opacityBrush = UseLinearGradient(quickFade_, stops, 4, D2D1::Point2F(rect.left, view.top), D2D1::Point2F(rect.left, view.bottom));
+            target_->PushLayer(lp, layer);
+        } else {
+            target_->PushAxisAlignedClip(view, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        }
+
+        if (!problem.empty()) {  // first, so it can't be missed
+            lower = 0.0f;
+            FillRound(Rc(22, 42, W - 22, 70), 10.0f, lift);
+            FillCircle(P(38, 56), 4.5f, amber);
+            text(problem, 50, 56, 12.0f, fg, W - 110);
+            if (fixable) {
+                text(Loc(L"Fix ›"), W - 34, 56, 11.5f, amber, 60, false, kTrailing);
+                hit(22, 42, W - 22, 70, QuickHitKind::Status, 1);
+            }
+            lower = problemH;
+        }
+
+        // ── The switches ──
+        const bool micOn = !state.micMute.muted;
+        const bool focus = state.timer.active && !state.timer.isBreak;
+        const double awakeUntil = g_keepAwakeUntil.load();
+        const bool awake = awakeUntil > 0.0;
+        std::wstring focusState = kOff, awakeState = kOff;
+        const double timerLeft = !state.timer.active ? 0.0 : std::max(0.0, state.timer.running ? state.timer.endsAt - now : state.timer.remainingAtPause);
+        if (focus) focusState = std::to_wstring(std::max(1, static_cast<int>(std::ceil(timerLeft / 60.0)))) + L" min";
+        if (awake) {
+            const int mins = static_cast<int>(std::ceil((awakeUntil - now) / 60.0));
+            awakeState = mins >= 60 ? std::wstring(Loc(L"1 hour")) : std::to_wstring(std::max(1, mins)) + L" min";
+        }
+        struct Tile { const wchar_t* glyph; const wchar_t* name; std::wstring state; bool on; };
+        const Tile tiles[] = {
+            {micOn ? L"\xE720" : L"\xEC54", Loc(L"Microphone"), micOn ? kOn : kOff, micOn},
+            {L"\xE708", Loc(L"Focus"), focusState, focus},
+            {L"\xE718", Loc(L"Pin open"), g_pinnedExpanded.load() ? kOn : kOff, g_pinnedExpanded.load()},
+            {L"\xE8D2", Loc(L"Lyrics on pill"), settings.collapsedLyrics ? kOn : kOff, settings.collapsedLyrics},
+            {L"\xE8B0", Loc(L"Open on hover"), settings.expandOnHover ? kOn : kOff, settings.expandOnHover},
+            {nullptr, Loc(L"Keep awake"), awakeState, awake},
+        };
+        const float tw = (W - 44.0f - 16.0f) / 3.0f;
+        const float c1 = 22.0f, c2 = c1 + tw + 8.0f, c3 = c2 + tw + 8.0f;
+        for (int i = 0; i < 6; ++i) {
+            const float x = 22.0f + (i % 3) * (tw + 8.0f), y = 42.0f + (i / 3) * 56.0f;
+            tile(tiles[i].glyph, tiles[i].name, tiles[i].state, x, y, tw, 48, QuickEase(i, tiles[i].on ? 1.0f : 0.0f, now), 1.0f, 12.0f);
+            if (!tiles[i].glyph && seen(y, y + 48)) DrawCup(P(x + 18, y + 16), 14.0f, fg);
+            hit(x, y, x + tw, y + 48, QuickHitKind::Tile, i);
+        }
+
+        // Theme: every palette, then your own colours.
+        if (seen(152, 184)) {
+            text(Loc(L"Theme"), 22, 168, 12.0f, sec, 90, false);
+            const int theme = static_cast<int>(settings.themePreset);
+            for (int i = 0; i <= kCustomThemeIndex; ++i) {
+                const float x = 120.0f + i * 28.0f;
+                const D2D1_POINT_2F c = P(x, 168);
+                const bool custom = i == kCustomThemeIndex;
+                if (custom) UiGlyph(L"\xE790", c, 11.0f, fg);
+                else FillCircle(c, 10.0f, fade(ColorFromHex(kThemePalettes[i].bg, D2D1::ColorF(0, 0, 0)), a));
+                if (ID2D1SolidColorBrush* b = AcquireBrush(custom ? fade(sec, 0.5f) : fade(ColorFromHex(kThemePalettes[i].border, D2D1::ColorF(0, 0, 0)), a))) {
+                    target_->DrawEllipse(D2D1::Ellipse(c, 10.0f, 10.0f), b, 1.0f);
+                }
+                if (i == theme) {
+                    if (ID2D1SolidColorBrush* b = AcquireBrush(fg)) target_->DrawEllipse(D2D1::Ellipse(c, 13.5f, 13.5f), b, 2.0f);
+                }
+                hit(x - 14, 154, x + 14, 182, QuickHitKind::Theme, i);
+            }
+        }
+
+        // Transparency (35-100%, like the setting), and back to the theme's own.
+        if (seen(186, 210)) {
+            text(Loc(L"Transparency"), 22, 198, 12.0f, sec, 95, false);
+            const int opacity = static_cast<int>(std::lround(settings.pillOpacity * 100.0f));
+            const float x0 = 120.0f, x1 = W - 124.0f;
+            const float k = Clamp((opacity - 35) / 65.0f, 0.0f, 1.0f);
+            FillRound(Rc(x0, 196, x1, 200), 2.0f, fade(lift, 1.5f));
+            FillRound(Rc(x0, 196, x0 + (x1 - x0) * k, 200), 2.0f, fade(fg, 0.9f));
+            FillCircle(P(x0 + (x1 - x0) * k, 198), 7.0f, fg);
+            text(std::to_wstring(opacity) + L"%", W - 80, 198, 11.5f, sec, 50, false, kTrailing);
+            const std::wstring def = Loc(L"Default");
+            const float w = UiTextWidth(def, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 14.0f;
+            const bool isDefault = g_pillOpacityOverride.load() < 0;
+            FillRound(Rc(W - 22 - w, 187, W - 22, 209), 11.0f, fade(lift, 1.3f));
+            UiTextIn(def, Rc(W - 22 - w, 187, W - 22, 209), 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fade(fg, isDefault ? 0.45f : 1.0f));
+            g_quickOpacityX0 = x0;
+            g_quickOpacityX1 = x1;
+            hit(x0 - 10, 186, x1 + 10, 210, QuickHitKind::Opacity, 0);
+            hit(W - 24 - w, 186, W - 20, 210, QuickHitKind::Command, 8);
+        }
+
+        // Shape: three mini islands.
+        if (seen(216, 242)) {
+            text(Loc(L"Shape"), 22, 229, 12.0f, sec, 90, false);
+            const int shape = settings.notchStyle ? 2 : settings.w11Style ? 1 : 0;
+            const bool bottom = IsBottomPosition(settings.position);
+            const wchar_t* shapes[] = {Loc(L"Pill"), Loc(L"Windows 11"), Loc(L"Notch")};
+            for (int i = 0; i < 3; ++i) {
+                const float x = 120.0f + i * 78.0f;
+                const float dim = (i == 2 && bottom) ? 0.4f : 1.0f;
+                FillRound(Rc(x, 216, x + 70, 242), 8.0f, i == shape ? fade(accent, 0.25f) : lift);
+                FillRound(Rc(x + 20, 222, x + 50, 230), i == 0 ? 4.0f : i == 1 ? 2.0f : 0.0f, fade(fg, 0.85f * dim));
+                text(shapes[i], x + 35, 236, 9.5f, fade(sec, dim), 70, false, kCenter);
+                if (dim >= 1.0f) hit(x, 216, x + 70, 242, QuickHitKind::Shape, i);
+            }
+        }
+
+        // ── Island ──
+        header(Loc(L"Island"), 268);
+        {
+            const bool canIdentify = settings.songRecognition;
+            tile(L"\xEC4F", Loc(L"Identify song"), canIdentify ? L"" : kOff, c1, 284, tw, 48, 0.0f, canIdentify ? 1.0f : 0.45f);
+            if (canIdentify) hit(c1, 284, c1 + tw, 332, QuickHitKind::CommandClose, 44);
+            const bool canHide = g_hotkeyRegistered;  // without its shortcut nothing would bring the island back
+            tile(L"\xED1A", Loc(L"Hide island"), canHide ? HotkeyLabel(settings.hideShowModifiers, settings.hideShowVk) : std::wstring(Loc(L"No shortcut")),
+                 c2, 284, tw, 48, 0.0f, canHide ? 1.0f : 0.45f);
+            if (canHide) hit(c2, 284, c2 + tw, 332, QuickHitKind::CommandClose, 40);
+            const bool alert = state.clipboard.active || state.notification.active || state.volume.active || state.brightness.active ||
+                               state.capsLock.active || state.device.active || state.bluetoothDevice.active ||
+                               state.battery.active;
+            tile(L"\xE711", Loc(L"Dismiss alert"), alert ? Loc(L"Waiting") : Loc(L"None"), c3, 284, tw, 48, 0.0f, alert ? 1.0f : 0.45f);
+            if (alert) hit(c3, 284, c3 + tw, 332, QuickHitKind::Command, 1);
+        }
+
+        // ── Focus timer: dials filled to their minutes; the one running counts down, with pause and stop under it ──
+        header(Loc(L"Focus timer"), 356);
+        if (seen(372, 456)) {
+            const bool active = state.timer.active;
+            const int which = !active ? -1 : state.timer.isBreak ? 2 : state.timer.totalSeconds > 25 * 60 ? 1 : 0;
+            const int minutes[] = {25, 50, 5};
+            const wchar_t* names[] = {Loc(L"Focus"), Loc(L"Long focus"), Loc(L"Break")};
+            for (int i = 0; i < 3; ++i) {
+                const float cx = 22.0f + tw * 0.5f + i * (tw + 8.0f);
+                const D2D1_POINT_2F c = P(cx, 402);
+                const bool on = i == which;
+                const float dim = active && !on ? 0.45f : 1.0f;
+                const float run = QuickEase(11 + i, on ? 1.0f : 0.0f, now);
+                FillCircle(c, 25.0f, fade(accent, 0.20f * run));
+                if (ID2D1SolidColorBrush* b = AcquireBrush(fade(lift, 1.5f * dim))) target_->DrawEllipse(D2D1::Ellipse(c, 25.0f, 25.0f), b, 4.0f);
+                const float idle = minutes[i] / 60.0f;
+                const float left = on ? static_cast<float>(timerLeft / std::max(1, state.timer.totalSeconds)) : idle;
+                QuickArc(c, 25.0f, idle + (left - idle) * run, 4.0f, fade(accent, dim));
+                std::wstring n = std::to_wstring(minutes[i]);
+                if (on) {
+                    const int secs = static_cast<int>(std::ceil(timerLeft));
+                    wchar_t m[16];
+                    swprintf_s(m, L"%d:%02d", secs / 60, secs % 60);
+                    n = m;
+                }
+                text(n, cx, 402, on ? 12.5f : 17.0f, fade(fg, dim), 60, true, kCenter);
+                if (on) {
+                    round(state.timer.running ? L"\xE769" : L"\xE768", cx - 14, 443, 10);
+                    round(L"\xE71A", cx + 14, 443, 10);
+                    hit(cx - 26, 431, cx, 456, QuickHitKind::Command, 33);
+                    hit(cx, 431, cx + 26, 456, QuickHitKind::Command, 34);
+                    hit(cx - 28, 374, cx + 28, 430, QuickHitKind::Command, 33);
+                } else {
+                    text(names[i], cx, 443, 11.0f, fade(sec, dim), 100, false, kCenter);
+                    hit(cx - 40, 374, cx + 40, 454, QuickHitKind::Command, 30 + i);
+                }
+            }
+        }
+
+        // ── Music source ──
+        header(Loc(L"Music source"), 472);
+        {
+            const std::wstring preferred = GetPreferredMediaSource();
+            g_quickSources.assign(1, std::wstring());
+            if (static_cast<int>(quickSourceIcons_.size()) < sourceCount) quickSourceIcons_.resize(sourceCount);
+            tile(L"\xE895", Loc(L"Automatic"), preferred.empty() ? kOn : L"", c1, 488, tw, 48, QuickEase(15, preferred.empty() ? 1.0f : 0.0f, now));
+            hit(c1, 488, c1 + tw, 536, QuickHitKind::Source, 0);
+            for (int i = 0; i < sourceCount; ++i) {
+                const MediaSourceInfo& src = state.mediaSources[i];
+                const int at = i + 1;
+                const float x = 22.0f + (at % 3) * (tw + 8.0f), y = 488.0f + (at / 3) * 56.0f;
+                g_quickSources.push_back(src.aumid);
+                tile(nullptr, src.name, src.playing ? Loc(L"playing") : L"", x, y, tw, 48,
+                     QuickEase(20 + i, !preferred.empty() && src.aumid == preferred ? 1.0f : 0.0f, now));
+                if (seen(y, y + 48)) {
+                    UiAppTile(src.icon, Rc(x + 9, y + 7, x + 27, y + 25), src.name, D2D1::ColorF(0x3A3F4B), a, quickSourceIcons_[i].first,
+                              quickSourceIcons_[i].second);
+                }
+                hit(x, y, x + tw, y + 48, QuickHitKind::Source, at);
+            }
+        }
+        lower += sourcesH;
+
+        DrawQuickLyrics(state, settings, now, W, a, seen, hit, text, Rc, P, card, round, bar, outline, header, fg, sec, lift, accent, white, green);
+        lower += 32.0f;
+
+        // Saved lyrics: how full the cache is, and the bin.
+        if (seen(798, 834)) {
+            const bool cacheOn = settings.lyricsCache && settings.lyricsCacheMaxMB > 0;
+            const double mb = static_cast<double>(g_lyricsCacheBytes.load(std::memory_order_relaxed)) / 1048576.0;
+            const bool counted = g_lyricsCacheCountsValid.load(std::memory_order_relaxed);
+            card(c1, 798, W - 22, 834);
+            UiGlyph(L"\xE8D6", P(40, 816), 12.0f, fg);
+            text(Loc(L"Saved lyrics"), 56, 816, 11.5f, fg, 90);
+            bar(140, 813.5f, 96, 5, fade(fg, 0.145f));
+            if (cacheOn && counted && mb > 0.0) {
+                bar(140, 813.5f, Clamp(static_cast<float>(96.0 * mb / settings.lyricsCacheMaxMB) + 3.0f, 5.0f, 96.0f), 5, accent);
+            }
+            wchar_t size[48];
+            if (!cacheOn) swprintf_s(size, L"%s", Loc(L"not saved"));
+            else if (!counted) swprintf_s(size, L"…");
+            else swprintf_s(size, L"%.1f of %d MB", mb > 0.0 ? std::max(0.1, mb) : 0.0, settings.lyricsCacheMaxMB);
+            text(size, 246, 816, 10.5f, sec, 80, false);
+            round(L"\xE74D", W - 42, 816, 11, cacheOn ? 1.0f : 0.45f);
+            if (cacheOn) hit(W - 56, 802, W - 28, 830, QuickHitKind::Command, 43);
+        }
+
+        // ── File Tray: the files themselves, and what you can do with all of them ──
+        if (settings.fileTrayModule) {
+            header(Loc(L"File Tray"), 856);
+            if (seen(872, 924)) {
+                card(c1, 872, W - 22, 924);
+                const auto& items = state.fileTrayItems;
+                const int n = static_cast<int>(items.size()), shown = std::min(3, n);
+                for (int k = 0; k < shown; ++k) {  // the newest, as cards coloured by kind
+                    D2D1_COLOR_F col;
+                    const wchar_t* glyph = QuickFileLook(items[static_cast<size_t>(n - shown + k)], &col);
+                    const float x = 34.0f + k * 24.0f;
+                    FillRound(Rc(x - 1.5f, 878.5f, x + 31.5f, 917.5f), 7.5f, D2D1::ColorF(0.09f, 0.08f, 0.08f, a));
+                    FillRound(Rc(x, 880, x + 30, 916), 6.0f, fade(col, a));
+                    UiGlyph(glyph, P(x + 15, 898), 14.0f, white);
+                }
+                const float labelX = shown ? 50.0f + shown * 24.0f : 34.0f;
+                text(n == 0 ? std::wstring(Loc(L"Empty")) : std::to_wstring(n) + (n == 1 ? L" file" : L" files"), labelX, 898, 11.5f, n ? fg : sec,
+                     225.0f - labelX);
+                struct Act { const wchar_t* glyph; const wchar_t* name; float x, w; bool on; QuickHitKind kind; int value; };
+                const Act acts[] = {{L"\xE77F", Loc(L"Paste"), 231, 60, true, QuickHitKind::Command, 42},
+                                    {L"\xE74D", Loc(L"Clear"), 296, 58, n > 0, QuickHitKind::Command, 41}};
+                for (const Act& k : acts) {
+                    const float dim = k.on ? 1.0f : 0.45f;
+                    FillRound(Rc(k.x, 884, k.x + k.w, 912), 14.0f, fade(lift, 1.3f * dim));
+                    UiGlyph(k.glyph, P(k.x + 14, 898), 11.0f, fade(fg, dim));
+                    text(k.name, k.x + 25, 898, 11.0f, fade(fg, dim), 40);
+                    if (k.on) hit(k.x, 882, k.x + k.w, 914, k.kind, k.value);
+                }
+            }
+        }
+        lower += trayH;
+
+        // ── The rest of the right-click menu ──
+        header(Loc(L"More"), 946);
+        if (seen(962, 1066)) {
+            tile(L"\xE90E", Loc(L"Strip mode"), settings.stripMode ? kOn : kOff, c1, 962, tw, 48, QuickEase(40, settings.stripMode ? 1.0f : 0.0f, now));
+            hit(c1, 962, c1 + tw, 1010, QuickHitKind::Command, static_cast<int>(kShapeMenuIdBase) + 3);
+            wchar_t cycles[32] = {};
+            swprintf_s(cycles, L"%d × %d/%d", settings.pomodoroCycles, settings.pomodoroWorkMinutes, settings.pomodoroBreakMinutes);
+            tile(L"\xE916", Loc(L"Pomodoro"), settings.timerEnabled ? cycles : kOff, c2, 962, tw, 48, 0.0f, settings.timerEnabled ? 1.0f : 0.45f);
+            if (settings.timerEnabled) hit(c2, 962, c2 + tw, 1010, QuickHitKind::Command, 35);
+            const bool reacts = g_clockMotion.load();
+            tile(L"\xE805", Loc(L"React to clock"), reacts ? kOn : kOff, c3, 962, tw, 48, QuickEase(41, reacts ? 1.0f : 0.0f, now));
+            hit(c3, 962, c3 + tw, 1010, QuickHitKind::Command, static_cast<int>(kClockMotionCommand));
+            const int character = Clamp(g_clockCharacter.load(), 0, kClockCharacterCount - 1);  // a click goes on to the next one
+            tile(L"\xE76E", Loc(L"Clock character"), kClockCharacters[character], c1, 1018, 2 * tw + 8.0f, 48, 0.0f);
+            hit(c1, 1018, c2 + tw, 1066, QuickHitKind::Command, static_cast<int>(kClockCharacterBase) + (character + 1) % kClockCharacterCount);
+            tile(L"\xE700", Loc(L"Classic menu"), L"", c3, 1018, tw, 48, 0.0f);
+            hit(c3, 1018, c3 + tw, 1066, QuickHitKind::ClassicMenu, 0);
+        }
+        lower -= 62.0f;
+
+        // ── How the island is doing ──
+        if (seen(1139, 1165)) {
+            FillRound(Rc(22, 1139, W - 22, 1165), 10.0f, lift);
+            FillCircle(P(38, 1152), 4.5f, problem.empty() ? green : amber);
+            text(problem.empty() ? Loc(L"Everything's working") : Loc(L"One problem, see the top"), 50, 1152, 12.0f, fg, W - 190);
+            const bool copied = now - g_quickCopiedAt.load() < 1.6;
+            text(copied ? std::wstring(L"✓ ") + Loc(L"Copied") : std::wstring(Loc(L"Copy diagnostics")), W - 34, 1152, 11.5f, sec, 140, false, kTrailing);
+            hit(W - 180, 1139, W - 22, 1165, QuickHitKind::Status, 0);
+        }
+
+        if (layer) target_->PopLayer();
+        else target_->PopAxisAlignedClip();
+
+        // The scroll bar: where you are, and that there is more. It can be dragged.
+        const float trackT = 56.0f, trackB = 250.0f, thumb = (trackB - trackT) * (kBottom - kTop) / (contentH - kTop);
+        const float ty = trackT + (trackB - trackT - thumb) * (g_quickMaxScroll > 0.0f ? scroll / g_quickMaxScroll : 0.0f);
+        FillRound(D2D1::RectF(rect.left + W - 10, rect.top + ty, rect.left + W - 7, rect.top + ty + thumb), 1.5f, fade(fg, g_quickBarGrab >= 0.0f ? 0.7f : 0.39f));
+        g_quickBar = D2D1::RectF(0.0f, trackT, thumb, trackB);
+        g_quickHits.push_back({D2D1::RectF(W - 18, trackT - 6, W, trackB + 6), QuickHitKind::ScrollBar, 0});
+    }
+
+    // "While you were away": a row per app's notifications (who, never what),
+    // finished downloads and the paused music, each with its button; "Clear all" under them.
+    void DrawAwayCard(const SharedState& state, D2D1_RECT_F rect, double now) {
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        g_awayHits.clear();
+        g_awayGeo.rect = rect;
+        g_awayGeo.scale = CurrentSettings()->sizeScale;
+        g_awayGeo.stamp = GetTickCount64();
+        const AwayCardSnapshot& card = state.away;
+        const size_t n = std::min<size_t>(5, card.rows.size());
+        if (W < 330.0f || H < 60.0f + 32.0f * n - 4.0f) return;
+        const auto rowA = [&](int i) {
+            return SmoothStep01(Clamp(static_cast<float>((now - card.shownAt - 0.25 - i * 0.07) / 0.3), 0.0f, 1.0f));
+        };
+        if (rowA(static_cast<int>(n) + 1) < 1.0f) g_layoutDirty = true;
+        const auto Rc = [&](float l, float t, float r, float b) { return D2D1::RectF(rect.left + l, rect.top + t, rect.left + r, rect.top + b); };
+        const D2D1_COLOR_F white = WithAlpha(material_.textPrimary, 0.97f);
+        const D2D1_COLOR_F grey = WithAlpha(material_.textPrimary, 0.62f);
+        const D2D1_COLOR_F faint = WithAlpha(material_.textPrimary, 0.09f);
+        const auto fade = [](D2D1_COLOR_F c, float k) { c.a *= k; return c; };
+
+        UiText(Loc(L"While you were away"), rect.left + 22, rect.top + 22, 15.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fade(white, rowA(0)));
+        const int mins = static_cast<int>(card.awaySeconds / 60.0);
+        std::wstring away = mins >= 60 ? std::to_wstring(mins / 60) + L" h " + std::to_wstring(mins % 60) + L" min" : std::to_wstring(mins) + L" min";
+        UiText(away, rect.left + W - 24, rect.top + 22, 12.0f, DWRITE_FONT_WEIGHT_NORMAL, fade(grey, rowA(0)), 100.0f, DWRITE_TEXT_ALIGNMENT_TRAILING);
+        if (awayIconCache_.size() < 5) awayIconCache_.resize(5);
+        for (size_t i = 0; i < n; ++i) {
+            const AwayRow& r = card.rows[i];
+            const float a = rowA(static_cast<int>(i) + 1);
+            const float y = 54.0f + i * 32.0f + (1.0f - a) * 8.0f;
+            const D2D1_RECT_F tile = Rc(22, y - 12, 46, y + 12);
+            if (r.kind == 0) {
+                UiAppTile(r.icon, tile, r.app, D2D1::ColorF(0x3A3F4B), a, awayIconCache_[i].first, awayIconCache_[i].second);
+            } else if (r.kind == 3 && r.icon) {
+                FillRound(tile, 7.0f, fade(faint, a * 1.4f));
+                DrawRoundedBitmapPixels(*r.icon, tile, 7.0f, awayIconCache_[i].first, awayIconCache_[i].second, a);
+            } else {
+                FillRound(tile, 7.0f, fade(faint, a * 1.4f));
+                UiGlyph(r.kind == 1 ? L"\xE896" : L"\xE8D6", D2D1::Point2F(rect.left + 34, rect.top + y), 11.0f, fade(white, a));
+            }
+            UiText(r.title, rect.left + 56, rect.top + y - 6, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fade(white, a), W - 150);
+            UiText(r.sub, rect.left + 56, rect.top + y + 8, 11.0f, DWRITE_FONT_WEIGHT_NORMAL, fade(grey, a), W - 150);
+            if (!r.action.empty()) {
+                const bool primary = r.kind == 3;
+                const float bw = UiTextWidth(r.action, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 22.0f;
+                const D2D1_RECT_F b = Rc(W - 24 - bw, y - 11, W - 24, y + 11);
+                FillRound(b, 11.0f, primary ? WithAlpha(material_.accent, 0.85f * a) : fade(faint, a * 1.3f));
+                UiTextIn(r.action, b, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fade(white, a));
+                g_awayHits.push_back({D2D1::RectF(W - 24 - bw - 4, y - 14, W - 20, y + 14), static_cast<int>(i)});
+            }
+        }
+        const float clearY = 68.0f + 32.0f * n - 8.0f;
+        UiText(Loc(L"Clear all"), rect.left + W * 0.5f, rect.top + clearY, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD,
+               fade(grey, rowA(static_cast<int>(n) + 1)), 120.0f, DWRITE_TEXT_ALIGNMENT_CENTER);
+        g_awayHits.push_back({D2D1::RectF(W * 0.5f - 50, clearY - 11, W * 0.5f + 50, clearY + 11), -1});
+    }
+
+    // Continue on phone: "Moving to <phone>…", then "Playing on <phone>" with the
+    // song and its time, and "Bring back". After a lock that moved it: "Music is on your phone".
+    void DrawPhonePill(const SharedState& state, D2D1_RECT_F rect, double now) {
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        const float a = SmoothStep01((W - 200.0f) / 60.0f);
+        if (a <= 0.01f) {
+            g_phoneHit.stamp = 0;
+            return;
+        }
+        const PhoneMusicSnapshot& p = state.phoneMusic;
+        const D2D1_COLOR_F white = WithAlpha(material_.textPrimary, 0.97f * a);
+        const D2D1_COLOR_F grey = WithAlpha(material_.textPrimary, 0.62f * a);
+        UiGlyph(L"\xE8EA", D2D1::Point2F(rect.left + 22, rect.top + H * 0.5f), 13.0f, white);
+        // While it moves, plays on the phone and comes back: the song and where it is, and "Bring back".
+        const bool button = p.stage != 4;
+        const float textW = button ? W - 130.0f : W - 56.0f;
+        std::wstring l1 = p.line1, l2 = p.line2;
+        if (button) {
+            const double ran = p.playing ? (now - p.positionAt) * 1000.0 : 0.0;
+            const int sec = std::max(0, static_cast<int>((p.positionMs + ran) / 1000.0));
+            wchar_t at[32];
+            swprintf_s(at, L"%d:%02d", sec / 60, sec % 60);
+            if (!p.playing && (p.stage == 2 || p.stage == 3)) swprintf_s(at, L"%s", Loc(L"paused"));
+            if (p.stage == 3) l1 = Loc(L"Music is on your phone");
+            else if (p.stage != 1) l1 = FormatWithName(Loc(L"Playing on %s"), p.device);
+            l2 = (p.stage == 3 ? std::wstring(Loc(L"moved when you locked")) : p.title) + L" \u00b7 " + at;
+        }
+        UiText(l1, rect.left + 42, rect.top + H * 0.5f - 7, 13.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD, white, textW);
+        UiText(l2, rect.left + 42, rect.top + H * 0.5f + 8, 11.0f, DWRITE_FONT_WEIGHT_NORMAL, grey, textW);
+        if (button) {
+            const D2D1_RECT_F bb = D2D1::RectF(rect.left + W - 88, rect.top + H * 0.5f - 12, rect.left + W - 14, rect.top + H * 0.5f + 12);
+            FillRound(bb, 12.0f, p.stage == 5 ? WithAlpha(material_.accent, 0.9f * a) : WithAlpha(material_.textPrimary, 0.14f * a));
+            UiTextIn(Loc(L"Bring back"), bb, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, white);
+        }
+        g_phoneHit.rect = rect;
+        g_phoneHit.scale = CurrentSettings()->sizeScale;
+        g_phoneHit.stamp = GetTickCount64();
+    }
+
+    // A coffee cup (Keep awake), size in design px, centred at c.
+    void DrawCup(D2D1_POINT_2F c, float size, D2D1_COLOR_F col) {
+        const float s = size;
+        FillRound(D2D1::RectF(c.x - s * 0.42f, c.y - s * 0.12f, c.x + s * 0.30f, c.y + s * 0.46f), s * 0.12f, col);
+        ID2D1SolidColorBrush* b = AcquireBrush(col);
+        if (!b) return;
+        target_->DrawEllipse(D2D1::Ellipse(D2D1::Point2F(c.x + s * 0.36f, c.y + s * 0.13f), s * 0.13f, s * 0.14f), b, s * 0.09f);
+        for (int i = 0; i < 2; ++i) {  // steam
+            const float x = c.x - s * 0.18f + i * s * 0.24f;
+            ID2D1SolidColorBrush* steam = AcquireBrush(WithAlpha(col, col.a * (i == 0 ? 0.75f : 0.6f)));
+            if (steam) target_->DrawLine(D2D1::Point2F(x, c.y - s * 0.22f), D2D1::Point2F(x + s * 0.05f, c.y - s * 0.48f), steam, s * 0.08f);
+        }
+    }
+
+    // The status pill: welcome back, Keep awake, internet lost or back.
+    void DrawStatusPill(const SharedState& state, D2D1_RECT_F rect) {
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        const float a = SmoothStep01((W - 180.0f) / 60.0f);
+        if (a <= 0.01f) return;
+        const StatusPillSnapshot& p = state.status;
+        const D2D1_COLOR_F white = WithAlpha(material_.textPrimary, 0.97f * a);
+        const D2D1_COLOR_F grey = WithAlpha(material_.textPrimary, 0.62f * a);
+        const D2D1_COLOR_F red = D2D1::ColorF(1.0f, 0.271f, 0.227f, a), green = D2D1::ColorF(0.188f, 0.82f, 0.345f, a),
+                           amber = D2D1::ColorF(1.0f, 0.624f, 0.039f, a);
+        const D2D1_POINT_2F ic = D2D1::Point2F(rect.left + 24, rect.top + H * 0.5f);
+        if (p.icon == 1) UiGlyph(L"\xE768", ic, 13.0f, white);
+        if (p.icon == 2) DrawCup(ic, 18.0f, amber);
+        if (p.icon == 3 || p.icon == 4) {
+            const D2D1_COLOR_F tint = p.icon == 3 ? red : green;
+            UiGlyph(L"\xE701", ic, 14.0f, tint);
+            if (p.icon == 3) {
+                const float s = 14.0f * 0.55f;
+                if (ID2D1SolidColorBrush* b = AcquireBrush(tint)) target_->DrawLine(D2D1::Point2F(ic.x - s, ic.y - s), D2D1::Point2F(ic.x + s, ic.y + s), b, 2.2f);
+            }
+        }
+        UiText(p.line1, rect.left + 44, rect.top + H * 0.5f - 7, 13.0f, DWRITE_FONT_WEIGHT_SEMI_BOLD,
+               p.icon == 3 ? red : p.icon == 4 ? green : white, W - 60);
+        UiText(p.line2, rect.left + 44, rect.top + H * 0.5f + 8, 11.0f, DWRITE_FONT_WEIGHT_NORMAL, grey, W - 60);
+    }
+
+    // The notification pill. The app's icon, who it's from and what it says;
+    // "+2" when more wait behind it; a "Copy code" button for a login code; under the pointer it grows a line saying
+    // what a click does. A click opens the app ("Opening WhatsApp..."), or moves on when there's no app to open.
+    void DrawNotification(const SharedState& state, D2D1_RECT_F rect, double now) {
+        const float W = rect.right - rect.left, H = rect.bottom - rect.top;
+        if (H < 40.0f || W < 200.0f) return;
+        const NotificationSnapshot& n = state.notification;
+        const auto P = [&](float x, float y) { return D2D1::Point2F(rect.left + x, rect.top + y); };
+        const auto Rc = [&](float l, float t, float r, float b) { return D2D1::RectF(rect.left + l, rect.top + t, rect.left + r, rect.top + b); };
+        const D2D1_COLOR_F white = WithAlpha(material_.textPrimary, 0.97f);
+        const D2D1_COLOR_F grey = WithAlpha(material_.textPrimary, 0.62f);
+        const auto fade = [](D2D1_COLOR_F c, float a) { c.a *= a; return c; };
+
+        // The next one rises in; a click fades it out under "Opening...".
+        const float in = SmoothStep01(Clamp(static_cast<float>((now - n.shownAt) / 0.28), 0.0f, 1.0f));
+        const float openK = n.openingAt >= 0.0 ? SmoothStep01(Clamp(static_cast<float>((now - n.openingAt) / 0.25), 0.0f, 1.0f)) : 0.0f;
+        const float a = in * (1.0f - openK);
+        const float dy = (1.0f - in) * 10.0f;
+        if (in < 1.0f || (openK > 0.0f && openK < 1.0f)) g_layoutDirty = true;
+        const bool tall = H >= 66.0f;
+        const bool hasCode = !n.code.empty();
+        const bool copied = n.copiedAt >= 0.0;
+
+        UiAppTile(n.icon, Rc(14, H * 0.5f - 17 + dy, 48, H * 0.5f + 17 + dy), n.app, D2D1::ColorF(0x3A3F4B), a,
+                  notificationIconBitmap_, notificationIconGeneration_);
+        const float tx = 60.0f, right = W - (hasCode ? 118.0f : n.queued > 0 ? 60.0f : 20.0f);
+        UiText(n.title.empty() ? std::wstring(Loc(L"Notification")) : n.title, rect.left + tx, rect.top + H * 0.5f - (tall ? 17 : 9) + dy,
+               13.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fade(white, a), right - tx);
+        std::wstring body = n.body;
+        if (copied) body = Loc(L"Not saved to history · clears in 60 s");
+        else if (body.empty() && n.app != n.title && n.app != L"Notification") body = n.app;
+        UiText(body, rect.left + tx, rect.top + H * 0.5f + (tall ? 1 : 9) + dy, 12.0f, DWRITE_FONT_WEIGHT_NORMAL, fade(grey, a), right - tx);
+        if (tall) {
+            const double ago = now - n.arrivedAt;
+            wchar_t when[32];
+            if (ago < 60.0) wcscpy_s(when, Loc(L"now"));
+            else swprintf_s(when, Loc(L"%d min ago"), static_cast<int>(ago / 60.0));
+            const std::wstring app = n.app == L"Notification" ? std::wstring() : n.app;
+            std::wstring meta = app.empty() ? std::wstring(when) : app + L" · " + when;
+            meta += L" · ";
+            meta += n.aumid.empty() ? std::wstring(Loc(L"click to dismiss")) : FormatWithName(Loc(L"click to open %s"), app);
+            UiText(meta, rect.left + tx, rect.top + H * 0.5f + 19, 11.0f, DWRITE_FONT_WEIGHT_NORMAL,
+                   fade(WithAlpha(material_.textPrimary, 0.45f), a), right - tx);
+        }
+
+        // Right side: the code's button, or how many more are waiting.
+        if (hasCode) {
+            const D2D1_RECT_F btn = Rc(W - 110, H * 0.5f - 14, W - 16, H * 0.5f + 14);
+            const D2D1_COLOR_F accent = state.media.art ? state.media.art->sampledAccent : D2D1::ColorF(0x4CC9F0);
+            FillRound(btn, 14.0f, copied ? WithAlpha(D2D1::ColorF(0x30D158), 0.28f * a) : WithAlpha(accent, 0.30f * a));
+            UiTextIn(copied ? std::wstring(L"✓ ") + Loc(L"Copied") : std::wstring(Loc(L"Copy code")), btn, 12.5f,
+                     DWRITE_FONT_WEIGHT_SEMI_BOLD, fade(white, a));
+            g_notifHit.rect = rect;
+            g_notifHit.scale = CurrentSettings()->sizeScale;
+            g_notifHit.stamp = copied ? 0 : GetTickCount64();
+        } else {
+            g_notifHit.stamp = 0;
+            if (n.queued > 0) {
+                const D2D1_RECT_F chip = Rc(W - 52, H * 0.5f - 11, W - 16, H * 0.5f + 11);
+                FillRound(chip, 11.0f, WithAlpha(material_.textPrimary, 0.14f * a));
+                UiTextIn(L"+" + std::to_wstring(n.queued), chip, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, fade(white, a));
+            }
+        }
+
+        if (openK > 0.0f) {
+            const std::wstring app = n.app == L"Notification" ? std::wstring() : n.app;
+            UiGlyph(L"\xE8A7", P(W * 0.5f - 72, H * 0.5f), 14.0f, fade(white, openK));
+            UiText(FormatWithName(Loc(L"Opening %s…"), app), rect.left + W * 0.5f - 56, rect.top + H * 0.5f, 13.5f,
+                   DWRITE_FONT_WEIGHT_SEMI_BOLD, fade(white, openK), 200.0f);
+        }
     }
 
     void DrawVolume(const SharedState& state, D2D1_RECT_F rect) {
@@ -33337,6 +41194,7 @@ class Renderer {
     HBITMAP dib_ = nullptr;
     HBITMAP oldBitmap_ = nullptr;
     int bitmapWidth_ = 0;     // logical size of the frame being drawn
+    const uint8_t* dibBits_ = nullptr;  // the last presented frame's pixels (premultiplied BGRA), for sampling
     int bitmapHeight_ = 0;
     int bitmapCapW_ = 0;      // allocated size of the DIB (>= logical size)
     int bitmapCapH_ = 0;
@@ -33392,6 +41250,18 @@ class Renderer {
     MarqueeLayoutCache marqueeClipboardCache_;
     MarqueeLayoutCache marqueeNotificationCache_;
     ComPtr<ID2D1Bitmap> artBitmap_;
+    ComPtr<ID2D1Bitmap> ambientBitmap_;   // the blurred cover (AmbientCover::kSize square)
+    ComPtr<ID2D1Bitmap> ambientOld_;      // the last song's, while it fades out
+    uint64_t ambientGeneration_ = ~0ull;
+    double ambientChangedAt_ = -10.0;
+    float ambientShown_ = 0.0f;
+    float ambientOldAlpha_ = 0.0f;
+    LinearGradientSlot ambientScrimGrad_;
+    bool ambientTextOn_ = false;          // album colours are behind the media tab: dim text is white
+    double pulseLast_ = -1.0;             // DrawMusicPulse's envelopes
+    float pulseSlow_ = 0.0f;
+    float pulseGlow_ = 0.0f;
+    float pulseOn_ = 0.0f;
     ComPtr<ID2D1Bitmap> notificationIconBitmap_;
     ComPtr<ID2D1Bitmap> mediaSourceIconBitmap_;
     ComPtr<ID2D1Bitmap> clipboardIconBitmap_;
@@ -33425,6 +41295,7 @@ class Renderer {
 
     // ── Collapsed lyrics state ───────────────────────────────────────────────
     CollapsedLyricLine collapsedLyricCur_;
+    D2D1_RECT_F lastLyricArea_{};  // where the pill's lyric was last drawn
     CollapsedLyricLine collapsedLyricPrev_;
     const void* karaokePaceKey_ = nullptr;
     size_t karaokePaceSize_ = 0;
@@ -33450,28 +41321,36 @@ class Renderer {
     float immersiveMixLin_ = 0.0f;
     double immersiveMixLast_ = -1.0;
     double immLastDrawn_ = -1.0;
-    float immScroll_ = 0.0f;
-    float immVel_ = 0.0f;
     float immGlow_ = 0.0f;
-    std::wstring immTrackKey_;
-    std::unordered_map<int, CollapsedLyricLine> immCache_;
+    LyricScrollView immView_;   // the full lyrics view on the media tab
+    LyricScrollView tabView_;   // the Lyrics tab
+    MarqueeLayoutCache lyricsTabTitleCache_;
+    MarqueeLayoutCache lyricsTabArtistCache_;
     ComPtr<IDWriteTextFormat> immFormat_;
     float immFmtScale_ = -1.0f;
     std::wstring immFmtFamily_;
     MarqueeLayoutCache marqueeImmersiveCache_;
-    LinearGradientSlot immKaraokeGrad_;
-    float lyricsScrollPos_ = 0.0f;
-    float lyricsScrollAnimStartPos_ = 0.0f;
-    float lyricsScrollAnimTargetPos_ = 0.0f;
-    double lyricsScrollAnimStartTime_ = -1.0;
-    std::wstring lyricsScrollTrackKey_;
-    int lyricsHighlightIndex_ = -1;
-    int lyricsHighlightPrevIndex_ = -1;
-    double lyricsHighlightFadeStartTime_ = -1.0;
-    ComPtr<IDWriteTextFormat> lyricsActiveTextFormat_;
-    float lyricsActiveTextFormatSize_ = -1.0f;
-    ComPtr<IDWriteTextFormat> lyricsActiveFitTextFormat_;
-    float lyricsActiveFitTextFormatSize_ = -1.0f;
+    LinearGradientSlot pillEdgeGrad_;
+    LinearGradientSlot pillKaraokeGrad_;
+    LinearGradientSlot songSlideGrad_;    // BeginSongSlide
+    D2D1_MATRIX_3X2_F songSlideOld_{};
+    SongSwipe songSwipe_;
+    ComPtr<ID2D1Bitmap> songChipBitmap_;
+    uint64_t songChipGeneration_ = 0;
+    LinearGradientSlot peekEdgeGrad_;     // DrawLyricPeek
+    LinearGradientSlot peekWipeGrad_;
+    std::unordered_map<const MarqueeLayoutCache*, LinearGradientSlot> marqueeFade_;  // DrawMarqueeText's edge fades
+    CollapsedLyricLine peekLine_;
+    CollapsedLyricLine peekPrev_;
+    float peekPrevX_ = 0.0f;
+    int peekIdx_ = -2;                    // -2 = nothing shown (the next line snaps in)
+    std::wstring peekTitle_;
+    double peekChangedAt_ = -10.0;
+    float peekPan_ = 0.0f;
+    double peekPanLast_ = -1.0;
+    float pillPan_ = 0.0f;       // how far a long lyric in the pill is panned left (px)
+    bool pillPanAtRest_ = false; // the pan has arrived at its word start
+    double pillPanLast_ = -1.0;
     float lyricsWaveformAlpha_ = 0.0f;
     double lyricsWaveformFadeTime_ = -1.0;
     double lyricsLastDrawn_ = -1.0;  // last frame the lyrics tab was painted
@@ -33480,8 +41359,6 @@ class Renderer {
     float  islandSizeLastH_ = 0.0f;
     double islandSizeMovedAt_ = -1e9;
     bool   islandSettled_ = true;    // false while the island is still springing to a new size
-    float  lyricsFxMix_ = 1.0f;      // 0 while resizing, eases to 1 after; scales lyric effects
-    double lyricsFxLast_ = -1.0;
     float settingsOpacity_ = 0.96f;
     D2D1_COLOR_F pillBgColor_ = D2D1::ColorF(0.031f, 0.031f, 0.039f, 1.0f);
     // Design tokens for the current frame, rebuilt by EnsureBrushes.
@@ -33489,8 +41366,52 @@ class Renderer {
     // Accent color lerp: smoothly transition between successive sampled accents
     // so track changes don't produce a jarring instant color pop.
     D2D1_COLOR_F currentAccent_ = D2D1::ColorF(0x4cc9f0);
+    // Song Map (DrawSongMap): the map of the song showing now, and its button and label.
+    std::vector<MusicSense::Section> songMap_;
+    const std::vector<MusicSense::Section> songMapNone_;
+    uint64_t songMapKey_ = 0;
+    double liquidSampledAt_ = -1e9;  // when the droplet's colour was last read from the frame
+    std::vector<std::pair<std::wstring, ComPtr<IDWriteTextLayout>>> adlibLayouts_;  // ad-lib word -> layout
+    LyricsLines songMapLines_;   // the lines songMap_ was last checked against
+    std::wstring songMapTitle_;
+    int64_t songMapDurMs_ = -1;
+    double songMapBornAt_ = -1.0, songMapLastAt_ = 0.0;
+    int songMapHoverIdx_ = -1;
+    float songMapHoverAmt_ = 0.0f, songChipHoverAmt_ = 0.0f, songChipWidth_ = 0.0f;
+    TextWidthCache songChipWidthCache_, songTipHeadCache_, songTipBodyCache_;
+    ComPtr<IDWriteTextFormat> songChipFormat_, songTipHeadFormat_, songTipBodyFormat_;
+    RadialGradientSlot glowSlot_;
+    // Lyrics that perform.
+    ComPtr<IDWriteTextFormat> performFormat_, adlibFormat_;
+    bool performAxis_ = false;  // the lyric font has a weight axis (Segoe UI Variable does)
+    ComPtr<ID2D1SolidColorBrush> clearBrush_;  // hides the held word in its line
+    double performLastAt_ = 0.0;
+    struct AdLibSprite {
+        ComPtr<IDWriteTextLayout> layout;
+        double born = 0.0;
+        float x = 0.0f, y = 0.0f, width = 0.0f, height = 0.0f, alpha = 1.0f;
+        D2D1_COLOR_F base{}, hero{};
+        bool shownInLine = false;  // it was waiting, readable, after the line (else it only shows once out)
+    };
+    std::vector<AdLibSprite> adlibSprites_;
+    // Chorus bloom and beat motion (DrawPill): how far effects reach outside the pill, this frame and next.
+    float fxPad_ = 0.0f, fxPadNext_ = 0.0f;
+    float bloomGlow_ = 1.0f, bloomFlash_ = 0.0f, bloomRingAge_ = -1.0f;
+    int64_t bloomArmed_ = -1;
+    float beatLoud_ = 0.0f;
+    // Liquid island.
+    RadialGradientSlot dropletGlossSlot_;
+    LinearGradientSlot dropletBodyGrad_;
+    double dropletBorn_ = -1.0, dropletDoneAt_ = -1.0, mergeAt_ = -1.0;
+    float dropletProgress_ = -1.0f;
+    bool dropletUpload_ = false, dropletShown_ = false, liquidBodyOk_ = false;
+    D2D1_COLOR_F liquidBody_ = D2D1::ColorF(0, 0, 0), liquidTop_ = D2D1::ColorF(0, 0, 0), liquidBot_ = D2D1::ColorF(0, 0, 0);
+    bool liquidTopOk_ = false, liquidBotOk_ = false;
+    ComPtr<ID2D1StrokeStyle> liquidRoundStroke_;
+    double edgePowerPolledAt_ = -10.0;
+    bool edgeAcKnown_ = false, edgeAcOnline_ = false;
     double       lastAccentTime_ = -1.0;  // -1 = not yet set (will snap on first frame)
-    float        mediaBtnPress_[3] = {0.0f, 0.0f, 0.0f};
+    float        mediaBtnPress_[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};  // prev, play, next, shuffle, repeat
     double       lastMediaBtnTime_ = -1.0;
     ComPtr<ID2D1PathGeometry> skipTriFull_;   // skip icons: rounded triangle, left edge at x=0
     ComPtr<ID2D1PathGeometry> skipTriNotch_;  // same, with the front triangle's gap cut out
@@ -33592,6 +41513,23 @@ class Renderer {
     float        tabPos_ = 0.0f;        // continuous position the spring moves
     float        tabTarget_ = 0.0f;
     float        tabVel_ = 0.0f;
+    float        tabHoverAmt_ = 0.0f;   // the tab strip's column light (pointer over the dots)
+    double       swipeSeenAt_ = -100.0; // CollapsedSlide()
+    std::map<std::wstring, std::pair<ComPtr<ID2D1Bitmap>, uint64_t>> soundIconCache_;  // Sound tab rows
+    std::map<std::wstring, float> soundLevels_;
+    std::map<std::wstring, float> soundEase_;      // the tab's switches, 0..1 (see DrawSoundDashboard)
+    std::wstring soundAskKey_, soundAskName_;      // the app "Play … on…" asks about (kept while it fades out)
+    double       soundMeterLast_ = 0.0;
+    std::vector<std::pair<ComPtr<ID2D1Bitmap>, uint64_t>> awayIconCache_;
+    ComPtr<ID2D1Bitmap> soundNoteIconBitmap_, callIconBitmap_;
+    uint64_t     soundNoteIconGeneration_ = 0, callIconGeneration_ = 0;
+    std::wstring swipeTitle_;
+    double       slideInAt_ = -1.0;
+    std::map<long long, ComPtr<IDWriteTextFormat>> uiFormats_;  // UiFormat()
+    float        uiTextScale_ = 1.0f;
+    std::wstring uiFamily_;
+    double       tabHoverLast_ = -1.0;
+    TextWidthCache tabLabelWidthCache_;
     float        tabDir_ = 1.0f;        // +1 = last move went forward, -1 = backward
     double       tabLastDrawn_ = -1.0;
     ComPtr<ID2D1Layer> tabLayer_;       // reused layer for the tab fade
@@ -33604,6 +41542,19 @@ class Renderer {
     ComPtr<ID2D1SolidColorBrush> raisedBrush_;        // DrawCard fill
     ComPtr<ID2D1SolidColorBrush> raisedStrongBrush_;  // active card, badges, tracks
     LinearGradientSlot depthGrad_;
+    // Quick settings.
+    struct QuickAnim {
+        float from = 0.0f, target = -1.0f;
+        double at = -100.0;
+        float At(double now) const {
+            const float k = Clamp(static_cast<float>((now - at) / 0.2), 0.0f, 1.0f);
+            return from + (target - from) * k * k * (3.0f - 2.0f * k);
+        }
+    };
+    std::map<int, QuickAnim> quickAnims_;
+    LinearGradientSlot quickFade_;
+    double quickScrollAt_ = 0.0;
+    std::vector<std::pair<ComPtr<ID2D1Bitmap>, uint64_t>> quickSourceIcons_;
     LinearGradientSlot trackGrad_;
     RadialGradientSlot bloomGrad_, clockHaze_, clockHalo_, clockFur_;
     ComPtr<ID2D1PathGeometry> clockPaths_[9];
@@ -33625,7 +41576,7 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
             activity.height = 56.0f;
             break;
         case IslandKind::Notification:
-            activity.width = 360.0f;
+            activity.width = 380.0f;
             activity.height = 58.0f;
             break;
         case IslandKind::Volume:
@@ -33660,6 +41611,30 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
         case IslandKind::MicMute:
             activity.width = state.micMute.missing ? 250.0f : 220.0f;
             activity.height = 42.0f;
+            break;
+        case IslandKind::SoundNote:
+            activity.width = state.soundNote.kind == 1 ? 360.0f : 300.0f;
+            activity.height = 44.0f;
+            break;
+        case IslandKind::Call:
+            activity.width = 330.0f;
+            activity.height = 54.0f;
+            break;
+        case IslandKind::Status:
+            activity.width = (state.status.icon == 1 || state.status.icon == 3) ? 330.0f : 300.0f;
+            activity.height = 44.0f;
+            break;
+        case IslandKind::Quick:
+            activity.width = 380.0f;
+            activity.height = 300.0f;
+            break;
+        case IslandKind::Phone:
+            activity.width = 330.0f;
+            activity.height = 44.0f;
+            break;
+        case IslandKind::Away:
+            activity.width = 380.0f;
+            activity.height = 68.0f + 32.0f * static_cast<float>(std::min<size_t>(5, state.away.rows.size()));
             break;
         case IslandKind::Drop:
             activity.width = DropButtonCount(state.drop) == 3 ? DropLayout::kWidth3 : DropLayout::kWidth;
@@ -33706,6 +41681,14 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
 
 std::vector<IslandKind> ChooseActivities(const SharedState& state, const Settings& settings, double now) {
     std::vector<IslandKind> activities;
+    if (g_quickOpen.load(std::memory_order_relaxed)) {
+        activities.push_back(IslandKind::Quick);
+        return activities;
+    }
+    if (state.away.active && now - state.away.shownAt < 120.0) {
+        activities.push_back(IslandKind::Away);
+        return activities;
+    }
 
     if (settings.quickLookup && state.lookup.active && now < state.lookup.expiresAt) {
         activities.push_back(IslandKind::Lookup);
@@ -33741,10 +41724,10 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
     if (state.micMute.active && now < state.micMute.expiresAt) {
         activities.push_back(IslandKind::MicMute);
     }
-    if (settings.volume && state.volume.active && now < state.volume.expiresAt) {
+    if ((settings.volume || state.volume.slide) && state.volume.active && now < state.volume.expiresAt) {
         activities.push_back(IslandKind::Volume);
     }
-    if (settings.brightness && state.brightness.active && now < state.brightness.expiresAt) {
+    if ((settings.brightness || state.brightness.slide) && state.brightness.active && now < state.brightness.expiresAt) {
         activities.push_back(IslandKind::Brightness);
     }
     if (settings.notificationBanners && state.notification.active && now < state.notification.expiresAt) {
@@ -33758,11 +41741,25 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
          state.timer.active)) {
         activities.push_back(IslandKind::Timer);
     }
-    // Blocklisted sources stay off the island entirely (#114). Auto-expand was
-    // already gated on MediaExpandBlocked, but with MediaAutoExpand off by
-    // default that gate never fired — so "firefox.exe" in the list looked like
-    // a no-op while the pill still switched to music mode.
-    if (settings.media && state.media.available && !MediaExpandBlocked(state.media)) {
+    // Smart audio: the call pill while a call holds the microphone, and the music's "stepped aside" / "is back".
+    // They stand in for the music pill (not beside it): they are about the music.
+    if (state.status.active && now < state.status.expiresAt) {
+        activities.push_back(IslandKind::Status);
+    }
+    const bool call = settings.smartAudio != 0 && state.call.active;
+    const bool soundNote = settings.smartAudio != 0 && state.soundNote.active && now < state.soundNote.expiresAt;
+    if (soundNote) {
+        activities.push_back(IslandKind::SoundNote);
+    } else if (call) {
+        activities.push_back(IslandKind::Call);
+    }
+    const PhoneMusicSnapshot& pm = state.phoneMusic;
+    const bool phone = pm.stage != 0 && now < pm.expiresAt && (pm.stage != 3 || pm.shownAt > 0.0);
+    if (phone && !soundNote && !call) {
+        activities.push_back(IslandKind::Phone);
+    }
+    // Blocklisted sources stay off the island entirely (#114).
+    if (settings.media && state.media.available && !MediaExpandBlocked(state.media) && !call && !soundNote && !phone) {
         activities.push_back(IslandKind::Media);
     }
 
@@ -33895,6 +41892,11 @@ void RouteDashboardWheel(bool active) {
 }
 
 LRESULT CALLBACK LowLevelMouseProc(int code, WPARAM msg, LPARAM param) {
+    // A finger on the touchpad's edge is changing a level: it doesn't move the pointer.
+    if (code == HC_ACTION && msg == WM_MOUSEMOVE && g_edgeHolding.load(std::memory_order_relaxed) &&
+        !(reinterpret_cast<const MSLLHOOKSTRUCT*>(param)->flags & LLMHF_INJECTED)) {
+        return 1;
+    }
     if (code == HC_ACTION && msg == WM_MOUSEWHEEL && g_routeDashboardWheel.load()) {
         const auto* info = reinterpret_cast<const MSLLHOOKSTRUCT*>(param);
         HWND hwnd = g_hwnd;
@@ -33907,24 +41909,372 @@ LRESULT CALLBACK LowLevelMouseProc(int code, WPARAM msg, LPARAM param) {
     return CallNextHookEx(g_mouseHook, code, msg, param);
 }
 
+// A system-wide WH_MOUSE_LL routes every mouse event on the desktop through this thread, so it is only installed
+// while it has something to do: the dashboard's wheel, or an edge slide that keeps the pointer still.
+static void ReconcileMouseHook() {
+    const bool wanted = g_routeDashboardWheel.load() || g_edgeHolding.load(std::memory_order_relaxed);
+    if (wanted && !g_mouseHook) {
+        g_mouseHook = SetWindowsHookExW(WH_MOUSE_LL, LowLevelMouseProc, nullptr, 0);
+        if (!g_mouseHook) {
+            static bool logged = false;
+            if (!logged) Wh_Log(L"Mouse hook unavailable (%lu)", GetLastError());
+            logged = true;
+        }
+    } else if (!wanted && g_mouseHook) {
+        UnhookWindowsHookEx(g_mouseHook);
+        g_mouseHook = nullptr;
+    }
+}
+
+// ── Edge slides: one finger along the touchpad's left or right edge changes the brightness or the volume ──
+// The mouse thread reads the touchpad (raw input, only while the pointer is on the island) and follows the finger
+// (GestureCore::Edge); a small worker sets the level, always the latest one, so a slow driver never makes the finger
+// lag.
+namespace EdgeSlides {
+
+HANDLE g_wake = nullptr;
+HANDLE g_thread = nullptr;
+std::atomic<float> g_wantVolume{-1.0f};
+std::atomic<int> g_wantBrightness{-1};
+
+bool SetVolume(ComPtr<IAudioEndpointVolume>& endpoint, float level) {
+    if (!endpoint) {
+        ComPtr<IMMDeviceEnumerator> en;
+        ComPtr<IMMDevice> dev;
+        if (FAILED(CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL, IID_PPV_ARGS(&en))) ||
+            FAILED(en->GetDefaultAudioEndpoint(eRender, eConsole, &dev)) || !dev ||
+            FAILED(dev->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, nullptr, reinterpret_cast<void**>(endpoint.GetAddressOf())))) {
+            endpoint.Reset();
+            return false;
+        }
+    }
+    if (FAILED(endpoint->SetMasterVolumeLevelScalar(level, nullptr))) {
+        endpoint.Reset();
+        return false;
+    }
+    BOOL muted = FALSE;
+    if (level > 0.0f && SUCCEEDED(endpoint->GetMute(&muted)) && muted) endpoint->SetMute(FALSE, nullptr);
+    return true;
+}
+
+// The built-in screen, the way Windows' own slider does it (WmiMonitorBrightnessMethods).
+struct Brightness {
+    ComPtr<IWbemServices> services;
+    ComPtr<IWbemClassObject> method;        // WmiSetBrightness' parameters
+    std::vector<std::wstring> screens;
+
+    void Close() { services.Reset(), method.Reset(), screens.clear(); }
+    bool Open() {
+        if (!screens.empty()) return true;
+        ComPtr<IWbemLocator> locator;
+        if (FAILED(CoCreateInstance(__uuidof(WbemLocator), nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&locator)))) return false;
+        struct Text {
+            BSTR b;
+            explicit Text(const wchar_t* t) : b(SysAllocString(t)) {}
+            ~Text() { SysFreeString(b); }
+        } ns(L"ROOT\\WMI"), cls(L"WmiMonitorBrightnessMethods"), name(L"WmiSetBrightness");
+        if (FAILED(locator->ConnectServer(ns.b, nullptr, nullptr, nullptr, WBEM_FLAG_CONNECT_USE_MAX_WAIT, nullptr, nullptr, &services)) || !services) {
+            Close();
+            return false;
+        }
+        const auto blanket = [](IUnknown* u) {
+            CoSetProxyBlanket(u, RPC_C_AUTHN_WINNT, RPC_C_AUTHZ_NONE, nullptr, RPC_C_AUTHN_LEVEL_CALL, RPC_C_IMP_LEVEL_IMPERSONATE, nullptr, EOAC_NONE);
+        };
+        blanket(services.Get());
+        ComPtr<IWbemClassObject> definition;
+        ComPtr<IEnumWbemClassObject> rows;
+        if (FAILED(services->GetObject(cls.b, 0, nullptr, &definition, nullptr)) || !definition ||
+            FAILED(definition->GetMethod(name.b, 0, &method, nullptr)) || !method ||
+            FAILED(services->CreateInstanceEnum(cls.b, WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY, nullptr, &rows)) || !rows) {
+            Close();
+            return false;
+        }
+        blanket(rows.Get());
+        for (int i = 0; i < 8; ++i) {
+            ComPtr<IWbemClassObject> screen;
+            ULONG got = 0;
+            if (rows->Next(2000, 1, &screen, &got) != WBEM_S_NO_ERROR || !got || !screen) break;
+            VARIANT v;
+            VariantInit(&v);
+            if (SUCCEEDED(screen->Get(L"__PATH", 0, &v, nullptr, nullptr)) && v.vt == VT_BSTR && v.bstrVal) screens.push_back(v.bstrVal);
+            VariantClear(&v);
+        }
+        if (screens.empty()) Close();
+        return !screens.empty();
+    }
+    bool Set(int percent) {
+        if (!Open()) return false;
+        ComPtr<IWbemClassObject> in;
+        if (FAILED(method->SpawnInstance(0, &in)) || !in) return false;
+        VARIANT v;
+        VariantInit(&v);
+        v.vt = VT_BSTR;  // WMI takes a uint32 as text
+        v.bstrVal = SysAllocString(L"0");
+        in->Put(L"Timeout", 0, &v, 0);
+        VariantClear(&v);
+        v.vt = VT_UI1;
+        v.bVal = static_cast<BYTE>(percent);
+        in->Put(L"Brightness", 0, &v, 0);
+        BSTR name = SysAllocString(L"WmiSetBrightness");
+        bool ok = false;
+        for (const std::wstring& screen : screens) {
+            BSTR path = SysAllocString(screen.c_str());
+            ok = SUCCEEDED(services->ExecMethod(path, name, 0, nullptr, in.Get(), nullptr, nullptr)) || ok;
+            SysFreeString(path);
+        }
+        SysFreeString(name);
+        if (!ok) Close();
+        return ok;
+    }
+};
+
+DWORD WINAPI LevelThreadProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    {
+        ComPtr<IAudioEndpointVolume> endpoint;
+        Brightness brightness;
+        bool logged = false;
+        HANDLE handles[2] = {g_stopEvent, g_wake};
+        while (true) {
+            // A second after the last change the endpoint goes (the output may be another one next time); WMI stays a minute.
+            const DWORD r = WaitForMultipleObjects(g_wake ? 2 : 1, handles, FALSE, endpoint ? 1000 : brightness.services ? 60000 : INFINITE);
+            if (r == WAIT_OBJECT_0 || r == WAIT_FAILED) break;
+            if (r == WAIT_TIMEOUT) {
+                if (endpoint) endpoint.Reset();
+                else brightness.Close();
+                continue;
+            }
+            bool ok = true;
+            if (const float v = g_wantVolume.exchange(-1.0f); v >= 0.0f) ok = SetVolume(endpoint, v) || SetVolume(endpoint, v);
+            if (const int b = g_wantBrightness.exchange(-1); b >= 0) ok = (brightness.Set(b) || brightness.Set(b)) && ok;
+            if (!ok && !logged) {
+                logged = true;
+                Wh_Log(L"Edge slide: Windows refused to change the level");
+            }
+        }
+    }
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// What the mouse thread keeps about a touchpad: where its reports hold the fingers.
+struct Pad {
+    std::vector<BYTE> description;  // HID preparsed data
+    std::vector<USHORT> fingers;    // the link collection of each finger slot
+    float maxX = 1.0f, maxY = 1.0f, aspect = 1.6f;
+    bool hasConfidence = false;
+};
+std::map<HANDLE, Pad> g_pads;
+HWND g_window = nullptr;
+bool g_listening = false;
+GestureCore::Edge g_edge;
+GestureCore::Contacts g_contacts;
+double g_lastReportAt = -10.0;
+int g_lastPercent = -1;
+
+const Pad& PadFor(HANDLE device) {
+    auto [it, fresh] = g_pads.try_emplace(device);
+    Pad& pad = it->second;
+    if (!fresh) return pad;
+    UINT size = 0;
+    GetRawInputDeviceInfoW(device, RIDI_PREPARSEDDATA, nullptr, &size);
+    if (size == 0 || size > 1u << 20) return pad;
+    pad.description.resize(size);
+    auto* data = reinterpret_cast<PHIDP_PREPARSED_DATA>(pad.description.data());
+    HIDP_CAPS caps = {};
+    if (GetRawInputDeviceInfoW(device, RIDI_PREPARSEDDATA, data, &size) == static_cast<UINT>(-1) || HidP_GetCaps(data, &caps) != HIDP_STATUS_SUCCESS) return pad;
+    USHORT n = caps.NumberInputValueCaps;
+    std::vector<HIDP_VALUE_CAPS> values(n);
+    if (n && HidP_GetValueCaps(HidP_Input, values.data(), &n, data) == HIDP_STATUS_SUCCESS) {
+        float cmX = 0.0f, cmY = 0.0f;
+        for (USHORT i = 0; i < n; ++i) {
+            const HIDP_VALUE_CAPS& v = values[i];
+            const USAGE usage = v.IsRange ? v.Range.UsageMin : v.NotRange.Usage;
+            if (v.UsagePage != HID_USAGE_PAGE_GENERIC || v.LogicalMax <= 0) continue;
+            if (usage == HID_USAGE_GENERIC_X) {
+                pad.fingers.push_back(v.LinkCollection);
+                pad.maxX = static_cast<float>(v.LogicalMax);
+                cmX = static_cast<float>(v.PhysicalMax);
+            } else if (usage == HID_USAGE_GENERIC_Y) {
+                pad.maxY = static_cast<float>(v.LogicalMax);
+                cmY = static_cast<float>(v.PhysicalMax);
+            }
+        }
+        pad.aspect = std::clamp(cmX > 0.0f && cmY > 0.0f ? cmX / cmY : pad.maxX / pad.maxY, 0.8f, 3.0f);
+    }
+    n = caps.NumberInputButtonCaps;
+    std::vector<HIDP_BUTTON_CAPS> buttons(n);
+    if (n && HidP_GetButtonCaps(HidP_Input, buttons.data(), &n, data) == HIDP_STATUS_SUCCESS) {
+        for (USHORT i = 0; i < n; ++i) {
+            const HIDP_BUTTON_CAPS& b = buttons[i];
+            const USAGE lo = b.IsRange ? b.Range.UsageMin : b.NotRange.Usage, hi = b.IsRange ? b.Range.UsageMax : lo;
+            if (b.UsagePage == HID_USAGE_PAGE_DIGITIZER && lo <= 0x47 && hi >= 0x47) pad.hasConfidence = true;
+        }
+    }
+    return pad;
+}
+
+// The level now: 0..1, or -1 when it can't be changed (no built-in screen).
+float LevelNow(int side) {
+    if (side == 2) {
+        std::lock_guard lock(g_stateMutex);
+        if (g_state.system.volumeMuted) return 0.0f;  // up from silence
+        return std::clamp(static_cast<float>(g_state.system.volumePercent) / 100.0f, 0.0f, 1.0f);
+    }
+    SYSTEM_POWER_STATUS power = {};
+    GetSystemPowerStatus(&power);
+    const int level = ReadPanelBrightness(power.ACLineStatus != 0);
+    return level < 0 ? -1.0f : static_cast<float>(level) / 100.0f;
+}
+
+// Shows the level: on the capsule of an open island (drawn from g_edgeLevel), or on the closed one's own pill.
+void Show(int side, float level, bool began, double now) {
+    g_edgeLevel = level;
+    if (!g_edgeOnOpen) {
+        std::lock_guard lock(g_stateMutex);
+        const int percent = static_cast<int>(std::lround(level * 100.0f));
+        if (side == 2) {
+            VolumeSnapshot& v = g_state.volume;
+            v.active = v.slide = true;
+            v.percent = percent;
+            v.muted = percent == 0 && g_state.system.volumeMuted;
+            v.deviceName = MainOutputNameLocked();
+            v.expiresAt = now + 1.8;
+            g_state.brightness.active = false;
+        } else {
+            BrightnessSnapshot& b = g_state.brightness;
+            b.active = b.slide = true;
+            b.percent = percent;
+            b.expiresAt = now + 1.8;
+            g_state.volume.active = false;
+        }
+    }
+    if (began) TriggerNudge();
+    g_layoutDirty = true;
+}
+
+void End(double now) {
+    g_edgeEndedAt = now;
+    g_edgeSliding = false;
+    g_layoutDirty = true;
+}
+
+void Act(const GestureCore::Edge::Out& out, double now) {
+    if (out.began) {
+        // Again on the same side while the capsule is still there: it stays, without sliding in anew.
+        const bool again = g_edgeSide == out.side && now - g_edgeEndedAt < 0.6 && g_edgeOnOpen == g_islandIsOpen;
+        g_edgeBeganAt = again ? now - 1.0 : now;
+        g_edgeOnOpen = g_islandIsOpen.load();
+        g_edgeSide = out.side;
+        g_edgeLevel = out.level;
+        g_edgeSliding = true;
+        g_lastPercent = static_cast<int>(std::lround(out.level * 100.0f));
+        Show(out.side, out.level, !g_edgeOnOpen, now);
+    } else if (out.moved) {
+        Show(out.side, out.level, false, now);
+        const int percent = static_cast<int>(std::lround(out.level * 100.0f));
+        if (percent != g_lastPercent) {
+            g_lastPercent = percent;
+            if (out.side == 2) g_wantVolume = static_cast<float>(percent) / 100.0f;
+            else g_wantBrightness = percent;
+            if (g_wake) SetEvent(g_wake);
+        }
+    } else if (out.ended) {
+        End(now);
+    }
+}
+
+void Hold() {
+    const GestureCore::Edge::State st = g_edge.Where();
+    const bool hold = st == GestureCore::Edge::State::Waiting || st == GestureCore::Edge::State::Sliding;
+    if (g_edgeHolding.exchange(hold) != hold) ReconcileMouseHook();
+}
+
+void Cancel(double now) {
+    if (g_edge.Cancel()) End(now);
+    Hold();
+}
+
+void Listen(bool on) {
+    if (on == g_listening) return;
+    if (on && !g_window) {
+        g_window = CreateWindowExW(0, L"STATIC", nullptr, 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, nullptr, nullptr);
+        if (!g_window) return;
+    }
+    RAWINPUTDEVICE d = {HID_USAGE_PAGE_DIGITIZER, 0x05 /* touch pad */, static_cast<DWORD>(on ? RIDEV_INPUTSINK : RIDEV_REMOVE), on ? g_window : nullptr};
+    if (!RegisterRawInputDevices(&d, 1, sizeof(d)) && on) return;
+    g_listening = on;
+    g_pads.clear();  // handles can be reused after a driver reset
+    g_contacts = {};
+    if (on) g_edge.Listen(NowSeconds());
+}
+
+void OnInput(HRAWINPUT handle) {
+    if (!g_listening) return;
+    alignas(8) BYTE buffer[1024];
+    UINT size = sizeof(buffer);
+    if (GetRawInputData(handle, RID_INPUT, buffer, &size, sizeof(RAWINPUTHEADER)) == static_cast<UINT>(-1)) return;
+    auto* raw = reinterpret_cast<RAWINPUT*>(buffer);
+    if (raw->header.dwType != RIM_TYPEHID || raw->data.hid.dwSizeHid == 0) return;
+    const Pad& pad = PadFor(raw->header.hDevice);
+    if (pad.fingers.empty()) return;
+    auto* data = reinterpret_cast<PHIDP_PREPARSED_DATA>(const_cast<BYTE*>(pad.description.data()));
+    const double now = NowSeconds();
+    g_lastReportAt = now;
+    const ULONG length = raw->data.hid.dwSizeHid;
+    for (DWORD i = 0; i < raw->data.hid.dwCount; ++i) {
+        auto* report = reinterpret_cast<PCHAR>(raw->data.hid.bRawData + i * length);
+        ULONG count = 0;
+        if (HidP_GetUsageValue(HidP_Input, HID_USAGE_PAGE_DIGITIZER, 0, 0x54, &count, data, report, length) != HIDP_STATUS_SUCCESS) continue;
+        std::vector<std::pair<GestureCore::Finger, bool>> seen;
+        for (USHORT link : pad.fingers) {
+            ULONG x = 0, y = 0, id = 0;
+            if (HidP_GetUsageValue(HidP_Input, HID_USAGE_PAGE_GENERIC, link, HID_USAGE_GENERIC_X, &x, data, report, length) != HIDP_STATUS_SUCCESS ||
+                HidP_GetUsageValue(HidP_Input, HID_USAGE_PAGE_GENERIC, link, HID_USAGE_GENERIC_Y, &y, data, report, length) != HIDP_STATUS_SUCCESS) {
+                continue;
+            }
+            HidP_GetUsageValue(HidP_Input, HID_USAGE_PAGE_DIGITIZER, link, 0x51, &id, data, report, length);
+            USAGE on[16] = {};
+            ULONG n = ARRAYSIZE(on);
+            bool tip = false, sure = !pad.hasConfidence;
+            if (HidP_GetUsages(HidP_Input, HID_USAGE_PAGE_DIGITIZER, link, on, &n, data, report, length) == HIDP_STATUS_SUCCESS) {
+                for (ULONG k = 0; k < n; ++k) tip = tip || on[k] == 0x42, sure = sure || on[k] == 0x47;  // a palm isn't "sure"
+            }
+            seen.push_back({{static_cast<int>(id), static_cast<float>(x) / pad.maxX, static_cast<float>(y) / pad.maxY}, tip && sure});
+        }
+        std::vector<GestureCore::Finger> down;
+        if (!g_contacts.Add(static_cast<int>(count), seen, &down)) continue;
+        Act(g_edge.Frame(now, down, g_islandHovered.load(), pad.aspect, LevelNow), now);
+    }
+    Hold();
+}
+
+// Once round the mouse thread's loop: listen only while it matters. Returns how long the loop may sleep.
+DWORD Tick() {
+    const double now = NowSeconds();
+    const bool enabled = CurrentSettings()->edgeSlides;
+    if (g_edgeHolding && (!enabled || now - g_lastReportAt > 0.6)) Cancel(now);  // never keep the pointer by accident
+    Listen(enabled && (g_islandHovered || g_edgeHolding));
+    return g_edgeHolding ? 100 : 1000;
+}
+
+void Shutdown() {
+    Cancel(NowSeconds());
+    Listen(false);
+    if (g_window) DestroyWindow(g_window);
+    g_window = nullptr;
+}
+
+}  // namespace EdgeSlides
+
 DWORD WINAPI MouseThreadProc(void*) {
     while (!g_hwnd && WaitForSingleObject(g_stopEvent, 10) == WAIT_TIMEOUT) {
     }
 
     bool quit = false;
     while (!quit && WaitForSingleObject(g_stopEvent, 0) == WAIT_TIMEOUT) {
-        const bool wanted = g_routeDashboardWheel.load();
-        if (wanted && !g_mouseHook) {
-            g_mouseHook = SetWindowsHookExW(WH_MOUSE_LL, LowLevelMouseProc, nullptr, 0);
-            if (!g_mouseHook) {
-                static bool logged = false;
-                if (!logged) Wh_Log(L"Dashboard wheel hook unavailable (%lu)", GetLastError());
-                logged = true;
-            }
-        } else if (!wanted && g_mouseHook) {
-            UnhookWindowsHookEx(g_mouseHook);
-            g_mouseHook = nullptr;
-        }
+        const DWORD sleepMs = EdgeSlides::Tick();
+        ReconcileMouseHook();
 
         // A low-level hook is delivered through the installing thread's message
         // queue, so this has to keep pumping while the hook is up.
@@ -33934,6 +42284,7 @@ DWORD WINAPI MouseThreadProc(void*) {
                 quit = true;
                 break;
             }
+            if (msg.message == WM_INPUT && msg.hwnd == EdgeSlides::g_window) EdgeSlides::OnInput(reinterpret_cast<HRAWINPUT>(msg.lParam));
             TranslateMessage(&msg);
             DispatchMessageW(&msg);
         }
@@ -33942,8 +42293,9 @@ DWORD WINAPI MouseThreadProc(void*) {
         }
 
         // Reconcile immediately on hover changes. The timeout handles lost messages.
-        MsgWaitForMultipleObjects(1, &g_stopEvent, FALSE, 1000, QS_ALLINPUT);
+        MsgWaitForMultipleObjects(1, &g_stopEvent, FALSE, sleepMs, QS_ALLINPUT);
     }
+    EdgeSlides::Shutdown();
 
     if (g_mouseHook) {
         UnhookWindowsHookEx(g_mouseHook);
@@ -34110,7 +42462,7 @@ void SaveFileTray() {
     }
 
     if (!LyricsCache::WriteFileAtomic(file, data)) {
-        Wh_Log(L"File Tray: could not save %s (error %lu).", file.c_str(), GetLastError());
+        Wh_Log(L"File Tray: could not save the tray (error %lu).", GetLastError());
     }
 }
 
@@ -35593,7 +43945,24 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             }
             return 0;
 
+        case WM_WTSSESSION_CHANGE:
+            if (wParam == WTS_SESSION_LOCK) {
+                OnSessionLock();
+            } else if (wParam == WTS_SESSION_UNLOCK) {
+                const double lockedAt = g_lockedAt.load();
+                const double away = lockedAt >= 0.0 ? NowSeconds() - lockedAt : 0.0;
+                const bool card = CurrentSettings()->awayCard && away >= 600.0 && BuildAwayCard(away);
+                OnSessionUnlock(card);
+                if (card) TriggerNudge();
+            }
+            return 0;
+
         case WM_DESTROY:
+            ReleaseKeepAwake();
+            if (HMODULE wts = GetModuleHandleW(L"wtsapi32.dll")) {
+                using Unregister_t = BOOL(WINAPI*)(HWND);
+                if (auto un = reinterpret_cast<Unregister_t>(GetProcAddress(wts, "WTSUnRegisterSessionNotification"))) un(hwnd);
+            }
             RevokeDragDrop(hwnd);
             if (g_oleInitialized) {
                 OleUninitialize();
@@ -35685,6 +44054,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     std::lock_guard lock(g_stateMutex);
                     g_state.weather.lastUpdated = 0.0;
                 }
+                g_resumedAt = NowSeconds();
                 TriggerNudge();
             }
             return TRUE;
@@ -35758,7 +44128,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     SetCursor(LoadCursorW(nullptr, LookupCursorAt(cp.x, cp.y)));
                     return TRUE;
                 }
-                if (g_scrubbing.load()) {
+                if (g_scrubbing.load() || g_tabDotHover.load(std::memory_order_relaxed) >= 0) {
                     SetCursor(LoadCursorW(nullptr, IDC_HAND));
                     return TRUE;
                 }
@@ -35790,13 +44160,20 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 }
 
                 const int currentTab = NormalizedTabIndex(settings);
+                if (mediaActive && currentTab == LyricsTabIndex(settings) &&
+                    TabLyricLineAt(MediaContentFromClient(pt.x, pt.y)) >= 0) {
+                    SetCursor(LoadCursorW(nullptr, IDC_HAND));
+                    return TRUE;
+                }
                 if (mediaActive && currentTab == MediaTabIndex(settings)) {
                     const MediaContentPoint cp = MediaContentFromClient(pt.x, pt.y);
                     const bool hoverClickable = MediaArtHitTest(cp) ||
                                                MediaTransportHitTest(cp) != -1 ||
                                                MediaScrubFractionFromContent(cp) >= 0.0f ||
+                                               ChorusChipHitTest(cp) ||
                                                g_hoveredSourceSlot.load(std::memory_order_relaxed) >= 0 ||
-                                               (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp));
+                                               (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp)) ||
+                                               LikeHeartHitTest(cp);
                     if (hoverClickable) {
                         SetCursor(LoadCursorW(nullptr, IDC_HAND));
                         return TRUE;
@@ -35838,6 +44215,133 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     return 0;  // handled on button-up by HandleLookupClick
                 }
 
+                // The away card: a row's button, or Clear all. Any click on the card is its own.
+                bool awayShown = false;
+                if (g_awayGeo.stamp && GetTickCount64() - g_awayGeo.stamp < 500) {
+                    std::lock_guard lock(g_stateMutex);
+                    awayShown = g_state.away.active;
+                }
+                if (awayShown) {
+                    const D2D1_RECT_F& r = g_awayGeo.rect;
+                    const float cx = (r.left + r.right) * 0.5f, cy = (r.top + r.bottom) * 0.5f;
+                    const float sc = g_awayGeo.scale < 0.05f ? 1.0f : g_awayGeo.scale;
+                    const float ax = (float(xPos) - cx) / sc + cx - r.left, ay = (float(yPos) - cy) / sc + cy - r.top;
+                    for (const AwayHit& h : g_awayHits) {
+                        if (ax < h.r.left || ax > h.r.right || ay < h.r.top || ay > h.r.bottom) continue;
+                        AwayRow row;
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            if (h.row >= 0 && h.row < static_cast<int>(g_state.away.rows.size())) row = g_state.away.rows[h.row];
+                            // A row's button does its thing and takes the row away; Clear all, or the last row, closes.
+                            if (h.row >= 0 && h.row < static_cast<int>(g_state.away.rows.size())) {
+                                g_state.away.rows.erase(g_state.away.rows.begin() + h.row);
+                            }
+                            if (h.row < 0 || g_state.away.rows.empty() || row.kind == 3) g_state.away.active = false;
+                        }
+                        if (h.row >= 0) {
+                            if (row.kind == 0 && !row.aumid.empty()) OpenNotificationApp(row.aumid);
+                            else if (row.kind == 1 && !row.path.empty()) ShowTransferFile(row.path);
+                            else if (row.kind == 3) {
+                                bool paused = false;
+                                {
+                                    std::lock_guard lock(g_stateMutex);
+                                    paused = g_state.media.available && !g_state.media.playing;
+                                }
+                                if (paused) SendMediaTransportCommand(1);
+                            }
+                        }
+                        break;
+                    }
+                    g_layoutDirty = true;
+                    s_trayPressActive = false;
+                    return 0;
+                }
+
+                // Quick settings takes every click on it.
+                if (g_quickOpen.load() && QuickClick(hwnd, xPos, yPos)) {
+                    s_trayPressActive = false;
+                    return 0;
+                }
+
+                // A dot on the tab strip opens its tab.
+                if (const int dot = TabDotHitTest(MediaContentFromClient(xPos, yPos)); dot >= 0) {
+                    s_trayPressActive = false;
+                    s_tabDotPressed = true;
+                    if (dot != NormalizedTabIndex(*CurrentSettings())) {
+                        g_idleTab = dot;
+                        g_tabLabelAt = NowSeconds();
+                        g_layoutDirty = true;
+                    }
+                    return 0;
+                }
+
+                // Sound tab: a slider follows the mouse from the press until release; the mute buttons and output
+                // chips act on the press.
+                if (CurrentSettings()->soundTab && NormalizedTabIndex(*CurrentSettings()) == SoundTabIndex(*CurrentSettings()) &&
+                    !g_tabAnimating.load(std::memory_order_relaxed)) {
+                    const MediaContentPoint scp = MediaContentFromClient(xPos, yPos);
+                    if (scp.valid) {
+                        // "Play Steam on…" is waiting: a chip answers, anything else means never mind.
+                        const std::wstring askKey = g_soundRouteAsk.key;
+                        if (!askKey.empty()) {
+                            g_soundRouteAsk = {};
+                            g_layoutDirty = true;
+                        }
+                        for (const SoundHit& h : g_soundHits) {
+                            if (scp.x < h.r.left || scp.x > h.r.right || scp.y < h.r.top || scp.y > h.r.bottom) continue;
+                            s_trayPressActive = false;
+                            if (!askKey.empty()) {
+                                if (h.kind == SoundHitKind::Output) SoundRouteApp(askKey, h.key);
+                                else if (h.kind == SoundHitKind::Route && h.key != askKey) SoundRouteClick(h.key);
+                                return 0;
+                            }
+                            if (h.kind == SoundHitKind::Route) {
+                                SoundRouteClick(h.key);
+                                return 0;
+                            }
+                            if (h.kind == SoundHitKind::Slider) {
+                                const MediaContentPoint right = MediaContentFromClient(xPos + 100, yPos);
+                                g_soundDrag.active = true;
+                                g_soundDrag.key = h.key;
+                                g_soundDrag.x0 = h.x0;
+                                g_soundDrag.x1 = h.x1;
+                                g_soundDrag.clientX = static_cast<float>(xPos);
+                                g_soundDrag.contentX = scp.x;
+                                g_soundDrag.slope = right.valid ? (right.x - scp.x) / 100.0f : 1.0f;
+                                g_soundDrag.value = Clamp((scp.x - h.x0) / std::max(1.0f, h.x1 - h.x0), 0.0f, 1.0f);
+                                SoundSetAppVolume(h.key, g_soundDrag.value);
+                                SetCapture(hwnd);
+                            } else if (h.kind == SoundHitKind::Mute) {
+                                {
+                                    std::lock_guard lock(g_soundCmdMutex);
+                                    g_soundToggleMute.push_back(h.key);
+                                }
+                                std::lock_guard lock(g_stateMutex);
+                                for (SoundAppRow& row : g_state.sound.apps) {
+                                    if (row.key == h.key) row.muted = !row.muted;  // shows at once; the thread confirms
+                                }
+                            } else {
+                                {
+                                    std::lock_guard lock(g_soundCmdMutex);
+                                    g_soundSetOutput = h.key;
+                                }
+                                std::lock_guard lock(g_stateMutex);
+                                for (SoundAppRow& row : g_state.sound.apps) {
+                                    if (!row.pinned) row.output = h.key;
+                                }
+                                for (SoundOutput& o : g_state.sound.outputs) {
+                                    o.isDefault = o.id == h.key;
+                                    if (o.isDefault) g_state.sound.outputChangedTo = o.name;
+                                }
+                                g_state.sound.outputChangedAt = NowSeconds();
+                            }
+                            SoundWake();
+                            g_layoutDirty = true;
+                            return 0;
+                        }
+                    }
+                }
+
                 // File Tray: remember a press on a row so moving the mouse picks it up
                 // for dragging, while a plain click still opens it.
                 s_trayPressActive = false;
@@ -35877,6 +44381,17 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         }
                     }
 
+                    // The Song Map's "Chorus" button: jump to the next chorus, a moment before its first word.
+                    if (ChorusChipHitTest(cp)) {
+                        const int64_t ms = g_chorusChipMs.load(std::memory_order_relaxed);
+                        g_chorusJumpFrom.store(g_songMapProgressPub.load(std::memory_order_relaxed),
+                                               std::memory_order_relaxed);
+                        g_chorusJumpAt.store(NowSeconds(), std::memory_order_relaxed);
+                        SeekMediaToTicks(ms * 10000);
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+
                     const int cmd = MediaTransportHitTest(cp);
                     if (cmd != -1) {
                         g_pressedMediaButton = cmd;
@@ -35905,6 +44420,22 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             tme.hwndTrack = hwnd;
             TrackMouseEvent(&tme);
 
+            if (g_quickOpacityDrag) {
+                float qx = 0.0f, qy = 0.0f;
+                if (QuickLocalPoint(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), &qx, &qy)) QuickSetOpacity(qx, false);
+                return 0;
+            }
+            if (QuickDragTo(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), false)) return 0;
+            if (g_soundDrag.active) {
+                const float x = g_soundDrag.contentX + (static_cast<float>(GET_X_LPARAM(lParam)) - g_soundDrag.clientX) * g_soundDrag.slope;
+                const float v = Clamp((x - g_soundDrag.x0) / std::max(1.0f, g_soundDrag.x1 - g_soundDrag.x0), 0.0f, 1.0f);
+                if (std::fabs(v - g_soundDrag.value) > 0.002f) {
+                    g_soundDrag.value = v;
+                    SoundSetAppVolume(g_soundDrag.key, v);
+                    g_layoutDirty = true;
+                }
+                return 0;
+            }
             const int xPos = GET_X_LPARAM(lParam);
             const int yPos = GET_Y_LPARAM(lParam);
 
@@ -35937,6 +44468,13 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 return 0;
             }
 
+            // The tab strip: name the dot under the pointer.
+            {
+                const int dot = TabDotHitTest(MediaContentFromClient(xPos, yPos));
+                if (g_tabDotHover.exchange(dot) != dot) g_layoutDirty = true;
+                if (dot >= 0) return 0;
+            }
+
             int hovered = -1;
             bool mediaActive = false;
             {
@@ -35946,11 +44484,21 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             const int currentTab = NormalizedTabIndex(settings);
 
             int hoveredSlot = -1;
+            float mapHover = -1.0f;
+            bool chipHover = false;
             if (mediaActive && currentTab == MediaTabIndex(settings)) {
                 const MediaContentPoint mediaPt = MediaContentFromClient(xPos, yPos);
                 hoveredSlot = ResolveSourceDockHit(mediaPt).slot;
                 // The dock's right edge overlaps the prev button's slop; the dock wins.
                 hovered = hoveredSlot >= 0 ? -1 : MediaTransportHitTest(mediaPt);
+                mapHover = MediaScrubFractionFromContent(mediaPt);
+                chipHover = ChorusChipHitTest(mediaPt);
+            }
+            if (std::fabs(g_songMapHoverFrac.exchange(mapHover) - mapHover) > 0.0005f) {
+                g_layoutDirty = true;
+            }
+            if (g_chorusChipHover.exchange(chipHover) != chipHover) {
+                g_layoutDirty = true;
             }
 
             if (g_hoveredMediaButton.exchange(hovered) != hovered) {
@@ -35965,6 +44513,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     onLyricsBtn = MediaLyricsButtonHitTest(MediaContentFromClient(xPos, yPos));
                 }
                 if (g_hoveredLyricsBtn.exchange(onLyricsBtn) != onLyricsBtn) {
+                    g_layoutDirty = true;
+                }
+                const bool onHeart = mediaActive && currentTab == MediaTabIndex(*CurrentSettings()) &&
+                                     LikeHeartHitTest(MediaContentFromClient(xPos, yPos));
+                if (SpotifyLike::g_hovered.exchange(onHeart) != onHeart) {
                     g_layoutDirty = true;
                 }
             }
@@ -36048,7 +44601,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
 
         case WM_MOUSELEAVE:
+            if (g_tabDotHover.exchange(-1) != -1) g_layoutDirty = true;
             if (g_hoveredSourceSlot.exchange(-1) != -1 || g_pressedSourceSlot.exchange(-1) != -1) {
+                g_layoutDirty = true;
+            }
+            if (g_songMapHoverFrac.exchange(-1.0f) >= 0.0f || g_chorusChipHover.exchange(false)) {
                 g_layoutDirty = true;
             }
             if (UpdateTransfersHover(0, 0, false)) {
@@ -36058,6 +44615,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 g_layoutDirty = true;
             }
             if (g_hoveredLyricsBtn.exchange(false)) {
+                g_layoutDirty = true;
+            }
+            if (SpotifyLike::g_hovered.exchange(false)) {
                 g_layoutDirty = true;
             }
             s_trayPressActive = false;
@@ -36074,6 +44634,14 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_CAPTURECHANGED:
             if (reinterpret_cast<HWND>(lParam) != hwnd) {
+                g_soundDrag.active = false;  // its volume is already set
+                g_quickTape = {};  // as far as it got is stored
+                g_quickBarGrab = -1.0f;
+                if (g_quickOpacityDrag) {
+                    g_quickOpacityDrag = false;
+                    Wh_SetIntValue(L"PillOpacityOverride", g_pillOpacityOverride.load());
+                    LoadSettings();
+                }
                 if (g_scrubbing.exchange(false)) {
                     g_layoutDirty = true;
                 }
@@ -36088,6 +44656,45 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_LBUTTONUP:
             {
+                if (s_tabDotPressed) {
+                    s_tabDotPressed = false;
+                    s_touchStartTime = 0;
+                    return 0;
+                }
+                if (g_quickOpacityDrag) {
+                    float qx = 0.0f, qy = 0.0f;
+                    if (QuickLocalPoint(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), &qx, &qy)) QuickSetOpacity(qx, true);
+                    g_quickOpacityDrag = false;
+                    ReleaseCapture();
+                    s_touchStartTime = 0;
+                    return 0;
+                }
+                if (QuickDragTo(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), true)) {
+                    ReleaseCapture();
+                    s_touchStartTime = 0;
+                    return 0;
+                }
+                if (g_quickOpen.load()) {
+                    float qx = 0.0f, qy = 0.0f;
+                    if (QuickLocalPoint(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), &qx, &qy)) {
+                        s_touchStartTime = 0;
+                        return 0;  // the press did it
+                    }
+                }
+                if (g_soundDrag.active) {
+                    // Keep showing the dragged value until the thread has read the new volume back.
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        for (SoundAppRow& row : g_state.sound.apps) {
+                            if (row.key == g_soundDrag.key) row.volume = g_soundDrag.value;
+                        }
+                    }
+                    g_soundDrag.active = false;
+                    ReleaseCapture();
+                    s_touchStartTime = 0;
+                    g_layoutDirty = true;
+                    return 0;
+                }
                 if (g_scrubbing.load()) {
                     g_scrubbing = false;
                     ReleaseCapture();
@@ -36214,13 +44821,68 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 }
 
 
+                // Continue on phone: "Bring back" plays it on this PC again.
+                if (!kinds.empty() && kinds[0] == IslandKind::Phone) {
+                    int stage = 0;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        stage = g_state.phoneMusic.stage;
+                    }
+                    if ((stage == 1 || stage == 2 || stage == 3) && PhoneBringBackAt(xPos, yPos)) SpotifyLike::OnMoveClicked(2);
+                    g_layoutDirty = true;
+                    return 0;
+                }
+
+                // The call pill's microphone button: mutes (or unmutes) the PC's microphone, for every app.
+                if (!kinds.empty() && kinds[0] == IslandKind::Call) {
+                    if (CallMicButtonAt(xPos, yPos)) {
+                        ToggleMicMute();
+                        std::lock_guard lock(g_stateMutex);
+                        g_state.micMute.active = false;  // the call pill shows it; no second pill
+                    }
+                    g_layoutDirty = true;
+                    return 0;
+                }
+
                 // Clicking an active transient notification or clipboard card immediately dismisses it cleanly.
                 // In a split layout (kinds.size() > 1), don't dismiss if clicking on the secondary pill on the right.
-            const bool onSecondarySplit = kinds.size() > 1 && g_splitBoundary > 0 && xPos > g_splitBoundary;
-            if (onSecondarySplit && kinds[1] == IslandKind::Media) {
-                OpenRelevantApp();
-                return 0;
-            }
+                const bool onSecondarySplit = kinds.size() > 1 && g_splitBoundary > 0 && xPos > g_splitBoundary;
+                if (onSecondarySplit && kinds[1] == IslandKind::Media) {
+                    OpenRelevantApp();
+                    return 0;
+                }
+                // A notification: "Copy code" copies its login code; elsewhere a click opens the app it came from
+                // (or, without an app to open, goes on to the next one).
+                if (!kinds.empty() && !onSecondarySplit && kinds[0] == IslandKind::Notification) {
+                    const double now = NowSeconds();
+                    NotificationSnapshot n;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        n = g_state.notification;
+                    }
+                    if (!n.code.empty() && n.copiedAt < 0.0 && NotificationCopyButtonAt(xPos, yPos)) {
+                        DWORD seq = 0;
+                        if (CopyCodePrivately(hwnd, n.code, &seq)) {
+                            std::lock_guard lock(g_stateMutex);
+                            g_state.notification.copiedAt = now;
+                            g_state.notification.expiresAt = std::max(g_state.notification.expiresAt, now + 3.0);
+                            g_codeClipSeq.store(seq);
+                            SetTimer(hwnd, kCodeClearTimerId, 60000, nullptr);
+                        }
+                    } else if (!n.aumid.empty() && n.openingAt < 0.0) {
+                        OpenNotificationApp(n.aumid);
+                        std::lock_guard lock(g_stateMutex);
+                        g_state.notification.openingAt = now;
+                        g_state.notification.expiresAt = now + 0.9;
+                    } else if (n.openingAt < 0.0) {
+                        std::lock_guard lock(g_stateMutex);
+                        AdvanceToast(now);
+                    }
+                    g_clickExpanded = false;
+                    g_layoutDirty = true;
+                    TriggerNudge();
+                    return 0;
+                }
                 if (!kinds.empty() && !onSecondarySplit &&
                     (kinds[0] == IslandKind::Notification || kinds[0] == IslandKind::Clipboard)) {
                     {
@@ -36251,6 +44913,15 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 const int currentTab = NormalizedTabIndex(settings);
 
                 const MediaContentPoint cp = MediaContentFromClient(xPos, yPos);
+
+                // Lyrics tab: a line near the singing syncs, one further away seeks (as in the full view).
+                if (cp.valid && currentTab == LyricsTabIndex(*CurrentSettings())) {
+                    if (const int line = TabLyricLineAt(cp); line >= 0) {
+                        OnLyricLineClicked(line);
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+                }
 
                 // Weather card: the Sky / Now chip, or the picture, switches between its two pages.
                 // (Only while the weather card was just drawn: the tab index differs between the idle and media views.)
@@ -36436,6 +45107,30 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         return 0;
                     }
 
+                    if (MediaPhoneButtonHitTest(cp)) {
+                        int stage = 0;
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            stage = g_state.phoneMusic.stage;
+                        }
+                        SpotifyLike::OnMoveClicked(stage == 2 || stage == 3 ? 2 : 1);
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+
+                    if (LikeHeartHitTest(cp)) {
+                        SpotifyLike::OnHeartClicked();
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+
+                    // Full-screen lyrics: a line near the singing syncs, one further away seeks.
+                    if (const int line = ImmersiveLyricLineAt(cp); line >= 0) {
+                        OnLyricLineClicked(line);
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+
                     const int cmd = MediaTransportHitTest(cp);
                     if (cmd != -1) {
                         if (cmd == 0) g_skipTriggerPrev.fetch_add(1);
@@ -36449,7 +45144,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     // drag path (press started elsewhere) is swallowed rather
                     // than falling through to "open the app". The actual seek
                     // is handled by the g_scrubbing branch above.
-                    if (MediaScrubFractionFromContent(cp) >= 0.0f) {
+                    if (MediaScrubFractionFromContent(cp) >= 0.0f || ChorusChipHitTest(cp)) {
                         return 0;
                     }
                 }
@@ -36464,6 +45159,28 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             ToggleEndpointMute();
             return 0;
 
+        case WM_MOUSEHWHEEL: {
+            // A two-finger swipe sideways skips, on the pill and on every page of the open island: left for the next
+            // song, right for the previous one.
+            if (g_quickOpen.load()) return 0;
+            POINT pt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+            ScreenToClient(hwnd, &pt);
+            bool song = false;
+            {
+                std::lock_guard lock(g_stateMutex);
+                song = CurrentSettings()->media && g_state.media.available;
+            }
+            if (!song || !MediaContentFromClient(pt.x, pt.y).valid) break;
+            const double now = NowSeconds();
+            if (const int dir = g_wheelGesture.Sideways(now, GET_WHEEL_DELTA_WPARAM(wParam))) {  // fingers left: scrolls right
+                g_swipeDir = dir;
+                g_swipeSkipAt = now;
+                SendMediaTransportCommand(dir > 0 ? 2 : 0);
+                g_layoutDirty = true;
+            }
+            return 0;
+        }
+
         case WM_MOUSEWHEEL: {
             // Delta is accumulated rather than dropped inside a debounce window, so
             // every notch counts and touchpads (many small deltas) work properly.
@@ -36476,6 +45193,12 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             const ULONGLONG wheelNow = GetTickCount64();
             const int delta = GET_WHEEL_DELTA_WPARAM(wParam);
             if (delta == 0) return 0;
+            if (g_quickOpen.load()) {  // the page scrolls; the tabs under it stay where they are
+                s_wheelAccum = 0;
+                QuickWheel(delta);
+                return 0;
+            }
+            if (!g_wheelGesture.Upright(NowSeconds(), delta)) return 0;  // a song swipe, not quite level
 
             // File Tray: with the cursor over the list, the wheel scrolls it row by row.
             // At the top / bottom edge the list swallows leftover inertia of the same
@@ -36578,6 +45301,13 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_RBUTTONUP: {
             POINT pt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+            // Quick settings, or the classic menu with Shift held.
+            if (!(GetKeyState(VK_SHIFT) & 0x8000)) {
+                QuickOpen(!g_quickOpen.load());
+                TriggerNudge();
+                return 0;
+            }
+            QuickOpen(false);
             ClientToScreen(hwnd, &pt);
             ShowContextMenu(hwnd, pt);
             return 0;
@@ -36592,6 +45322,18 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
 
         case WM_TIMER:
+            if (wParam == kCodeClearTimerId) {
+                // A copied login code is cleared after a minute, unless something else was copied since.
+                KillTimer(hwnd, kCodeClearTimerId);
+                if (g_codeClipSeq.load() != 0 && GetClipboardSequenceNumber() == g_codeClipSeq.load() && OpenClipboardRetry(hwnd)) {
+                    g_ignoreClipboardUntil.store(NowSeconds() + 1.0);
+                    EmptyClipboard();
+                    CloseClipboard();
+                    g_ownClipboardSeq.store(GetClipboardSequenceNumber());
+                }
+                g_codeClipSeq.store(0);
+                return 0;
+            }
             if (wParam == kClipHistoryTimerId) {
                 KillTimer(hwnd, kClipHistoryTimerId);
                 if (g_historyWake) SetEvent(g_historyWake);
@@ -36693,6 +45435,13 @@ DWORD WINAPI RenderThreadProc(void*) {
     }
 
     g_hwnd = hwnd;
+    // Lock and unlock messages (pause on lock, the away card). wtsapi32 is loaded here rather than linked.
+    if (HMODULE wts = LoadLibraryExW(L"wtsapi32.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32)) {
+        using Register_t = BOOL(WINAPI*)(HWND, DWORD);
+        if (auto reg = reinterpret_cast<Register_t>(GetProcAddress(wts, "WTSRegisterSessionNotification"))) {
+            reg(hwnd, 0 /*NOTIFY_FOR_THIS_SESSION*/);
+        }
+    }
     if (g_shellHookMessage == 0) g_shellHookMessage = RegisterWindowMessageW(L"SHELLHOOK");
     if (g_taskbarCreatedMessage == 0) g_taskbarCreatedMessage = RegisterWindowMessageW(L"TaskbarCreated");
     using ChangeWindowMessageFilterEx_t = BOOL(WINAPI*)(HWND, UINT, DWORD, PVOID);
@@ -37134,11 +45883,46 @@ DWORD WINAPI RenderThreadProc(void*) {
             }
         }
 
-        bool isHoverExpanded = frameSettings->expandOnHover ? hover : (hover && g_clickExpanded.load());
+        // Hover intent: passing over the island on the way to something else doesn't open it. It opens after the
+        // pointer rests on it for 200 ms and stays 300 ms after the pointer leaves (a file drag opens it at once).
+        static double hoverStartedAt = -1.0, hoverLastAt = -1.0;
+        static bool hoverIntentOpen = false;
+        if (hover) {
+            if (hoverStartedAt < 0.0) hoverStartedAt = now;
+            hoverLastAt = now;
+        } else {
+            hoverStartedAt = -1.0;
+        }
+        // An edge slide on the closed island: it stays closed until the pointer moves again.
+        static bool holdClosed = false;
+        static POINT holdAt = {};
+        const bool edgeBusy = g_edgeHolding.load(std::memory_order_relaxed);
+        if (edgeBusy && !hoverIntentOpen) {
+            holdClosed = true;
+            holdAt = cursor;
+        } else if (holdClosed && !edgeBusy && (!hover || std::abs(cursor.x - holdAt.x) + std::abs(cursor.y - holdAt.y) > 3)) {
+            holdClosed = false;
+        }
+        if (holdClosed && hover) hoverStartedAt = now;
+        constexpr double kHoverDwell = 0.20, kHoverGrace = 0.30;
+        hoverIntentOpen = g_trayDragOver.load(std::memory_order_relaxed) ||
+                          (hover && now - hoverStartedAt >= kHoverDwell) ||
+                          (hoverIntentOpen && hoverLastAt >= 0.0 && now - hoverLastAt < kHoverGrace);
+        if (hoverIntentOpen && !hover) needsRender = true;  // keep the loop going through the grace
+        bool isHoverExpanded = frameSettings->expandOnHover ? hoverIntentOpen : (hover && g_clickExpanded.load());
         if (currentlyHidden && !frameSettings->unhideOnHover) {
             isHoverExpanded = false;
         } else if (isHoverExpanded || hoverUnhides || pinned || isTransientAlert || unhideGraceActive) {
             lastInteractionTime = now;
+        }
+
+        // For the touchpad's edge slides (the mouse thread): listen while the pointer is here, and what shows the level.
+        g_islandIsOpen = primary.kind == IslandKind::Quick ||
+                         ((primary.kind == IslandKind::Media || primary.kind == IslandKind::Idle) &&
+                          (isHoverExpanded || pinned || recentTrackChange));
+        const bool onIsland = hover && !g_manuallyHidden.load() && !g_trayDragOver.load(std::memory_order_relaxed) && IsWindowVisible(hwnd);
+        if (g_islandHovered.exchange(onIsland) != onIsland && g_mouseThreadId) {
+            PostThreadMessageW(g_mouseThreadId, WM_NULL, 0, 0);  // it starts or stops listening to the touchpad
         }
 
         bool isHidden = false;
@@ -37239,11 +46023,55 @@ DWORD WINAPI RenderThreadProc(void*) {
                     measureSettings.sizeScale;
             }
         }
+        CheckKeepAwake(now);
+        // Quick settings closes a second after the pointer leaves the island (it opened under the pointer).
+        if (g_quickOpen.load()) {
+            static double offSince = -1.0;
+            const bool dragging = g_quickOpacityDrag || g_quickTape.which || g_quickBarGrab >= 0.0f;
+            static int lastSecond = -1;  // timers: at least once a second
+            if (static_cast<int>(now) != lastSecond) {
+                lastSecond = static_cast<int>(now);
+                needsRender = true;
+            }
+            if (hover || dragging) offSince = -1.0;
+            else if (offSince < 0.0) offSince = now;
+            else if (now - offSince > 1.0 && now - g_quickOpenedAt.load() > 0.6) {
+                QuickOpen(false);
+                offSince = -1.0;
+            }
+            needsRender = needsRender || offSince >= 0.0;
+        }
+        // Continue on phone: the song's time on the pill ticks once a second.
+        if (primary.kind == IslandKind::Phone) {
+            static int lastPhoneSecond = -1;
+            const int second = static_cast<int>(now);
+            if (second != lastPhoneSecond) {
+                lastPhoneSecond = second;
+                needsRender = true;
+            }
+        }
+        // The call pill's clock ticks once a second.
+        if (primary.kind == IslandKind::Call) {
+            static int lastCallSecond = -1;
+            const int second = static_cast<int>(now - snapshot.call.since);
+            if (second != lastCallSecond) {
+                lastCallSecond = second;
+                needsRender = true;
+            }
+        }
+        // Song peek: after a song change the collapsed pill shows the new title and artist for a moment.
+        {
+            const double peekUntil = snapshot.media.titleChangedAt + CurrentSettings()->songPeekSeconds;
+            const bool peek = CurrentSettings()->songPeekSeconds > 0.0f && !CurrentSettings()->mediaAutoExpand && primary.kind == IslandKind::Media &&
+                              snapshot.media.playing && !snapshot.media.title.empty() && now < peekUntil;
+            g_songPeekUntil.store(peek ? peekUntil : -1.0, std::memory_order_relaxed);
+            if (peek) needsRender = true;
+        }
         if (primary.kind == IslandKind::Media) {
             if (!isFullscreen && (isHoverExpanded || pinned || recentTrackChange)) {
                 primary.width = MediaLayout::kExpandedWidth * frameSettings->sizeScale;
-                primary.height = MediaLayout::kExpandedHeight * frameSettings->sizeScale;
-                // (Immersive lyrics: the island keeps its normal 380px width.)
+                primary.height = MediaExpandedHeight(*frameSettings) * frameSettings->sizeScale;
+                // (Immersive lyrics: the island keeps its normal 380px width, and grows taller.)
             } else {
                 // Optional clock section on the left of the collapsed pill.
                 const float clockSection = measureSettings.mediaPillClock
@@ -37255,13 +46083,25 @@ DWORD WINAPI RenderThreadProc(void*) {
                 } else if (frameSettings->mediaPillClock) {
                     primary.width = (MediaPillLayout::kBaseWidth + clockSection) * frameSettings->sizeScale;
                 }
+                if (g_songPeekUntil.load(std::memory_order_relaxed) > now && primary.width > 1.0f) {
+                    primary.width = std::max(primary.width, (kSongPeekWidth + clockSection) * CurrentSettings()->sizeScale);
+                }
             }
         }
 
         if (primary.kind == IslandKind::SongId) {
             secondary.reset();  // no split layout next to the recognition card
         }
-
+        // A notification under the pointer stays, and grows a line: who, what, and what a click does.
+        if (primary.kind == IslandKind::Notification && primary.width > 1.0f) {
+            primary.width = 380.0f * frameSettings->sizeScale;
+            if (hover) {
+                primary.height = 74.0f * frameSettings->sizeScale;
+                std::lock_guard lock(g_stateMutex);
+                NotificationSnapshot& n = g_state.notification;
+                if (n.active && n.openingAt < 0.0) n.expiresAt = std::max(n.expiresAt, now + 1.0);
+            }
+        }
         if (primary.kind == IslandKind::Lookup) {
             secondary.reset();  // the panel stands alone (see HandleLookupClick)
             if (primary.width > 1.0f) {
@@ -37351,6 +46191,12 @@ DWORD WINAPI RenderThreadProc(void*) {
             heightDamping = 28.0f * styleDampingMult;
         }
 
+        // Windows animations off: a quick change of size with no bounce (critically damped, about 150 ms).
+        if (TransferReducedMotion()) {
+            widthStiffness = heightStiffness = 900.0f;
+            widthDamping = heightDamping = 60.0f;
+        }
+
         widthSpring.Step(dt * speed, widthStiffness, widthDamping);
         if (widthSpring.value < 0.0f) {
             widthSpring.value = 0.0f;
@@ -37364,6 +46210,18 @@ DWORD WINAPI RenderThreadProc(void*) {
         }
 
         nudgeSpring.Step(dt * speed, 280.0f * styleStiffnessMult, 24.0f * styleDampingMult);
+
+        // The swell while the pointer rests on the collapsed island before it opens: eases in over ~150 ms.
+        {
+            static float swell = 0.0f;
+            const bool wantSwell = CurrentSettings()->expandOnHover && hover && !isHoverExpanded && !pinned &&
+                                   widthSpring.value > 1.0f && heightSpring.value > 1.0f;
+            const float before = swell;
+            swell += ((wantSwell ? 1.0f : 0.0f) - swell) * (1.0f - std::exp(-dt / 0.05f));
+            if (std::fabs(swell - (wantSwell ? 1.0f : 0.0f)) < 0.01f) swell = wantSwell ? 1.0f : 0.0f;
+            if (swell != before) needsRender = true;
+            g_hoverSwell.store(swell, std::memory_order_relaxed);
+        }
 
         // Tracks the live level while the flyout is closed, so opening it doesn't sweep from a stale value.
         if (snapshot.volume.active) {
@@ -37769,9 +46627,11 @@ DWORD WINAPI RenderThreadProc(void*) {
                 !DwmBackdrop::Available()) {
                 renderSettings.backdropMaterial = BackdropMaterial::None;
             }
+            // The hover swell: a little wider and taller (not with Windows animations off).
+            const float swell = TransferReducedMotion() ? 0.0f : g_hoverSwell.load(std::memory_order_relaxed);
             renderer->Render(snapshot, renderSettings, primary, secondary,
-                            widthSpring.value, heightSpring.value, nudgeSpring.value,
-                            hover, pinned, now);
+                            widthSpring.value * (1.0f + 0.035f * swell), heightSpring.value * (1.0f + 0.06f * swell),
+                            nudgeSpring.value, frameSettings->expandOnHover ? isHoverExpanded : hover, pinned, now);
         }
 
         // --- Zero-CPU parking for auto-hidden states (idle timeout / fullscreen) ---
@@ -38526,6 +47386,759 @@ DWORD WINAPI TrafficThreadProc(void*) {
     return 0;
 }
 
+// ═══ Audio sessions: the Sound tab, smart audio and the call pill ════════════════════════════════════════
+// One MTA thread owns every audio COM object. It lists the apps that have sound on the default output, or on the one
+// they were sent to (grouped by program, so Chrome's many processes are one row), measures what each plays, applies the Sound tab's volume, mute
+// and output changes, and runs SmartAudioCore. It only works hard while the Sound tab is on screen (meters, 20 times
+// a second) or while music plays with smart audio on (4 times a second); otherwise it checks once a second.
+namespace AudioSessions {
+
+// The interface Windows' own Sound settings use to set the default output. Undocumented, but stable since Windows 7
+// (EarTrumpet and SoundSwitch use it too). Only SetDefaultEndpoint is called.
+struct IPolicyConfigIsland : public IUnknown {
+    virtual HRESULT STDMETHODCALLTYPE GetMixFormat(PCWSTR, WAVEFORMATEX**) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetDeviceFormat(PCWSTR, INT, WAVEFORMATEX**) = 0;
+    virtual HRESULT STDMETHODCALLTYPE ResetDeviceFormat(PCWSTR) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetDeviceFormat(PCWSTR, WAVEFORMATEX*, WAVEFORMATEX*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetProcessingPeriod(PCWSTR, INT, PINT64, PINT64) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetProcessingPeriod(PCWSTR, PINT64) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetShareMode(PCWSTR, void*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetShareMode(PCWSTR, void*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetPropertyValue(PCWSTR, const PROPERTYKEY&, PROPVARIANT*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetPropertyValue(PCWSTR, const PROPERTYKEY&, PROPVARIANT*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetDefaultEndpoint(PCWSTR, ERole) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetEndpointVisibility(PCWSTR, INT) = 0;
+};
+// What Settings > Sound > Volume mixer uses to give one app its own output. Undocumented too (EarTrumpet uses the same
+// class); Windows keeps the choice per program. An empty id: follow the main output. The 19 calls before are never made.
+struct IAppOutputIsland : public IInspectable {
+    virtual HRESULT STDMETHODCALLTYPE Unused01() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused02() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused03() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused04() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused05() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused06() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused07() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused08() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused09() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused10() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused11() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused12() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused13() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused14() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused15() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused16() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused17() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused18() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Unused19() = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetPersistedDefaultAudioEndpoint(UINT32 pid, EDataFlow flow, ERole role, HSTRING id) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetPersistedDefaultAudioEndpoint(UINT32 pid, EDataFlow flow, ERole role, HSTRING* id) = 0;
+};
+constexpr IID kIidAppOutput21H2 = {0xab3d4648, 0xe242, 0x459f, {0xb0, 0x2f, 0x54, 0x1c, 0x70, 0x30, 0x63, 0x24}};
+constexpr IID kIidAppOutputOlder = {0x2a59116d, 0x6c4f, 0x45e0, {0xa7, 0x4f, 0x70, 0x7e, 0x3f, 0xef, 0x92, 0x58}};
+constexpr wchar_t kOutputIdPrefix[] = L"\\\\?\\SWD#MMDEVAPI#";
+constexpr wchar_t kOutputIdSuffix[] = L"#{e6327cad-dcec-4949-ae8a-991e976a79d2}";
+
+ComPtr<IAppOutputIsland> OpenAppOutputs() {
+    ComPtr<IAppOutputIsland> out;
+    static constexpr wchar_t kClass[] = L"Windows.Media.Internal.AudioPolicyConfig";
+    HSTRING name = nullptr;
+    if (FAILED(WindowsCreateString(kClass, ARRAYSIZE(kClass) - 1, &name))) return out;
+    if (FAILED(RoGetActivationFactory(name, kIidAppOutput21H2, reinterpret_cast<void**>(out.GetAddressOf())))) {
+        out.Reset();
+        if (FAILED(RoGetActivationFactory(name, kIidAppOutputOlder, reinterpret_cast<void**>(out.GetAddressOf())))) out.Reset();
+    }
+    WindowsDeleteString(name);
+    return out;
+}
+
+// The output an app was sent to, as the id the device list uses; empty when it follows the main one.
+std::wstring AppOutput(IAppOutputIsland* policy, DWORD pid) {
+    HSTRING h = nullptr;
+    std::wstring id;
+    if (SUCCEEDED(policy->GetPersistedDefaultAudioEndpoint(pid, eRender, eMultimedia, &h)) && h) {
+        UINT32 n = 0;
+        const wchar_t* raw = WindowsGetStringRawBuffer(h, &n);
+        id.assign(raw, n);
+        constexpr size_t pre = ARRAYSIZE(kOutputIdPrefix) - 1, post = ARRAYSIZE(kOutputIdSuffix) - 1;
+        if (id.size() > pre + post && _wcsnicmp(id.c_str(), kOutputIdPrefix, pre) == 0) id = id.substr(pre, id.size() - pre - post);
+    }
+    WindowsDeleteString(h);
+    return id;
+}
+
+bool SetAppOutput(IAppOutputIsland* policy, DWORD pid, const std::wstring& id) {
+    HSTRING h = nullptr;
+    if (!id.empty()) {
+        const std::wstring full = kOutputIdPrefix + id + kOutputIdSuffix;
+        if (FAILED(WindowsCreateString(full.c_str(), static_cast<UINT32>(full.size()), &h))) return false;
+    }
+    // Console and multimedia, like the main switch: calls keep their own choice.
+    const bool ok = SUCCEEDED(policy->SetPersistedDefaultAudioEndpoint(pid, eRender, eMultimedia, h));
+    policy->SetPersistedDefaultAudioEndpoint(pid, eRender, eConsole, h);
+    WindowsDeleteString(h);
+    return ok;
+}
+
+// IAudioMeterInformation (the SDK here only forward-declares it). Only GetPeakValue is called.
+struct IIslandMeter : public IUnknown {
+    virtual HRESULT STDMETHODCALLTYPE GetPeakValue(float*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetMeteringChannelCount(UINT*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetChannelsPeakValues(UINT32, float*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE QueryHardwareSupport(DWORD*) = 0;
+};
+constexpr IID kIidMeter = {0xc02216f6, 0x8c67, 0x4b5b, {0x9d, 0x00, 0xd0, 0x08, 0xe7, 0x3e, 0x00, 0x64}};
+constexpr CLSID kClsidPolicyConfig = {0x870af99c, 0x171d, 0x4f9e, {0xaf, 0x0d, 0xe6, 0x3d, 0xf4, 0x0c, 0x2b, 0xc9}};
+constexpr IID kIidPolicyConfig = {0xf8679f50, 0x850a, 0x41cf, {0x9c, 0x72, 0x43, 0x0f, 0x29, 0x02, 0x90, 0xc8}};
+constexpr PROPERTYKEY kDeviceDesc = {{0xa45c254e, 0xdf1c, 0x4efd, {0x80, 0x20, 0x67, 0xd1, 0x46, 0xa8, 0x50, 0xe0}}, 2};
+constexpr PROPERTYKEY kDeviceFriendlyName = {{0xa45c254e, 0xdf1c, 0x4efd, {0x80, 0x20, 0x67, 0xd1, 0x46, 0xa8, 0x50, 0xe0}}, 14};
+constexpr PROPERTYKEY kInterfaceFriendlyName = {{0x026e516e, 0xb814, 0x414b, {0x83, 0xcd, 0x85, 0x6d, 0x6f, 0xef, 0x48, 0x22}}, 2};
+constexpr PROPERTYKEY kEnumeratorName = {{0xa45c254e, 0xdf1c, 0x4efd, {0x80, 0x20, 0x67, 0xd1, 0x46, 0xa8, 0x50, 0xe0}}, 24};
+constexpr PROPERTYKEY kFormFactor = {{0x1da5d803, 0xd492, 0x4edd, {0x8c, 0x23, 0xe0, 0xc0, 0xff, 0xee, 0x7f, 0x0e}}, 0};
+// Marks the volume changes smart audio makes, so they can be told from the user's.
+constexpr GUID kOurContext = {0x6e1f7c2a, 0x5b3d, 0x4c11, {0x9a, 0x47, 0x1d, 0x52, 0x3e, 0x80, 0x6b, 0x19}};
+
+// Wakes the thread when an app opens a new audio session (and keeps the manager tracking new sessions at all).
+class SessionNotifier final : public IAudioSessionNotification {
+    LONG ref_ = 1;
+public:
+    ULONG STDMETHODCALLTYPE AddRef() override { return InterlockedIncrement(&ref_); }
+    ULONG STDMETHODCALLTYPE Release() override {
+        const LONG r = InterlockedDecrement(&ref_);
+        if (r == 0) delete this;
+        return r;
+    }
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, void** ppv) override {
+        if (riid == __uuidof(IUnknown) || riid == __uuidof(IAudioSessionNotification)) {
+            *ppv = static_cast<IAudioSessionNotification*>(this);
+            AddRef();
+            return S_OK;
+        }
+        *ppv = nullptr;
+        return E_NOINTERFACE;
+    }
+    HRESULT STDMETHODCALLTYPE OnSessionCreated(IAudioSessionControl*) override {
+        SoundWake();
+        return S_OK;
+    }
+};
+
+struct Session {
+    ComPtr<ISimpleAudioVolume> volume;
+    ComPtr<IIslandMeter> meter;
+    std::wstring key;
+    std::wstring output;  // the device it is on
+    DWORD pid = 0;
+    bool active = false;
+};
+
+// One output's session manager.
+struct OutputSessions {
+    std::wstring id;
+    ComPtr<IAudioSessionManager2> manager;
+    SessionNotifier* notifier = nullptr;
+
+    bool Open(IMMDeviceEnumerator* en, const std::wstring& output) {
+        id = output;
+        ComPtr<IMMDevice> dev;
+        if (FAILED(en->GetDevice(id.c_str(), &dev)) || !dev ||
+            FAILED(dev->Activate(__uuidof(IAudioSessionManager2), CLSCTX_ALL, nullptr, reinterpret_cast<void**>(manager.GetAddressOf())))) {
+            return false;
+        }
+        ComPtr<IAudioSessionEnumerator> first;
+        manager->GetSessionEnumerator(&first);  // must come before the notification registers
+        notifier = new SessionNotifier();
+        if (FAILED(manager->RegisterSessionNotification(notifier))) {
+            notifier->Release();
+            notifier = nullptr;
+        }
+        return true;
+    }
+    void Close() {
+        if (manager && notifier) manager->UnregisterSessionNotification(notifier);
+        if (notifier) notifier->Release();
+        notifier = nullptr;
+        manager.Reset();
+    }
+};
+
+// The music app's own output, for the visualiser and the lyric offset (empty: the main one).
+void PublishMusicOutput(const std::wstring& id, bool bluetooth) {
+    g_musicOutputBluetooth = id.empty() ? -1 : bluetooth ? 1 : 0;
+    std::lock_guard lock(g_musicOutputMutex);
+    if (g_musicOutputId == id) return;
+    g_musicOutputId = id;
+    ++g_musicOutputSeq;
+}
+
+struct AppInfo {
+    std::wstring name;
+    PixelsRef icon;
+};
+
+std::wstring PropString(IPropertyStore* store, const PROPERTYKEY& key) {
+    PROPVARIANT pv;
+    PropVariantInit(&pv);
+    std::wstring out;
+    if (SUCCEEDED(store->GetValue(key, &pv)) && pv.vt == VT_LPWSTR && pv.pwszVal) out = pv.pwszVal;
+    PropVariantClear(&pv);
+    return out;
+}
+
+// A short name for an output chip: "Speakers", or the device's own name for a generic endpoint on a named device
+// ("Headphones" on "Galaxy Buds2 Pro" -> "Galaxy Buds2 Pro").
+std::wstring OutputName(IPropertyStore* store) {
+    const std::wstring desc = PropString(store, kDeviceDesc);
+    const std::wstring iface = PropString(store, kInterfaceFriendlyName);
+    const std::wstring lowerDesc = ToLowerCopy(desc), lowerIface = ToLowerCopy(iface);
+    static const wchar_t* const kGeneric[] = {L"speakers", L"speaker", L"headphones", L"headset", L"earphones", L"headset earphone"};
+    static const wchar_t* const kCards[] = {L"audio", L"realtek", L"high definition", L"usb", L"nvidia", L"amd", L"intel", L"sound", L"codec"};
+    bool generic = false;
+    for (const wchar_t* g : kGeneric) generic = generic || lowerDesc == g;
+    bool card = iface.empty();
+    for (const wchar_t* c : kCards) card = card || lowerIface.find(c) != std::wstring::npos;
+    if (generic && !card) return iface;
+    if (!desc.empty()) return desc;
+    return PropString(store, kDeviceFriendlyName);
+}
+
+int OutputKind(IPropertyStore* store) {
+    PROPVARIANT pv;
+    PropVariantInit(&pv);
+    int kind = 0;
+    if (SUCCEEDED(store->GetValue(kFormFactor, &pv)) && pv.vt == VT_UI4) {
+        if (pv.ulVal == 3 || pv.ulVal == 4 || pv.ulVal == 5) kind = 1;       // headphones, handset, headset
+        else if (pv.ulVal == 9) kind = 2;                                   // a display (HDMI, DisplayPort)
+    }
+    PropVariantClear(&pv);
+    return kind;
+}
+
+std::vector<SoundOutput> ListOutputs(IMMDeviceEnumerator* en, const std::wstring& defaultId) {
+    std::vector<SoundOutput> out;
+    ComPtr<IMMDeviceCollection> devices;
+    UINT count = 0;
+    if (FAILED(en->EnumAudioEndpoints(eRender, DEVICE_STATE_ACTIVE, &devices)) || !devices) return out;
+    devices->GetCount(&count);
+    for (UINT i = 0; i < count && out.size() < 8; ++i) {
+        ComPtr<IMMDevice> dev;
+        ComPtr<IPropertyStore> store;
+        LPWSTR id = nullptr;
+        if (FAILED(devices->Item(i, &dev)) || FAILED(dev->GetId(&id)) || !id) continue;
+        SoundOutput o;
+        o.id = id;
+        CoTaskMemFree(id);
+        if (SUCCEEDED(dev->OpenPropertyStore(STGM_READ, &store)) && store) {
+            o.name = OutputName(store.Get());
+            o.kind = OutputKind(store.Get());
+            o.bluetooth = _wcsnicmp(PropString(store.Get(), kEnumeratorName).c_str(), L"BTH", 3) == 0;
+        }
+        if (o.name.empty()) o.name = Loc(L"Output");
+        o.isDefault = o.id == defaultId;
+        out.push_back(std::move(o));
+    }
+    // Two "Speakers": tell them apart by the full name.
+    for (size_t i = 0; i < out.size(); ++i) {
+        for (size_t j = i + 1; j < out.size(); ++j) {
+            if (out[i].name != out[j].name) continue;
+            for (size_t k : {i, j}) {
+                ComPtr<IMMDevice> dev;
+                ComPtr<IPropertyStore> store;
+                if (SUCCEEDED(en->GetDevice(out[k].id.c_str(), &dev)) && SUCCEEDED(dev->OpenPropertyStore(STGM_READ, &store))) {
+                    const std::wstring full = PropString(store.Get(), kDeviceFriendlyName);
+                    if (!full.empty()) out[k].name = full;
+                }
+            }
+        }
+    }
+    return out;
+}
+
+bool SetDefaultOutput(const std::wstring& id) {
+    ComPtr<IPolicyConfigIsland> policy;
+    if (FAILED(CoCreateInstance(kClsidPolicyConfig, nullptr, CLSCTX_ALL, kIidPolicyConfig,
+                                reinterpret_cast<void**>(policy.GetAddressOf()))) || !policy) {
+        return false;
+    }
+    // Console and multimedia: what apps play to. Communications (calls) keeps its own choice.
+    const bool ok = SUCCEEDED(policy->SetDefaultEndpoint(id.c_str(), eConsole));
+    policy->SetDefaultEndpoint(id.c_str(), eMultimedia);
+    return ok;
+}
+
+AppInfo DescribeApp(const std::wstring& path) {
+    AppInfo info;
+    info.name = TrafficCollect::DescribeExe(path);
+    SHFILEINFOW sfi = {};
+    if (SHGetFileInfoW(path.c_str(), 0, &sfi, sizeof(sfi), SHGFI_ICON | SHGFI_LARGEICON) && sfi.hIcon) {
+        info.icon = IconToPixelsRef(sfi.hIcon, 32);
+        DestroyIcon(sfi.hIcon);
+    }
+    return info;
+}
+
+// The music app's group: the one whose program name appears in the player's AUMID ("Spotify.exe",
+// "SpotifyAB.SpotifyMusic_...!Spotify", "Chrome"). Longest match wins.
+std::wstring MusicKeyFor(const std::wstring& aumid, const std::vector<std::wstring>& keys) {
+    const std::wstring a = ToLowerCopy(aumid);
+    std::wstring best;
+    size_t bestLen = 0;
+    for (const std::wstring& key : keys) {
+        std::wstring stem = key.substr(key.find_last_of(L'\\') + 1);
+        if (stem.size() > 4 && stem.ends_with(L".exe")) stem.resize(stem.size() - 4);
+        if (stem.size() >= 3 && stem.size() > bestLen && a.find(stem) != std::wstring::npos) {
+            best = key;
+            bestLen = stem.size();
+        }
+    }
+    return best;
+}
+
+}  // namespace AudioSessions
+
+DWORD WINAPI SoundThreadProc(void*) {
+    using namespace AudioSessions;
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    ComPtr<IMMDeviceEnumerator> en;
+    CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL, IID_PPV_ARGS(&en));
+
+    std::wstring deviceId;
+    std::vector<OutputSessions> managers;        // one per output
+    ComPtr<IAudioEndpointVolume> endpoint;
+    ComPtr<IAppOutputIsland> appOutputs;
+    bool appOutputsTried = false;
+    struct Sent { std::wstring output; double at = -100.0; };
+    std::map<std::wstring, Sent> sent;           // exe path -> the output it was sent to (empty: none), and when read
+    std::map<std::wstring, AppInfo> apps;        // exe path -> name and icon
+    std::map<DWORD, std::wstring> pidPaths;      // pid -> exe path, lower case
+    std::map<std::wstring, double> lastAudible;  // exe path -> when it last played
+    std::vector<SoundOutput> outputs;
+    double outputsAt = -100.0, micAt = -100.0;
+    std::wstring micApp, lastMusicOutput;
+    SmartAudioCore::Machine machine;
+    std::wstring fadeKey;
+    float fadeFrom = 0.0f, fadeTo = 0.0f;
+    double fadeStart = -1.0;
+    bool restoreChecked = false;
+    const DWORD ownPid = GetCurrentProcessId();
+
+    const auto dropManagers = [&]() {
+        for (OutputSessions& m : managers) m.Close();
+        managers.clear();
+        endpoint.Reset();
+        deviceId.clear();
+        outputsAt = -100.0;
+    };
+
+    DWORD wait = 0;
+    HANDLE handles[2] = {g_stopEvent, g_soundWake};
+    while (WaitForMultipleObjects(g_soundWake ? 2 : 1, handles, FALSE, wait) != WAIT_OBJECT_0) {
+        const Settings settings = GetSettingsCopy();
+        const double now = NowSeconds();
+        const bool tabOnScreen = settings.soundTab && now - g_soundTabSeenAt.load(std::memory_order_relaxed) < 0.4;
+        const SmartAudioCore::Mode mode = settings.smartAudio == 0 ? SmartAudioCore::Mode::Off
+                                         : settings.smartAudio == 2 ? SmartAudioCore::Mode::Pause : SmartAudioCore::Mode::Duck;
+        bool musicPlaying = false;
+        std::wstring aumid;
+        {
+            std::lock_guard lock(g_stateMutex);
+            musicPlaying = g_state.media.available && g_state.media.playing;
+            aumid = g_state.media.sourceAppUserModelId;
+        }
+        const bool busy = mode != SmartAudioCore::Mode::Off || machine.Ducked() || machine.InCall() || machine.PausedForOther();
+        if (!en || (!settings.soundTab && !busy)) {
+            dropManagers();
+            PublishMusicOutput(L"", false);
+            {
+                std::lock_guard lock(g_stateMutex);
+                g_state.sound.outputs.clear();  // nobody keeps the list up to date now
+            }
+            wait = 1000;
+            continue;
+        }
+
+        // The default output (it changes when headphones connect): its session manager and volume.
+        {
+            ComPtr<IMMDevice> dev;
+            LPWSTR id = nullptr;
+            std::wstring nowId;
+            if (SUCCEEDED(en->GetDefaultAudioEndpoint(eRender, eMultimedia, &dev)) && dev && SUCCEEDED(dev->GetId(&id)) && id) {
+                nowId = id;
+                CoTaskMemFree(id);
+            }
+            if (nowId != deviceId) {
+                deviceId = nowId;
+                outputsAt = -100.0;
+                endpoint.Reset();
+                if (dev) dev->Activate(__uuidof(IAudioEndpointVolume), CLSCTX_ALL, nullptr, reinterpret_cast<void**>(endpoint.GetAddressOf()));
+            }
+        }
+
+        // The outputs, and a session manager for each: an app can play on one that isn't the default.
+        if (now - outputsAt > 2.0 || outputs.empty()) {
+            outputs = ListOutputs(en.Get(), deviceId);
+            outputsAt = now;
+            std::erase_if(managers, [&](OutputSessions& m) {
+                for (const SoundOutput& o : outputs) {
+                    if (o.id == m.id) return false;
+                }
+                m.Close();
+                return true;
+            });
+            for (const SoundOutput& o : outputs) {
+                bool open = false;
+                for (const OutputSessions& m : managers) open = open || m.id == o.id;
+                if (open) continue;
+                OutputSessions m;
+                if (m.Open(en.Get(), o.id)) managers.push_back(std::move(m));
+            }
+        }
+        if (!appOutputsTried) {
+            appOutputsTried = true;
+            appOutputs = OpenAppOutputs();
+            if (!appOutputs) Wh_Log(L"Sound tab: this Windows has no per-app outputs");
+        }
+
+        // Every app's sessions on every output, grouped by program.
+        std::map<std::wstring, std::vector<Session>> all;
+        for (const OutputSessions& m : managers) {
+            ComPtr<IAudioSessionEnumerator> list;
+            int count = 0;
+            if (SUCCEEDED(m.manager->GetSessionEnumerator(&list)) && list) list->GetCount(&count);
+            for (int i = 0; i < count; ++i) {
+                ComPtr<IAudioSessionControl> ctl;
+                ComPtr<IAudioSessionControl2> ctl2;
+                if (FAILED(list->GetSession(i, &ctl)) || !ctl || FAILED(ctl.As(&ctl2))) continue;
+                if (ctl2->IsSystemSoundsSession() == S_OK) continue;
+                AudioSessionState st = AudioSessionStateInactive;
+                if (SUCCEEDED(ctl2->GetState(&st)) && st == AudioSessionStateExpired) continue;
+                DWORD pid = 0;
+                if (FAILED(ctl2->GetProcessId(&pid)) || pid == 0 || pid == ownPid) continue;
+                auto p = pidPaths.find(pid);
+                if (p == pidPaths.end()) {
+                    std::wstring path;
+                    if (!ProcessImageNameForPid(pid, &path)) path.clear();
+                    p = pidPaths.emplace(pid, ToLowerCopy(path)).first;
+                    if (pidPaths.size() > 512) pidPaths.clear(), p = pidPaths.emplace(pid, ToLowerCopy(path)).first;
+                }
+                if (p->second.empty()) continue;
+                Session sess;
+                sess.key = p->second;
+                sess.output = m.id;
+                sess.pid = pid;
+                sess.active = st == AudioSessionStateActive;
+                ctl.As(&sess.volume);
+                ctl->QueryInterface(kIidMeter, reinterpret_cast<void**>(sess.meter.GetAddressOf()));
+                if (!sess.volume) continue;
+                all[sess.key].push_back(std::move(sess));
+            }
+        }
+
+        // Where each app plays: the output it was sent to (while that is connected), else the main one, else wherever it
+        // is playing by its own choice. Only its sessions there count; an app that is merely known to another output
+        // isn't listed.
+        struct Place { std::wstring output; bool pinned = false; };
+        std::map<std::wstring, Place> places;
+        std::map<std::wstring, std::vector<Session>> groups;
+        const auto place = [&](const std::wstring& key) {
+            const std::vector<Session>& sessions = all[key];
+            Sent& s = sent[key];
+            if (appOutputs && now - s.at > 2.0) {
+                s.output = AppOutput(appOutputs.Get(), sessions.front().pid);
+                s.at = now;
+            }
+            Place p;
+            for (const SoundOutput& o : outputs) {
+                if (!s.output.empty() && _wcsicmp(o.id.c_str(), s.output.c_str()) == 0) p = {o.id, true};
+            }
+            if (!p.pinned) {
+                p.output = deviceId;
+                bool onMain = false;
+                for (const Session& sess : sessions) onMain = onMain || sess.output == deviceId;
+                if (!onMain) {
+                    p.output.clear();
+                    for (const Session& sess : sessions) {
+                        if (sess.active) p.output = sess.output;
+                    }
+                }
+            }
+            groups.erase(key);
+            places.erase(key);
+            if (p.output.empty()) return;
+            places[key] = p;
+            std::vector<Session>& to = groups[key];
+            for (const Session& sess : sessions) {
+                if (sess.output == p.output) to.push_back(sess);
+            }
+            if (to.empty()) to = sessions;  // just sent there: its sound is still moving
+        };
+        for (const auto& [key, sessions] : all) place(key);
+        std::erase_if(sent, [&](const auto& s) { return !all.contains(s.first); });
+
+        // What the Sound tab asked for.
+        {
+            std::map<std::wstring, float> setVolume;
+            std::vector<std::wstring> toggle;
+            std::wstring output;
+            std::map<std::wstring, std::wstring> route;
+            {
+                std::lock_guard lock(g_soundCmdMutex);
+                route.swap(g_soundRoute);
+                setVolume.swap(g_soundSetVolume);
+                toggle.swap(g_soundToggleMute);
+                output.swap(g_soundSetOutput);
+            }
+            for (const auto& [key, v] : setVolume) {
+                if (auto g = groups.find(key); g != groups.end()) {
+                    for (Session& sess : g->second) sess.volume->SetMasterVolume(v, nullptr);
+                    if (key == fadeKey) fadeStart = -1.0;  // the user's hand wins over a fade in progress
+                }
+            }
+            for (const std::wstring& key : toggle) {
+                auto g = groups.find(key);
+                if (g == groups.end() || g->second.empty()) continue;
+                BOOL muted = FALSE;
+                g->second.front().volume->GetMute(&muted);
+                for (Session& sess : g->second) sess.volume->SetMute(!muted, nullptr);
+            }
+            for (const auto& [key, to] : route) {
+                auto a = all.find(key);
+                if (!appOutputs || a == all.end()) continue;
+                // The music is turned down for another app right now: its volume goes back first, or it would stay low on
+                // the output it leaves (Windows keeps an app's volume per output).
+                if (key == fadeKey && machine.Ducked()) {
+                    for (Session& sess : a->second) {
+                        if (sess.output == places[key].output) sess.volume->SetMasterVolume(fadeFrom, &kOurContext);
+                    }
+                    fadeStart = -1.0;
+                }
+                bool ok = true;
+                std::set<DWORD> pids;
+                for (const Session& sess : a->second) {
+                    if (pids.insert(sess.pid).second) ok = SetAppOutput(appOutputs.Get(), sess.pid, to) && ok;
+                }
+                if (ok) Wh_Log(L"Sound tab: an app %s", to.empty() ? L"follows the main output again" : L"was sent to its own output");
+                else Wh_Log(L"Sound tab: Windows refused to move an app");
+                sent[key].at = -100.0;
+                place(key);
+            }
+            if (!output.empty()) {
+                if (SetDefaultOutput(output)) {
+                    Wh_Log(L"Sound tab: output switched");
+                } else {
+                    Wh_Log(L"Sound tab: Windows refused to switch the output");
+                }
+                outputsAt = -100.0;
+            }
+        }
+
+        // A smart audio fade in progress (0.8 s, eased).
+        if (fadeStart >= 0.0) {
+            const float k = std::clamp(static_cast<float>((now - fadeStart) / 0.8), 0.0f, 1.0f);
+            const float e = k * k * (3.0f - 2.0f * k);
+            if (auto g = groups.find(fadeKey); g != groups.end()) {
+                for (Session& sess : g->second) sess.volume->SetMasterVolume(fadeFrom + (fadeTo - fadeFrom) * e, &kOurContext);
+            }
+            if (k >= 1.0f) fadeStart = -1.0;
+        }
+
+        // A turned-down music app left over from a crash or an unload mid-step-aside: back to its volume.
+        if (!restoreChecked && !groups.empty()) {
+            restoreChecked = true;
+            wchar_t saved[600] = {};
+            Wh_GetStringValue(L"SmartAudioRestore", saved, ARRAYSIZE(saved));
+            if (const wchar_t* tab = wcschr(saved, L'\t')) {
+                const std::wstring key(saved, tab - saved);
+                const float v = std::clamp(static_cast<float>(_wtof(tab + 1)), 0.0f, 1.0f);
+                if (auto g = groups.find(key); g != groups.end()) {
+                    for (Session& sess : g->second) sess.volume->SetMasterVolume(v, &kOurContext);
+                }
+                Wh_SetStringValue(L"SmartAudioRestore", L"");
+            }
+        }
+
+        // Rows for the tab and the machine.
+        std::vector<SoundAppRow> rows;
+        std::vector<std::wstring> keys;
+        for (auto& [key, sessions] : groups) {
+            SoundAppRow row;
+            row.key = key;
+            auto info = apps.find(key);
+            if (info == apps.end()) {
+                info = apps.emplace(key, DescribeApp(key)).first;
+                if (apps.size() > 64) apps.clear(), info = apps.emplace(key, DescribeApp(key)).first;
+            }
+            row.name = info->second.name;
+            row.icon = info->second.icon;
+            BOOL allMuted = TRUE;
+            for (Session& sess : sessions) {
+                float v = 1.0f, peak = 0.0f;
+                BOOL m = FALSE;
+                if (&sess == &sessions.front() && SUCCEEDED(sess.volume->GetMasterVolume(&v))) row.volume = v;
+                if (SUCCEEDED(sess.volume->GetMute(&m)) && !m) allMuted = FALSE;
+                if (sess.meter && SUCCEEDED(sess.meter->GetPeakValue(&peak))) row.peak = std::max(row.peak, peak);
+            }
+            row.muted = allMuted != FALSE;
+            row.output = places[key].output;
+            row.pinned = places[key].pinned;
+            if (row.peak > SmartAudioCore::kAudiblePeak && !row.muted) lastAudible[key] = now;
+            if (auto la = lastAudible.find(key); la != lastAudible.end()) row.lastAudible = la->second;
+            keys.push_back(key);
+            rows.push_back(std::move(row));
+        }
+        const std::wstring musicKey = musicPlaying || machine.Ducked() ? MusicKeyFor(aumid, keys) : std::wstring();
+        float musicVolume = -1.0f;
+        for (SoundAppRow& row : rows) {
+            if (!musicKey.empty() && row.key == musicKey) {
+                row.music = true;
+                musicVolume = row.volume;
+            }
+        }
+        std::wstring musicOutput = deviceId;
+        bool musicBluetooth = false;
+        if (auto p = places.find(musicKey); p != places.end()) musicOutput = p->second.output;
+        for (const SoundOutput& o : outputs) {
+            if (o.id == musicOutput) musicBluetooth = o.bluetooth;
+        }
+        lastMusicOutput = musicOutput;
+        if (musicPlaying) PublishMusicOutput(musicOutput == deviceId ? std::wstring() : musicOutput, musicBluetooth);
+
+        // Who holds the microphone (once a second; the registry read is cheap but not free).
+        if (mode != SmartAudioCore::Mode::Off && now - micAt >= 1.0) {
+            micAt = now;
+            micApp.clear();
+            if (!IsMicrophoneActive(&micApp)) micApp.clear();
+        } else if (mode == SmartAudioCore::Mode::Off) {
+            micApp.clear();
+        }
+
+        SmartAudioCore::Input in;
+        in.now = now;
+        in.mode = mode;
+        in.musicPlaying = musicPlaying;
+        in.musicKey = musicKey;
+        in.musicVolume = musicVolume;
+        in.ignore = settings.smartAudioIgnore;
+        in.micApp = micApp;
+        // Music on the earbuds and a game on the speakers don't disturb each other: only what shares the music's output
+        // makes it step aside.
+        for (const SoundAppRow& row : rows) {
+            if (row.output == musicOutput) in.apps.push_back({row.key, row.name, row.peak, row.muted});
+        }
+        const SmartAudioCore::Output out = machine.Step(in);
+
+        if (out.setVolume >= 0.0f && !out.volumeKey.empty()) {
+            float from = out.setVolume;
+            for (const SoundAppRow& row : rows) {
+                if (row.key == out.volumeKey) from = row.volume;
+            }
+            fadeKey = out.volumeKey;
+            fadeFrom = from;
+            fadeTo = out.setVolume;
+            fadeStart = now;
+            // Remember the real volume while it's turned down, so a crash can't leave the music quiet.
+            if (machine.Ducked()) {
+                wchar_t saved[600];
+                swprintf_s(saved, L"%s\t%.3f", out.volumeKey.c_str(), from);
+                Wh_SetStringValue(L"SmartAudioRestore", saved);
+            } else {
+                Wh_SetStringValue(L"SmartAudioRestore", L"");
+            }
+        }
+        if (out.pause || out.resume) SendMediaTransportCommand(1);
+        if (out.note != SmartAudioCore::Note::None || out.callStarted || out.callEnded) {
+            Wh_Log(L"Smart audio: %s", out.callStarted ? L"call started" : out.callEnded ? L"call ended"
+                                       : out.note == SmartAudioCore::Note::SteppedAside ? L"music stepped aside" : L"music back");
+        }
+
+        std::vector<NotificationSnapshot> release;
+        {
+            std::lock_guard lock(g_stateMutex);
+            SoundSnapshot& snap = g_state.sound;
+            snap.apps = rows;
+            snap.outputs = outputs;
+            snap.canRoute = appOutputs != nullptr;
+            if (endpoint) {
+                float master = -1.0f;
+                BOOL muted = FALSE;
+                if (SUCCEEDED(endpoint->GetMasterVolumeLevelScalar(&master))) snap.master = master;
+                if (SUCCEEDED(endpoint->GetMute(&muted))) snap.masterMuted = muted != FALSE;
+            }
+            if (out.note != SmartAudioCore::Note::None) {
+                SoundNoteSnapshot& note = g_state.soundNote;
+                note.active = true;
+                note.kind = out.note == SmartAudioCore::Note::SteppedAside ? 1 : out.note == SmartAudioCore::Note::BackOther ? 2 : 3;
+                note.other = out.otherName;
+                note.music.clear();
+                note.icon = PixelsRef();
+                for (const SoundAppRow& row : rows) {
+                    if (row.music || row.key == fadeKey) note.music = row.name, note.icon = row.icon;
+                }
+                if (!note.icon && g_state.media.sourceIcon) note.icon = g_state.media.sourceIcon;
+                if (note.music.empty()) note.music = g_state.media.sourceName.empty() ? std::wstring(Loc(L"Music")) : g_state.media.sourceName;
+                note.shownAt = now;
+                note.expiresAt = now + (note.kind == 1 ? 2.4 : 1.8);
+            }
+            CallSnapshot& call = g_state.call;
+            if (out.callStarted) {
+                call.active = true;
+                call.since = machine.CallSince();
+                call.app = machine.CallApp();
+                call.icon = PixelsRef();
+                const std::wstring lower = ToLowerCopy(call.app);
+                for (const SoundAppRow& row : rows) {
+                    if (!row.name.empty() && (ToLowerCopy(row.name).find(lower) != std::wstring::npos ||
+                                              lower.find(ToLowerCopy(row.name)) != std::wstring::npos)) {
+                        call.icon = row.icon;
+                    }
+                }
+                if (!call.icon) call.icon = FindAppIconByName(call.app, 32);
+                g_callHoldsAlerts = true;
+            }
+            if (call.active) call.musicPaused = machine.PausedForCall();
+            if (out.callEnded) {
+                call.active = false;
+                g_callHoldsAlerts = false;
+                release.swap(g_heldNotifications);
+            }
+        }
+        for (NotificationSnapshot& n : release) ShowNotification(std::move(n));
+        if (tabOnScreen || out.note != SmartAudioCore::Note::None || out.callStarted || out.callEnded) {
+            g_layoutDirty = true;
+            if (out.note != SmartAudioCore::Note::None || out.callStarted) TriggerNudge();
+        }
+
+        wait = tabOnScreen ? 50 : fadeStart >= 0.0 ? 30 : (busy && (musicPlaying || machine.Ducked())) ? 250 : 1000;
+    }
+
+    // Leaving with the music turned down (the mod unloads or smart audio was switched off): turn it back up.
+    {
+        const SmartAudioCore::Output out = machine.Step(SmartAudioCore::Input{.now = NowSeconds(), .mode = SmartAudioCore::Mode::Off});
+        for (const OutputSessions& m : managers) {
+            if (out.setVolume < 0.0f || m.id != lastMusicOutput) continue;
+            ComPtr<IAudioSessionEnumerator> list;
+            int count = 0;
+            if (SUCCEEDED(m.manager->GetSessionEnumerator(&list)) && list) list->GetCount(&count);
+            for (int i = 0; i < count; ++i) {
+                ComPtr<IAudioSessionControl> ctl;
+                ComPtr<IAudioSessionControl2> ctl2;
+                ComPtr<ISimpleAudioVolume> vol;
+                DWORD pid = 0;
+                if (FAILED(list->GetSession(i, &ctl)) || FAILED(ctl.As(&ctl2)) || FAILED(ctl2->GetProcessId(&pid))) continue;
+                auto p = pidPaths.find(pid);
+                if (p != pidPaths.end() && p->second == out.volumeKey && SUCCEEDED(ctl.As(&vol))) vol->SetMasterVolume(out.setVolume, &kOurContext);
+            }
+            Wh_SetStringValue(L"SmartAudioRestore", L"");
+        }
+    }
+    dropManagers();
+    appOutputs.Reset();
+    endpoint.Reset();
+    en.Reset();
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
 bool StartThreads() {
     g_stopEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     g_settingsChangedEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
@@ -38546,9 +48159,16 @@ bool StartThreads() {
     g_lyricsThread = CreateThread(nullptr, 0, LyricsThreadProc, nullptr, 0, nullptr);
     g_trafficThread = CreateThread(nullptr, 0, TrafficThreadProc, nullptr, 0, nullptr);
     g_keyboardThread = CreateThread(nullptr, 0, KeyboardThreadProc, nullptr, 0, &g_keyboardThreadId);
+    EdgeSlides::g_wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    EdgeSlides::g_thread = CreateThread(nullptr, 0, EdgeSlides::LevelThreadProc, nullptr, 0, nullptr);
     g_mouseThread = CreateThread(nullptr, 0, MouseThreadProc, nullptr, 0, &g_mouseThreadId);
+    g_soundWake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    g_soundThread = CreateThread(nullptr, 0, SoundThreadProc, nullptr, 0, nullptr);
+    g_netThread = CreateThread(nullptr, 0, NetWatchThreadProc, nullptr, 0, nullptr);
     g_notificationThread = CreateThread(nullptr, 0, NotificationThreadProc, nullptr, 0, nullptr);
     g_bluetoothThread = CreateThread(nullptr, 0, BluetoothThreadProc, nullptr, 0, nullptr);
+    SpotifyLike::g_wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    SpotifyLike::g_thread = CreateThread(nullptr, 0, SpotifyLike::ThreadProc, nullptr, 0, nullptr);
     SubscribeDndNotification();
 
     return true;
@@ -38568,19 +48188,26 @@ void StopThreads() {
     g_running = false;
     WaitClipCopyThread();    // a received image being prepared for the clipboard
 
-    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_trafficThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread};
+    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_trafficThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread,
+                        g_soundThread, g_netThread, EdgeSlides::g_thread, SpotifyLike::g_thread};
+    const ULONGLONG deadline = GetTickCount64() + 6000;  // one for all of them
     for (HANDLE handle : handles) {
         if (handle) {
             // A hung clipboard owner, menu or drag can block the UI thread.
             // The dedicated tool process exits immediately after uninit. Leave
             // shared events valid for any worker still using them until then.
-            if (WaitForSingleObject(handle, 3000) != WAIT_OBJECT_0) {
+            const ULONGLONG at = GetTickCount64();
+            if (WaitForSingleObject(handle, at < deadline ? DWORD(deadline - at) : 0) != WAIT_OBJECT_0) {
                 Wh_Log(L"Worker still busy on shutdown, leaving cleanup to the tool process");
                 return;
             }
             CloseHandle(handle);
         }
     }
+    const auto closeEvent = [](HANDLE& h) {
+        if (h) CloseHandle(h);
+        h = nullptr;
+    };
 
     g_renderThread = nullptr;
     g_mediaThread = nullptr;
@@ -38589,23 +48216,21 @@ void StopThreads() {
     g_lyricsThread = nullptr;
     g_trafficThread = nullptr;
     g_notificationThread = nullptr;
+    g_soundThread = nullptr;
+    g_netThread = nullptr;
+    closeEvent(g_soundWake);
+    EdgeSlides::g_thread = nullptr;
+    closeEvent(EdgeSlides::g_wake);
     g_keyboardThread = nullptr;
     g_keyboardThreadId = 0;
     g_mouseThread = nullptr;
     g_mouseThreadId = 0;
     g_bluetoothThread = nullptr;
-    if (g_stopEvent) {
-        CloseHandle(g_stopEvent);
-        g_stopEvent = nullptr;
-    }
-    if (g_settingsChangedEvent) {
-        CloseHandle(g_settingsChangedEvent);
-        g_settingsChangedEvent = nullptr;
-    }
-    if (g_mediaRefreshEvent) {
-        CloseHandle(g_mediaRefreshEvent);
-        g_mediaRefreshEvent = nullptr;
-    }
+    SpotifyLike::g_thread = nullptr;
+    closeEvent(SpotifyLike::g_wake);
+    closeEvent(g_stopEvent);
+    closeEvent(g_settingsChangedEvent);
+    closeEvent(g_mediaRefreshEvent);
 }
 
 
