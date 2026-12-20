@@ -8235,6 +8235,39 @@ namespace MediaLayout {
     }
 }
 
+HANDLE g_dynamicIslandVisibleEvent = nullptr;
+void SyncDynamicIslandVisibilityEvent(bool manuallyHidden) {
+    if (!g_dynamicIslandVisibleEvent) {
+        g_dynamicIslandVisibleEvent = CreateEventW(
+            nullptr, TRUE, TRUE, L"Local\\DynamicIslandVisible");
+        if (!g_dynamicIslandVisibleEvent) {
+            Wh_Log(L"SyncEvent: CreateEvent failed err=%lu", GetLastError());
+            return;
+        }
+    }
+
+    static int lastState = -1;
+    const int newState = manuallyHidden ? 1 : 0;
+    if (lastState == newState) {
+        return;
+    }
+    lastState = newState;
+
+    const BOOL ok = manuallyHidden ? ResetEvent(g_dynamicIslandVisibleEvent)
+                                   : SetEvent(g_dynamicIslandVisibleEvent);
+    if (!ok) {
+        Wh_Log(L"SyncEvent: %s failed err=%lu",
+               manuallyHidden ? L"ResetEvent" : L"SetEvent", GetLastError());
+    }
+}
+
+void CloseDynamicIslandVisibilityEvent() {
+    if (g_dynamicIslandVisibleEvent) {
+        CloseHandle(g_dynamicIslandVisibleEvent);
+        g_dynamicIslandVisibleEvent = nullptr;
+    }
+}
+
 // Immersive lyrics view (only used when Modules.MediaTabLyrics is on).
 namespace ImmersiveLayout {
     // Lyrics toggle button on the controls row, right-aligned (content space).
@@ -12150,10 +12183,11 @@ void LoadSettings() {
         next.contourBorderMode = next.contourBorderEnabled ? ContourBorderMode::Default : ContourBorderMode::Borderless;
     }
     next.clockAccentGlow = Wh_GetIntSetting(L"Themes.ClockAccentGlow") != 0;
-    if ((g_autoHiddenParked.load() && (next.autoHideIdleSeconds == 0 || next.unhideOnHover)) ||
+   if ((g_autoHiddenParked.load() && (next.autoHideIdleSeconds == 0 || next.unhideOnHover)) ||
         (g_manuallyHidden.load() && !next.hideShowHotkeyEnabled)) {
         g_autoHiddenParked = false;
         g_manuallyHidden = false;
+        SyncDynamicIslandVisibilityEvent(false);
         g_hotkeyUnhideUntil.store(NowSeconds() + (next.autoHideIdleSeconds > 0 ? next.autoHideIdleSeconds : 6.0));
         if (g_hwnd) PostMessageW(g_hwnd, WM_APP_NEW_EVENT, 0, 0);
     }
@@ -19487,7 +19521,6 @@ int LookupRowAtContentPoint(const MediaContentPoint& pt, int rowCount, bool head
 
 // ── Quick Lookup ─────────────────────────────────────────────────────────────
 // Press the Quick Lookup hotkey to look up whatever text is on the clipboard.
-
 // ── Quick Lookup ─────────────────────────────────────────────────────────────
 // Press the Quick Lookup hotkey to look up whatever text is on the clipboard.
 //
@@ -20435,8 +20468,10 @@ void StartQuickLookup(HWND hwnd) {
         std::lock_guard lock(g_settingsMutex);
         enabled = g_settings.quickLookup;
     }
-    // A manually hidden island has nothing to show the panel on.
-    if (!enabled || g_manuallyHidden.load()) {
+   // A manually hidden island has nothing to show the panel on.
+    const bool manuallyHidden = g_manuallyHidden.load();
+    SyncDynamicIslandVisibilityEvent(manuallyHidden);
+    if (!enabled || manuallyHidden) {
         return;
     }
 
@@ -22602,13 +22637,14 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
             break;
         case 40: {
             if (!g_hotkeyRegistered) break;
-            const bool nowHidden = !g_manuallyHidden.load();
-            g_manuallyHidden = nowHidden;
-            if (nowHidden) {
+             const bool nowHidden = !g_manuallyHidden.load();
+              g_manuallyHidden = nowHidden;
+             SyncDynamicIslandVisibilityEvent(nowHidden);
+              if (nowHidden) {
                 g_hotkeyUnhideUntil.store(0.0);
-            }
-            g_layoutDirty = true;
-            break;
+             }
+             g_layoutDirty = true;
+             break;
         }
         case kLyricsSyncMenuIdBase + 1:
         case kLyricsSyncMenuIdBase + 2:
@@ -36617,8 +36653,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     g_fullscreenOverrideVisible = !g_fullscreenOverrideVisible.load();
                     g_autoHiddenParked = false;
                     g_layoutDirty = true;
-                    if (g_fullscreenOverrideVisible.load()) {
+                   if (g_fullscreenOverrideVisible.load()) {
                         g_manuallyHidden = false;
+                        SyncDynamicIslandVisibilityEvent(false);
                         g_hotkeyUnhideUntil.store(NowSeconds() + (settings.autoHideIdleSeconds > 0 ? settings.autoHideIdleSeconds : 6.0));
                         ShowWindow(hwnd, SW_SHOWNOACTIVATE);
                         PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
@@ -36629,22 +36666,24 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         isCurrentlyHidden = true;
                     }
                     if (isCurrentlyHidden) {
-                        // User wants to reveal / unhide
-                        g_manuallyHidden = false;
-                        g_autoHiddenParked = false;
-                        g_fullscreenOverrideVisible = false;
-                        g_hotkeyUnhideUntil.store(NowSeconds() + (settings.autoHideIdleSeconds > 0 ? settings.autoHideIdleSeconds : 6.0));
-                        g_layoutDirty = true;
-                        ShowWindow(hwnd, SW_SHOWNOACTIVATE);
-                        PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
-                    } else {
-                        // User wants to manually hide
-                        g_manuallyHidden = true;
-                        g_hotkeyUnhideUntil.store(0.0);
-                        g_fullscreenOverrideVisible = false;
-                        g_layoutDirty = true;
-                        PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
-                    }
+                     // User wants to reveal / unhide
+                    g_manuallyHidden = false;
+                    SyncDynamicIslandVisibilityEvent(false);
+                    g_autoHiddenParked = false;
+                    g_fullscreenOverrideVisible = false;
+                    g_hotkeyUnhideUntil.store(NowSeconds() + (settings.autoHideIdleSeconds > 0 ? settings.autoHideIdleSeconds : 6.0));
+                    g_layoutDirty = true;
+                    ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+                    PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+                } else {
+                    // User wants to manually hide
+                    g_manuallyHidden = true;
+                    SyncDynamicIslandVisibilityEvent(true);
+                    g_hotkeyUnhideUntil.store(0.0);
+                    g_fullscreenOverrideVisible = false;
+                    g_layoutDirty = true;
+                    PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+                   }
                 }
             }
             return 0;
@@ -36822,26 +36861,19 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         bool justUnhidden = false;
 
-        if (g_manuallyHidden.load()) {
-            // Manual hide always takes precedence over — and invalidates —
-            // any auto-park bookkeeping, since the window's shown/hidden
-            // state is now fully owned by the manual toggle. Without this,
-            // toggling manual-hide off after having been auto-parked would
-            // leave g_autoHiddenParked stale-true and the window stuck
-            // hidden.
-            g_autoHiddenParked = false;
-            wasAutoHiddenParked = false;
+       if (g_manuallyHidden.load()) {
+        g_autoHiddenParked = false;
+        wasAutoHiddenParked = false;
 
-            if (!wasManuallyHidden) {
-                // Just hid: drop to zero-CPU parking immediately, no
-                // lingering render/animation work this frame.
-                RouteDashboardWheel(false);
-                ShowWindow(hwnd, SW_HIDE);
-                DwmBackdrop::HideAll();
-                g_forceFullPaint = true;
-                g_audioCaptureNeeded.store(false, std::memory_order_relaxed);
-                wasManuallyHidden = true;
-            }
+        if (!wasManuallyHidden) {
+            RouteDashboardWheel(false);
+            ShowWindow(hwnd, SW_HIDE);
+            DwmBackdrop::HideAll();
+            g_forceFullPaint = true;
+            g_audioCaptureNeeded.store(false, std::memory_order_relaxed);
+            wasManuallyHidden = true;
+            SyncDynamicIslandVisibilityEvent(true);
+        }
             previousFrame = std::chrono::steady_clock::now();
             // Fully parked: no polling, no timer wakeups — only the stop
             // event or a posted/queued message (hotkey, settings change,
@@ -37784,11 +37816,12 @@ DWORD WINAPI RenderThreadProc(void*) {
             widthSpring.value < 0.5f && heightSpring.value < 0.5f &&
             std::fabs(widthSpring.velocity) < 0.5f && std::fabs(heightSpring.velocity) < 0.5f;
 
-        if (wantsAutoHiddenPark) {
-            parkedForFullscreen = fullscreenSuppressed;
-            wasAutoHiddenParked = true;
-            g_autoHiddenParked = true;
-            RouteDashboardWheel(false);
+       if (wantsAutoHiddenPark) {
+        parkedForFullscreen = fullscreenSuppressed;
+        wasAutoHiddenParked = true;
+        g_autoHiddenParked = true;
+        SyncDynamicIslandVisibilityEvent(true);
+                    RouteDashboardWheel(false);
             ShowWindow(hwnd, SW_HIDE);
             DwmBackdrop::HideAll();
             g_forceFullPaint = true;
@@ -37893,10 +37926,11 @@ DWORD WINAPI RenderThreadProc(void*) {
     // Balances whichever state the loop exited in; a no-op if already released.
     setHighResTimer(false);
 
-    if (dashboardWorker.joinable()) dashboardWorker.join();
+ if (dashboardWorker.joinable()) dashboardWorker.join();
     if (g_historyWake) CloseHandle(g_historyWake);
     if (g_privacyWake) CloseHandle(g_privacyWake);
     g_historyWake = g_privacyWake = nullptr;
+    CloseDynamicIslandVisibilityEvent();
     UnbindMicEndpoint();
     UnbindVolumeEndpoint();
     DwmBackdrop::DestroyAll();
