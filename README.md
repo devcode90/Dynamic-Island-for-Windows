@@ -18,7 +18,7 @@ The mod rendered these previews with sample data. Scroll over the expanded islan
 
 In **Settings → Modules & Features**, turn off **Illustrated clock** for a centered time and date. **Calendar tab**, **Weather module** and **Transfers** can each be disabled. To keep the expanded cards and simplify the pill, turn off **Weather on the collapsed island** or **Transfer rings on the collapsed island**.
 
-Right-click the island and choose **Clock character**. The gold inner dot shows the hour and the outer dot shows the minute. **React to clock** adds a short movement each minute and twelve rays on the hour. Your choice is saved across restarts.
+With **Illustrated clock** enabled under **Settings → Modules & Features**, right-click the island and choose **Clock character**. The gold inner dot shows the hour and the outer dot shows the minute. **React to clock** adds a short movement each minute and twelve rays on the hour. Your choice is saved across restarts.
 
 | Sky Cat | Aurora Planet |
 | :---: | :---: |

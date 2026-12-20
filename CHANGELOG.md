@@ -7,7 +7,9 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 ## [1.5.1] — 2026-12-20
 
 * Fixed memory growth while Weather, Air Quality or Transfers was open. The cards now reuse the ellipsis for each text format. Thanks to [youraverageguy-123](https://github.com/devcode90/Dynamic-Island-for-Windows/pull/241).
-* Fixed clicks on the microphone dot expanding the island instead of toggling the default Windows recording device. The microphone dot on the expanded clock also works. Drag away before releasing to cancel.
+* Fixed the microphone dot so it toggles the default Windows recording device even during partial redraws. Drag away before releasing to cancel. Hovering away from the dot expands the island immediately.
+* Made the clock’s microphone badge clickable only when the clock is fully visible and the tab has stopped moving. The **Clock character** menu requires **Illustrated clock**.
+* Kept long Weather and Air Quality descriptions wrapping independently of single-line labels.
 * Added switches for the illustrated clock, calendar tab and weather on the collapsed island. Turn off the illustration for a centered time and date. Existing Weather and Transfers settings are preserved.
 * Fixed a hidden lyrics tab shifting other dashboard controls when a media source was blocked.
 
