@@ -2393,6 +2393,12 @@ struct Ui {
         }
         if (!f.f) return nullptr;
         f.f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+        // A line that doesn't fit ends in "…" instead of being cut mid-letter. Made once, here: a sign keeps a copy of
+        // the format it was made from, with that format's own sign, so making one at every draw builds a chain that is
+        // never freed (1.5.0 grew by gigabytes a day that way).
+        DWRITE_TRIMMING trim = {DWRITE_TRIMMING_GRANULARITY_CHARACTER, 0, 0};
+        Microsoft::WRL::ComPtr<IDWriteInlineObject> ellipsis;
+        if (SUCCEEDED(dw->CreateEllipsisTrimmingSign(f.f.Get(), &ellipsis))) f.f->SetTrimming(&trim, ellipsis.Get());
         formats.push_back(f);
         return formats.back().f.Get();
     }
@@ -2424,12 +2430,6 @@ inline void Text(Ui& ui, const std::wstring& s, float px, DWRITE_FONT_WEIGHT wei
     f->SetTextAlignment(a);
     f->SetParagraphAlignment(pa);
     f->SetWordWrapping(wrap ? DWRITE_WORD_WRAPPING_WRAP : DWRITE_WORD_WRAPPING_NO_WRAP);
-    if (!wrap) {
-        // One line that doesn't fit ends in "…" instead of being cut mid-letter.
-        DWRITE_TRIMMING trim = {DWRITE_TRIMMING_GRANULARITY_CHARACTER, 0, 0};
-        Microsoft::WRL::ComPtr<IDWriteInlineObject> ellipsis;
-        if (ui.dw && SUCCEEDED(ui.dw->CreateEllipsisTrimmingSign(f, &ellipsis))) f->SetTrimming(&trim, ellipsis.Get());
-    }
     ui.rt->DrawTextW(s.c_str(), UINT32(s.size()), f, r, b, D2D1_DRAW_TEXT_OPTIONS_CLIP);
 }
 
