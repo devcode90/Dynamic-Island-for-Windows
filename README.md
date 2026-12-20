@@ -16,6 +16,8 @@ The mod rendered these previews with sample data. Scroll over the expanded islan
 
 ### Clock characters
 
+In **Settings → Modules & Features**, turn off **Illustrated clock** for a centered time and date. **Calendar tab**, **Weather module** and **Transfers** can each be disabled. To keep the expanded cards and simplify the pill, turn off **Weather on the collapsed island** or **Transfer rings on the collapsed island**.
+
 Right-click the island and choose **Clock character**. The gold inner dot shows the hour and the outer dot shows the minute. **React to clock** adds a short movement each minute and twelve rays on the hour. Your choice is saved across restarts.
 
 | Sky Cat | Aurora Planet |
@@ -83,7 +85,7 @@ Select **Sky** on the weather card for daylight hours and the moon phase.
 
 ### Features
 
-[What’s new in version 1.5.0](CHANGELOG.md)
+[What’s new in version 1.5.1](CHANGELOG.md)
 
 - 🎤 **Live Lyrics:** Switch on "Show lyrics on collapsed island" from the right-click menu to see the current line pan across the pill as it is sung.
 - 🎶 **Song Recognition (Shazam):** Use the right-click menu or your own shortcut to identify a song from system audio or the microphone. The island shows the title, artist and available cover art.
