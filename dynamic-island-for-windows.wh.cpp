@@ -19521,6 +19521,7 @@ int LookupRowAtContentPoint(const MediaContentPoint& pt, int rowCount, bool head
 
 // ── Quick Lookup ─────────────────────────────────────────────────────────────
 // Press the Quick Lookup hotkey to look up whatever text is on the clipboard.
+
 // ── Quick Lookup ─────────────────────────────────────────────────────────────
 // Press the Quick Lookup hotkey to look up whatever text is on the clipboard.
 //
@@ -36862,10 +36863,18 @@ DWORD WINAPI RenderThreadProc(void*) {
         bool justUnhidden = false;
 
        if (g_manuallyHidden.load()) {
+            // Manual hide always takes precedence over — and invalidates —
+            // any auto-park bookkeeping, since the window's shown/hidden
+            // state is now fully owned by the manual toggle. Without this,
+            // toggling manual-hide off after having been auto-parked would
+            // leave g_autoHiddenParked stale-true and the window stuck
+            // hidden.
         g_autoHiddenParked = false;
         wasAutoHiddenParked = false;
 
         if (!wasManuallyHidden) {
+                // Just hid: drop to zero-CPU parking immediately, no
+                // lingering render/animation work this frame.
             RouteDashboardWheel(false);
             ShowWindow(hwnd, SW_HIDE);
             DwmBackdrop::HideAll();
@@ -36886,6 +36895,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         }
 
 
+        SyncDynamicIslandVisibilityEvent(g_autoHiddenParked.load());
         if (g_autoHiddenParked.load()) {
             if (frameSettings->autoHideIdleSeconds == 0 && !parkedForFullscreen) {
                 g_autoHiddenParked = false;
@@ -36902,7 +36912,7 @@ DWORD WINAPI RenderThreadProc(void*) {
                         g_autoHiddenParked = false;
                     } else if (g_fullscreenOverrideVisible.load()) {
                         g_autoHiddenParked = false;
-                    }else {
+                    } else {
                         g_autoHiddenParked = true;
                     }
                 } else {
@@ -36919,6 +36929,7 @@ DWORD WINAPI RenderThreadProc(void*) {
                 }
                 }
                 nextFrameTarget = std::chrono::steady_clock::now();
+                SyncDynamicIslandVisibilityEvent(true);
                 continue;
             }
         }
@@ -36931,6 +36942,7 @@ DWORD WINAPI RenderThreadProc(void*) {
             wasManuallyHidden = false;
             justUnhidden = true;
             ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+            SyncDynamicIslandVisibilityEvent(false);
             lastInteractionTime = NowSeconds();
             g_layoutDirty = true;
             g_forceFullPaint = true;
@@ -36946,6 +36958,7 @@ DWORD WINAPI RenderThreadProc(void*) {
             wasAutoHiddenParked = false;
             justUnhidden = true;
             ShowWindow(hwnd, SW_SHOWNOACTIVATE);
+            SyncDynamicIslandVisibilityEvent(false);
             lastInteractionTime = NowSeconds();
             g_layoutDirty = true;
             g_forceFullPaint = true;
