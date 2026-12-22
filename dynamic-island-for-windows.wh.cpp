@@ -138,6 +138,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
+- **[Sherwin (sherwingm) @GitHub](https://github.com/sherwingm)**: Added a setting to choose which tab the island opens on when it expands (Transfers while active, first tab, or always Transfers).
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -244,6 +245,13 @@ We love community contributions! To ensure high-quality updates, please follow t
   - ExpandOnHover: true
     $name: Expand on hover
     $description: Expand the island automatically when hovered. If disabled, click to expand.
+  - ExpandTab: auto
+    $name: Tab opened on expand
+    $description: Which tab the island opens on when it expands, whether by hovering or clicking. Auto opens Transfers while a transfer is active and otherwise opens the first tab. First opens the first tab (Now Playing while music is playing, or the clock when idle). Transfers always opens the Transfers tab when the Transfers module is enabled.
+    $options:
+      - auto: Auto (Transfers while active, otherwise first tab)
+      - first: First tab (Now Playing / Clock)
+      - transfers: Transfers
   - AutoHideIdleSeconds: '0'
     $name: Auto-hide island (all states)
     $description: Hide the island (including idle, media, and other states) after this many seconds of inactivity. 0 to disable.
@@ -8650,6 +8658,13 @@ enum class SongIdAction {
     CopyText,
 };
 
+// Which tab the island opens on when expanding (Behavior.ExpandTab).
+enum class ExpandTab {
+    Auto,
+    First,
+    Transfers,
+};
+
 struct Settings {
     Position position = Position::TopCenter;
     int targetMonitor = 0;
@@ -8762,6 +8777,7 @@ struct Settings {
     bool unhideOnHover = true;
     bool alwaysOnTop = true;
     bool expandOnHover = true;
+    ExpandTab expandTab = ExpandTab::Auto;  // Behavior.ExpandTab: tab selected on expand
     bool autoDpiScale = true;
     bool w11Style = false;
     bool notchStyle = false;
@@ -10061,6 +10077,19 @@ bool AirQualityTabOn(const Settings& settings) { return settings.weather && sett
 int TransfersTabIndexIn(const Settings& settings, bool mediaView) {
     if (!settings.transfers) return -1;
     return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (mediaView ? MediaTabIndex(settings) : 0);
+}
+
+// Which tab the collapsed island selects when it expands. Auto keeps the
+// original behavior (Transfers while a transfer ring or pill is visible,
+// otherwise the first tab). First always opens the first tab. Transfers opens
+// the Transfers tab whenever the module is available.
+int ExpandedStartTab(const Settings& settings, bool mediaView, bool transferVisible) {
+    if (settings.expandTab == ExpandTab::First) return 0;
+    if (settings.expandTab == ExpandTab::Transfers ||
+        (settings.expandTab == ExpandTab::Auto && transferVisible)) {
+        return std::max(0, TransfersTabIndexIn(settings, mediaView));
+    }
+    return 0;
 }
 
 int HardwareMonitorTabIndex(const Settings& settings) {
@@ -12002,6 +12031,16 @@ void LoadSettings() {
     next.alwaysOnTop = Wh_GetIntSetting(L"Behavior.AlwaysOnTop") != 0;
     const int localExpandOnHover = Wh_GetIntValue(L"ExpandOnHoverOverride", -1);
     next.expandOnHover = localExpandOnHover >= 0 ? (localExpandOnHover != 0) : (Wh_GetIntSetting(L"Behavior.ExpandOnHover") != 0);
+    {
+        const std::wstring expandTab = GetStringSettingCopy(L"Behavior.ExpandTab");
+        if (EqualsNoCase(expandTab, L"first")) {
+            next.expandTab = ExpandTab::First;
+        } else if (EqualsNoCase(expandTab, L"transfers")) {
+            next.expandTab = ExpandTab::Transfers;
+        } else {
+            next.expandTab = ExpandTab::Auto;
+        }
+    }
     // Right-click toggle; stored with Wh_SetIntValue so it survives restarts.
     next.collapsedLyrics = Wh_GetIntValue(L"CollapsedLyrics", 0) != 0;
     next.lyricsPinnedFirst = Wh_GetIntValue(L"LyricsPinnedFirst", 0) != 0;
@@ -28050,7 +28089,7 @@ class Renderer {
         }
 
         if (expandedAlpha <= 0.01f && !g_trayDragOver.load(std::memory_order_relaxed)) {
-            g_idleTab = transferPillShown_ ? std::max(0, TransfersTabIndexIn(settings, false)) : 0;
+            g_idleTab = ExpandedStartTab(settings, false, transferPillShown_);
             ResetTabTransition();
         }
 
@@ -28698,9 +28737,10 @@ class Renderer {
 
         // Collapsed UI
         if (collapsedAlpha > 0.01f && mask && layer && !g_trayDragOver.load(std::memory_order_relaxed)) {
-            // A transfer ring beside the visualiser: expanding opens on Transfers, like the idle island does.
+            // A transfer ring beside the visualiser; with the default Auto setting,
+            // expanding opens on Transfers just like the idle island does.
             const bool transferRing = settings.transfers && settings.transfersInPill && !state.traffic.items.empty();
-            g_idleTab = transferRing ? std::max(0, TransfersTabIndexIn(settings, true)) : 0;
+            g_idleTab = ExpandedStartTab(settings, true, transferRing);
             ResetTabTransition();
             target_->PushLayer(D2D1::LayerParameters(rect, mask.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), collapsedAlpha, nullptr, D2D1_LAYER_OPTIONS_NONE), layer);;
 
