@@ -4,6 +4,28 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [Unreleased]
+
+* Right-click now opens a Quick settings page. Shift + right-click, or its Classic menu button, opens the previous menu, which keeps every command.
+* Added Song Map, lyrics that perform, chorus and beat motion, and a lyric line and album colours in the player. Each has its own setting.
+* Added a Sound tab with each app's volume, mute and output, and Smart audio, which turns music down for other sound and pauses it for calls.
+* Notifications open their app when clicked, and one-time codes get a Copy button that keeps them out of clipboard history.
+* Added a while-you-were-away card, pausing music on lock, internet alerts and Keep awake for an hour.
+* Added touchpad edge slides for brightness and volume, and two-finger swipes to change songs.
+* Added an optional Spotify Like button and phone playback, using your own Spotify Client ID, and an optional second lyrics source. Both are off by default. See **Network access**.
+* Lyrics follow one smooth song clock through seeks and pauses, and each song's timing can be corrected and remembered.
+* Added Island Drop: send files, photos and text between the PC and an Android phone over the same Wi-Fi, encrypted, with no account and no server. Connect it with two codes on the new **Phone** page. A self-hosted relay for different networks is optional.
+* With a phone connected: take back what you just sent, scan documents with the phone's camera, share the File Tray, see the phone's newest photos, carry on a YouTube video, use the phone as a clicker, ring it, and copy text or open links from its photos. **Disconnect** is on the Phone page.
+* A phone that has been away for a while is found quickly again: opening the Phone page or sending something starts a fast search.
+* Send a file to a friend without the app: they scan a code and it opens in their browser.
+* A dragged file can stay in the File Tray, go to the phone or go to a friend. Which half you let go on decides.
+* The File Tray, clipboard history, recent downloads and Phone page have an ✕ on each row and a clear button, with Undo. Files are never deleted.
+* Added **Weather place**: type your town or use this PC's location instead of the guess from your internet address, which could be a state away.
+* Fixed Bluetooth devices showing 60% for a moment when they connect or disconnect. No level is shown until the device has reported one.
+* Fixed downloads shown long after they had stalled or finished.
+
+---
+
 ## [1.5.1] — 2026-12-20
 
 * Fixed memory growth while Weather, Air Quality or Transfers was open. The cards now reuse the ellipsis for each text format. Thanks to [youraverageguy-123](https://github.com/devcode90/Dynamic-Island-for-Windows/pull/241).
