@@ -69,9 +69,9 @@ With **Illustrated clock** enabled under **Settings → Modules & Features**, ri
 - **Your Language:** The island's own labels follow your Windows display language across 12 languages, or you can pick one explicitly.
 - **Bluetooth Devices Tab** — See connected devices and the battery levels Windows reports. Low-battery alerts appear when a device drops to 20% or 10%.
 - **File Tray:** Drag any file onto the island to park it on a shelf, then click to open it. You can now drag files back out into any folder or app, and remove them one by one. The island itself only references files, it never copies or moves them.
-- **Lyrics on the Collapsed Island:** Switch on "Show lyrics on collapsed island" from the right-click menu and the pill widens to show the current line as it's sung, sliding in with every new line. When there are no synced lyrics it shows the song title instead.
+- **Lyrics on the Collapsed Island:** Switch on "Show lyrics on collapsed island" from the right-click menu and the pill widens to show the current line as it's sung, sliding in with every new line. When no synced lyrics are available, or playback is paused, the pill stays compact by default; turn on "Show title when lyrics are missing" in Mod Settings to show the track title instead while lyrics are unavailable.
 - **Song Recognition (Shazam):** Use the right-click menu or your own shortcut to identify a song from system audio or the microphone. The island shows the title, artist and available cover art.
-- **Quick Lookup:** Once enabled under Modules, press **Ctrl+Alt+Space** to open a search box right on the island. Type a word or phrase, press Enter, and get a definition or a short summary. Your clipboard text and recent searches are one click away.
+- **Quick Lookup:** Once enabled under Modules, press **Ctrl+Alt+Q** to open a search box right on the island. Type a word or phrase, press Enter, and get a definition or a short summary. Your clipboard text and recent searches are one click away.
 - **Lyrics Sync Offset:** Nudge lyric timing in milliseconds when lyrics feel early or late, with a separate value for Bluetooth audio output that is picked automatically from your default audio device. Set it in Mod Settings or from the right-click menu's "Lyrics sync" submenu.
 - **Typography & Clock Control:** Scale all island text independently of the island's size, choose 12- or 24-hour time, show seconds, and set a custom date pattern — including CJK forms like `yyyy年MM月dd日`.
 
@@ -81,9 +81,9 @@ With **Illustrated clock** enabled under **Settings → Modules & Features**, ri
 
 - **Hover & Scroll:** Hover over the island to seamlessly expand it. Use your mouse scroll wheel to swipe between the Media, Calendar, Weather, Hardware Monitor, File Tray, Bluetooth and Lyrics tabs.
 - **File Tray:** The shelf is on by default. Drag files onto the island to park them. It jumps to the shelf to confirm the drop. Click a row to open that file, drag a row out to drop the file into any folder or app, or press the small ✕ on a row to remove just that file. The bin button in the header clears the whole shelf.
-- **Lyrics on the Collapsed Island:** Right-click the island and tick "Show lyrics on collapsed island". This choice is remembered across restarts. Long lines pan across as they are sung.
+- **Lyrics on the Collapsed Island:** Right-click the island and tick "Show lyrics on collapsed island". This choice is remembered across restarts. Long lines pan across as they are sung, and the line disappears while playback is paused. "Show title when lyrics are missing" in Mod Settings brings back the track title when no synced lyrics are available.
 - **Cross-Source Media Switching:** If multiple apps are playing media at the same time, you can smoothly swap between their active playback controls directly from the island without opening the apps.
-- **Quick Lookup:** Enable "Quick Lookup (hotkey)" under Modules, then press the hotkey (default **Ctrl+Alt+Space**, changeable in the **Shortcuts** tab) to open the search box. Type a word or phrase and press Enter. Up/Down picks a row and Esc closes it. With an empty box it suggests your clipboard text and your recent lookups. Results come from Wiktionary and Wikipedia, with dictionaryapi.dev as a backup. Nothing is sent anywhere until you press Enter, and recent lookups are kept in memory only.
+- **Quick Lookup:** Enable "Quick Lookup (hotkey)" under Modules, then press the hotkey (default **Ctrl+Alt+Q**, changeable in the **Shortcuts** tab) to open the search box. Type a word or phrase and press Enter. Up/Down picks a row and Esc closes it. With an empty box it suggests your clipboard text and your recent lookups. Results come from Wiktionary and Wikipedia, with dictionaryapi.dev as a backup. Nothing is sent anywhere until you press Enter, and recent lookups are kept in memory only.
 - **Right-Click Menu:** Right-click the island to access Theme presets, Transparency settings, collapsed-island lyrics, and to pin the island open.
 - **Right-click settings** let you try a theme or shape until the next restart. Choose a permanent theme or shape in Mod Settings. Pin expanded persists across restarts. Select Unpin expanded from the same menu to restore automatic collapse.
 - **Windhawk Settings:** Visit the Mod Settings tab to change the island's Position, Size Scale, Refresh Rate (Target FPS), Animation Style (Smooth/Default/Bouncy/Snappy), Animation Speed, and toggle specific modules. You can also perfectly align the island using the `Offset X` and `Offset Y` settings, and select exactly which monitor the island should appear on (including a "Follow Mouse" mode!).
@@ -137,6 +137,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color sampling, reorganized settings, and addressed various UI/media edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
+- **[3u2t @GitHub](https://github.com/3u2t)**: Fixed the low-volume waveform and spectrum response, made the volume flyout refresh immediately, moved Quick Lookup to Ctrl+Alt+Q, and kept collapsed lyrics compact when lyrics are missing or playback is paused.
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
 
 ### 🤝 Contributing
@@ -574,6 +575,9 @@ We love community contributions! To ensure high-quality updates, please follow t
   - LyricsNeighborLinesVisible: false
     $name: Show neighboring lyric lines clearly
     $description: By default the lines above and below the active line are only a faint ghost. Turn this on to make them clearly readable.
+  - CollapsedLyricsTitle: false
+    $name: Show title when lyrics are missing
+    $description: When "Show lyrics on collapsed island" is on and the current track has no synced lyrics, show the track title instead of leaving the slot empty. The slot still hides while playback is paused.
   - LyricsCache: true
     $name: Lyrics cache (disk)
     $description: Instant lyrics, less load on LRCLIB, tiny disk use, clearable anytime. Stored in the mod's storage folder. Turn off to stop all lyrics disk reads and writes.
@@ -707,9 +711,9 @@ We love community contributions! To ensure high-quality updates, please follow t
       - alt_shift: Alt + Shift
       - win_alt: Win + Alt
       - ctrl_alt_shift: Ctrl + Alt + Shift
-  - LookupKey: "Space"
+  - LookupKey: "Q"
     $name: Quick Lookup hotkey key
-    $description: 'Type Space, or a single A-Z or 0-9 key. Falls back to Space if left blank or invalid.'
+    $description: 'Type a single A-Z or 0-9 key. Falls back to Q if left blank or invalid.'
   - SongIdModifiers: ctrl_alt
     $name: Song recognition hotkey modifiers
     $description: Modifier keys combined with the song recognition key below.
@@ -8703,7 +8707,7 @@ struct Settings {
     // Quick Lookup: hotkey-triggered dictionary / Wikipedia card.
     bool quickLookup = false;
     UINT lookupModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
-    UINT lookupVk = VK_SPACE;
+    UINT lookupVk = 'Q';
 
     // Song recognition (Shazam)
     bool songRecognition = true;
@@ -8752,6 +8756,7 @@ struct Settings {
     int lyricsOffsetMs = 0;      // Modules.LyricsOffsetMs, speakers / wired, ms
     int lyricsOffsetBtMs = 0;    // Modules.LyricsOffsetBluetoothMs, Bluetooth output, ms
     bool collapsedLyrics = false;  // lyrics inside the collapsed media pill (right-click toggle)
+    bool collapsedLyricsTitle = false;
     bool lyricsPinnedFirst = false;  // Lyrics tab is the first tab of the expanded media view (right-click toggle)
     bool lyricsCache = true;       // Modules.LyricsCache
     int lyricsCacheMaxMB = 25;     // Modules.LyricsCacheMaxMB; 0 = disk cache off
@@ -11732,8 +11737,7 @@ void LoadSettings() {
     }
     next.lookupModifiers |= MOD_NOREPEAT;
 
-    // "Space", or a single A-Z / 0-9 key; anything else falls back to Space.
-    next.lookupVk = VK_SPACE;
+    next.lookupVk = 'Q';
     {
         std::wstring keyStr = GetStringSettingCopy(L"Shortcuts.LookupKey");
         const size_t keyFirst = keyStr.find_first_not_of(L" \t\r\n\"'");
@@ -12004,6 +12008,7 @@ void LoadSettings() {
     next.expandOnHover = localExpandOnHover >= 0 ? (localExpandOnHover != 0) : (Wh_GetIntSetting(L"Behavior.ExpandOnHover") != 0);
     // Right-click toggle; stored with Wh_SetIntValue so it survives restarts.
     next.collapsedLyrics = Wh_GetIntValue(L"CollapsedLyrics", 0) != 0;
+    next.collapsedLyricsTitle = Wh_GetIntSetting(L"Modules.CollapsedLyricsTitle") != 0;
     next.lyricsPinnedFirst = Wh_GetIntValue(L"LyricsPinnedFirst", 0) != 0;
     {
         // Right-click choice wins until the Mod Settings value is changed.
@@ -15765,11 +15770,10 @@ struct SpectrumAnalyzer {
             peak = std::max(peak, amp);
         }
         agc = std::max(peak, agc * 0.9985f);
-        const float norm = 1.0f / std::max(agc, 0.02f);
+        const float norm = 1.0f / std::max(agc, 0.002f);
+        const float presence = Clamp((peak - 0.0005f) / 0.003f, 0.0f, 1.0f);
         for (int b = 0; b < kSpectrumBands; ++b) {
-            float v = std::sqrt(Clamp(raw[b] * norm, 0.0f, 1.0f));
-            // Silence must stay silent even though the auto-gain is boosted.
-            v *= Clamp(peak * 40.0f, 0.0f, 1.0f);
+            const float v = std::sqrt(Clamp(raw[b] * norm, 0.0f, 1.0f)) * presence;
             smooth[b] += (v > smooth[b] ? 0.65f : 0.14f) * (v - smooth[b]);
         }
     }
@@ -15822,8 +15826,16 @@ void DecayAndPublishSpectrum() {
     }
 }
 
+float g_waveformPeak = 0.005f;
+
 void PushWaveformSample(float amplitude) {
     std::lock_guard lock(g_stateMutex);
+
+    amplitude = Clamp(amplitude, 0.0f, 1.0f);
+    g_waveformPeak = amplitude > g_waveformPeak ? amplitude
+                                                : std::max(0.005f, g_waveformPeak * 0.9995f);
+    const float gate = Clamp((amplitude - 0.001f) / 0.01f, 0.0f, 1.0f);
+    amplitude = gate * Clamp(amplitude / g_waveformPeak, 0.0f, 1.0f);
 
     float lastVal = 0.0f;
     if (g_state.waveformWrite > 0) {
@@ -18300,6 +18312,10 @@ void ApplyVolumeReading(float level, bool muted, bool canSurface) {
             g_state.volume.deviceName = L"System audio";
             g_state.volume.expiresAt = NowSeconds() + 1.8;
         }
+    }
+
+    if (HWND hwnd = g_hwnd) {
+        PostMessageW(hwnd, WM_NULL, 0, 0);
     }
 
     // Only the first step nudges; nudging on every step made the pill bounce.
@@ -22819,12 +22835,16 @@ std::wstring WidestDigitForm(std::wstring text) {
 // Width of the collapsed media pill while it carries a lyric line (content px).
 constexpr float kCollapsedLyricsWidth = 320.0f;
 
-// True when the collapsed pill should be widened for lyrics. "fetching" counts
-// too, so the pill does not shrink and regrow on every track change.
+bool CollapsedLyricsUsable(const SharedState& state) {
+    return state.lyrics.hasData && state.lyrics.synced && !state.lyrics.lines.empty() &&
+           state.lyrics.matchedTitle == state.media.title &&
+           state.lyrics.matchedArtist == state.media.artist;
+}
+
 bool CollapsedLyricsActive(const SharedState& state, const Settings& settings) {
-    // Stays wide for as long as media is available. If there are no lyrics to
-    // show, DrawCollapsedLyrics shows the media title instead.
-    return settings.collapsedLyrics && settings.media && state.media.available;
+    return settings.collapsedLyrics && settings.media && state.media.available &&
+           state.media.playing &&
+           (CollapsedLyricsUsable(state) || settings.collapsedLyricsTitle);
 }
 
 // ── Karaoke timing ───────────────────────────────────────────────────────────
@@ -23082,7 +23102,7 @@ struct CollapsedLyricLine {
     ComPtr<IDWriteTextLayout> layout;
     float width = 0.0f;
     float height = 0.0f;
-    bool isTitle = false;  // true when this is the media-title fallback, not a lyric line
+    bool isTitle = false;
 };
 
 class Renderer {
@@ -28758,7 +28778,7 @@ class Renderer {
                 if (lyricsAlpha > 0.01f) {
                     const float textLeft = artRect.right + 10.0f;
                     const float textRight = ringLeft - 10.0f;
-                    DrawCollapsedLyrics(state,
+                    DrawCollapsedLyrics(state, settings,
                                         D2D1::RectF(textLeft, rect.top + 4.0f, textRight, rect.bottom - 4.0f),
                                         now, lyricsAlpha, settings.karaokeLyrics);
                 }
@@ -29254,7 +29274,6 @@ class Renderer {
         out.layout.Reset();
         out.width = 0.0f;
         out.height = 0.0f;
-        out.isTitle = false;
         if (!dwriteFactory_ || text.empty()) {
             return;
         }
@@ -29517,7 +29536,7 @@ class Renderer {
 
     // Draws the current synced lyric line inside `area`. When the line changes,
     // the old one slides up and fades out while the new one rises in from below.
-    void DrawCollapsedLyrics(const SharedState& state, D2D1_RECT_F area, double now, float alpha,
+    void DrawCollapsedLyrics(const SharedState& state, const Settings& settings, D2D1_RECT_F area, double now, float alpha,
                              bool karaoke) {
         g_lastLyricsViewTime.store(now, std::memory_order_relaxed);
         IDWriteTextFormat* fmt = textFormat_.Get();
@@ -29531,28 +29550,23 @@ class Renderer {
 
         const auto& lines = state.lyrics.lines;
 
-        // Lyrics only count if they belong to the track that is playing right now.
-        // This also stops the previous song's lyrics showing while the lyrics
-        // thread has not noticed the track change yet.
-        const bool lyricsUsable =
-            state.lyrics.hasData && state.lyrics.synced && !lines.empty() &&
-            state.lyrics.matchedTitle == state.media.title &&
-            state.lyrics.matchedArtist == state.media.artist;
+        const bool lyricsUsable = CollapsedLyricsUsable(state);
+        if (!lyricsUsable && !settings.collapsedLyricsTitle) {
+            return;
+        }
 
-        int idx = -1;  // -1 = before the first line, or no usable lyrics
+        int idx = -1;
         int64_t posMs = 0;
         if (lyricsUsable) {
-            // Same position math as the Lyrics tab, including the lookahead nudge.
             double posSec = state.media.positionTicks / 10000000.0;
             if (state.media.playing && state.media.lastUpdatedTicks > 0) {
                 posSec += (GetTickCount64() - state.media.lastUpdatedTicks) / 1000.0;
             }
             if (state.media.playing) {
                 posSec += LyricsLookaheadSec();
-                            }
-                            posMs = std::max<int64_t>(0, static_cast<int64_t>(posSec * 1000.0));
+            }
+            posMs = std::max<int64_t>(0, static_cast<int64_t>(posSec * 1000.0));
 
-            // Binary search for the last line whose timestamp has passed.
             int lo = 0;
             int hi = static_cast<int>(lines.size());
             while (lo < hi) {
@@ -29566,10 +29580,7 @@ class Renderer {
             idx = lo - 1;
         }
 
-        // The media title is only a fallback for when there are no usable lyrics
-        // (still loading, not found, unsynced). Once lyrics are usable, the intro
-        // and instrumental gaps show the note glyph, as before.
-        constexpr int kTitleKey = -3;  // distinct from idx == -1 (before the first line)
+        constexpr int kTitleKey = -3;
         const bool showTitle = !lyricsUsable;
         const int showIdx = showTitle ? kTitleKey : idx;
 
@@ -29577,13 +29588,11 @@ class Renderer {
         if (fallback.empty()) fallback = state.media.sourceName;
         if (fallback.empty()) fallback = Loc(L"Media");
 
-        // Rebuild layouts only when what is shown actually changed.
         const bool trackChanged = state.media.title != collapsedLyricTitle_ ||
                                   state.media.artist != collapsedLyricArtist_;
         const bool fallbackTextChanged = showTitle && collapsedLyricCur_.text != fallback;
         if (trackChanged || showIdx != collapsedLyricIdx_ || fallbackTextChanged) {
             if (trackChanged || collapsedLyricIdx_ == -2) {
-                // New track or first draw: snap, no animation.
                 collapsedLyricPrev_ = CollapsedLyricLine{};
                 collapsedLyricAnimStart_ = now - 10.0;
             } else {
@@ -29622,7 +29631,7 @@ class Renderer {
             if (p.width <= availW) {
                 x = area.left + (availW - p.width) * 0.5f;
             } else if (!p.isTitle) {
-                x = area.left - (p.width - availW);  // lyric rests at its panned end
+                x = area.left - (p.width - availW);
             }
             const float y = cy - p.height * 0.5f - e * kSlidePx;
             textBrush_->SetOpacity(alpha * (1.0f - Clamp(t * 1.6f, 0.0f, 1.0f)) * 0.9f);
@@ -29633,7 +29642,7 @@ class Renderer {
         // Incoming / current line.
         {
             const CollapsedLyricLine& c = collapsedLyricCur_;
-            float x = area.left + (availW - c.width) * 0.5f;  // centred when it fits
+            float x = area.left + (availW - c.width) * 0.5f;
             const float overflow = c.width - availW;
             float titleCycle = 0.0f;  // > 0 only when the title is scrolling as a marquee
 
@@ -29658,15 +29667,13 @@ class Renderer {
                 x = area.left - Clamp(wipeLocal - availW * 0.62f, 0.0f, overflow);
             } else if (overflow > 0.0f) {
                 if (c.isTitle) {
-                    // Long title: scroll it in a loop, like the other marquees.
                     titleCycle = c.width + 38.0f;
                     x = area.left - std::fmod(static_cast<float>(now) * 30.0f, titleCycle);
-                } else if (showIdx >= 0) {
-                    // Long lyric: start at the left edge and pan across as it is sung.
-                    const int64_t startMs = lines[showIdx].timeMs;
+                } else if (idx >= 0) {
+                    const int64_t startMs = lines[idx].timeMs;
                     int64_t endMs = startMs + 4000;
-                    if (showIdx + 1 < static_cast<int>(lines.size())) {
-                        endMs = lines[showIdx + 1].timeMs;
+                    if (idx + 1 < static_cast<int>(lines.size())) {
+                        endMs = lines[idx + 1].timeMs;
                     } else if (state.media.endTicks > 0) {
                         endMs = state.media.endTicks / 10000;
                     }
