@@ -2,7 +2,7 @@
 // @id              dynamic-island-for-windows
 // @name            Dynamic Island for Windows
 // @description     A living, breathing pill overlay inspired by iPhone's Dynamic Island. Reacts to media, downloads, clipboard, battery, and more.
-// @version         1.5.0
+// @version         1.5.1
 // @author          Himanshu
 // @homepage        https://island-site-phi.vercel.app/
 // @github          https://github.com/devcode90
@@ -15,15 +15,172 @@
 /*
 # Dynamic Island for Windows
 
+Your music, notifications, downloads and phone on one island at the top of the screen.
+
+![A song with its lyrics, a photo dropped on the island and sent to a phone, photos coming back, Quick settings and the weather](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/demo.gif)
+
 [Explore the interactive demo and installation guide](https://island-site-phi.vercel.app/)
 
-Control music, check the weather and follow transfers from one expandable island on your Windows desktop. Scroll over the expanded island to switch tabs.
+The mod drew every picture here itself, with made-up songs, files and messages. The mouse pointer, touchpad, lock screen and phone beside the island are illustrations.
 
-The mod rendered these previews with sample data.
+## The basics
+
+| To do this | Do this |
+| :--- | :--- |
+| Open the island | Hover over it |
+| Switch tabs | Scroll over the open island, or click a dot on its right edge |
+| Quick settings | Right-click the island |
+| The classic menu, with every command | **Shift** + right-click, or **Classic menu** in Quick settings |
+| Previous or next song | Swipe two fingers left or right on the island |
+| Volume and brightness | With the pointer on the island, slide one finger along the touchpad's right or left edge |
+| Keep a file at hand, or send it | Drag it onto the island |
+| Every option | The mod's **Settings** tab in Windhawk |
+
+![Quick settings scrolling through themes, focus timer, lyrics, sound, phone and more](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/quick-settings.gif)
+
+---
+
+## Music and lyrics
+
+| Media player | Lyrics |
+| :---: | :---: |
+| ![Last Light playing with a sunset cover and playback controls](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-player.png) | ![The line being sung on the closed pill, in the player and on the Lyrics tab](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lyrics.gif) |
+| Playback, seeking and a live spectrum, in the album's colors. | On the closed pill, in the player and on their own tab. Switch on **Lyrics on pill** in Quick settings. |
+
+| Song Map | Lyrics that perform |
+| :---: | :---: |
+| ![Progress bar split into song parts with a button that jumps to the chorus](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/song-map.gif) | ![Lyric words growing bolder as they are sung](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/performing-lyrics.gif) |
+| See the verse, chorus and bridge. Hover a part for its first line, or jump to the next chorus. | Words get bolder the louder they are sung. Ad-libs in brackets float away. |
+
+| Breathe before the chorus | Song changes |
+| :---: | :---: |
+| ![The pill draws in and blooms on the first word of the chorus](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/chorus-bloom.gif) | ![A two-finger swipe on a touchpad skipping to the next song](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/song-swipe.gif) |
+| The pill draws in before each chorus and blooms on its first word. | The pill shows the new song for a moment. Swipe two fingers to skip. |
+
+**Spotify (optional):** with your own free Spotify Client ID, a heart adds the song to your Liked Songs and a phone button moves the music to your phone. Moving it needs Premium.
+
+---
+
+## Sound
+
+| Sound tab | An output for each app |
+| :---: | :---: |
+| ![Volume sliders for three apps and a row of outputs](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/sound-tab.gif) | ![A game moved from the headphones to the speakers while music stays](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/app-outputs.gif) |
+| A volume slider and mute button for every app with sound, and one click to change the PC's output. | Keep music on your headphones and send a game to the speakers. It uses an undocumented Windows interface, so a Windows update could break it. |
+
+| Smart audio | Touchpad edges |
+| :---: | :---: |
+| ![Music turning down for a video and pausing for a call](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/smart-audio.gif) | ![Brightness and volume sliders following a finger on a touchpad](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/edge-slides.gif) |
+| Music steps aside for a video or a call and comes back afterwards. | The left edge is brightness, the right edge volume. Needs a precision touchpad and, for brightness, a built-in screen. |
+
+---
+
+## Island Drop: your phone and your PC
+
+Send files, photos and text both ways between the PC and an Android phone. There is no account and no server: over the same Wi-Fi the two talk directly, and what they send is encrypted. Until you connect a phone, nothing runs and nothing is sent.
+
+**Set it up:** hover over the island, scroll to **Phone** and press **Set up**. Scan the first code with the phone's camera to get the [Island app](https://github.com/youraverageguy-123/island-drop/releases/latest) (Android 10 or later; Android asks before it installs an app from outside the Play Store). Then scan the second code in the app.
+
+| Connect a phone | Send to the phone |
+| :---: | :---: |
+| ![Two codes to scan, then the phone is connected](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/phone-setup.gif) | ![A photo dragged onto the island and let go on To phone](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/drop-send.gif) |
+| Two codes to scan, once. | Drag a file onto the island. Let go on **File Tray** to keep it, on **To phone** to send it. |
+
+| Take back | From the phone |
+| :---: | :---: |
+| ![A sent photo taken back from the phone](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/take-back.gif) | ![Three photos arriving on a card with Copy all, Open and Folder](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/receive.gif) |
+| Sent the wrong file? Take it off the phone again right after sending. | Share to **Island** on the phone. It lands in Downloads and on the clipboard, ready to paste. |
+
+| Phone page | Shared tray |
+| :---: | :---: |
+| ![Newest phone photos and a list with remove, Undo and Disconnect](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/phone-page.gif) | ![The same files on the PC and on the phone](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/shared-tray.gif) |
+| The phone's newest pictures (once you allow it), what went to and fro, **Ring** and **Disconnect**. | The File Tray shows the same things on both. A file only moves when you tap it. |
+
+| Scan a document | Text and links in photos |
+| :---: | :---: |
+| ![The phone scanning three pages that arrive as one PDF](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/scan.gif) | ![Copy the text, open the link or save a PDF from a photo](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/photo-text.gif) |
+| Your phone's own camera is the scanner. Several pages arrive as one PDF. | Copy the words in a photo, open its QR code or save it as a PDF. It is read on your PC. |
+
+| Carry on watching | Clicker |
+| :---: | :---: |
+| ![A YouTube video going on on the phone at the same second](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/continue-video.gif) | ![The phone becoming the clicker of a slideshow](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/clicker.gif) |
+| A YouTube video goes on on the phone where you left off. | In a slideshow the phone offers Next, Back, a timer and a red dot. |
+
+**A friend without the app:** let go of a file on **A friend** and let them scan the code. It opens in their browser. They need to be on the same Wi-Fi, and this one page is not encrypted.
+
+![A file offered to a friend with a code to scan](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/friend.gif)
+
+**On different networks?** The two can also use a small relay that you run yourself for free. It only ever sees encrypted data. The [Island Drop repository](https://github.com/youraverageguy-123/island-drop#3-different-networks-add-a-relay-optional) has the steps, the app's source code and the protocol.
+
+**They don't find each other?** Open the Island app on the phone and the Phone page on the PC, and set the app's battery use to **Unrestricted** so Android doesn't close it. Turn a VPN off. Many college, office and hotel networks keep devices apart. The phone's own hotspot works there.
+
+---
+
+## Files, clipboard and downloads
+
+Every list has an ✕ on each row and a button that clears it, with **Undo** for a few seconds. Your files are never deleted.
+
+| File Tray | Clipboard history |
+| :---: | :---: |
+| ![A file taken off the tray, the tray cleared, and Undo](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/file-tray.gif) | ![An entry pinned, the rest cleared, and Undo](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/clipboard.gif) |
+| Drag files here to keep them within reach, and out again into any app. Paste a screenshot to save it as a PNG. | Reuse today's text, pictures and files. Pin what you want to keep. Off by default. |
+
+| Transfers | Recent downloads |
+| :---: | :---: |
+| ![Two downloads and a file copy with speed and progress](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/transfers.gif) | ![The list of finished downloads by day, with remove and Undo](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/recent-downloads.gif) |
+| Downloads, uploads and file copies with speed and time left. | What finished, by day. Click one to open it. The history is optional. |
+
+**Liquid island:** a download that starts while music plays splits off as a droplet and merges back when it finishes.
+
+![Droplet with download progress leaving and rejoining the pill](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/liquid-island.gif)
+
+---
+
+## Weather, air quality and calendar
+
+The weather follows your internet address at first, which can be a city or even a state away. Choose **Weather place** in Quick settings to type your town or to use this PC's location.
+
+| Weather and air | Sun and moon |
+| :---: | :---: |
+| ![The weather card and the air quality card](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/weather.gif) | ![Sunset countdown, moon phase and daylight hours](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-sky.png) |
+| A sky drawn for the real conditions, the next hours, and the air you breathe. | Select **Sky** for daylight hours and the moon phase. |
+
+| Air quality | Calendar |
+| :---: | :---: |
+| ![Air quality index and particulate levels over 24 hours](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-air-quality.png) | ![December calendar with Wednesday the 16th highlighted](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-calendar.png) |
+| The Indian, US or European index, each pollutant and the last 24 hours. Off by default. | The month at a glance. Weeks start as Windows does, or on the day you choose. |
+
+---
+
+## Everyday
+
+| Notifications | While you were away |
+| :---: | :---: |
+| ![A message, then a login code with a Copy code button](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/notifications.gif) | ![Card listing messages, downloads and paused music](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/away-card.gif) |
+| Click one to open its app, or copy a one-time code without it staying in the clipboard history. | One card after a long lock: messages by app, finished downloads and your paused music. |
+
+| Lock, keep awake, internet | Bluetooth |
+| :---: | :---: |
+| ![Music pausing on lock, Keep awake, and the internet dropping and coming back](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lock-awake-internet.gif) | ![Headphones connecting with their battery, then a low battery warning](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/bluetooth.gif) |
+| Music pauses when you lock. Keep the PC awake for an hour. Know when the internet drops. | A device's battery when it connects, and a warning at 20% and 10%. |
+
+| Bluetooth devices | Hardware Monitor |
+| :---: | :---: |
+| ![Headphones, mouse and keyboard with battery levels](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-bluetooth.png) | ![CPU, RAM, GPU, network and disk readings](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-hardware.png) |
+| Every connected device, with its battery when Windows reports it. | CPU, RAM, GPU, disk and network use. |
+
+| Camera activity | Microphone activity |
+| :---: | :---: |
+| ![Green camera indicator for Teams](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-camera.png) | ![Orange microphone indicator for Voice Recorder](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-microphone.png) |
+| A green dot while an app uses the camera. | An orange dot while an app listens. Click it to mute the microphone. |
+
+---
 
 ## Clock characters
 
-Right-click the island and choose **Clock character**. The gold inner dot shows the hour and the outer dot shows the minute. **React to clock** adds a short movement each minute and twelve rays on the hour. Your choice is saved across restarts.
+In **Settings → Modules & Features**, turn off **Illustrated clock** for a centered time and date. **Calendar tab**, **Weather module** and **Transfers** can each be disabled. To keep the expanded cards and simplify the pill, turn off **Weather on the collapsed island** or **Transfer rings on the collapsed island**.
+
+With **Illustrated clock** enabled under **Settings → Modules & Features**, press **Shift** + right-click on the island and choose **Clock character**. The gold inner dot shows the hour and the outer dot shows the minute. **React to clock** adds a short movement each minute and twelve rays on the hour. Your choice is saved across restarts.
 
 | Sky Cat | Aurora Planet |
 | :---: | :---: |
@@ -33,68 +190,32 @@ Right-click the island and choose **Clock character**. The gold inner dot shows 
 | :---: | :---: |
 | ![Astronaut with a gold visor in the morning sky](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/idle-astronaut.png) | ![Black Hole with a luminous tilted disc](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/idle-black-hole.png) |
 
-## Modules and dashboards
-
-| Module | What you can do | Preview |
-| :--- | :--- | :--- |
-| **Media player** | Control playback, seek through a track and follow the audio spectrum. | ![Last Light playing with a sunset cover and playback controls](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-player.png) |
-| **Transfers** | Track downloads, uploads and file copies. Open completed files from the transfer history. | ![Three downloads with speeds and progress](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-transfers.png) |
-| **File Tray** | Drag files here to keep them within reach. Paste a screenshot to save it as a PNG. | ![Three local items with paste and clear controls](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-file-tray.png) |
-| **Clipboard history** | Enable the Clipboard tab to reuse text, pictures and files. Local history clears at midnight. | ![Four recent clipboard entries with timestamps](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-clipboard.png) |
-| **Weather** | Check the temperature, wind, humidity and hourly forecast from wttr.in. | ![Lisbon temperature and six upcoming forecasts](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-forecast.png) |
-| **Sun and moon** | Select **Sky** to see sunrise, sunset, the moon phase and visibility. | ![Sunset countdown, moon phase and daylight hours](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-sky.png) |
-| **Air quality** | See pollutant levels and the last 24 hours of PM2.5 from Open-Meteo. Choose the Indian, US or European scale. | ![Air quality index and particulate levels over 24 hours](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-air-quality.png) |
-| **Calendar** | See the current month with today highlighted. Choose Sunday, Monday or your Windows regional setting. | ![December calendar with Wednesday the 16th highlighted](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-calendar.png) |
-| **Hardware Monitor** | Check CPU, RAM, GPU, disk and network usage. | ![CPU, RAM, GPU, network and disk readings](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-hardware.png) |
-| **Bluetooth** | See connected devices and the battery levels Windows reports. | ![Headphones, mouse and keyboard with battery levels](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-bluetooth.png) |
-| **Camera activity** | A green dot shows when the camera is in use. | ![Green camera indicator for Teams](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-camera.png) |
-| **Microphone activity** | An orange dot shows microphone activity. Click to toggle the default microphone. | ![Orange microphone indicator for Voice Recorder](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-microphone.png) |
-| **Live Lyrics** | Real-time synchronized lyrics with inline collapsed view and full lyrics tab. | ![Live Lyrics](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lyrics.png) |
-| **Blur & Acrylic** | Genuine Windows DWM blur and acrylic backdrop effects for modern depth. | ![Blur & Acrylic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/blur-acrylic.png) |
-| **Quick settings** | Right-click for the settings people change most, as pictures, tiles and sliders. | ![Quick settings page scrolling through tiles, focus timer, lyrics and file tray](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/quick-settings.gif) |
-| **Song Map** | The progress bar shows the verse, chorus and bridge. Hover a part to see its first line, or jump to the next chorus. | ![Progress bar split into song parts with a button that jumps to the chorus](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/song-map.gif) |
-| **Lyrics that perform** | Words get bolder the louder they are sung, and ad-libs in brackets float away. | ![Lyric words growing bolder as they are sung](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/performing-lyrics.gif) |
-| **Sound tab** | A volume slider, mute button and output for every app with sound. | ![Volume sliders for three apps and a row of outputs](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/sound-tab.gif) |
-| **Smart audio** | Music steps aside for a video or a call and comes back afterwards. | ![Music turning down for a video and pausing for a call](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/smart-audio.gif) |
-| **Notifications** | Click one to open its app, or copy a one-time code without saving it to clipboard history. | ![A message, then a login code with a Copy code button](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/notifications.gif) |
-| **While you were away** | One card after a long lock: messages by app, finished downloads and your paused music. | ![Card listing messages, downloads and paused music](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/away-card.gif) |
-| **Touchpad edges** | Slide along the left edge for brightness and the right edge for volume. | ![Brightness and volume sliders following a finger on a touchpad](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/edge-slides.gif) |
-| **Liquid island** | A download splits off the music pill as a droplet and merges back when it finishes. | ![Droplet with download progress leaving and rejoining the pill](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/liquid-island.gif) |
-
 ---
 
-## ✨ Core Features
+## Everything else
 
-- **Hardware Privacy Indicators:** A pulsing orange dot appears when your microphone is active, and a green dot when your camera is in use. Rate-limited polling ensures absolutely no CPU drain.
-- **Microphone:** Click the microphone dot to toggle the default recording device. Windows retains this change after the island closes.
-- **High-Res Clipboard & Notifications:** Instantly see what you copied or your latest Windows notifications, featuring crisp, high-fidelity 64px app icons extracted directly from system executables.
-- **360Hz+ Dynamic Fluid Animations:** Ultra-smooth resizing and splitting with native support for high refresh rate monitors (up to 360Hz/500Hz+) and zero idle CPU drain.
-- **Eight Curated Themes:** Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum and a light Porcelain, all switchable from the right-click menu's Theme submenu — or dial in your exact hex colors.
-- **Clean Flat Material:** Surfaces are built from soft downward depth shading, a drop shadow, and an accent wash tinted live from your album art. No rim lighting, no glass highlights, no outlined cards — nothing traces a bright line along an edge.
-- **Real Blur & Acrylic Backdrop:** Optionally paint genuine Windows blur or frosted acrylic behind the island so your desktop shows through it, exactly like the system's own surfaces. Requires Windows' **Transparency effects** to be turned on (see Usage & Settings below).
-- **Translucent Backgrounds:** Hex colors accept an alpha channel (`#RRGGBBAA`), so you can make the island see-through while keeping text and icons perfectly crisp.
-- **Your Language:** The island's own labels follow your Windows display language across 12 languages, or you can pick one explicitly.
-- **Bluetooth Devices Tab** — See connected devices and the battery levels Windows reports. Low-battery alerts appear when a device drops to 20% or 10%.
-- **File Tray:** Drag any file onto the island to park it on a shelf, then click to open it. You can now drag files back out into any folder or app, and remove them one by one. The island itself only references files, it never copies or moves them.
-- **Lyrics on the Collapsed Island:** Switch on "Show lyrics on collapsed island" from the right-click menu and the pill widens to show the current line as it's sung, sliding in with every new line. When there are no synced lyrics it shows the song title instead.
-- **Song Recognition (Shazam):** Use the right-click menu or your own shortcut to identify a song from system audio or the microphone. The island shows the title, artist and available cover art.
-- **Quick Lookup:** Once enabled under Modules, press **Ctrl+Alt+Space** to open a search box right on the island. Type a word or phrase, press Enter, and get a definition or a short summary. Your clipboard text and recent searches are one click away.
-- **Lyrics that stay in sync:** every lyric view follows one smooth song clock that reacts at once to seeks, pauses and skips (no more jumps back or lag after a seek). Click the line being sung in the full lyrics view to line a song up yourself, and the island remembers it for that song (click a line further away to jump to it).
-- **Lyrics Sync Offset:** Nudge lyric timing in milliseconds when lyrics feel early or late, with a separate value for Bluetooth audio output that is picked automatically from your default audio device. Set it in Mod Settings or from the right-click menu's "Lyrics sync" submenu, which can also move just the song that is playing.
-- **Typography & Clock Control:** Scale all island text independently of the island's size, choose 12- or 24-hour time, show seconds, and set a custom date pattern — including CJK forms like `yyyy年MM月dd日`.
-- **Song changes:** the pill shows the new song for a moment. Swipe two fingers left or right on the island to skip.
-- **Breathe before the chorus** and **Move on the beat:** the pill draws in before each chorus, blooms on its first word and pulses with the tempo.
-- **Lock and unlock:** music pauses when the PC locks and plays again when you are back.
-- **Internet alerts:** a pill tells you when the connection drops and how long it was out. It reads the status Windows reports and sends nothing.
-- **Keep awake for an hour** from the right-click menus.
-- **Spotify (optional):** with your own free Spotify Client ID, a heart adds the song to your Liked Songs and a phone button moves the music to your phone. Moving it needs Premium.
+- 🎶 **Song Recognition (Shazam):** identify a song from system audio or the microphone, from the classic menu or your own shortcut. The island shows the title, artist and available cover art.
+- 📖 **Quick Lookup:** once enabled under Modules, press `Ctrl+Alt+Space` for a search box on the island with definitions and short summaries.
+- ⏱️ **Focus timer:** start one from Quick settings, with optional Pomodoro cycles and breaks.
+- 🔀 **Several players at once:** switch between the apps that are playing without opening them.
+- 💾 **Lyrics cache:** lyrics are saved on your PC, up to 25 MB by default, so a song you know starts at once.
+- 📺 **Full-screen autohide:** the island stays out of the way of full-screen apps, videos and games. You can also list apps to hide it in.
+- 🙈 **Instant hide:** enable the hide/show shortcut to use `Ctrl+Alt+D` or your own combination.
+- 🧘 **Strip mode:** the island rests as a thin strip and opens when you hover over it.
+- 🔕 **Do Not Disturb:** the island respects it and tells you when it changes.
+- 🖼️ **Copied pictures:** a small preview of any picture you copy.
+- 🔋 **Alerts:** charger, low battery, USB drives, Caps Lock and Num Lock.
+- 🪟 **Real blur and acrylic:** Windows' own blur behind the island. It needs Transparency effects, see Usage & Settings. There is a [short video](https://github.com/devcode90/Dynamic-Island-for-Windows/raw/main/previews/blur.mp4) from an earlier version.
+- 🎨 **Themes and fonts:** Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum and a light Porcelain, or your own colors and font. Choose the pill, the notch or the Windows 11 shape.
+- 🎢 **Fluid animations:** spring physics at up to 360Hz/500Hz+, with next to no CPU use when idle.
+- 🌍 **12 languages**, following Windows or your choice. Some newer pages are in English only.
 
 ---
 
 ## ⚙️ Usage & Settings
 
 - **Hover & Scroll:** Hover over the island to seamlessly expand it. Use your mouse scroll wheel to swipe between the Media, Calendar, Weather, Hardware Monitor, File Tray, Bluetooth and Lyrics tabs.
-- **File Tray:** The shelf is on by default. Drag files onto the island to park them. It jumps to the shelf to confirm the drop. Click a row to open that file, drag a row out to drop the file into any folder or app, or press the small ✕ on a row to remove just that file. The bin button in the header clears the whole shelf.
+- **File Tray:** on by default. Drag files onto the island to park them. Click a row to open that file, drag a row out to drop the file into any folder or app, or press the ✕ on a row to take off just that one. The button in the header clears the tray, with **Undo** for a few seconds.
 - **Lyrics on the Collapsed Island:** Right-click the island and tick "Show lyrics on collapsed island". This choice is remembered across restarts. Long lines pan across as they are sung.
 - **Cross-Source Media Switching:** If multiple apps are playing media at the same time, you can smoothly swap between their active playback controls directly from the island without opening the apps.
 - **Quick Lookup:** Enable "Quick Lookup (hotkey)" under Modules, then press the hotkey (default **Ctrl+Alt+Space**, changeable in the **Shortcuts** tab) to open the search box. Type a word or phrase and press Enter. Up/Down picks a row and Esc closes it. With an empty box it suggests your clipboard text and your recent lookups. Results come from Wiktionary and Wikipedia, with dictionaryapi.dev as a backup. Nothing is sent anywhere until you press Enter, and recent lookups are kept in memory only.
@@ -110,7 +231,8 @@ Right-click the island and choose **Clock character**. The gold inner dot shows 
 
 ## Network access
 
-- **Weather** is on by default. At startup and on refresh, wttr.in receives your configured city or estimates your location from your IP address. Disable Weather to stop these requests.
+- **Weather** is on by default. At startup and on refresh, wttr.in receives your configured city, the place you chose (as coordinates) or, with neither, works out your location from your IP address. Disable Weather to stop these requests.
+- **Weather place:** searching for a town sends what you type to geocoding-api.open-meteo.com. **This PC's location** asks Windows, which may use GPS or nearby Wi-Fi networks and follows your Windows location setting. The position is rounded to 0.01° (about 1 km). wttr.in gets it for the forecast and nominatim.openstreetmap.org for the town's name, which it is asked for only when you have moved. Neither happens until you choose a place. Place names: © OpenStreetMap contributors.
 - **Air Quality** is off by default. When enabled, weather refreshes send coordinates rounded to 0.1° to air-quality-api.open-meteo.com up to twice an hour. Disable Air Quality to stop these requests.
 - **Song recognition** uses an unofficial Shazam API on request. It sends an audio fingerprint, a timestamp, fixed coordinates (45° N, 2° E) and a fixed Europe/Paris time zone to amp.shazam.com, then fetches artwork only from subdomains of mzstatic.com or shazam.com. Disable Song recognition to turn it off. The request identifies the client as an Android app.
 - **Online game covers** are optional. Steam receives game titles inferred from transfers, including torrents, via store.steampowered.com. Artwork comes from shared.akamai.steamstatic.com. Leave online cover searches off to avoid these requests.
@@ -118,12 +240,15 @@ Right-click the island and choose **Clock character**. The gold inner dot shows 
 - **More lyrics sources** is off by default. When enabled, the title, artist and length of a song also go to music.163.com (NetEase, unofficial). Leave it off to use LRCLIB only.
 - **Spotify Like button and phone playback** are off until you enter a Spotify Client ID and sign in. The island then talks to accounts.spotify.com and api.spotify.com, and loads a cover from i.scdn.co when Windows gives none. Windows encrypts the sign-in for your account. Clear the Client ID to stop these requests.
 - **Quick Lookup** sends submitted text to en.wiktionary.org, en.wikipedia.org or api.dictionaryapi.dev. Leave Quick Lookup off to disable it.
+- **Island Drop** does nothing until you connect a phone. Then the PC and the phone find each other on the local network (port 47825) and send everything end-to-end encrypted, directly. Windows may ask to let the island through the firewall. If you set a relay address, encrypted data also goes through that relay. **A friend** opens a page on port 47826 only while its code is showing; that page is not encrypted. The first setup code links to the app on github.com. Turn off Island Drop under Modules to remove all of it.
 
 ## Local data and compatibility
 
 Windows encrypts the optional clipboard history list for your account. Pictures and thumbnails are unencrypted PNG files. Previous days' entries expire within 15 seconds of midnight while running or on next load.
 
 Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as Windhawk 2.0. In a 32-bit host such as Windhawk 1.7.3 on x64 Windows, Transfers can still use taskbar and file progress. It watches the local Downloads folder for partial files. Coverage varies by app. Transfers also reads local download metadata from supported game and torrent clients. It saves daily byte totals by application path even when finished download history is off. Disable Transfers to stop collection.
+
+Island Drop saves what arrives in Downloads (an Island subfolder) or the folder you choose. Windows encrypts the pairing key for your account. Text in photos is read on your PC with Windows' own text recognition.
 
 ## 💾 Lyrics Cache
 
@@ -153,7 +278,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color sampling, reorganized settings, and addressed various UI/media edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
-- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics, Quick settings, Song Map and performing lyrics, the Sound tab with per-app outputs, Smart audio, the while-you-were-away card, one-time code copying, touchpad edge slides and the original README previews.
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics, Quick settings, Song Map and performing lyrics, the Sound tab with per-app outputs, Smart audio, the while-you-were-away card, one-time code copying, touchpad edge slides, Island Drop with its Android app, tidy lists with Undo, the weather place and the README pictures.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -536,10 +661,13 @@ We love community contributions! To ensure high-quality updates, please follow t
     $description: Show CPU, GPU, memory, disk and network statistics on the Hardware Monitor tab.
   - Weather: true
     $name: Weather module
-    $description: Shows the weather on the right side of the pill. Turn off to only show the clock.
+    $description: Turn off to hide Weather and Air Quality and stop their background updates.
+  - WeatherInPill: true
+    $name: Weather on the collapsed island
+    $description: Turn off to hide the temperature and air quality in the pill while keeping the expanded tabs.
   - WeatherCity: ""
     $name: Weather City (Optional)
-    $description: Enter your city (e.g. London). Leave blank to use auto IP geolocation.
+    $description: "The easiest way: click the city's name on the weather card (or right-click the island and pick Weather place) and search for it. Or type a city here (e.g. London). Blank: guessed from your internet address, which can be another city, above all with a VPN."
   - WeatherFahrenheit: false
     $name: Use Fahrenheit
     $description: Display weather temperature and wind speed in imperial units.
@@ -565,13 +693,13 @@ We love community contributions! To ensure high-quality updates, please follow t
     $description: The air quality index next to the temperature, in its colour (green good, yellow moderate, orange poor, red very poor).
   - Transfers: true
     $name: Transfers
-    $description: "Track downloads, uploads and copies using available Windows counters, window titles, taskbar progress and partial files in Downloads. Per-app rates require Windows 11 24H2 or later and a 64-bit Windhawk host. Saves daily totals by application path even if finished download history is off."
+    $description: "Turn off to hide the Transfers tab and rings and stop monitoring. Tracks downloads, uploads and copies using available Windows counters, window titles, taskbar progress and partial files in Downloads. Per-app rates require Windows 11 24H2 or later and a 64-bit Windhawk host. Saves daily totals by application path even if finished download history is off."
   - TransfersInPill: true
     $name: Transfer rings on the collapsed island
     $description: While something downloads or uploads, progress rings (one per transfer, up to three) with the percentage and time left, or the speed, replace the weather on the collapsed island.
   - TransferThreshold: 100kb
     $name: A transfer starts at
-    $description: An app counts as downloading or uploading once it moves more than this for two seconds.
+    $description: An app counts as downloading or uploading once it moves more than this for two seconds. Browsers and everyday apps also need a file or a progress bar, so a page or a chat that is loading isn't called a download.
     $options:
     - 100kb: 100 KB/s
     - 1mb: 1 MB/s
@@ -680,6 +808,12 @@ We love community contributions! To ensure high-quality updates, please follow t
       - zh: 简体中文 (Simplified Chinese)
       - ja: 日本語 (Japanese)
       - ko: 한국어 (Korean)
+  - ClockDesign: true
+    $name: Illustrated clock
+    $description: Turn off for a centered time and date without the character, sky, glow or clock animations. Your selected character is saved.
+  - CalendarTab: true
+    $name: Calendar tab
+    $description: Show the monthly calendar when scrolling through the expanded island. Turning this off keeps the date on the clock.
   - ClockFormat: system
     $name: Clock format
     $description: Choose 12-hour or 24-hour time, or follow your Windows locale setting.
@@ -725,6 +859,39 @@ We love community contributions! To ensure high-quality updates, please follow t
   - ClipboardTab: false
     $name: Clipboard tab (today's copies)
     $description: "Today’s clipboard history stays on this PC. Windows encrypts the list for your account. Images and thumbnails are unencrypted PNG files. Old entries expire within 15 seconds of midnight while running or on next load."
+  - IslandDrop: true
+    $name: Island Drop (send files to and from your phone)
+    $description: "Adds a Phone page to the island. Press Set up there and scan two codes: the first downloads the Android app, the second connects it. Then drop files on the island to send them, and share from the phone to get them here. Works over your own Wi-Fi: no account, no server, and everything is encrypted between the two devices. Until you connect a phone, nothing runs and nothing is sent."
+  - IslandDropWorkerUrl: ""
+    $name: Island Drop relay address (optional)
+    $description: "Only for sending when the phone and PC are on different networks. The address of your own free relay, for example https://island-drop.yourname.workers.dev (the steps are at https://github.com/youraverageguy-123/island-drop); the relay only ever sees encrypted data. After setting it, show the code again (right-click the island > Island Drop) and scan it in the app. Leave empty to use the same Wi-Fi only."
+  - IslandDropSaveFolder: ""
+    $name: Island Drop save folder
+    $description: "Where files from the phone are saved, as a full folder path. Leave empty for your Downloads folder (an Island subfolder). Easier: right-click the island > Island Drop > Choose save folder..., which picks a folder with the normal Windows dialog and takes priority over this field."
+  - IslandDropAskWhere: false
+    $name: Island Drop asks where to save each file
+    $description: Shows a Save dialog for every file from the phone, with its name filled in, so you choose the folder (and name) each time. Cancel keeps it in the save folder. Also switchable from the right-click menu under Island Drop.
+  - IslandDropPhoneBattery: true
+    $name: Island Drop shows your phone's battery
+    $description: With the Island app on the phone, its battery shows in the corner of the expanded clock, and a short pill says when the phone is plugged in, unplugged, fully charged or low (20% and 10%). Right-click the island > Island Drop > Ring my phone works either way.
+  - IslandDropClicker: true
+    $name: Your phone is the clicker in slideshows
+    $description: When a PowerPoint slideshow starts (or Google Slides fills the screen), the Island app on your phone opens a clicker with Next, Back, the time since you started, and a red dot you steer by tilting the phone. It closes with the slideshow. Needs the phone on the same Wi-Fi.
+  - IslandDropSharedTray: true
+    $name: Share the File Tray with your phone
+    $description: The File Tray and the Island app show the same things. Your phone sees the names and small pictures of the files on the tray, and what you add on the phone shows up here; a file itself only moves when you tap or click it. While the phone is on the same Wi-Fi the tray shows tiles instead of rows. Folders and pasted text stay on the PC.
+  - IslandDropClipboardSync: false
+    $name: Island Drop copies to your phone automatically
+    $description: "Text you copy on the PC lands on the phone's clipboard a moment later, without a pill. Only short text (up to about 1,900 characters); for anything longer press Ctrl+Alt+P. Text that password managers mark as private is never sent. It goes to the phone encrypted. Needs the Island app on the phone, with 'Copy from my PC automatically' turned on there too. Android doesn't let apps read the clipboard in the background, so the other direction stays one tap: the 'Send clipboard to PC' tile on the phone."
+  - IslandDropOpenLinks: false
+    $name: Island Drop opens links from your phone
+    $description: A link you share from the phone opens in your default browser straight away, instead of waiting on the island's Open button. Only web links (http and https) from your paired phone; anything else is handled as before.
+  - IslandDropCopyImages: true
+    $name: Island Drop copies received images
+    $description: A photo or screenshot from the phone goes straight onto the clipboard, ready to paste into a chat, a document or Paint, like text from the phone already does. Every received file also has a Copy button on its pill.
+  - IslandDropAddToTray: true
+    $name: Island Drop puts received files on the File Tray
+    $description: Also adds every file from the phone to the File Tray shelf, ready to drag somewhere. Turn off if you only want them in the save folder. Shared text and links always go to the tray.
   - MediaExpandBlocklist: ""
     $name: Ignore media from these apps
     $description: 'Comma-separated app or site names that should not put the island into media mode (and never auto-expand on track change). Matched loosely against the media source, AUMID and title — .exe suffixes are optional. Examples: firefox, chrome.exe, youtube, tiktok.'
@@ -794,6 +961,18 @@ We love community contributions! To ensure high-quality updates, please follow t
   - SongIdKey: ""
     $name: Song recognition hotkey key
     $description: Enter A-Z, 0-9, Space or F1-F12. Leave empty to disable the shortcut.
+  - SendClipboardModifiers: ctrl_alt
+    $name: Send clipboard to phone hotkey modifiers
+    $description: Island Drop. Modifier keys combined with the key below.
+    $options:
+      - ctrl_alt: Ctrl + Alt
+      - ctrl_shift: Ctrl + Shift
+      - alt_shift: Alt + Shift
+      - win_alt: Win + Alt
+      - ctrl_alt_shift: Ctrl + Alt + Shift
+  - SendClipboardKey: ""
+    $name: Send clipboard to phone hotkey key
+    $description: 'Island Drop: sends what you copied (text, or files copied in File Explorer) to your phone, where text lands on its clipboard. Enter A-Z or 0-9, for example P. Leave empty to disable the shortcut.'
   - MicMuteModifiers: ctrl_alt
     $name: Mute microphone hotkey modifiers
     $description: Modifier keys combined with the key below.
@@ -850,10 +1029,12 @@ We love community contributions! To ensure high-quality updates, please follow t
 #include <wincrypt.h>
 #include <pdh.h>
 #include <pdhmsg.h>
+#include <psapi.h>
 #include <tlhelp32.h>
 #include <ws2ipdef.h>   // before iphlpapi.h: it gates netioapi (GetIfTable2) on it
 #include <iphlpapi.h>
 #include <appmodel.h>
+#include <netfw.h>
 #include <propsys.h>
 #include <hidusage.h>
 #include <hidpi.h>
@@ -864,6 +1045,7 @@ We love community contributions! To ensure high-quality updates, please follow t
 
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <atomic>
 #include <chrono>
 #include <cmath>
@@ -893,8 +1075,14 @@ We love community contributions! To ensure high-quality updates, please follow t
 #include <winrt/Windows.Foundation.Collections.h>
 #include <winrt/Windows.Media.Control.h>
 #include <winrt/Windows.Networking.Connectivity.h>
+#include <winrt/Windows.Devices.Geolocation.h>
 #include <winrt/Windows.ApplicationModel.Store.Preview.InstallControl.h>
 #include <winrt/Windows.Storage.Streams.h>
+#if __has_include(<winrt/Windows.Media.Ocr.h>)
+#include <winrt/Windows.Globalization.h>
+#include <winrt/Windows.Graphics.Imaging.h>
+#include <winrt/Windows.Media.Ocr.h>
+#endif
 #include <winrt/Windows.ApplicationModel.h>
 #include <winrt/Windows.UI.Notifications.h>
 #include <winrt/Windows.UI.Notifications.Management.h>
@@ -905,7 +1093,112 @@ We love community contributions! To ensure high-quality updates, please follow t
 using Microsoft::WRL::ComPtr;
 using namespace std::chrono_literals;
 
-namespace SharedJson {
+// ==IslandDropCore begin==
+// ── Island Drop core ─────────────────────────────────────────────────────────
+// PC <-> phone file transfer through a Cloudflare relay (see PROTOCOL.md in the
+// Island Drop repository). Everything in this block is self-contained (no mod
+// globals), so it can be compiled into a standalone test harness that runs the
+// real protocol against a local relay. The mod glue lives in namespace IslandDrop.
+//
+// Crypto: BCrypt AES-256-GCM / HMAC-SHA256 / SHA-256. Network: WinHTTP.
+// QR encoder: byte mode, ECC level M, after Project Nayuki's QR Code generator
+// (MIT License, Copyright (c) Project Nayuki, https://www.nayuki.io/page/qr-code-generator-library).
+namespace IslandDropCore {
+
+using Bytes = std::vector<uint8_t>;
+
+constexpr size_t kChunk = 8u * 1024u * 1024u;
+constexpr size_t kTag = 16;
+constexpr size_t kNonce = 12;
+
+// ── encoding helpers ─────────────────────────────────────────────────────────
+inline std::string B64u(const uint8_t* data, size_t len) {
+    static const char* kAlpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    std::string out;
+    out.reserve((len + 2) / 3 * 4);
+    size_t i = 0;
+    for (; i + 2 < len; i += 3) {
+        const uint32_t v = (uint32_t(data[i]) << 16) | (uint32_t(data[i + 1]) << 8) | data[i + 2];
+        out.push_back(kAlpha[(v >> 18) & 63]);
+        out.push_back(kAlpha[(v >> 12) & 63]);
+        out.push_back(kAlpha[(v >> 6) & 63]);
+        out.push_back(kAlpha[v & 63]);
+    }
+    if (len - i == 1) {
+        const uint32_t v = uint32_t(data[i]) << 16;
+        out.push_back(kAlpha[(v >> 18) & 63]);
+        out.push_back(kAlpha[(v >> 12) & 63]);
+    } else if (len - i == 2) {
+        const uint32_t v = (uint32_t(data[i]) << 16) | (uint32_t(data[i + 1]) << 8);
+        out.push_back(kAlpha[(v >> 18) & 63]);
+        out.push_back(kAlpha[(v >> 12) & 63]);
+        out.push_back(kAlpha[(v >> 6) & 63]);
+    }
+    return out;
+}
+inline std::string B64u(const Bytes& b) { return B64u(b.data(), b.size()); }
+
+inline bool UnB64u(std::string_view text, Bytes* out) {
+    out->clear();
+    uint32_t acc = 0;
+    int bits = 0;
+    for (char c : text) {
+        int v;
+        if (c >= 'A' && c <= 'Z') v = c - 'A';
+        else if (c >= 'a' && c <= 'z') v = c - 'a' + 26;
+        else if (c >= '0' && c <= '9') v = c - '0' + 52;
+        else if (c == '-' || c == '+') v = 62;
+        else if (c == '_' || c == '/') v = 63;
+        else if (c == '=') break;
+        else return false;
+        acc = (acc << 6) | uint32_t(v);
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            out->push_back(uint8_t((acc >> bits) & 0xFF));
+        }
+    }
+    return true;
+}
+
+inline std::string Hex(const uint8_t* data, size_t len) {
+    static const char* kHex = "0123456789abcdef";
+    std::string out;
+    out.reserve(len * 2);
+    for (size_t i = 0; i < len; ++i) {
+        out.push_back(kHex[data[i] >> 4]);
+        out.push_back(kHex[data[i] & 15]);
+    }
+    return out;
+}
+
+// Ids chosen by the relay (msgId: a UUID) end up in URL paths and in a local file name, so only
+// plain [A-Za-z0-9_-] ids are accepted: no "..", slashes, ':' streams, NULs or query characters.
+inline bool IsSafeId(std::string_view id) {
+    if (id.empty() || id.size() > 64) return false;
+    for (char c : id) {
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_')) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Relay JSON numbers -> uint64 without the undefined behaviour of casting huge/negative doubles.
+inline uint64_t ClampToU64(double v, uint64_t fallback) {
+    if (!(v >= 0.0)) return fallback;  // negative or NaN
+    if (v >= 9.0e15) return uint64_t(9.0e15);
+    return uint64_t(v);
+}
+
+inline std::string ToUtf8(const std::wstring& w) {
+    if (w.empty()) return std::string();
+    const int n = WideCharToMultiByte(CP_UTF8, 0, w.data(), int(w.size()), nullptr, 0, nullptr, nullptr);
+    std::string s(size_t(n > 0 ? n : 0), '\0');
+    if (n > 0) WideCharToMultiByte(CP_UTF8, 0, w.data(), int(w.size()), s.data(), n, nullptr, nullptr);
+    return s;
+}
+
 inline std::wstring FromUtf8(const std::string& s) {
     if (s.empty()) return std::wstring();
     const int n = MultiByteToWideChar(CP_UTF8, 0, s.data(), int(s.size()), nullptr, 0);
@@ -913,6 +1206,179 @@ inline std::wstring FromUtf8(const std::string& s) {
     if (n > 0) MultiByteToWideChar(CP_UTF8, 0, s.data(), int(s.size()), w.data(), n);
     return w;
 }
+
+// ── crypto ───────────────────────────────────────────────────────────────────
+inline bool RandomBytes(uint8_t* out, size_t len) {
+    return BCRYPT_SUCCESS(BCryptGenRandom(nullptr, out, ULONG(len), BCRYPT_USE_SYSTEM_PREFERRED_RNG));
+}
+
+inline Bytes RandomBytes(size_t len) {
+    Bytes b(len);
+    if (!RandomBytes(b.data(), len)) b.clear();
+    return b;
+}
+
+// SHA-256 (key == nullptr) or HMAC-SHA256.
+inline Bytes Sha256Impl(const uint8_t* key, size_t keyLen, const void* data, size_t len) {
+    Bytes out;
+    BCRYPT_ALG_HANDLE alg = nullptr;
+    if (!BCRYPT_SUCCESS(BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, nullptr,
+                                                    key ? BCRYPT_ALG_HANDLE_HMAC_FLAG : 0))) {
+        return out;
+    }
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    if (BCRYPT_SUCCESS(BCryptCreateHash(alg, &hash, nullptr, 0, const_cast<PUCHAR>(key), ULONG(keyLen), 0))) {
+        Bytes digest(32);
+        if (BCRYPT_SUCCESS(BCryptHashData(hash, PUCHAR(const_cast<void*>(data)), ULONG(len), 0)) &&
+            BCRYPT_SUCCESS(BCryptFinishHash(hash, digest.data(), ULONG(digest.size()), 0))) {
+            out = std::move(digest);
+        }
+        BCryptDestroyHash(hash);
+    }
+    BCryptCloseAlgorithmProvider(alg, 0);
+    return out;
+}
+
+inline Bytes Sha256(const void* data, size_t len) { return Sha256Impl(nullptr, 0, data, len); }
+inline Bytes HmacSha256(const Bytes& key, std::string_view msg) {
+    return Sha256Impl(key.data(), key.size(), msg.data(), msg.size());
+}
+
+// AES-256-GCM with a fixed key. Output/input format: ciphertext || 16-byte tag.
+class Aes256Gcm {
+   public:
+    Aes256Gcm() = default;
+    Aes256Gcm(const Aes256Gcm&) = delete;
+    Aes256Gcm& operator=(const Aes256Gcm&) = delete;
+    ~Aes256Gcm() { Reset(); }
+
+    bool SetKey(const Bytes& key) {
+        Reset();
+        if (key.size() != 32) return false;
+        if (!BCRYPT_SUCCESS(BCryptOpenAlgorithmProvider(&alg_, BCRYPT_AES_ALGORITHM, nullptr, 0))) return false;
+        if (!BCRYPT_SUCCESS(BCryptSetProperty(alg_, BCRYPT_CHAINING_MODE, PUCHAR(BCRYPT_CHAIN_MODE_GCM),
+                                              sizeof(BCRYPT_CHAIN_MODE_GCM), 0)) ||
+            !BCRYPT_SUCCESS(BCryptGenerateSymmetricKey(alg_, &key_, nullptr, 0, const_cast<PUCHAR>(key.data()),
+                                                       ULONG(key.size()), 0))) {
+            Reset();
+            return false;
+        }
+        return true;
+    }
+
+    bool Ready() const { return key_ != nullptr; }
+
+    bool Encrypt(const uint8_t* nonce, const uint8_t* aad, size_t aadLen, const uint8_t* in, size_t len,
+                 Bytes* out) const {
+        if (!key_) return false;
+        out->resize(len + kTag);
+        BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO info;
+        BCRYPT_INIT_AUTH_MODE_INFO(info);
+        info.pbNonce = const_cast<PUCHAR>(nonce);
+        info.cbNonce = kNonce;
+        info.pbAuthData = const_cast<PUCHAR>(aad);
+        info.cbAuthData = ULONG(aadLen);
+        info.pbTag = out->data() + len;
+        info.cbTag = kTag;
+        uint8_t dummy = 0;
+        ULONG written = 0;
+        const NTSTATUS st = BCryptEncrypt(key_, len ? const_cast<PUCHAR>(in) : &dummy, ULONG(len), &info, nullptr, 0,
+                                          len ? out->data() : &dummy, ULONG(len), &written, 0);
+        return BCRYPT_SUCCESS(st) && written == len;
+    }
+
+    // `in` holds ciphertext || tag.
+    bool Decrypt(const uint8_t* nonce, const uint8_t* aad, size_t aadLen, const uint8_t* in, size_t len,
+                 Bytes* out) const {
+        if (!key_ || len < kTag) return false;
+        const size_t ctLen = len - kTag;
+        out->resize(ctLen);
+        BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO info;
+        BCRYPT_INIT_AUTH_MODE_INFO(info);
+        info.pbNonce = const_cast<PUCHAR>(nonce);
+        info.cbNonce = kNonce;
+        info.pbAuthData = const_cast<PUCHAR>(aad);
+        info.cbAuthData = ULONG(aadLen);
+        info.pbTag = const_cast<PUCHAR>(in + ctLen);
+        info.cbTag = kTag;
+        uint8_t dummy = 0;
+        ULONG written = 0;
+        const NTSTATUS st = BCryptDecrypt(key_, ctLen ? const_cast<PUCHAR>(in) : &dummy, ULONG(ctLen), &info,
+                                          nullptr, 0, ctLen ? out->data() : &dummy, ULONG(ctLen), &written, 0);
+        return BCRYPT_SUCCESS(st) && written == ctLen;
+    }
+
+   private:
+    void Reset() {
+        if (key_) BCryptDestroyKey(key_);
+        if (alg_) BCryptCloseAlgorithmProvider(alg_, 0);
+        key_ = nullptr;
+        alg_ = nullptr;
+    }
+    BCRYPT_ALG_HANDLE alg_ = nullptr;
+    BCRYPT_KEY_HANDLE key_ = nullptr;
+};
+
+struct PairKeys {
+    std::string pairId;     // b64url, 22 chars
+    std::string secret;     // b64url, 43 chars
+    std::string authToken;  // b64url(HMAC(secret, "island-auth-v1"))
+    std::string authHash;   // hex(SHA-256(authToken))
+    Aes256Gcm aes;          // HMAC(secret, "island-enc-v1")
+    Bytes lanKey;           // HMAC(secret, "island-lan-v1"): the same-Wi-Fi connection
+
+    void Clear() {
+        pairId.clear();
+        secret.clear();
+        authToken.clear();
+        authHash.clear();
+        if (!lanKey.empty()) SecureZeroMemory(lanKey.data(), lanKey.size());
+        lanKey.clear();
+        aes.SetKey(Bytes());  // releases the key
+    }
+};
+
+inline bool NewPairing(std::string* pairId, std::string* secret) {
+    const Bytes id = RandomBytes(16);
+    const Bytes sec = RandomBytes(32);
+    if (id.size() != 16 || sec.size() != 32) return false;
+    *pairId = B64u(id);
+    *secret = B64u(sec);
+    return true;
+}
+
+inline bool DeriveKeys(const std::string& pairId, const std::string& secret, PairKeys* keys) {
+    Bytes raw;
+    if (pairId.size() != 22 || !UnB64u(secret, &raw) || raw.size() != 32) return false;
+    const Bytes auth = HmacSha256(raw, "island-auth-v1");
+    const Bytes enc = HmacSha256(raw, "island-enc-v1");
+    keys->lanKey = HmacSha256(raw, "island-lan-v1");
+    if (auth.size() != 32 || enc.size() != 32 || keys->lanKey.size() != 32) return false;
+    keys->pairId = pairId;
+    keys->secret = secret;
+    keys->authToken = B64u(auth);
+    const Bytes h = Sha256(keys->authToken.data(), keys->authToken.size());
+    keys->authHash = Hex(h.data(), h.size());
+    SecureZeroMemory(raw.data(), raw.size());
+    return keys->aes.SetKey(enc);
+}
+
+inline void BlockNonce(const uint8_t prefix[8], uint32_t index, uint8_t out[12]) {
+    memcpy(out, prefix, 8);
+    out[8] = uint8_t(index >> 24);
+    out[9] = uint8_t(index >> 16);
+    out[10] = uint8_t(index >> 8);
+    out[11] = uint8_t(index);
+}
+
+inline uint64_t BlockCount(uint64_t size) {
+    return size == 0 ? 1 : (size + kChunk - 1) / kChunk;
+}
+
+inline uint64_t CipherSize(uint64_t size) {
+    return size + BlockCount(size) * kTag;
+}
+
 // ── minimal JSON ─────────────────────────────────────────────────────────────
 struct Json {
     enum class Type { Null, Bool, Number, String, Array, Object };
@@ -1017,14 +1483,12 @@ class JsonParser {
                 case 'u': {
                     uint32_t cp = 0;
                     if (!Hex4(&cp)) return false;
-                    if (cp >= 0xD800 && cp <= 0xDBFF) {
-                        if (i_ + 6 > s_.size() || s_[i_] != '\\' || s_[i_ + 1] != 'u') return false;
+                    if (cp >= 0xD800 && cp <= 0xDBFF && i_ + 6 <= s_.size() && s_[i_] == '\\' && s_[i_ + 1] == 'u') {
                         i_ += 2;
                         uint32_t lo = 0;
-                        if (!Hex4(&lo) || lo < 0xDC00 || lo > 0xDFFF) return false;
+                        if (!Hex4(&lo)) return false;
                         cp = 0x10000 + ((cp - 0xD800) << 10) + (lo - 0xDC00);
                     }
-                    if (cp >= 0xDC00 && cp <= 0xDFFF) return false;
                     PutUtf8(out, cp);
                     break;
                 }
@@ -1099,7 +1563,2242 @@ inline bool ParseJson(std::string_view text, Json* out) {
     *out = Json();
     return JsonParser(text).Parse(out);
 }
-} // namespace SharedJson
+
+inline std::string JsonQuote(const std::string& s) {
+    std::string out = "\"";
+    for (unsigned char c : s) {
+        switch (c) {
+            case '"': out += "\\\""; break;
+            case '\\': out += "\\\\"; break;
+            case '\n': out += "\\n"; break;
+            case '\r': out += "\\r"; break;
+            case '\t': out += "\\t"; break;
+            default:
+                if (c < 0x20) {
+                    char buf[8];
+                    snprintf(buf, sizeof(buf), "\\u%04x", c);
+                    out += buf;
+                } else {
+                    out.push_back(char(c));
+                }
+        }
+    }
+    out.push_back('"');
+    return out;
+}
+
+// ── message metadata ─────────────────────────────────────────────────────────
+struct Meta {
+    std::string kind = "file";  // "file" | "text"
+    std::string name;           // UTF-8
+    std::string mime = "application/octet-stream";
+    uint64_t size = 0;
+    uint8_t noncePrefix[8] = {};
+    int64_t t = 0;              // sender's clock, Unix ms, when the message was created
+    bool stale = false;         // set by DecryptMeta: `t` is outside the accepted window
+};
+
+// PROTOCOL.md "Replay protection (receiver)".
+constexpr int64_t kMetaMaxAgeMs = 48ll * 3600 * 1000;
+constexpr int64_t kMetaMaxSkewMs = 6ll * 3600 * 1000;
+
+inline int64_t UnixMs() {
+    FILETIME ft;
+    GetSystemTimeAsFileTime(&ft);
+    const uint64_t t = (uint64_t(ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
+    return int64_t((t - 116444736000000000ull) / 10000ull);
+}
+
+// Meta is bound to the receiving role ("pc" | "phone"), so it can't be bounced back to its sender.
+inline bool MetaAad(const char* to, std::string* aad) {
+    if (!to || (strcmp(to, "pc") != 0 && strcmp(to, "phone") != 0)) return false;
+    *aad = std::string("island-meta-v2:") + to;
+    return true;
+}
+
+// to: the receiving role.
+inline std::string EncryptMeta(const PairKeys& keys, const Meta& m, const char* to) {
+    std::string aad;
+    if (!MetaAad(to, &aad)) return std::string();
+    const std::string json = std::string("{\"v\":2,\"kind\":") + JsonQuote(m.kind) + ",\"name\":" + JsonQuote(m.name) +
+                             ",\"size\":" + std::to_string(m.size) + ",\"mime\":" + JsonQuote(m.mime) +
+                             ",\"noncePrefix\":" + JsonQuote(B64u(m.noncePrefix, 8)) +
+                             ",\"chunk\":" + std::to_string(kChunk) + ",\"t\":" + std::to_string(m.t) + "}";
+    uint8_t nonce[kNonce];
+    if (!RandomBytes(nonce, kNonce)) return std::string();
+    Bytes ct;
+    if (!keys.aes.Encrypt(nonce, reinterpret_cast<const uint8_t*>(aad.data()), aad.size(),
+                          reinterpret_cast<const uint8_t*>(json.data()), json.size(), &ct)) {
+        return std::string();
+    }
+    Bytes all(nonce, nonce + kNonce);
+    all.insert(all.end(), ct.begin(), ct.end());
+    return B64u(all);
+}
+
+// to: our own role. False if it isn't for us or is malformed. Sets m->stale when `t` is outside the
+// accepted window: callers then delete it without saving.
+inline bool DecryptMeta(const PairKeys& keys, const std::string& text, const char* to, Meta* m,
+                        int64_t now = UnixMs()) {
+    Bytes raw, plain;
+    std::string aad;
+    if (!MetaAad(to, &aad)) return false;
+    if (!UnB64u(text, &raw) || raw.size() < kNonce + kTag) return false;
+    if (!keys.aes.Decrypt(raw.data(), reinterpret_cast<const uint8_t*>(aad.data()), aad.size(),
+                          raw.data() + kNonce, raw.size() - kNonce, &plain)) {
+        return false;
+    }
+    Json j;
+    if (!ParseJson(std::string_view(reinterpret_cast<const char*>(plain.data()), plain.size()), &j)) return false;
+    const double size = j.Num("size");
+    if (j.Num("v") != 2 || j.Num("chunk") != double(kChunk) || size < 0 || size > 9.0e15) return false;
+    const Json* t = j.Get("t");
+    if (!t || t->type != Json::Type::Number || !(t->num >= -9007199254740991.0 && t->num <= 9007199254740991.0) ||
+        double(int64_t(t->num)) != t->num) {
+        return false;
+    }
+    Bytes prefix;
+    if (!UnB64u(j.Str("noncePrefix"), &prefix) || prefix.size() != 8) return false;
+    m->kind = j.Str("kind") == "text" ? "text" : "file";
+    m->name = j.Str("name");
+    m->mime = j.Str("mime");
+    m->size = uint64_t(size);
+    memcpy(m->noncePrefix, prefix.data(), 8);
+    m->t = int64_t(t->num);
+    m->stale = m->t < now - kMetaMaxAgeMs || m->t > now + kMetaMaxSkewMs;
+    return true;
+}
+
+// ── signals (PROTOCOL.md "Signals") ─────────────────────────────────────────
+// Small live messages over the WebSocket (phone battery, ring my phone). Never stored by the relay.
+constexpr int64_t kSignalMaxSkewMs = 120ll * 1000;
+constexpr size_t kMaxSignalChars = 2800;  // the relay's limit on one signal's base64url text
+
+inline bool SignalAad(const char* to, std::string* aad) {
+    if (!to || (strcmp(to, "pc") != 0 && strcmp(to, "phone") != 0)) return false;
+    *aad = std::string("island-signal-v1:") + to;
+    return true;
+}
+
+// Clipboard sync (PROTOCOL.md, kind "clipboard"): the text plus a "p" filler, so every clipboard signal has the
+// same length and the relay can't tell a 6-digit code from a paragraph. "" if the text, once JSON-escaped, is
+// too long for one signal (the user sends that with Ctrl+Alt+P instead).
+constexpr size_t kClipboardQuotedMax = 1900;
+inline std::string ClipboardSignalFields(const std::string& utf8) {
+    const std::string quoted = JsonQuote(utf8);
+    if (quoted.size() > kClipboardQuotedMax) return std::string();
+    return "\"text\":" + quoted + ",\"p\":\"" + std::string(kClipboardQuotedMax - quoted.size(), 'x') + "\"";
+}
+
+// fields: extra JSON members, e.g. "\"ringing\":true" (may be empty). to: the receiving role. "" on failure.
+inline std::string EncryptSignal(const PairKeys& keys, const std::string& kind, const std::string& fields,
+                                 const char* to, int64_t now = UnixMs()) {
+    std::string aad;
+    if (!SignalAad(to, &aad)) return std::string();
+    uint8_t n[12];
+    uint8_t nonce[kNonce];
+    if (!RandomBytes(n, sizeof(n)) || !RandomBytes(nonce, kNonce)) return std::string();
+    const std::string json = std::string("{\"v\":1,\"kind\":") + JsonQuote(kind) + ",\"t\":" + std::to_string(now) +
+                             ",\"n\":" + JsonQuote(B64u(n, sizeof(n))) + (fields.empty() ? "" : "," + fields) + "}";
+    Bytes ct;
+    if (!keys.aes.Encrypt(nonce, reinterpret_cast<const uint8_t*>(aad.data()), aad.size(),
+                          reinterpret_cast<const uint8_t*>(json.data()), json.size(), &ct)) {
+        return std::string();
+    }
+    Bytes all(nonce, nonce + kNonce);
+    all.insert(all.end(), ct.begin(), ct.end());
+    return B64u(all);
+}
+
+// to: our own role. False if it isn't for us, is malformed or is more than 2 min off our clock.
+// `out` gets the whole body, `kind` and `id` (its "n", for the caller's replay check) too.
+inline bool DecryptSignal(const PairKeys& keys, const std::string& text, const char* to, Json* out,
+                          std::string* kind, std::string* id, int64_t now = UnixMs()) {
+    std::string aad;
+    Bytes raw, plain;
+    if (!SignalAad(to, &aad) || text.size() > 4096) return false;
+    if (!UnB64u(text, &raw) || raw.size() < kNonce + kTag) return false;
+    if (!keys.aes.Decrypt(raw.data(), reinterpret_cast<const uint8_t*>(aad.data()), aad.size(),
+                          raw.data() + kNonce, raw.size() - kNonce, &plain)) {
+        return false;
+    }
+    Json j;
+    if (!ParseJson(std::string_view(reinterpret_cast<const char*>(plain.data()), plain.size()), &j)) return false;
+    const Json* k = j.Get("kind");
+    const Json* t = j.Get("t");
+    const Json* n = j.Get("n");
+    if (j.Num("v") != 1 || !k || k->type != Json::Type::String || k->str.empty() || k->str.size() > 32) return false;
+    if (!t || t->type != Json::Type::Number || !(t->num >= -9007199254740991.0 && t->num <= 9007199254740991.0) ||
+        double(int64_t(t->num)) != t->num) {
+        return false;
+    }
+    if (!n || n->type != Json::Type::String || n->str.size() != 16) return false;
+    for (char c : n->str) {
+        if (!isalnum(static_cast<unsigned char>(c)) && c != '-' && c != '_') return false;
+    }
+    const int64_t at = int64_t(t->num);
+    if (at < now - kSignalMaxSkewMs || at > now + kSignalMaxSkewMs) return false;
+    *kind = k->str;
+    *id = n->str;
+    *out = std::move(j);
+    return true;
+}
+
+// Signal ids ("n") seen in the last 5 minutes, so a relay can't replay one. Memory only. Not thread-safe.
+class SignalSeen {
+   public:
+    // True if `id` is new (and remembers it), false for a replay.
+    bool Add(const std::string& id, int64_t now = UnixMs()) {
+        entries_.erase(std::remove_if(entries_.begin(), entries_.end(),
+                                      [&](const std::pair<std::string, int64_t>& e) { return e.second < now - kKeepMs; }),
+                       entries_.end());
+        for (const auto& e : entries_) {
+            if (e.first == id) return false;
+        }
+        if (entries_.size() >= 512) entries_.erase(entries_.begin());
+        entries_.emplace_back(id, now);
+        return true;
+    }
+
+   private:
+    static constexpr int64_t kKeepMs = 5ll * 60 * 1000;
+    std::vector<std::pair<std::string, int64_t>> entries_;
+};
+
+// noncePrefixes of messages this receiver finished or discarded, so a relay re-serving one is caught
+// (PROTOCOL.md "Replay protection"). Not secret. Persisted as text: "IDR1\n" then "<hex prefix> <ms>\n".
+// An entry is kept until 48 h past max(time seen, meta.t): as long as a replay's `t` isn't stale, its
+// entry is still here.
+class ReplayList {
+   public:
+    static constexpr size_t kMaxEntries = 4096;
+
+    // Forgets what is in memory and reads `path` (an empty path = memory only).
+    void Load(const std::wstring& path, int64_t now = UnixMs()) {
+        path_ = path;
+        entries_.clear();
+        if (path_.empty()) return;
+        HANDLE h = CreateFileW(path_.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+        if (h == INVALID_HANDLE_VALUE) return;
+        std::string text(512 * 1024, '\0');
+        DWORD got = 0;
+        const BOOL ok = ReadFile(h, text.data(), DWORD(text.size()), &got, nullptr);
+        CloseHandle(h);
+        if (!ok) return;
+        text.resize(got);
+        if (text.compare(0, 5, "IDR1\n") != 0) return;
+        size_t pos = 5;
+        while (pos < text.size()) {
+            size_t nl = text.find('\n', pos);
+            if (nl == std::string::npos) nl = text.size();
+            const std::string line = text.substr(pos, nl - pos);
+            pos = nl + 1;
+            Entry e;
+            if (line.size() < 18 || line[16] != ' ' || !UnHex(line.data(), e.prefix)) continue;
+            char* end = nullptr;
+            e.at = strtoll(line.c_str() + 17, &end, 10);
+            if (end == line.c_str() + 17 || *end != '\0') continue;
+            entries_.push_back(e);
+        }
+        Trim(now);
+    }
+
+    bool Contains(const uint8_t prefix[8]) const {
+        for (const Entry& e : entries_) {
+            if (memcmp(e.prefix, prefix, 8) == 0) return true;
+        }
+        return false;
+    }
+
+    // Remembers a message (t = its meta.t) and saves the list. False if the save failed.
+    bool Add(const uint8_t prefix[8], int64_t t, int64_t now = UnixMs()) {
+        const int64_t at = std::max(now, t);
+        bool found = false;
+        for (Entry& e : entries_) {
+            if (memcmp(e.prefix, prefix, 8) == 0) {
+                e.at = std::max(e.at, at);
+                found = true;
+            }
+        }
+        if (!found) {
+            Entry e;
+            memcpy(e.prefix, prefix, 8);
+            e.at = at;
+            entries_.push_back(e);
+        }
+        Trim(now);
+        return Save();
+    }
+
+    // Forgets everything and deletes the file (unpair).
+    void Clear() {
+        entries_.clear();
+        if (!path_.empty()) DeleteFileW(path_.c_str());
+    }
+
+    size_t Size() const { return entries_.size(); }
+
+   private:
+    struct Entry {
+        uint8_t prefix[8] = {};
+        int64_t at = 0;
+    };
+
+    static bool UnHex(const char* s, uint8_t out[8]) {
+        for (int i = 0; i < 16; ++i) {
+            const char c = s[i];
+            const int v = (c >= '0' && c <= '9') ? c - '0' : (c >= 'a' && c <= 'f') ? c - 'a' + 10 : -1;
+            if (v < 0) return false;
+            if (i % 2 == 0) out[i / 2] = uint8_t(v << 4);
+            else out[i / 2] = uint8_t(out[i / 2] | v);
+        }
+        return true;
+    }
+
+    // Drops expired entries, then the oldest ones above kMaxEntries.
+    void Trim(int64_t now) {
+        entries_.erase(std::remove_if(entries_.begin(), entries_.end(),
+                                      [&](const Entry& e) { return e.at < now - kMetaMaxAgeMs; }),
+                       entries_.end());
+        if (entries_.size() > kMaxEntries) {
+            std::sort(entries_.begin(), entries_.end(), [](const Entry& a, const Entry& b) { return a.at > b.at; });
+            entries_.resize(kMaxEntries);
+        }
+    }
+
+    bool Save() const {
+        if (path_.empty()) return true;
+        std::string text = "IDR1\n";
+        for (const Entry& e : entries_) text += Hex(e.prefix, 8) + " " + std::to_string(e.at) + "\n";
+        const std::wstring tmp = path_ + L".tmp";
+        HANDLE h = CreateFileW(tmp.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+        if (h == INVALID_HANDLE_VALUE) return false;
+        DWORD written = 0;
+        const BOOL ok = WriteFile(h, text.data(), DWORD(text.size()), &written, nullptr) && written == text.size() &&
+                        FlushFileBuffers(h);
+        CloseHandle(h);
+        if (!ok || !MoveFileExW(tmp.c_str(), path_.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+            DeleteFileW(tmp.c_str());
+            return false;
+        }
+        return true;
+    }
+
+    std::vector<Entry> entries_;
+    std::wstring path_;
+};
+
+// Decrypts a ciphertext stream block by block (PROTOCOL.md "Body").
+class BlockDecryptor {
+   public:
+    BlockDecryptor(const PairKeys& keys, const Meta& meta) : keys_(keys), meta_(meta) {
+        blocks_ = BlockCount(meta.size);
+        buf_.reserve(kChunk + kTag);
+    }
+
+    // Feeds ciphertext. Calls sink(plain, len) for each finished block. False = reject the message.
+    bool Feed(const uint8_t* data, size_t len, const std::function<bool(const uint8_t*, size_t)>& sink) {
+        while (len > 0) {
+            if (index_ >= blocks_) return false;  // trailing data
+            const size_t want = ExpectLen(index_);
+            const size_t take = std::min(len, want - buf_.size());
+            buf_.insert(buf_.end(), data, data + take);
+            data += take;
+            len -= take;
+            if (buf_.size() == want) {
+                uint8_t nonce[kNonce];
+                BlockNonce(meta_.noncePrefix, uint32_t(index_), nonce);
+                const uint8_t aad = index_ == blocks_ - 1 ? 1 : 0;
+                if (!keys_.aes.Decrypt(nonce, &aad, 1, buf_.data(), buf_.size(), &plain_)) return false;
+                produced_ += plain_.size();
+                ++index_;
+                buf_.clear();
+                if (!sink(plain_.data(), plain_.size())) return false;
+            }
+        }
+        return true;
+    }
+
+    bool Finished() const { return index_ == blocks_ && buf_.empty() && produced_ == meta_.size; }
+
+    // Index of the next block to decrypt.
+    uint64_t Next() const { return index_; }
+
+    // A download broke off mid-block: forget the partial ciphertext so a retry of the same part
+    // starts that block from its first byte again.
+    void DropPartial() { buf_.clear(); }
+
+    // Resume: blocks before `index` were already decrypted and saved (all full CHUNK blocks).
+    void StartAt(uint64_t index) {
+        index_ = std::min(index, blocks_ - 1);
+        produced_ = index_ * kChunk;
+        buf_.clear();
+    }
+
+   private:
+    size_t ExpectLen(uint64_t i) const {
+        return size_t(i < blocks_ - 1 ? kChunk + kTag : meta_.size - (blocks_ - 1) * kChunk + kTag);
+    }
+    const PairKeys& keys_;
+    Meta meta_;
+    uint64_t blocks_ = 1;
+    uint64_t index_ = 0;
+    uint64_t produced_ = 0;
+    Bytes buf_;
+    Bytes plain_;
+};
+
+// ── URL + HTTP (WinHTTP, synchronous) ────────────────────────────────────────
+struct Endpoint {
+    bool https = true;
+    std::wstring host;
+    INTERNET_PORT port = INTERNET_DEFAULT_HTTPS_PORT;
+    std::wstring basePath;  // without trailing slash, usually empty
+};
+
+inline bool ParseEndpoint(std::wstring url, Endpoint* out) {
+    const size_t a = url.find_first_not_of(L" \t\r\n\"'");
+    if (a == std::wstring::npos) return false;
+    url = url.substr(a, url.find_last_not_of(L" \t\r\n\"'") - a + 1);
+    if (url.find(L"://") == std::wstring::npos) url = L"https://" + url;
+    URL_COMPONENTS uc = {};
+    uc.dwStructSize = sizeof(uc);
+    wchar_t host[256] = {};
+    wchar_t path[1024] = {};
+    uc.lpszHostName = host;
+    uc.dwHostNameLength = ARRAYSIZE(host);
+    uc.lpszUrlPath = path;
+    uc.dwUrlPathLength = ARRAYSIZE(path);
+    if (!WinHttpCrackUrl(url.c_str(), DWORD(url.size()), 0, &uc) || host[0] == 0) return false;
+    if (uc.nScheme != INTERNET_SCHEME_HTTPS && uc.nScheme != INTERNET_SCHEME_HTTP) return false;
+    if (uc.nScheme == INTERNET_SCHEME_HTTP) {
+        // Plain http would expose the auth token and the traffic pattern: only for a local test relay.
+        const std::wstring h = host;
+        const auto endsWith = [&](const wchar_t* suffix) {
+            const size_t n = wcslen(suffix);
+            return h.size() >= n && _wcsicmp(h.c_str() + h.size() - n, suffix) == 0;
+        };
+        if (!(_wcsicmp(h.c_str(), L"localhost") == 0 || endsWith(L".localhost") || h == L"127.0.0.1" ||
+              h == L"::1" || h == L"[::1]")) {
+            return false;
+        }
+    }
+    out->https = uc.nScheme == INTERNET_SCHEME_HTTPS;
+    out->host = host;
+    out->port = uc.nPort;
+    std::wstring p = path;
+    while (!p.empty() && p.back() == L'/') p.pop_back();
+    out->basePath = p;
+    return true;
+}
+
+inline std::wstring EndpointString(const Endpoint& e) {
+    std::wstring s = (e.https ? L"https://" : L"http://") + e.host;
+    if ((e.https && e.port != 443) || (!e.https && e.port != 80)) s += L":" + std::to_wstring(e.port);
+    return s + e.basePath;
+}
+
+struct HttpResult {
+    bool ok = false;     // transport worked and the body was read completely
+    DWORD status = 0;
+    std::string body;    // collected only when no sink is used (capped at 1 MB)
+    std::string error;
+};
+
+// Writes one HINTERNET into a slot that another thread may close to cancel.
+class HandleSlot {
+   public:
+    // False (and nothing stored) when Cancel() already ran: the caller must close `h` and give up,
+    // otherwise a cancel that landed just before Set() would be lost and the call could block.
+    bool Set(HINTERNET h) {
+        std::lock_guard lock(m_);
+        if (cancelled_) return false;
+        h_ = h;
+        return true;
+    }
+    // Owner: detach and close (if nobody cancelled it first).
+    void Release() {
+        HINTERNET h;
+        {
+            std::lock_guard lock(m_);
+            h = h_;
+            h_ = nullptr;
+        }
+        if (h) WinHttpCloseHandle(h);
+    }
+    // Any thread: abort the pending call.
+    void Cancel() {
+        HINTERNET h;
+        {
+            std::lock_guard lock(m_);
+            h = h_;
+            h_ = nullptr;
+            cancelled_ = true;
+        }
+        if (h) WinHttpCloseHandle(h);
+    }
+    bool Cancelled() {
+        std::lock_guard lock(m_);
+        return cancelled_;
+    }
+    void ResetCancel() {
+        std::lock_guard lock(m_);
+        cancelled_ = false;
+    }
+
+   private:
+    std::mutex m_;
+    HINTERNET h_ = nullptr;
+    bool cancelled_ = false;
+};
+
+class HttpClient {
+   public:
+    HttpClient() = default;
+    HttpClient(const HttpClient&) = delete;
+    HttpClient& operator=(const HttpClient&) = delete;
+    ~HttpClient() { Close(); }
+
+    bool Open(const Endpoint& ep) {
+        Close();
+        ep_ = ep;
+        session_ = WinHttpOpen(L"IslandDrop/1.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
+                               WINHTTP_NO_PROXY_BYPASS, 0);
+        if (!session_) {
+            session_ = WinHttpOpen(L"IslandDrop/1.0", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME,
+                                   WINHTTP_NO_PROXY_BYPASS, 0);
+        }
+        if (!session_) return false;
+        WinHttpSetTimeouts(session_, 15000, 15000, 120000, 120000);
+        return true;
+    }
+
+    void Close() {
+        if (session_) WinHttpCloseHandle(session_);
+        session_ = nullptr;
+    }
+
+    void SetToken(const std::string& token) { token_ = token; }
+    const std::string& token() const { return token_; }
+    const Endpoint& endpoint() const { return ep_; }
+
+    // Retry back-off that a Cancel() cuts short (so shutdown never waits on it). False = cancelled.
+    bool Pause(DWORD ms) {
+        for (DWORD waited = 0; waited < ms; waited += 50) {
+            if (active_.Cancelled()) return false;
+            Sleep(std::min<DWORD>(50, ms - waited));
+        }
+        return !active_.Cancelled();
+    }
+    HINTERNET session() const { return session_; }
+
+    // Cancels the request in flight (from any thread).
+    void Cancel() { active_.Cancel(); }
+    bool Cancelled() { return active_.Cancelled(); }
+    void ResetCancel() { active_.ResetCancel(); }
+
+    HttpResult Request(const wchar_t* method, const std::string& path, const char* contentType,
+                       const void* body, size_t bodyLen,
+                       const std::function<bool(const uint8_t*, size_t)>& sink = nullptr) {
+        HttpResult r;
+        if (!session_) { r.error = "no session"; return r; }
+        if (active_.Cancelled()) { r.error = "cancelled"; return r; }
+        HINTERNET connect = WinHttpConnect(session_, ep_.host.c_str(), ep_.port, 0);
+        if (!connect) { r.error = "connect " + std::to_string(GetLastError()); return r; }
+        const std::wstring fullPath = ep_.basePath + FromUtf8(path);
+        HINTERNET req = WinHttpOpenRequest(connect, method, fullPath.c_str(), nullptr, WINHTTP_NO_REFERER,
+                                           WINHTTP_DEFAULT_ACCEPT_TYPES, ep_.https ? WINHTTP_FLAG_SECURE : 0);
+        if (!req) {
+            r.error = "open " + std::to_string(GetLastError());
+            WinHttpCloseHandle(connect);
+            return r;
+        }
+        if (!active_.Set(req)) {
+            r.error = "cancelled";
+            WinHttpCloseHandle(req);
+            WinHttpCloseHandle(connect);
+            return r;
+        }
+
+        std::wstring headers;
+        if (!token_.empty()) headers += L"Authorization: Bearer " + FromUtf8(token_) + L"\r\n";
+        if (contentType) headers += L"Content-Type: " + FromUtf8(contentType) + L"\r\n";
+
+        const BOOL sent = WinHttpSendRequest(req, headers.empty() ? WINHTTP_NO_ADDITIONAL_HEADERS : headers.c_str(),
+                                             headers.empty() ? 0 : DWORD(-1L), const_cast<void*>(body), DWORD(bodyLen),
+                                             DWORD(bodyLen), 0);
+        if (!sent || !WinHttpReceiveResponse(req, nullptr)) {
+            r.error = active_.Cancelled() ? "cancelled" : "send " + std::to_string(GetLastError());
+            active_.Release();
+            WinHttpCloseHandle(connect);
+            return r;
+        }
+
+        DWORD status = 0;
+        DWORD statusSize = sizeof(status);
+        WinHttpQueryHeaders(req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX,
+                            &status, &statusSize, WINHTTP_NO_HEADER_INDEX);
+        r.status = status;
+
+        const bool toSink = sink && status == 200;
+        std::vector<uint8_t> buf(256 * 1024);
+        bool readOk = true;
+        for (;;) {
+            DWORD avail = 0;
+            if (!WinHttpQueryDataAvailable(req, &avail)) { readOk = false; break; }
+            if (avail == 0) break;
+            DWORD got = 0;
+            if (!WinHttpReadData(req, buf.data(), std::min<DWORD>(avail, DWORD(buf.size())), &got)) {
+                readOk = false;
+                break;
+            }
+            if (got == 0) break;
+            if (toSink) {
+                if (!sink(buf.data(), got)) { readOk = false; r.error = "rejected"; break; }
+            } else if (r.body.size() < 1024 * 1024) {
+                r.body.append(reinterpret_cast<const char*>(buf.data()), got);
+            }
+        }
+        if (!readOk && r.error.empty()) r.error = active_.Cancelled() ? "cancelled" : "read " + std::to_string(GetLastError());
+        r.ok = readOk;
+        active_.Release();
+        WinHttpCloseHandle(connect);
+        return r;
+    }
+
+   private:
+    Endpoint ep_;
+    HINTERNET session_ = nullptr;
+    std::string token_;
+    HandleSlot active_;
+};
+
+// ── WebSocket (WinHTTP) ──────────────────────────────────────────────────────
+class WebSocketClient {
+   public:
+    // Blocking connect. True when upgraded.
+    bool Connect(HINTERNET session, const Endpoint& ep, const std::string& path, const std::string& token) {
+        Abort();
+        {
+            std::lock_guard lock(m_);
+            if (stopped_) return false;
+            cancelled_ = false;
+        }
+        HINTERNET connect = WinHttpConnect(session, ep.host.c_str(), ep.port, 0);
+        if (!connect) return false;
+        const std::wstring fullPath = ep.basePath + FromUtf8(path);
+        HINTERNET req = WinHttpOpenRequest(connect, L"GET", fullPath.c_str(), nullptr, WINHTTP_NO_REFERER,
+                                           WINHTTP_DEFAULT_ACCEPT_TYPES, ep.https ? WINHTTP_FLAG_SECURE : 0);
+        bool ok = false;
+        if (req && WinHttpSetOption(req, WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET, nullptr, 0)) {
+            pendingUpgrade_.Set(req);
+            bool abortedEarly;
+            {
+                // An Abort() that ran before Set() could not close `req`; it did set cancelled_.
+                std::lock_guard lock(m_);
+                abortedEarly = cancelled_;
+            }
+            const std::wstring headers = L"Authorization: Bearer " + FromUtf8(token) + L"\r\n";
+            if (!abortedEarly &&
+                WinHttpSendRequest(req, headers.c_str(), DWORD(-1L), WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+                WinHttpReceiveResponse(req, nullptr)) {
+                DWORD status = 0;
+                DWORD size = sizeof(status);
+                WinHttpQueryHeaders(req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+                                    WINHTTP_HEADER_NAME_BY_INDEX, &status, &size, WINHTTP_NO_HEADER_INDEX);
+                lastStatus_ = status;
+                if (status == 101) {
+                    HINTERNET ws = WinHttpWebSocketCompleteUpgrade(req, 0);
+                    if (ws) {
+                        std::lock_guard lock(m_);
+                        if (!cancelled_) {
+                            ws_ = ws;
+                            ok = true;
+                        } else {
+                            WinHttpCloseHandle(ws);
+                        }
+                    }
+                }
+            }
+            pendingUpgrade_.Release();
+        } else if (req) {
+            WinHttpCloseHandle(req);
+        }
+        WinHttpCloseHandle(connect);
+        return ok;
+    }
+
+    DWORD LastStatus() const { return lastStatus_; }
+
+    // Blocking. Returns false when the socket closed or failed.
+    bool ReceiveText(std::string* out) {
+        out->clear();
+        HINTERNET ws = Handle();
+        if (!ws) return false;
+        char buf[4096];
+        for (;;) {
+            DWORD read = 0;
+            WINHTTP_WEB_SOCKET_BUFFER_TYPE type;
+            if (WinHttpWebSocketReceive(ws, buf, sizeof(buf), &read, &type) != NO_ERROR) return false;
+            if (type == WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE) return false;
+            if (out->size() < 64 * 1024) out->append(buf, read);
+            if (type == WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE || type == WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE) {
+                return true;
+            }
+        }
+    }
+
+    bool SendText(const std::string& text) {
+        std::lock_guard lock(m_);
+        if (!ws_) return false;
+        return WinHttpWebSocketSend(ws_, WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE,
+                                    const_cast<char*>(text.data()), DWORD(text.size())) == NO_ERROR;
+    }
+
+    // Any thread: close the socket so a blocked ReceiveText returns.
+    void Abort() {
+        HINTERNET ws;
+        {
+            std::lock_guard lock(m_);
+            ws = ws_;
+            ws_ = nullptr;
+            cancelled_ = true;
+        }
+        pendingUpgrade_.Cancel();
+        pendingUpgrade_.ResetCancel();
+        if (ws) WinHttpCloseHandle(ws);
+    }
+
+    // Shutdown: Abort() for good, so a Connect() racing with it can never leave a socket open.
+    void Stop() {
+        {
+            std::lock_guard lock(m_);
+            stopped_ = true;
+        }
+        Abort();
+    }
+
+    bool Connected() {
+        std::lock_guard lock(m_);
+        return ws_ != nullptr;
+    }
+
+   private:
+    HINTERNET Handle() {
+        std::lock_guard lock(m_);
+        return ws_;
+    }
+    std::mutex m_;
+    HINTERNET ws_ = nullptr;
+    bool cancelled_ = false;
+    bool stopped_ = false;
+    DWORD lastStatus_ = 0;
+    HandleSlot pendingUpgrade_;
+};
+
+// ── protocol client ──────────────────────────────────────────────────────────
+struct InboxItem {
+    std::string id;
+    std::string meta;
+    uint64_t size = 0;
+    uint64_t parts = 1;
+    uint64_t received = 0;  // < parts while the sender is still uploading
+};
+
+class RelayClient {
+   public:
+    bool Open(const Endpoint& ep, const PairKeys* keys) {
+        keys_ = keys;
+        if (!http_.Open(ep)) return false;
+        http_.SetToken(keys ? keys->authToken : std::string());
+        return true;
+    }
+
+    HttpClient& http() { return http_; }
+
+    // 200 = ok, 409 = pairId already taken by another key, 0 = network.
+    DWORD Register() {
+        const std::string body = "{\"pairId\":" + JsonQuote(keys_->pairId) + ",\"authHash\":" + JsonQuote(keys_->authHash) + "}";
+        // Same client (so http().Cancel() reaches this call too), sent without the Authorization header.
+        const std::string token = http_.token();
+        http_.SetToken(std::string());
+        const HttpResult r = http_.Request(L"POST", "/api/register", "application/json", body.data(), body.size());
+        http_.SetToken(token);
+        return r.ok ? r.status : 0;
+    }
+
+    // Returns HTTP status (0 = network error).
+    DWORD Inbox(const char* role, std::vector<InboxItem>* items) {
+        items->clear();
+        const HttpResult r = http_.Request(L"GET", Base() + "/inbox?for=" + role, nullptr, nullptr, 0);
+        if (!r.ok) return 0;
+        if (r.status != 200) return r.status;
+        Json j;
+        if (!ParseJson(r.body, &j)) return 0;
+        const Json* arr = j.Get("items");
+        if (!arr || arr->type != Json::Type::Array) return 0;
+        for (const Json& it : arr->arr) {
+            InboxItem item;
+            item.id = it.Str("id");
+            item.meta = it.Str("meta");
+            // Informational only: transfers are sized from the authenticated metadata, never from these.
+            item.size = ClampToU64(it.Num("size", 0), 0);
+            const double parts = it.Num("parts", 1);
+            item.parts = std::max<uint64_t>(1, ClampToU64(parts, 1));
+            item.received = ClampToU64(it.Num("received", parts), 0);
+            if (IsSafeId(item.id)) items->push_back(std::move(item));
+        }
+        return 200;
+    }
+
+    // Streams one message part by part (PROTOCOL.md v2): parts can still be uploading, the relay
+    // holds each request up to 25 s for the next one. sink gets plaintext; progress(partsDone, parts);
+    // waiting(true) while the sender hasn't caught up. Deletes the message on the relay when done.
+    // Returns 200 = ok, 1 = cryptographic failure (drop it), 2 = sender stopped, 3 = gone/cancelled,
+    // 401 = unpaired, 0 = network / cancelled locally.
+    DWORD Download(const InboxItem& item, const Meta& meta,
+                   const std::function<bool(const uint8_t*, size_t)>& sink,
+                   const std::function<void(uint64_t, uint64_t)>& progress,
+                   const std::function<void(bool)>& waiting = nullptr, uint64_t firstPart = 1) {
+        if (!IsSafeId(item.id)) return 3;
+        BlockDecryptor dec(*keys_, meta);
+        const uint64_t parts = BlockCount(meta.size);
+        firstPart = std::clamp<uint64_t>(firstPart, 1, parts);
+        dec.StartAt(firstPart - 1);
+        // Acks free relay storage; each costs a storage write, so they're batched every 4 parts, but
+        // everything before `n` is always acked while waiting (the sender may be blocked on a full
+        // buffer) and right after resuming.
+        uint64_t acked = 0;
+        bool lastWaited = true;
+        for (uint64_t n = firstPart; n <= parts; ++n) {
+            int failures = 0;
+            for (;;) {
+                if (http_.Cancelled()) return 0;
+                const uint64_t ack = (n - 1 > acked && (n - 1 - acked >= 4 || lastWaited)) ? n - 1 : 0;
+                std::string path = Base() + "/part/" + item.id + "?n=" + std::to_string(n) + "&wait=1";
+                if (ack) path += "&ack=" + std::to_string(ack);
+                bool sinkOk = true;
+                bool cryptoFail = false;
+                const HttpResult r = http_.Request(L"GET", path, nullptr, nullptr, 0,
+                                                   [&](const uint8_t* d, size_t len) {
+                                                       const bool ok = dec.Feed(d, len, [&](const uint8_t* p, size_t pl) {
+                                                           sinkOk = sink(p, pl);
+                                                           return sinkOk;
+                                                       });
+                                                       if (!ok && sinkOk) cryptoFail = true;
+                                                       return ok;
+                                                   });
+                if (cryptoFail) return 1;
+                if (!sinkOk) return 0;
+                if (r.ok && ack) acked = ack;
+                lastWaited = r.ok && r.status == 204;
+                // Part n is block n-1. If the body broke off (or came up short) before that block was
+                // complete, retry the part from its first byte: keeping the half block would make the
+                // retry (or the next part) fail authentication and the whole message be discarded.
+                const bool blockDone = dec.Next() >= n;
+                if (r.status == 200 && !blockDone) dec.DropPartial();
+                if (r.status == 200 && blockDone) {
+                    if (waiting) waiting(false);
+                    if (progress) progress(n, parts);
+                    break;
+                }
+                if (r.ok && r.status == 204) {
+                    if (waiting) waiting(true);
+                    continue;
+                }
+                if (r.ok && r.status == 401) return 401;
+                if (r.ok && r.status == 404) return 3;
+                if (r.ok && r.status == 410) return 2;
+                if (++failures > 6) return 0;
+                if (!http_.Pause(DWORD(1000 * failures))) return 0;
+            }
+        }
+        if (!dec.Finished()) return 1;
+        Delete(item.id);
+        return 200;
+    }
+
+    bool Delete(const std::string& msgId) {
+        const HttpResult r = http_.Request(L"DELETE", Base() + "/file/" + msgId, nullptr, nullptr, 0);
+        return r.ok && (r.status == 200 || r.status == 404);
+    }
+
+    bool Unpair() {
+        const HttpResult r = http_.Request(L"DELETE", Base(), nullptr, nullptr, 0);
+        return r.ok && (r.status == 200 || r.status == 401);
+    }
+
+    // Encrypts and uploads. read(offset, buf, len) fills plaintext. Parts wait while the relay's buffer
+    // is full (the receiver hasn't caught up); waiting(true) reports that. Returns "" on success.
+    std::string Send(const char* to, Meta meta,
+                     const std::function<bool(uint64_t, uint8_t*, size_t)>& read,
+                     const std::function<void(uint64_t done, uint64_t total)>& progress,
+                     const std::function<bool()>& cancelled,
+                     const std::function<void(bool)>& waiting = nullptr) {
+        if (!keys_) return "network";   // not opened: there is no relay
+        if (!RandomBytes(meta.noncePrefix, 8)) return "random";
+        meta.t = UnixMs();
+        const std::string encMeta = EncryptMeta(*keys_, meta, to);
+        if (encMeta.empty()) return "encrypt";
+        const uint64_t total = CipherSize(meta.size);
+        const std::string body = "{\"meta\":" + JsonQuote(encMeta) + ",\"size\":" + std::to_string(total) + "}";
+        HttpResult r = http_.Request(L"POST", Base() + "/send?to=" + to, "application/json", body.data(), body.size());
+        if (!r.ok) return "network";
+        if (r.status == 401) return "unpaired";
+        if (r.status == 413) return "too large";
+        if (r.status != 200) return "server " + std::to_string(r.status);
+        Json j;
+        if (!ParseJson(r.body, &j)) return "bad reply";
+        const std::string msgId = j.Str("msgId");
+        if (!IsSafeId(msgId)) return "bad reply";
+        lastId_ = msgId;
+
+        const uint64_t blocks = BlockCount(meta.size);
+        Bytes plain;
+        Bytes cipher;
+        uint64_t done = 0;
+        auto abandon = [&](const std::string& why) {
+            Delete(msgId);
+            return why;
+        };
+        for (uint64_t i = 0; i < blocks; ++i) {
+            if (cancelled && cancelled()) return abandon("cancelled");
+            const uint64_t off = i * kChunk;
+            const size_t len = size_t(std::min<uint64_t>(kChunk, meta.size - off));
+            plain.resize(len);
+            if (len && !read(off, plain.data(), len)) return abandon("read");
+            uint8_t nonce[kNonce];
+            BlockNonce(meta.noncePrefix, uint32_t(i), nonce);
+            const uint8_t aad = i == blocks - 1 ? 1 : 0;
+            if (!keys_->aes.Encrypt(nonce, &aad, 1, plain.data(), len, &cipher)) return abandon("encrypt");
+
+            int failures = 0;
+            ULONGLONG lastProgress = GetTickCount64();
+            for (;;) {
+                if (cancelled && cancelled()) return abandon("cancelled");
+                r = http_.Request(L"PUT", Base() + "/part/" + msgId + "?n=" + std::to_string(i + 1),
+                                  "application/octet-stream", cipher.data(), cipher.size());
+                if (r.ok && r.status == 200) break;
+                if (r.ok && r.status == 429) {
+                    // Relay full: the receiver has to download some first. The relay already waited 25 s.
+                    if (waiting) waiting(true);
+                    if (GetTickCount64() - lastProgress > 15ull * 60 * 1000) return abandon("receiver not downloading");
+                    continue;
+                }
+                if (r.ok && r.status == 401) return "unpaired";
+                if (r.ok && r.status == 404) return "cancelled by the receiver";
+                if (r.ok && r.status >= 400 && r.status < 500) return abandon("server " + std::to_string(r.status));
+                if (++failures > 6) return abandon("upload failed");
+                if (!http_.Pause(DWORD(1500 * failures))) return "cancelled";
+            }
+            if (waiting) waiting(false);
+            done += cipher.size();
+            if (progress) progress(done, total);
+        }
+        return std::string();
+    }
+    std::string Base() const { return "/api/p/" + keys_->pairId; }
+    const std::string& LastId() const { return lastId_; }   // what the relay called the last thing sent
+
+    static std::string UrlEncode(const std::string& s) {
+        static const char* kHex = "0123456789ABCDEF";
+        std::string out;
+        for (unsigned char c : s) {
+            if (isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') {
+                out.push_back(char(c));
+            } else {
+                out.push_back('%');
+                out.push_back(kHex[c >> 4]);
+                out.push_back(kHex[c & 15]);
+            }
+        }
+        return out;
+    }
+
+   private:
+    const PairKeys* keys_ = nullptr;
+    HttpClient http_;
+    std::string lastId_;
+};
+
+// ── the phone on the same Wi-Fi (PROTOCOL.md "Same Wi-Fi") ───────────────────
+// The phone listens and this PC always calls, so no port is opened here and Windows Firewall never asks.
+constexpr uint16_t kLanPort = 47825;
+constexpr size_t kLanMaxData = 1024 * 1024;
+
+inline Bytes LanTag(const Bytes& key, std::string_view label, const uint8_t* data, size_t len) {
+    std::string msg(label);
+    msg.append(reinterpret_cast<const char*>(data), len);
+    return HmacSha256(key, msg);
+}
+
+inline bool SameBytes(const uint8_t* a, const uint8_t* b, size_t len) {  // takes the same time whatever differs
+    uint8_t diff = 0;
+    for (size_t i = 0; i < len; ++i) diff |= uint8_t(a[i] ^ b[i]);
+    return diff == 0;
+}
+
+// An adapter that leads somewhere. Addresses in host order.
+struct LanNet {
+    uint32_t ip = 0;
+    uint32_t mask = 0;
+    uint32_t gateway = 0;
+    bool operator==(const LanNet& o) const { return ip == o.ip && mask == o.mask && gateway == o.gateway; }
+};
+
+// Up, IPv4, with a gateway, Wi-Fi or cable: leaves out VPN tunnels and the virtual adapters of other programs.
+inline std::vector<LanNet> LanNets() {
+    std::vector<LanNet> out;
+    ULONG size = 32 * 1024;
+    std::vector<uint8_t> buf;
+    IP_ADAPTER_ADDRESSES* a = nullptr;
+    const ULONG flags = GAA_FLAG_INCLUDE_GATEWAYS | GAA_FLAG_SKIP_ANYCAST | GAA_FLAG_SKIP_MULTICAST | GAA_FLAG_SKIP_DNS_SERVER;
+    for (int i = 0; i < 3; ++i) {
+        buf.resize(size);
+        a = reinterpret_cast<IP_ADAPTER_ADDRESSES*>(buf.data());
+        const ULONG st = GetAdaptersAddresses(AF_INET, flags, nullptr, a, &size);
+        if (st == NO_ERROR) break;
+        a = nullptr;
+        if (st != ERROR_BUFFER_OVERFLOW) break;
+    }
+    const auto v4 = [](const SOCKET_ADDRESS& s) {
+        return s.lpSockaddr && s.lpSockaddr->sa_family == AF_INET
+                   ? ntohl(reinterpret_cast<const sockaddr_in*>(s.lpSockaddr)->sin_addr.s_addr) : 0u;
+    };
+    for (; a; a = a->Next) {
+        if (a->OperStatus != IfOperStatusUp || !a->FirstGatewayAddress) continue;
+        if (a->IfType != IF_TYPE_IEEE80211 && a->IfType != IF_TYPE_ETHERNET_CSMACD) continue;
+        for (auto* u = a->FirstUnicastAddress; u; u = u->Next) {
+            LanNet n;
+            n.ip = v4(u->Address);
+            n.mask = u->OnLinkPrefixLength ? 0xFFFFFFFFu << (32 - std::min<int>(32, u->OnLinkPrefixLength)) : 0;
+            n.gateway = v4(a->FirstGatewayAddress->Address);
+            if (n.ip) out.push_back(n);
+        }
+    }
+    return out;
+}
+
+struct LanPeer {
+    uint32_t localIp = 0;   // the adapter that reaches it
+    uint32_t ip = 0;
+    uint16_t port = 0;
+};
+
+inline sockaddr_in LanAddress(uint32_t ip, uint16_t port) {
+    sockaddr_in s = {};
+    s.sin_family = AF_INET;
+    s.sin_port = htons(port);
+    s.sin_addr.s_addr = htonl(ip);
+    return s;
+}
+
+// Asks "where is my phone?" once on every adapter, in several ways at once (networks block different ones), and
+// waits up to waitMs for the paired phone's answer. `sweep` also asks every address of a small network.
+inline bool LanFind(const Bytes& key, const std::vector<LanNet>& nets, uint32_t lastIp, bool sweep, DWORD waitMs,
+                    const std::function<bool()>& stop, LanPeer* out, uint16_t port = kLanPort) {
+    uint8_t ask[37] = {'I', 'S', 'L', 'Q', 1};
+    if (key.size() != 32 || !RandomBytes(ask + 5, 16)) return false;
+    const Bytes t = LanTag(key, "find", ask + 5, 16);
+    if (t.size() != 32) return false;
+    memcpy(ask + 21, t.data(), 16);
+
+    std::vector<std::pair<SOCKET, uint32_t>> socks;
+    for (const LanNet& n : nets) {
+        const SOCKET s = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+        if (s == INVALID_SOCKET) continue;
+        sockaddr_in me = LanAddress(n.ip, 0);  // this adapter, not whichever Windows would pick
+        u_long nonBlocking = 1;
+        BOOL yes = TRUE;
+        const DWORD from = htonl(n.ip);
+        if (bind(s, reinterpret_cast<sockaddr*>(&me), sizeof(me)) != 0 || ioctlsocket(s, FIONBIO, &nonBlocking) != 0) {
+            closesocket(s);
+            continue;
+        }
+        setsockopt(s, SOL_SOCKET, SO_BROADCAST, reinterpret_cast<const char*>(&yes), sizeof(yes));
+        setsockopt(s, IPPROTO_IP, IP_MULTICAST_IF, reinterpret_cast<const char*>(&from), sizeof(from));
+        const auto send = [&](uint32_t ip) {
+            const sockaddr_in to = LanAddress(ip, port);
+            sendto(s, reinterpret_cast<const char*>(ask), sizeof(ask), 0, reinterpret_cast<const sockaddr*>(&to), sizeof(to));
+        };
+        if (lastIp) send(lastIp);
+        if (n.gateway && n.gateway != lastIp) send(n.gateway);  // on a hotspot this is the phone itself
+        send(0xEFFF4D4Du);                                      // 239.255.77.77
+        if (n.mask != 0xFFFFFFFFu) send(n.ip | ~n.mask);
+        send(0xFFFFFFFFu);
+        if (sweep && ~n.mask <= 255) {
+            for (uint32_t h = 1; h < ~n.mask; ++h) {
+                if (((n.ip & n.mask) | h) != n.ip) send((n.ip & n.mask) | h);
+            }
+        }
+        socks.push_back({s, n.ip});
+        if (socks.size() >= 16) break;
+    }
+
+    bool found = false;
+    const ULONGLONG until = GetTickCount64() + waitMs;
+    while (!socks.empty() && !found && !(stop && stop())) {
+        const ULONGLONG now = GetTickCount64();
+        if (now >= until) break;
+        fd_set f;
+        FD_ZERO(&f);
+        for (const auto& s : socks) FD_SET(s.first, &f);
+        const long ms = long(std::min<ULONGLONG>(until - now, 100));
+        timeval tv = {0, ms * 1000};
+        if (select(0, &f, nullptr, nullptr, &tv) <= 0) continue;
+        for (const auto& s : socks) {
+            if (found || !FD_ISSET(s.first, &f)) continue;
+            uint8_t a[64];
+            sockaddr_in from = {};
+            int fl = sizeof(from);
+            // An error here is "nobody listens there", the reply to one of the direct questions.
+            const int got = recvfrom(s.first, reinterpret_cast<char*>(a), sizeof(a), 0, reinterpret_cast<sockaddr*>(&from), &fl);
+            if (got != 23 || memcmp(a, "ISLA\x01", 5) != 0) continue;
+            uint8_t seen[18];
+            memcpy(seen, ask + 5, 16);
+            memcpy(seen + 16, a + 5, 2);
+            const Bytes want = LanTag(key, "here", seen, sizeof(seen));
+            if (want.size() != 32 || !SameBytes(want.data(), a + 7, 16)) continue;
+            out->localIp = s.second;
+            out->ip = ntohl(from.sin_addr.s_addr);
+            out->port = uint16_t(a[5] << 8 | a[6]);
+            found = out->port != 0;
+        }
+    }
+    for (const auto& s : socks) closesocket(s.first);
+    return found;
+}
+
+// The encrypted connection to the phone. One thread reads; any thread may send or Abort().
+class LanChannel {
+   public:
+    LanChannel() = default;
+    LanChannel(const LanChannel&) = delete;
+    LanChannel& operator=(const LanChannel&) = delete;
+    ~LanChannel() { Close(); }
+
+    // Runs while waiting (at most every ~250 ms); false gives up.
+    using Wait = std::function<bool()>;
+
+    bool Connect(const LanPeer& peer, const Bytes& key, const Wait& wait, DWORD timeoutMs = 4000) {
+        Close();
+        const SOCKET s = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+        if (s == INVALID_SOCKET) return false;
+        {
+            std::lock_guard lock(m_);
+            s_ = s;
+            aborted_ = stopped_;
+        }
+        u_long nonBlocking = 1;
+        BOOL yes = TRUE;
+        const int buffer = 1024 * 1024;
+        ioctlsocket(s, FIONBIO, &nonBlocking);
+        setsockopt(s, IPPROTO_TCP, TCP_NODELAY, reinterpret_cast<const char*>(&yes), sizeof(yes));
+        setsockopt(s, SOL_SOCKET, SO_SNDBUF, reinterpret_cast<const char*>(&buffer), sizeof(buffer));
+        const sockaddr_in me = LanAddress(peer.localIp, 0);
+        const sockaddr_in to = LanAddress(peer.ip, peer.port);
+        if (bind(s, reinterpret_cast<const sockaddr*>(&me), sizeof(me)) != 0) return Fail();
+        const ULONGLONG deadline = GetTickCount64() + timeoutMs;
+        const Wait inTime = [&] { return GetTickCount64() < deadline && (!wait || wait()); };
+        if (connect(s, reinterpret_cast<const sockaddr*>(&to), sizeof(to)) != 0) {
+            if (WSAGetLastError() != WSAEWOULDBLOCK || !WaitFor(false, inTime)) return Fail();
+            int err = 0;
+            int len = sizeof(err);
+            if (getsockopt(s, SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&err), &len) != 0 || err != 0) return Fail();
+        }
+
+        uint8_t both[64];  // np ‖ nq
+        uint8_t hello[36] = {'I', 'S', 'L', '1'};
+        uint8_t answer[64];
+        if (!RandomBytes(both, 32)) return Fail();
+        memcpy(hello + 4, both, 32);
+        if (!SendAll(hello, sizeof(hello), inTime) || !ReadAll(answer, sizeof(answer), inTime, true)) return Fail();
+        memcpy(both + 32, answer, 32);
+        const Bytes theirs = LanTag(key, "phone", both, 64);
+        if (theirs.size() != 32 || !SameBytes(theirs.data(), answer + 32, 32)) return Fail();
+        const Bytes ours = LanTag(key, "pc", both, 64);
+        if (ours.size() != 32 || !SendAll(ours.data(), 32, inTime)) return Fail();
+        if (!out_.SetKey(LanTag(key, "to-phone", both, 64)) || !in_.SetKey(LanTag(key, "to-pc", both, 64))) return Fail();
+        std::lock_guard lock(sendM_);
+        sent_ = received_ = 0;
+        return true;
+    }
+
+    // type 'J' (JSON text) or 'D' (file bytes).
+    bool Send(char type, const void* data, size_t len, const Wait& wait = nullptr) {
+        if (len > kLanMaxData) return false;
+        std::lock_guard lock(sendM_);
+        plain_.resize(1 + len);
+        plain_[0] = uint8_t(type);
+        if (len) memcpy(plain_.data() + 1, data, len);
+        uint8_t nonce[kNonce];
+        Nonce(sent_++, nonce);
+        if (!out_.Encrypt(nonce, nullptr, 0, plain_.data(), plain_.size(), &cipher_)) return false;
+        const uint32_t n = uint32_t(cipher_.size());
+        const uint8_t head[4] = {uint8_t(n >> 24), uint8_t(n >> 16), uint8_t(n >> 8), uint8_t(n)};
+        cipher_.insert(cipher_.begin(), head, head + 4);  // one packet instead of two
+        if (SendAll(cipher_.data(), cipher_.size(), wait)) return true;
+        Abort();  // half a frame may be out: nothing can follow it
+        return false;
+    }
+    bool SendJson(const std::string& json, const Wait& wait = nullptr) { return Send('J', json.data(), json.size(), wait); }
+
+    // The next frame; data without the type byte. type 0 = the wait gave up before one started.
+    bool Read(char* type, Bytes* data, const Wait& wait) {
+        uint8_t head[4];
+        if (!ReadAll(head, 4, wait)) return false;
+        const uint32_t n = uint32_t(head[0]) << 24 | uint32_t(head[1]) << 16 | uint32_t(head[2]) << 8 | head[3];
+        if (n < 1 + kTag || n > 1 + kLanMaxData + kTag) return false;
+        frame_.resize(n);
+        if (!ReadAll(frame_.data(), n, wait)) return false;
+        uint8_t nonce[kNonce];
+        Nonce(received_++, nonce);
+        if (!in_.Decrypt(nonce, nullptr, 0, frame_.data(), n, data) || data->empty()) return false;
+        *type = char((*data)[0]);
+        data->erase(data->begin());
+        return *type == 'J' || *type == 'D';
+    }
+    // The next JSON frame (file bytes in between end it).
+    bool ReadJson(Json* out, const Wait& wait) {
+        char type = 0;
+        Bytes data;
+        return Read(&type, &data, wait) && type == 'J' &&
+               ParseJson(std::string_view(reinterpret_cast<const char*>(data.data()), data.size()), out);
+    }
+
+    // True if something (or the end of the connection) is there to read. Waits up to ms.
+    bool Readable(DWORD ms) {
+        const SOCKET s = Handle();
+        if (s == INVALID_SOCKET) return true;
+        fd_set f;
+        FD_ZERO(&f);
+        FD_SET(s, &f);
+        timeval tv = {long(ms / 1000), long(ms % 1000) * 1000};
+        return select(0, &f, nullptr, nullptr, &tv) != 0;
+    }
+
+    // Any thread: ends the connection; a blocked Read / Send returns. The socket itself is closed by its owner.
+    void Abort() {
+        std::lock_guard lock(m_);
+        aborted_ = true;
+        if (s_ != INVALID_SOCKET) shutdown(s_, SD_BOTH);
+    }
+    void Stop() {  // until Allow(): a Connect() racing with it can't leave one open
+        {
+            std::lock_guard lock(m_);
+            stopped_ = true;
+        }
+        Abort();
+    }
+    void Allow() {
+        std::lock_guard lock(m_);
+        stopped_ = false;
+    }
+    // Owner thread.
+    void Close() {
+        std::lock_guard send(sendM_);
+        std::lock_guard lock(m_);
+        if (s_ != INVALID_SOCKET) closesocket(s_);
+        s_ = INVALID_SOCKET;
+    }
+    bool Connected() {
+        std::lock_guard lock(m_);
+        return s_ != INVALID_SOCKET && !aborted_;
+    }
+
+   private:
+    SOCKET Handle() {
+        std::lock_guard lock(m_);
+        return aborted_ ? INVALID_SOCKET : s_;
+    }
+    bool Fail() {
+        Close();
+        return false;
+    }
+    static void Nonce(uint64_t counter, uint8_t out[kNonce]) {
+        memset(out, 0, 4);
+        for (int i = 0; i < 8; ++i) out[4 + i] = uint8_t(counter >> (56 - 8 * i));
+    }
+    bool WaitFor(bool read, const Wait& wait) {
+        for (;;) {
+            const SOCKET s = Handle();
+            if (s == INVALID_SOCKET) return false;
+            fd_set f, bad;
+            FD_ZERO(&f);
+            FD_ZERO(&bad);
+            FD_SET(s, &f);
+            FD_SET(s, &bad);  // a refused connect shows up here
+            timeval tv = {0, 250 * 1000};
+            const int r = select(0, read ? &f : nullptr, read ? nullptr : &f, &bad, &tv);
+            if (r < 0) return false;
+            if (r > 0) return true;
+            if (wait && !wait()) return false;
+        }
+    }
+    bool SendAll(const uint8_t* data, size_t len, const Wait& wait) {
+        while (len) {
+            const SOCKET s = Handle();
+            if (s == INVALID_SOCKET) return false;
+            const int n = send(s, reinterpret_cast<const char*>(data), int(std::min<size_t>(len, 256 * 1024)), 0);
+            if (n > 0) {
+                data += n;
+                len -= size_t(n);
+            } else if (n < 0 && WSAGetLastError() == WSAEWOULDBLOCK) {
+                if (!WaitFor(false, wait)) return false;
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+    // always: asks `wait` between reads too, so a deadline holds however slowly the bytes trickle in.
+    bool ReadAll(uint8_t* data, size_t len, const Wait& wait, bool always = false) {
+        while (len) {
+            if (always && !wait()) return false;
+            const SOCKET s = Handle();
+            if (s == INVALID_SOCKET) return false;
+            const int n = recv(s, reinterpret_cast<char*>(data), int(std::min<size_t>(len, 1024 * 1024)), 0);
+            if (n > 0) {
+                data += n;
+                len -= size_t(n);
+            } else if (n < 0 && WSAGetLastError() == WSAEWOULDBLOCK) {
+                if (!WaitFor(true, wait)) return false;
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    std::mutex m_;      // s_, aborted_, stopped_
+    std::mutex sendM_;  // one frame at a time
+    SOCKET s_ = INVALID_SOCKET;
+    bool aborted_ = false;
+    bool stopped_ = false;
+    Aes256Gcm in_, out_;
+    uint64_t sent_ = 0, received_ = 0;
+    Bytes plain_, cipher_, frame_;
+};
+
+struct LanMessage {
+    std::string id;    // b64url of 8 random bytes: kept for every retry
+    bool text = false;
+    std::string name;
+    uint64_t size = 0;
+    std::string mime = "application/octet-stream";
+    int64_t t = 0;
+    Bytes thumb;       // a small JPEG or PNG of it, for showing while it's on its way
+    uint32_t after = 0;    // files that go right after this one, and how big they are: the phone shows them as one
+    uint64_t rest = 0;
+};
+constexpr size_t kLanMaxThumb = 48 * 1024;
+
+inline bool IsLanId(std::string_view id) {
+    if (id.size() != 11) return false;
+    for (const char c : id) {
+        if (!isalnum(static_cast<unsigned char>(c)) && c != '-' && c != '_') return false;
+    }
+    return true;
+}
+
+inline std::string NewLanId() {
+    const Bytes b = RandomBytes(8);
+    return b.size() == 8 ? B64u(b) : std::string();
+}
+
+inline std::string LanFields(const LanMessage& m) {
+    return "\"id\":" + JsonQuote(m.id) + ",\"type\":\"" + (m.text ? "text" : "file") + "\",\"name\":" + JsonQuote(m.name) +
+           ",\"size\":" + std::to_string(m.size) + ",\"mime\":" + JsonQuote(m.mime) + ",\"t\":" + std::to_string(m.t) +
+           (m.thumb.empty() || m.thumb.size() > kLanMaxThumb ? std::string() : ",\"thumb\":\"" + B64u(m.thumb) + "\"") +
+           (m.after ? ",\"after\":" + std::to_string(m.after) + ",\"rest\":" + std::to_string(m.rest) : std::string());
+}
+
+inline bool ReadLanMessage(const Json& j, LanMessage* m) {
+    m->id = j.Str("id");
+    m->text = j.Str("type") == "text";
+    m->name = j.Str("name");
+    m->mime = j.Str("mime");
+    const double size = j.Num("size", -1);
+    if (!IsLanId(m->id) || !(size >= 0 && size <= 9.007e15) || size != floor(size)) return false;
+    m->size = uint64_t(size);
+    const double t = j.Num("t", 0);
+    m->t = t > 0 && t <= 9.007e15 ? int64_t(t) : 0;
+    const std::string thumb = j.Str("thumb");
+    if (thumb.empty() || thumb.size() > kLanMaxThumb * 4 / 3 + 4 || !UnB64u(thumb, &m->thumb)) m->thumb.clear();
+    return true;
+}
+
+// Sends one message. read(offset, buf, len) fills it in; `wait` is asked while the phone takes its time (it may be
+// asking first, or paused) and between frames; false stops. cancelled() = the user stopped it.
+// Returns "" once the phone has saved it, else declined / full / gone / failed / cancelled / read / network.
+inline std::string LanSend(LanChannel& ch, const LanPeer& peer, const Bytes& key, const LanMessage& m,
+                           const std::function<bool(uint64_t, uint8_t*, size_t)>& read,
+                           const std::function<void(uint64_t)>& progress, const LanChannel::Wait& wait,
+                           const std::function<bool()>& cancelled) {
+    const LanChannel::Wait alive = [&] { return !(cancelled && cancelled()) && (!wait || wait()); };
+    const auto broke = [&] { return std::string(cancelled && cancelled() ? "cancelled" : "network"); };
+    if (!ch.Connect(peer, key, alive)) return broke();
+    if (!ch.SendJson("{\"kind\":\"put\"," + LanFields(m) + "}", alive)) return broke();
+    Json j;
+    if (!ch.ReadJson(&j, alive)) return broke();
+    const auto refused = [&]() -> std::string {
+        const std::string why = j.Str("why");
+        return why == "have" ? "" : why == "declined" || why == "full" || why == "gone" ? why : "failed";
+    };
+    if (j.Str("kind") != "go") return refused();
+    const double from = j.Num("from", 0);
+    uint64_t done = from > 0 && from <= double(m.size) ? uint64_t(from) : 0;
+    if (progress) progress(done);
+    Bytes buf(size_t(std::min<uint64_t>(kLanMaxData, m.size)));
+    while (done < m.size) {
+        if (cancelled && cancelled()) {
+            ch.SendJson("{\"kind\":\"cancel\"}", wait);
+            ch.Readable(1000);  // until the phone hung up: closing first could lose the message
+            return "cancelled";
+        }
+        if (ch.Readable(0)) return ch.ReadJson(&j, alive) && j.Str("kind") == "no" ? refused() : broke();
+        const size_t len = size_t(std::min<uint64_t>(kLanMaxData, m.size - done));
+        if (!read(done, buf.data(), len)) {
+            ch.SendJson("{\"kind\":\"cancel\"}", wait);
+            ch.Readable(1000);
+            return "read";
+        }
+        // Stops early when the phone says something meanwhile: that can only be "no".
+        bool said = false;
+        if (!ch.Send('D', buf.data(), len, [&] { return alive() && !(said = ch.Readable(0)); })) return said ? "declined" : broke();
+        done += len;
+        if (progress) progress(done);
+    }
+    if (!ch.ReadJson(&j, alive)) return broke();
+    return j.Str("kind") == "saved" ? "" : refused();
+}
+
+// Fetches something the phone offered, from byte `from` on, into sink. On "" everything is here: save it, then tell the
+// phone with ch.SendJson(saved / no). Else gone / cancelled (by the phone) / size / write / network.
+inline std::string LanFetch(LanChannel& ch, const LanPeer& peer, const Bytes& key, const LanMessage& m, uint64_t from,
+                            const std::function<bool(const uint8_t*, size_t)>& sink,
+                            const std::function<void(uint64_t)>& progress, const LanChannel::Wait& wait) {
+    if (!ch.Connect(peer, key, wait)) return "network";
+    if (!ch.SendJson("{\"kind\":\"get\",\"id\":" + JsonQuote(m.id) + ",\"from\":" + std::to_string(from) + "}", wait)) return "network";
+    Json j;
+    if (!ch.ReadJson(&j, wait)) return "network";
+    if (j.Str("kind") != "go") return "gone";
+    if (j.Num("size", -1) != double(m.size)) return "size";
+    uint64_t done = from;
+    Bytes data;
+    while (done < m.size) {
+        char type = 0;
+        if (!ch.Read(&type, &data, wait)) return "network";
+        if (type == 'J') {
+            if (ParseJson(std::string_view(reinterpret_cast<const char*>(data.data()), data.size()), &j) &&
+                j.Str("kind") == "cancel") {
+                return "cancelled";
+            }
+            continue;
+        }
+        if (data.empty() || data.size() > m.size - done) return "size";
+        if (!sink(data.data(), data.size())) return "write";
+        done += data.size();
+        if (progress) progress(done);
+    }
+    return std::string();
+}
+
+// ── QR code (byte mode, ECC M) ───────────────────────────────────────────────
+struct QrCode {
+    int size = 0;
+    std::vector<uint8_t> modules;  // size*size, row-major, 1 = dark
+    bool Dark(int x, int y) const { return modules[size_t(y) * size + x] != 0; }
+};
+
+namespace qr_detail {
+
+constexpr int kMaxVersion = 20;
+// ECC level M rows from Nayuki's tables (index 0 unused).
+constexpr int8_t kEccPerBlockM[kMaxVersion + 1] = {
+    -1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26};
+constexpr int8_t kBlocksM[kMaxVersion + 1] = {
+    -1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16};
+constexpr int kFormatBitsM = 0;
+
+inline int RawDataModules(int ver) {
+    int result = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+        const int numAlign = ver / 7 + 2;
+        result -= (25 * numAlign - 10) * numAlign - 55;
+        if (ver >= 7) result -= 36;
+    }
+    return result;
+}
+
+inline int DataCodewords(int ver) {
+    return RawDataModules(ver) / 8 - kEccPerBlockM[ver] * kBlocksM[ver];
+}
+
+inline uint8_t GfMul(uint8_t x, uint8_t y) {
+    int z = 0;
+    for (int i = 7; i >= 0; --i) {
+        z = (z << 1) ^ ((z >> 7) * 0x11D);
+        z ^= ((y >> i) & 1) * x;
+    }
+    return uint8_t(z);
+}
+
+inline std::vector<uint8_t> RsDivisor(int degree) {
+    std::vector<uint8_t> result(size_t(degree), 0);
+    result[size_t(degree - 1)] = 1;
+    uint8_t root = 1;
+    for (int i = 0; i < degree; ++i) {
+        for (size_t j = 0; j < result.size(); ++j) {
+            result[j] = GfMul(result[j], root);
+            if (j + 1 < result.size()) result[j] ^= result[j + 1];
+        }
+        root = GfMul(root, 0x02);
+    }
+    return result;
+}
+
+inline std::vector<uint8_t> RsRemainder(const std::vector<uint8_t>& data, const std::vector<uint8_t>& divisor) {
+    std::vector<uint8_t> result(divisor.size(), 0);
+    for (uint8_t b : data) {
+        const uint8_t factor = uint8_t(b ^ result[0]);
+        result.erase(result.begin());
+        result.push_back(0);
+        for (size_t i = 0; i < result.size(); ++i) result[i] ^= GfMul(divisor[i], factor);
+    }
+    return result;
+}
+
+class Builder {
+   public:
+    explicit Builder(int ver) : ver_(ver), size_(ver * 4 + 17),
+                                mod_(size_t(size_) * size_, 0), fn_(size_t(size_) * size_, 0) {}
+
+    void Set(int x, int y, bool dark) { mod_[size_t(y) * size_ + x] = dark ? 1 : 0; }
+    bool Get(int x, int y) const { return mod_[size_t(y) * size_ + x] != 0; }
+    void SetFn(int x, int y, bool dark) {
+        Set(x, y, dark);
+        fn_[size_t(y) * size_ + x] = 1;
+    }
+    bool IsFn(int x, int y) const { return fn_[size_t(y) * size_ + x] != 0; }
+
+    void DrawFunctionPatterns() {
+        for (int i = 0; i < size_; ++i) {
+            SetFn(6, i, i % 2 == 0);
+            SetFn(i, 6, i % 2 == 0);
+        }
+        Finder(3, 3);
+        Finder(size_ - 4, 3);
+        Finder(3, size_ - 4);
+        const std::vector<int> pos = AlignPositions();
+        const int n = int(pos.size());
+        for (int i = 0; i < n; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if ((i == 0 && j == 0) || (i == 0 && j == n - 1) || (i == n - 1 && j == 0)) continue;
+                Align(pos[size_t(i)], pos[size_t(j)]);
+            }
+        }
+        DrawFormat(0);
+        DrawVersion();
+    }
+
+    void DrawFormat(int mask) {
+        const int data = kFormatBitsM << 3 | mask;
+        int rem = data;
+        for (int i = 0; i < 10; ++i) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+        const int bits = (data << 10 | rem) ^ 0x5412;
+        auto bit = [&](int i) { return ((bits >> i) & 1) != 0; };
+        for (int i = 0; i <= 5; ++i) SetFn(8, i, bit(i));
+        SetFn(8, 7, bit(6));
+        SetFn(8, 8, bit(7));
+        SetFn(7, 8, bit(8));
+        for (int i = 9; i < 15; ++i) SetFn(14 - i, 8, bit(i));
+        for (int i = 0; i < 8; ++i) SetFn(size_ - 1 - i, 8, bit(i));
+        for (int i = 8; i < 15; ++i) SetFn(8, size_ - 15 + i, bit(i));
+        SetFn(8, size_ - 8, true);
+    }
+
+    void DrawCodewords(const std::vector<uint8_t>& data) {
+        size_t i = 0;
+        for (int right = size_ - 1; right >= 1; right -= 2) {
+            if (right == 6) right = 5;
+            for (int vert = 0; vert < size_; ++vert) {
+                for (int j = 0; j < 2; ++j) {
+                    const int x = right - j;
+                    const bool upward = ((right + 1) & 2) == 0;
+                    const int y = upward ? size_ - 1 - vert : vert;
+                    if (!IsFn(x, y) && i < data.size() * 8) {
+                        Set(x, y, ((data[i >> 3] >> (7 - (i & 7))) & 1) != 0);
+                        ++i;
+                    }
+                }
+            }
+        }
+    }
+
+    void ApplyMask(int mask) {
+        for (int y = 0; y < size_; ++y) {
+            for (int x = 0; x < size_; ++x) {
+                bool invert;
+                switch (mask) {
+                    case 0: invert = (x + y) % 2 == 0; break;
+                    case 1: invert = y % 2 == 0; break;
+                    case 2: invert = x % 3 == 0; break;
+                    case 3: invert = (x + y) % 3 == 0; break;
+                    case 4: invert = (x / 3 + y / 2) % 2 == 0; break;
+                    case 5: invert = x * y % 2 + x * y % 3 == 0; break;
+                    case 6: invert = (x * y % 2 + x * y % 3) % 2 == 0; break;
+                    default: invert = ((x + y) % 2 + x * y % 3) % 2 == 0; break;
+                }
+                if (invert && !IsFn(x, y)) Set(x, y, !Get(x, y));
+            }
+        }
+    }
+
+    // Spec penalty rules N1..N4 (any mask decodes; this only picks the cleanest one).
+    long Penalty() const {
+        long score = 0;
+        for (int pass = 0; pass < 2; ++pass) {
+            for (int a = 0; a < size_; ++a) {
+                int run = 0;
+                bool prev = false;
+                for (int b = 0; b < size_; ++b) {
+                    const bool c = pass == 0 ? Get(b, a) : Get(a, b);
+                    if (b > 0 && c == prev) {
+                        ++run;
+                        if (run == 5) score += 3;
+                        else if (run > 5) score += 1;
+                    } else {
+                        run = 1;
+                        prev = c;
+                    }
+                }
+                for (int b = 0; b + 6 < size_; ++b) {
+                    auto at = [&](int k) { return pass == 0 ? Get(b + k, a) : Get(a, b + k); };
+                    const bool core = at(0) && !at(1) && at(2) && at(3) && at(4) && !at(5) && at(6);
+                    if (!core) continue;
+                    auto light = [&](int from, int to) {
+                        for (int k = from; k < to; ++k) {
+                            if (k >= 0 && k < size_ && (pass == 0 ? Get(k, a) : Get(a, k))) return false;
+                        }
+                        return true;
+                    };
+                    if (light(b - 4, b) || light(b + 7, b + 11)) score += 40;
+                }
+            }
+        }
+        for (int y = 0; y + 1 < size_; ++y) {
+            for (int x = 0; x + 1 < size_; ++x) {
+                const bool c = Get(x, y);
+                if (c == Get(x + 1, y) && c == Get(x, y + 1) && c == Get(x + 1, y + 1)) score += 3;
+            }
+        }
+        long dark = 0;
+        for (uint8_t m : mod_) dark += m;
+        const long total = long(size_) * size_;
+        const long k = (std::labs(dark * 20 - total * 10) + total - 1) / total - 1;
+        score += std::max(0L, k) * 10;
+        return score;
+    }
+
+    QrCode Result() const {
+        QrCode q;
+        q.size = size_;
+        q.modules = mod_;
+        return q;
+    }
+
+   private:
+    void Finder(int x, int y) {
+        for (int dy = -4; dy <= 4; ++dy) {
+            for (int dx = -4; dx <= 4; ++dx) {
+                const int dist = std::max(std::abs(dx), std::abs(dy));
+                const int xx = x + dx, yy = y + dy;
+                if (xx >= 0 && xx < size_ && yy >= 0 && yy < size_) SetFn(xx, yy, dist != 2 && dist != 4);
+            }
+        }
+    }
+
+    void Align(int x, int y) {
+        for (int dy = -2; dy <= 2; ++dy) {
+            for (int dx = -2; dx <= 2; ++dx) SetFn(x + dx, y + dy, std::max(std::abs(dx), std::abs(dy)) != 1);
+        }
+    }
+
+    std::vector<int> AlignPositions() const {
+        if (ver_ == 1) return {};
+        const int numAlign = ver_ / 7 + 2;
+        const int step = (ver_ * 8 + numAlign * 3 + 5) / (numAlign * 4 - 4) * 2;
+        std::vector<int> result;
+        for (int i = 0, pos = size_ - 7; i < numAlign - 1; ++i, pos -= step) result.insert(result.begin(), pos);
+        result.insert(result.begin(), 6);
+        return result;
+    }
+
+    void DrawVersion() {
+        if (ver_ < 7) return;
+        int rem = ver_;
+        for (int i = 0; i < 12; ++i) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25);
+        const long bits = long(ver_) << 12 | rem;
+        for (int i = 0; i < 18; ++i) {
+            const bool bit = ((bits >> i) & 1) != 0;
+            const int a = size_ - 11 + i % 3;
+            const int b = i / 3;
+            SetFn(a, b, bit);
+            SetFn(b, a, bit);
+        }
+    }
+
+    int ver_;
+    int size_;
+    std::vector<uint8_t> mod_;
+    std::vector<uint8_t> fn_;
+};
+
+}  // namespace qr_detail
+
+// ── reading a QR code in a photo ─────────────────────────────────────────────
+// Finds the three corner squares, undoes the camera's tilt and lets the code's own error correction repair the rest.
+// Up to version 20 (97 modules), like the writer below. A photo comes from outside: every index is checked.
+namespace qr_read {
+
+using qr_detail::kMaxVersion;
+struct Pt { float x = 0, y = 0; };
+struct Corner { Pt p; float m = 0; int seen = 1; };   // m: about one module, in pixels
+
+// By level (L, M, Q, H) and version: error correction bytes per block, and blocks.
+constexpr int8_t kEcc[4][kMaxVersion + 1] = {
+    {-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28},
+    {-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26},
+    {-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30},
+    {-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28}};
+constexpr int8_t kBlocks[4][kMaxVersion + 1] = {
+    {-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8},
+    {-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16},
+    {-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20},
+    {-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25}};
+
+struct Image {
+    int w = 0, h = 0;
+    std::vector<uint8_t> dark;
+    bool At(int x, int y) const { return x >= 0 && y >= 0 && x < w && y < h && dark[size_t(y) * w + x]; }
+    bool At(Pt p) const { return In(p) && dark[size_t(p.y) * w + size_t(p.x)]; }   // In() first: a tilted guess can land anywhere
+    bool In(Pt p) const { return p.x >= 0 && p.y >= 0 && p.x < float(w) && p.y < float(h); }
+};
+
+// Dark = darker than its surroundings, so a shadow across the page doesn't matter.
+inline Image Threshold(const std::vector<uint8_t>& gray, int w, int h, int part, bool invert) {
+    Image im{w, h, std::vector<uint8_t>(size_t(w) * h)};
+    std::vector<uint32_t> sum(size_t(w + 1) * (h + 1), 0);
+    for (int y = 0; y < h; ++y) {
+        uint32_t row = 0;
+        for (int x = 0; x < w; ++x) {
+            row += gray[size_t(y) * w + x];
+            sum[size_t(y + 1) * (w + 1) + x + 1] = sum[size_t(y) * (w + 1) + x + 1] + row;
+        }
+    }
+    const int r = std::max(6, std::min(w, h) / part);
+    for (int y = 0; y < h; ++y) {
+        const int y0 = std::max(0, y - r), y1 = std::min(h, y + r + 1);
+        for (int x = 0; x < w; ++x) {
+            const int x0 = std::max(0, x - r), x1 = std::min(w, x + r + 1);
+            const uint32_t s = sum[size_t(y1) * (w + 1) + x1] - sum[size_t(y0) * (w + 1) + x1] - sum[size_t(y1) * (w + 1) + x0] + sum[size_t(y0) * (w + 1) + x0];
+            const uint64_t here = uint64_t(gray[size_t(y) * w + x]) * uint64_t(x1 - x0) * uint64_t(y1 - y0);
+            im.dark[size_t(y) * w + x] = invert ? here * 100 > uint64_t(s) * 108 : here * 100 < uint64_t(s) * 92;
+        }
+    }
+    return im;
+}
+
+// From the middle of a corner square outwards, both ways: dark 1.5, light 1, dark 1 modules. The size of one, or 0.
+inline float Across(const Image& im, Pt* c, float dx, float dy, float most) {
+    float len[2][3] = {};
+    for (int side = 0; side < 2; ++side) {
+        const float s = side ? 0.5f : -0.5f;
+        Pt p = *c;
+        int part = 0;
+        while (part < 3) {
+            const bool in = im.In(p);
+            if (!in && part < 2) return 0;
+            if (!in || im.At(p) != (part != 1)) {
+                if (++part == 3 || !in) break;
+            }
+            len[side][part] += 0.5f;
+            if (len[side][part] > most * 2.5f) return 0;
+            p.x += dx * s, p.y += dy * s;
+        }
+    }
+    const float mid = len[0][0] + len[1][0], m = (mid + len[0][1] + len[1][1] + len[0][2] + len[1][2]) / 7.0f;
+    if (m < 0.8f || std::fabs(mid - 3 * m) > 1.5f * m) return 0;
+    for (int side = 0; side < 2; ++side) {
+        for (int part = 1; part < 3; ++part) if (std::fabs(len[side][part] - m) > 0.75f * m + 0.5f) return 0;
+    }
+    const float off = (len[1][0] - len[0][0]) * 0.5f;
+    c->x += dx * off, c->y += dy * off;
+    return m;
+}
+
+inline std::vector<Corner> Corners(const Image& im) {
+    std::vector<Corner> all;
+    std::vector<int> ends;
+    for (int y = 0; y < im.h; ++y) {
+        ends.clear();   // where the runs of this row end; the first one is light
+        bool dark = false;
+        for (int x = 0; x < im.w; ++x) if (im.At(x, y) != dark) ends.push_back(x), dark = !dark;
+        if (dark) ends.push_back(im.w);
+        for (size_t i = 0; i + 5 < ends.size(); i += 2) {
+            const float m = float(ends[i + 5] - ends[i]) / 7.0f;
+            const auto off = [&](size_t k, float want) { return std::fabs(float(ends[i + k + 1] - ends[i + k]) - want * m) > want * m * 0.5f + 0.5f; };
+            if (m < 1.0f || off(0, 1) || off(1, 1) || off(2, 3) || off(3, 1) || off(4, 1)) continue;
+            Pt c{float(ends[i + 2] + ends[i + 3]) * 0.5f, float(y) + 0.5f};
+            const float v = Across(im, &c, 0, 1, m * 2.0f);
+            const float h = v > 0 ? Across(im, &c, 1, 0, m * 2.0f) : 0;
+            if (h <= 0 || v > h * 2 || h > v * 2) continue;
+            const float size = (v + h) * 0.5f;
+            bool known = false;
+            for (Corner& o : all) {
+                if (std::hypot(o.p.x - c.x, o.p.y - c.y) > 2.5f * o.m) continue;
+                const float k = 1.0f / float(++o.seen);
+                o.p.x += (c.x - o.p.x) * k, o.p.y += (c.y - o.p.y) * k, o.m += (size - o.m) * k;
+                known = true;
+                break;
+            }
+            if (!known && all.size() < 400) all.push_back({c, size, 1});
+        }
+    }
+    std::sort(all.begin(), all.end(), [](const Corner& a, const Corner& b) { return float(a.seen) / a.m > float(b.seen) / b.m; });
+    all.erase(std::remove_if(all.begin(), all.end(), [](const Corner& c) { return c.seen < 2; }), all.end());
+    if (all.size() > 9) all.resize(9);
+    return all;
+}
+
+// The straight-line map of four points onto four others.
+struct Map {
+    double a[8] = {};
+    bool From(const Pt (&s)[4], const Pt (&d)[4]) {
+        double m[8][9] = {};
+        for (int i = 0; i < 4; ++i) {
+            const double x = s[i].x, y = s[i].y, u = d[i].x, v = d[i].y;
+            const double r0[9] = {x, y, 1, 0, 0, 0, -x * u, -y * u, u}, r1[9] = {0, 0, 0, x, y, 1, -x * v, -y * v, v};
+            std::copy(r0, r0 + 9, m[i * 2]), std::copy(r1, r1 + 9, m[i * 2 + 1]);
+        }
+        for (int c = 0; c < 8; ++c) {
+            int best = c;
+            for (int r = c + 1; r < 8; ++r) if (std::fabs(m[r][c]) > std::fabs(m[best][c])) best = r;
+            if (std::fabs(m[best][c]) < 1e-9) return false;
+            if (best != c) for (int k = 0; k < 9; ++k) std::swap(m[c][k], m[best][k]);
+            for (int r = 0; r < 8; ++r) {
+                if (r == c) continue;
+                const double f = m[r][c] / m[c][c];
+                for (int k = c; k < 9; ++k) m[r][k] -= f * m[c][k];
+            }
+        }
+        for (int i = 0; i < 8; ++i) a[i] = m[i][8] / m[i][i];
+        return true;
+    }
+    Pt operator()(double x, double y) const {
+        const double w = a[6] * x + a[7] * y + 1;
+        if (std::fabs(w) < 1e-9) return {-1, -1};
+        return {float((a[0] * x + a[1] * y + a[2]) / w), float((a[3] * x + a[4] * y + a[5]) / w)};
+    }
+};
+
+// Reed-Solomon: repairs up to ecc / 2 wrong bytes. False if there are more.
+inline bool Repair(std::vector<uint8_t>& c, int ecc) {
+    static const auto tables = [] {
+        std::array<std::array<uint8_t, 512>, 2> t{};
+        int v = 1;
+        for (int i = 0; i < 255; ++i) {
+            t[0][size_t(i)] = t[0][size_t(i + 255)] = uint8_t(v);
+            t[1][size_t(v)] = uint8_t(i);
+            v = v << 1 ^ (v & 0x80 ? 0x11D : 0);
+        }
+        return t;
+    }();
+    const auto exp = [&](int i) { return tables[0][size_t(((i % 255) + 255) % 255)]; };
+    const auto mul = [&](uint8_t a, uint8_t b) { return a && b ? exp(tables[1][a] + tables[1][b]) : uint8_t(0); };
+    const auto div = [&](uint8_t a, uint8_t b) { return a ? exp(tables[1][a] - tables[1][b]) : uint8_t(0); };
+    const auto syndromes = [&](std::vector<uint8_t>* s) {
+        bool clean = true;
+        for (int i = 0; i < ecc; ++i) {
+            uint8_t v = 0;
+            for (const uint8_t b : c) v = uint8_t(mul(v, exp(i)) ^ b);
+            (*s)[size_t(i)] = v;
+            clean = clean && v == 0;
+        }
+        return clean;
+    };
+    std::vector<uint8_t> s(size_t(ecc), 0);
+    if (syndromes(&s)) return true;
+    std::vector<uint8_t> C(size_t(ecc) + 1, 0), B(size_t(ecc) + 1, 0);
+    C[0] = B[0] = 1;
+    int L = 0, m = 1;
+    uint8_t b = 1;
+    for (int n = 0; n < ecc; ++n) {
+        uint8_t d = s[size_t(n)];
+        for (int i = 1; i <= L; ++i) d ^= mul(C[size_t(i)], s[size_t(n - i)]);
+        if (!d) { ++m; continue; }
+        const std::vector<uint8_t> was = C;
+        const uint8_t f = div(d, b);
+        for (int i = 0; i + m <= ecc; ++i) C[size_t(i + m)] ^= mul(f, B[size_t(i)]);
+        if (2 * L <= n) L = n + 1 - L, B = was, b = d, m = 1;
+        else ++m;
+    }
+    if (L * 2 > ecc) return false;
+    std::vector<uint8_t> omega(size_t(ecc), 0);
+    for (int i = 0; i < ecc; ++i) for (int j = 0; j <= std::min(i, L); ++j) omega[size_t(i)] ^= mul(C[size_t(j)], s[size_t(i - j)]);
+    int found = 0;
+    for (int i = 0; i < int(c.size()); ++i) {
+        const int p = int(c.size()) - 1 - i;   // the power this byte stands for
+        uint8_t at = 0, slope = 0, over = 0;
+        for (int j = L; j >= 0; --j) at = uint8_t(mul(at, exp(-p)) ^ C[size_t(j)]);
+        if (at) continue;
+        for (int j = 1; j <= L; j += 2) slope ^= mul(C[size_t(j)], exp(-p * (j - 1)));
+        for (int j = ecc - 1; j >= 0; --j) over = uint8_t(mul(over, exp(-p)) ^ omega[size_t(j)]);
+        if (!slope) return false;
+        c[size_t(i)] ^= mul(exp(p), div(over, slope));
+        ++found;
+    }
+    return found == L && syndromes(&s);
+}
+
+inline bool Words(const std::vector<uint8_t>& data, int ver, std::string* out) {
+    size_t at = 0;
+    const auto left = [&] { return data.size() * 8 - at; };
+    const auto take = [&](int n) {
+        uint32_t v = 0;
+        for (int i = 0; i < n; ++i, ++at) v = v << 1 | (data[at >> 3] >> (7 - (at & 7)) & 1);
+        return v;
+    };
+    const int size = ver <= 9 ? 0 : 1;
+    out->clear();
+    while (left() >= 4) {
+        const uint32_t mode = take(4);
+        if (mode == 0) break;
+        if (mode == 7) {   // which alphabet follows: the bytes are kept as they are
+            if (left() < 8) return false;
+            const uint32_t v = take(8);
+            const int more = (v & 0x80) == 0 ? 0 : (v & 0x40) == 0 ? 8 : 16;
+            if (left() < size_t(more)) return false;
+            take(more);
+            continue;
+        }
+        if (mode == 5) continue;
+        const int bits = mode == 1 ? (size ? 12 : 10) : mode == 2 ? (size ? 11 : 9) : mode == 4 ? (size ? 16 : 8) : 0;
+        if (!bits || left() < size_t(bits)) return false;
+        int n = int(take(bits));
+        if (mode == 4) {
+            if (left() < size_t(n) * 8) return false;
+            for (; n > 0; --n) out->push_back(char(take(8)));
+        } else if (mode == 1) {
+            for (; n > 0; n -= 3) {
+                const int k = std::min(n, 3);
+                if (left() < size_t(k * 3 + 1)) return false;
+                std::string d = std::to_string(take(k * 3 + 1));
+                if (int(d.size()) > k) return false;
+                out->append(size_t(k) - d.size(), '0').append(d);
+            }
+        } else {
+            static const char kSet[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+            for (; n > 0; n -= 2) {
+                if (left() < size_t(n > 1 ? 11 : 6)) return false;
+                const uint32_t v = take(n > 1 ? 11 : 6);
+                if (v >= (n > 1 ? 45u * 45u : 45u)) return false;
+                if (n > 1) out->push_back(kSet[v / 45]);
+                out->push_back(kSet[v % 45]);
+            }
+        }
+    }
+    return !out->empty();
+}
+
+// The squares are read; the rest is the standard backwards.
+inline bool Decode(const std::vector<uint8_t>& cells, int ver, std::string* out) {
+    const int size = ver * 4 + 17;
+    const auto cell = [&](int x, int y) { return int(cells[size_t(y) * size + x]); };
+    int one = 0, two = 0;
+    for (int i = 0; i < 15; ++i) {
+        const int a = i <= 5 ? cell(8, i) : i == 6 ? cell(8, 7) : i == 7 ? cell(8, 8) : i == 8 ? cell(7, 8) : cell(14 - i, 8);
+        one |= a << i;
+        two |= (i < 8 ? cell(size - 1 - i, 8) : cell(8, size - 15 + i)) << i;
+    }
+    int format = -1, off = 4;
+    for (int f = 0; f < 32; ++f) {
+        int rem = f;
+        for (int i = 0; i < 10; ++i) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+        const uint32_t bits = uint32_t((f << 10 | rem) ^ 0x5412);
+        const int d = std::min(std::popcount(bits ^ uint32_t(one)), std::popcount(bits ^ uint32_t(two)));
+        if (d < off) off = d, format = f;
+    }
+    if (format < 0) return false;
+    static const int kLevel[4] = {1, 0, 3, 2};
+    const int level = kLevel[format >> 3], ecc = kEcc[level][ver], count = kBlocks[level][ver];
+
+    qr_detail::Builder q(ver);
+    q.DrawFunctionPatterns();
+    for (int y = 0; y < size; ++y) for (int x = 0; x < size; ++x) if (!q.IsFn(x, y)) q.Set(x, y, cell(x, y) != 0);
+    q.ApplyMask(format & 7);
+    const size_t raw = size_t(qr_detail::RawDataModules(ver) / 8);
+    std::vector<uint8_t> all(raw, 0);
+    size_t i = 0;
+    for (int right = size - 1; right >= 1; right -= 2) {
+        if (right == 6) right = 5;
+        for (int vert = 0; vert < size; ++vert) {
+            for (int j = 0; j < 2; ++j) {
+                const int x = right - j, y = ((right + 1) & 2) == 0 ? size - 1 - vert : vert;
+                if (q.IsFn(x, y) || i >= raw * 8) continue;
+                if (q.Get(x, y)) all[i >> 3] |= uint8_t(1 << (7 - (i & 7)));
+                ++i;
+            }
+        }
+    }
+    const int shorts = count - int(raw) % count, shortData = int(raw) / count - ecc;
+    std::vector<std::vector<uint8_t>> blocks;
+    blocks.resize(size_t(count));
+    size_t at = 0;
+    for (int k = 0; k <= shortData; ++k) for (int b = 0; b < count; ++b) if (k < shortData || b >= shorts) blocks[size_t(b)].push_back(all[at++]);
+    for (int k = 0; k < ecc; ++k) for (int b = 0; b < count; ++b) blocks[size_t(b)].push_back(all[at++]);
+    std::vector<uint8_t> data;
+    for (auto& b : blocks) {
+        if (!Repair(b, ecc)) return false;
+        data.insert(data.end(), b.begin(), b.end() - ecc);
+    }
+    return Words(data, ver, out);
+}
+
+inline bool Sample(const Image& im, Pt tl, Pt tr, Pt bl, int ver, std::string* out) {
+    const int size = ver * 4 + 17;
+    const float n = float(size - 7);
+    const Pt ux{(tr.x - tl.x) / n, (tr.y - tl.y) / n}, uy{(bl.x - tl.x) / n, (bl.y - tl.y) / n};
+    const auto flat = [&](float x, float y) { return Pt{tl.x + ux.x * x + uy.x * y, tl.y + ux.y * x + uy.y * y}; };  // from the first corner's middle
+    float fx = float(size) - 3.5f, fy = fx;
+    std::vector<Pt> fourth;
+    if (ver > 1) {
+        // The small square near the fourth corner says how far the page is tilted.
+        const float guess = float(size - 10), reach = std::min(9.0f, 3.0f + float(size) / 10.0f);
+        struct Hit { float apart; Pt p; };
+        std::vector<Hit> hits;
+        for (float dy = -reach; dy <= reach; dy += 0.34f) {
+            for (float dx = -reach; dx <= reach; dx += 0.34f) {
+                int good = 0;
+                for (int y = -2; y <= 2; ++y) {
+                    for (int x = -2; x <= 2; ++x) good += im.At(flat(guess + dx + float(x), guess + dy + float(y))) == (std::max(std::abs(x), std::abs(y)) != 1);
+                    if (good < (y + 3) * 5 - 3) break;
+                }
+                if (good >= 22) hits.push_back({std::hypot(dx, dy) - float(good - 22) * 0.5f, flat(guess + dx, guess + dy)});
+            }
+        }
+        std::sort(hits.begin(), hits.end(), [](const Hit& a, const Hit& b) { return a.apart < b.apart; });
+        const float m = std::hypot(ux.x, ux.y);
+        for (const Hit& h : hits) {   // the middle of each patch of hits
+            Pt mid;
+            int close = 0;
+            for (const Hit& o : hits) if (std::hypot(o.p.x - h.p.x, o.p.y - h.p.y) < 1.2f * m) mid.x += o.p.x, mid.y += o.p.y, ++close;
+            mid.x /= float(close), mid.y /= float(close);
+            bool known = false;
+            for (const Pt& f : fourth) known = known || std::hypot(f.x - mid.x, f.y - mid.y) < 1.0f * m;
+            if (!known) fourth.push_back(mid);
+            if (fourth.size() >= 4) break;
+        }
+        fx = fy = float(size) - 6.5f;
+    }
+    fourth.push_back(flat(fx - 3.5f, fy - 3.5f));
+
+    // Squares every code of this size has: how many are where this fourth corner puts them. It is nudged to the best place.
+    qr_detail::Builder known(ver);
+    known.DrawFunctionPatterns();
+    struct Cell { float x, y; bool dark; };
+    std::vector<Cell> fixed;
+    for (int y = 0; y < size; ++y) {
+        for (int x = 0; x < size; ++x) {
+            if (known.IsFn(x, y) && !(x == 8 && (y < 9 || y > size - 9)) && !(y == 8 && (x < 9 || x > size - 9))) fixed.push_back({float(x) + 0.5f, float(y) + 0.5f, known.Get(x, y)});
+        }
+    }
+    if (fixed.size() > 900) {   // enough to judge by
+        const size_t step = fixed.size() / 900 + 1;
+        size_t n2 = 0;
+        for (size_t i = 0; i < fixed.size(); i += step) fixed[n2++] = fixed[i];
+        fixed.resize(n2);
+    }
+    std::vector<Pt> some;
+    for (int i = 0, step = std::max(1, size * size / 260) | 1; i < size * size; i += step) some.push_back({float(i % size) + 0.5f, float(i / size) + 0.5f});
+    const Pt from[4] = {{3.5f, 3.5f}, {float(size) - 3.5f, 3.5f}, {3.5f, float(size) - 3.5f}, {fx, fy}};
+    const auto score = [&](Pt f, Map* map) {
+        const Pt to[4] = {tl, tr, bl, f};
+        if (!map->From(from, to)) return 0.0f;
+        int good = 0;
+        for (const Cell& c : fixed) good += im.At((*map)(c.x, c.y)) == c.dark;
+        // And every square should be of one colour up to its edges: that pins the corner where no known square is near.
+        int pure = 0;
+        for (const Pt& c : some) {
+            const bool mid = im.At((*map)(c.x, c.y));
+            for (const auto& [ox, oy] : {std::pair{-0.36, -0.36}, {0.36, -0.36}, {-0.36, 0.36}, {0.36, 0.36}}) pure += im.At((*map)(c.x + ox, c.y + oy)) == mid;
+        }
+        return float(good) / float(fixed.size()) + float(pure) / float(some.size() * 4);
+    };
+    struct Try { float score; Pt f; };
+    std::vector<Try> tries;
+    Map map;
+    for (const Pt& f : fourth) {
+        Try best{score(f, &map), f};
+        const bool guess = &f == &fourth.back();
+        for (float step = guess ? 2.0f : 0.5f; step > 0.1f && best.score < 1.99f; step *= 0.5f) {
+            for (int round = 0; round < 6; ++round) {
+                const Pt mid = best.f;
+                const int wide = step > 1.5f ? (size > 40 ? 4 : 2) : 1;
+                for (int dy = -wide; dy <= wide; ++dy) {
+                    for (int dx = -wide; dx <= wide; ++dx) {
+                        const Pt q{mid.x + (ux.x * float(dx) + uy.x * float(dy)) * step, mid.y + (ux.y * float(dx) + uy.y * float(dy)) * step};
+                        const float v = score(q, &map);
+                        if (v > best.score) best = {v, q};
+                    }
+                }
+                if (best.f.x == mid.x && best.f.y == mid.y) break;
+            }
+            if (best.score < (guess ? 1.22f : 1.3f)) break;   // not a code of this size
+        }
+        if (best.score > 1.55f) tries.push_back(best);
+    }
+    std::sort(tries.begin(), tries.end(), [](const Try& a, const Try& b) { return a.score > b.score; });
+    for (const Try& t : tries) {
+        score(t.f, &map);
+        std::vector<uint8_t> cells(size_t(size) * size, 0);
+        for (int y = 0; y < size; ++y) {
+            for (int x = 0; x < size; ++x) {
+                int votes = 0;
+                for (const auto& [ox, oy] : {std::pair{0.5, 0.5}, {0.3, 0.5}, {0.7, 0.5}, {0.5, 0.3}, {0.5, 0.7}}) votes += im.At(map(x + ox, y + oy));
+                cells[size_t(y) * size + x] = votes >= 3;
+            }
+        }
+        if (Decode(cells, ver, out)) return true;
+    }
+    return false;
+}
+
+}  // namespace qr_read
+
+// gray: width * height bytes. The first code that can be read, as its bytes.
+inline bool ReadQr(const std::vector<uint8_t>& gray, int w, int h, std::string* out) {
+    using namespace qr_read;
+    if (w < 21 || h < 21 || w > 4096 || h > 4096 || gray.size() < size_t(w) * h) return false;
+    const auto start = std::chrono::steady_clock::now();
+    for (const auto& [part, invert] : {std::pair{8, false}, {3, false}, {24, false}, {8, true}}) {
+        const Image im = Threshold(gray, w, h, part, invert);
+        const std::vector<Corner> all = Corners(im);
+        for (size_t i = 0; i < all.size(); ++i) {
+            for (size_t j = i + 1; j < all.size(); ++j) {
+                for (size_t k = j + 1; k < all.size(); ++k) {
+                    if (std::chrono::steady_clock::now() - start > std::chrono::milliseconds(1200)) return false;
+                    const Corner* c[3] = {&all[i], &all[j], &all[k]};
+                    const float big = std::max({c[0]->m, c[1]->m, c[2]->m}), least = std::min({c[0]->m, c[1]->m, c[2]->m});
+                    if (big > least * 2.2f) continue;
+                    const auto apart = [](const Corner* a, const Corner* b) { return std::hypot(a->p.x - b->p.x, a->p.y - b->p.y); };
+                    // The corner between the two others is the one across from the longest side.
+                    if (apart(c[0], c[1]) > apart(c[1], c[2]) && apart(c[0], c[1]) > apart(c[0], c[2])) std::swap(c[0], c[2]);
+                    else if (apart(c[0], c[2]) > apart(c[1], c[2])) std::swap(c[0], c[1]);
+                    Pt tl = c[0]->p, tr = c[1]->p, bl = c[2]->p;
+                    if ((tr.x - tl.x) * (bl.y - tl.y) - (tr.y - tl.y) * (bl.x - tl.x) < 0) std::swap(tr, bl);
+                    const float a = std::hypot(tr.x - tl.x, tr.y - tl.y), b = std::hypot(bl.x - tl.x, bl.y - tl.y), s = std::hypot(tr.x - bl.x, tr.y - bl.y);
+                    if (a < 10 || b < 10 || a > b * 2 || b > a * 2 || std::fabs(s * s - a * a - b * b) > 0.55f * s * s) continue;
+                    // One module along each side, measured at both its ends.
+                    float modules = 0;
+                    int sides = 0;
+                    for (int side = 0; side < 2; ++side) {
+                        const Pt to = side ? bl : tr;
+                        const float len = side ? b : a, dx = (to.x - tl.x) / len, dy = (to.y - tl.y) / len;
+                        Pt p0 = tl, p1 = to;
+                        const float m0 = Across(im, &p0, dx, dy, big * 2), m1 = Across(im, &p1, dx, dy, big * 2);
+                        if (m0 > 0 && m1 > 0) modules += len * 2 / (m0 + m1), ++sides;
+                    }
+                    if (!sides) continue;
+                    const int ver = int(std::lround((modules / float(sides) + 7 - 17) / 4));
+                    for (const int v : {ver, ver - 1, ver + 1, ver - 2, ver + 2}) if (v >= 1 && v <= kMaxVersion && Sample(im, tl, tr, bl, v, out)) return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+inline bool EncodeQr(const std::string& text, QrCode* out) {
+    using namespace qr_detail;
+    int ver = 1;
+    for (; ver <= kMaxVersion; ++ver) {
+        const int countBits = ver <= 9 ? 8 : 16;
+        const long needBits = 4 + countBits + long(text.size()) * 8;
+        if (needBits <= long(DataCodewords(ver)) * 8 && text.size() < (size_t(1) << countBits)) break;
+    }
+    if (ver > kMaxVersion) return false;
+
+    // Data bits.
+    std::vector<bool> bits;
+    auto append = [&](uint32_t val, int len) {
+        for (int i = len - 1; i >= 0; --i) bits.push_back(((val >> i) & 1) != 0);
+    };
+    append(0x4, 4);
+    append(uint32_t(text.size()), ver <= 9 ? 8 : 16);
+    for (unsigned char c : text) append(c, 8);
+    const size_t capacity = size_t(DataCodewords(ver)) * 8;
+    append(0, int(std::min<size_t>(4, capacity - bits.size())));
+    append(0, int((8 - bits.size() % 8) % 8));
+    for (uint8_t pad = 0xEC; bits.size() < capacity; pad ^= 0xEC ^ 0x11) append(pad, 8);
+    std::vector<uint8_t> data(bits.size() / 8, 0);
+    for (size_t i = 0; i < bits.size(); ++i) data[i >> 3] |= uint8_t(bits[i] ? 1 : 0) << (7 - (i & 7));
+
+    // Error correction and interleaving.
+    const int numBlocks = kBlocksM[ver];
+    const int blockEccLen = kEccPerBlockM[ver];
+    const int rawCodewords = RawDataModules(ver) / 8;
+    const int numShortBlocks = numBlocks - rawCodewords % numBlocks;
+    const int shortBlockLen = rawCodewords / numBlocks;
+    const std::vector<uint8_t> rsDiv = RsDivisor(blockEccLen);
+    std::vector<std::vector<uint8_t>> blocks;
+    for (int i = 0, k = 0; i < numBlocks; ++i) {
+        const int len = shortBlockLen - blockEccLen + (i < numShortBlocks ? 0 : 1);
+        std::vector<uint8_t> dat(data.begin() + k, data.begin() + k + len);
+        k += len;
+        const std::vector<uint8_t> ecc = RsRemainder(dat, rsDiv);
+        if (i < numShortBlocks) dat.push_back(0);
+        dat.insert(dat.end(), ecc.begin(), ecc.end());
+        blocks.push_back(std::move(dat));
+    }
+    std::vector<uint8_t> all;
+    for (size_t i = 0; i < blocks[0].size(); ++i) {
+        for (size_t j = 0; j < blocks.size(); ++j) {
+            if (i != size_t(shortBlockLen - blockEccLen) || j >= size_t(numShortBlocks)) all.push_back(blocks[j][i]);
+        }
+    }
+
+    Builder b(ver);
+    b.DrawFunctionPatterns();
+    b.DrawCodewords(all);
+    int bestMask = 0;
+    long best = LONG_MAX;
+    for (int m = 0; m < 8; ++m) {
+        b.ApplyMask(m);
+        b.DrawFormat(m);
+        const long p = b.Penalty();
+        if (p < best) {
+            best = p;
+            bestMask = m;
+        }
+        b.ApplyMask(m);
+    }
+    b.ApplyMask(bestMask);
+    b.DrawFormat(bestMask);
+    *out = b.Result();
+    return true;
+}
+
+}  // namespace IslandDropCore
+// ==IslandDropCore end==
+
+// The shared JSON reader is Island Drop's.
+namespace SharedJson {
+using IslandDropCore::FromUtf8;
+using IslandDropCore::Json;
+using IslandDropCore::ParseJson;
+}  // namespace SharedJson
 
 namespace { const wchar_t* Loc(const wchar_t* english); }
 
@@ -1188,6 +3887,8 @@ struct ClipItem {
     uint64_t hash = 0;                // Image: of its pixels, to recognise the same picture copied again
     std::wstring app;                 // the app it was copied from, when known
     int64_t at = 0;                   // when it was (last) copied, Unix seconds
+    bool sent = false;                // already sent to the phone
+    bool pinned = false;              // stays on top, past midnight too, and "Clear all" leaves it
 };
 
 inline bool SameContent(const ClipItem& a, const ClipItem& b) {
@@ -1220,6 +3921,12 @@ inline std::vector<std::wstring> OwnedFiles(const ClipItem& item) {
 template <class Row, class Get>
 std::vector<std::wstring> ClipAdd(std::vector<Row>* list, Row row, size_t max, Get get) {
     std::vector<std::wstring> orphans;
+    const auto old_pinned = [&](Row& r) { return get(r).pinned; };
+    const auto top = [&](bool pinned) {   // the first place under the pinned ones, or the very first
+        size_t i = 0;
+        while (!pinned && i < list->size() && get((*list)[i]).pinned) ++i;
+        return i;
+    };
     for (size_t i = 0; i < list->size(); ++i) {
         ClipItem& old = get((*list)[i]);
         if (!SameContent(old, get(row))) continue;
@@ -1228,23 +3935,26 @@ std::vector<std::wstring> ClipAdd(std::vector<Row>* list, Row row, size_t max, G
         if (!get(row).app.empty()) old.app = get(row).app;
         Row keep = std::move((*list)[i]);
         list->erase(list->begin() + std::ptrdiff_t(i));
-        list->insert(list->begin(), std::move(keep));
+        const size_t at = top(old_pinned(keep));
+        list->insert(list->begin() + std::ptrdiff_t(at), std::move(keep));
         return orphans;
     }
-    list->insert(list->begin(), std::move(row));
-    while (list->size() > max) {
+    const size_t at = top(false);
+    list->insert(list->begin() + std::ptrdiff_t(at), std::move(row));
+    // Pinned entries never make room for others, and what was just copied always fits.
+    while (list->size() > max && list->size() > at + 1) {
         for (const std::wstring& f : OwnedFiles(get(list->back()))) orphans.push_back(f);
         list->pop_back();
     }
     return orphans;
 }
 
-// Drops what was copied before `since` (the start of today). Returns the files those entries owned.
+// Drops what was copied before `since` (the start of today), unless it is pinned. Returns the files those entries owned.
 template <class Row, class Get>
 std::vector<std::wstring> ClipPrune(std::vector<Row>* list, int64_t since, Get get) {
     std::vector<std::wstring> orphans;
     for (size_t i = list->size(); i-- > 0;) {
-        if (get((*list)[i]).at >= since) continue;
+        if (get((*list)[i]).at >= since || get((*list)[i]).pinned) continue;
         for (const std::wstring& f : OwnedFiles(get((*list)[i]))) orphans.push_back(f);
         list->erase(list->begin() + std::ptrdiff_t(i));
     }
@@ -1299,7 +4009,7 @@ inline std::vector<uint8_t> ClipSerialize(const std::vector<ClipItem>& items) {
     PutU32(&out, uint32_t(items.size()));
     for (const ClipItem& it : items) {
         out.push_back(uint8_t(it.kind));
-        out.push_back(0);  // reserved byte for compatibility with older histories
+        out.push_back(uint8_t((it.sent ? 1 : 0) | (it.pinned ? 2 : 0)));
         PutU64(&out, it.id);
         PutU64(&out, it.hash);
         PutU64(&out, uint64_t(it.at));
@@ -1349,7 +4059,9 @@ inline bool ClipParse(const std::vector<uint8_t>& in, std::vector<ClipItem>* out
         const uint8_t kind = u8();
         if (kind > 2) return false;
         it.kind = ClipKind(kind);
-        (void)u8();  // reserved
+        const uint8_t marks = u8();
+        it.sent = (marks & 1) != 0;
+        it.pinned = (marks & 2) != 0;
         it.id = u64();
         it.hash = u64();
         it.at = int64_t(u64());
@@ -1365,8 +4077,100 @@ inline bool ClipParse(const std::vector<uint8_t>& in, std::vector<ClipItem>* out
     return true;
 }
 
+// The list's order: pinned ones first, then the newest.
+inline bool ClipBefore(const ClipItem& a, const ClipItem& b) {
+    if (a.pinned != b.pinned) return a.pinned;
+    return a.at != b.at ? a.at > b.at : a.id > b.id;
+}
+// What "Clear all" leaves on the list.
+inline bool ClearKeeps(const ClipItem& item) { return item.pinned; }
+
 }  // namespace ClipCore
 // ==ClipCore end==
+
+// ==ListCore begin==
+// ── Taking things off a list, and Undo (design: mod/test/lists_mockups.cpp) ──────────────────────────────────
+// The Transfers history, the Phone page, the File Tray and the Clipboard all do it the same way: x on a row, "Clear"
+// for the lot, and Undo in a strip the island grows at its bottom, for a few seconds. Files are never deleted.
+namespace {
+const wchar_t* Loc(const wchar_t* english);   // further down: the text in the user's language
+}
+namespace ListCore {
+constexpr double kNever = 1e18;
+constexpr double kUndoSeconds = 6.0;     // how long Undo is offered; it stands still under the mouse
+constexpr float kStripHeight = 30.0f;    // what the island grows for it
+constexpr double kStagger = 0.045;       // "Clear": between one row and the next
+
+inline float Part(double t, double from, double seconds) { return float(std::clamp((t - from) / seconds, 0.0, 1.0)); }
+inline float Smooth(float k) { return k * k * (3.0f - 2.0f * k); }
+
+// One thing on a list: when it leaves, and when Undo brings it back. It fades and slides out; its gap closes a moment
+// later, so the next one's x lands under the mouse.
+struct Life {
+    double gone = kNever, back = kNever;
+    float Seen(double t) const { return t < gone ? 1.0f : t < back ? 1.0f - Part(t, gone, 0.15) : Smooth(Part(t, back + 0.06, 0.2)); }
+    float Room(double t) const { return t < gone ? 1.0f : t < back ? 1.0f - Smooth(Part(t, gone + 0.09, 0.2)) : Smooth(Part(t, back, 0.24)); }
+    float Slide(double t) const { return t < gone ? 0.0f : 30.0f * (t < back ? Smooth(Part(t, gone, 0.17)) : 1.0f - Smooth(Part(t, back + 0.06, 0.24))); }
+    bool Over(double t) const { return back < kNever ? t > back + 0.6 : gone < kNever && t > gone + 0.45; }
+};
+
+// The strip: how many were taken, and how long they can still come back.
+struct Undo {
+    int count = 0;
+    bool cleared = false;                // by "Clear", not one by one
+    double first = 0.0, last = 0.0, end = kNever;
+    bool Open(double t) const { return count > 0 && end >= kNever && t < last + kUndoSeconds; }
+    float Left(double t) const { return 1.0f - Part(t, last, kUndoSeconds); }
+    float Shown(double t) const { return count > 0 ? Smooth(Part(t, first + 0.12, 0.2)) * (1.0f - Smooth(Part(t, end, 0.15))) : 0.0f; }
+    void Took(int n, bool clear, double t) {
+        if (!Open(t)) count = 0, cleared = false, first = t;
+        count += n;
+        cleared = cleared || clear;
+        last = t;
+        end = kNever;
+    }
+};
+
+// What a list draws: its things, and among them the ones still on their way out, in the list's own order.
+// pos: how many rows' room is above it.
+template <class T>
+struct Shown {
+    const T* it = nullptr;
+    int index = -1;                      // its place on the list; -1: leaving
+    Life life;
+    float pos = 0.0f;
+};
+template <class T, class Key, class Before>
+std::vector<Shown<T>> Merge(const std::vector<T>& list, const std::vector<T>& gone, const std::unordered_map<uint64_t, Life>& lives, double t, Key key,
+                            Before before) {
+    std::vector<Shown<T>> out;
+    for (const T& g : gone) {
+        const auto l = lives.find(key(g));
+        if (l != lives.end() && !l->second.Over(t)) out.push_back({&g, -1, l->second, 0.0f});
+    }
+    std::stable_sort(out.begin(), out.end(), [&](const Shown<T>& a, const Shown<T>& b) { return before(*a.it, *b.it); });
+    size_t at = 0;
+    for (size_t i = 0; i < list.size(); ++i) {
+        while (at < out.size() && before(*out[at].it, list[i])) ++at;
+        const auto l = lives.find(key(list[i]));
+        out.insert(out.begin() + std::ptrdiff_t(at), {&list[i], int(i), l != lives.end() && l->second.back < kNever ? l->second : Life{}, 0.0f});
+        ++at;
+    }
+    float pos = 0.0f;
+    for (Shown<T>& s : out) s.pos = pos, pos += s.life.Room(t);
+    return out;
+}
+
+// Puts things back where the list's order wants them.
+template <class T, class Before>
+void PutBack(std::vector<T>* list, std::vector<T> things, Before before) {
+    for (T& x : things) {
+        const auto at = std::find_if(list->begin(), list->end(), [&](const T& y) { return before(x, y); });
+        list->insert(at, std::move(x));
+    }
+}
+}  // namespace ListCore
+// ==ListCore end==
 
 // ==SkyCore begin==
 // What the sky is doing, as pure maths (mod/test/sky_test.cpp): where the sun is (NOAA's solar position
@@ -2463,28 +5267,29 @@ struct Ui {
     float scale = 1.0f;
     float opacity = 1.0f;
     SkyArt::Painter* painter = nullptr;
-    struct Format { int key = 0; Microsoft::WRL::ComPtr<IDWriteTextFormat> f; };
-    std::vector<Format> formats;   // by size and weight
+    struct Format { int key = 0; bool wrap = false; Microsoft::WRL::ComPtr<IDWriteTextFormat> f; };
+    std::vector<Format> formats;   // by size, weight and wrapping mode
     std::wstring builtFor;
 
-    IDWriteTextFormat* Font(float px, DWRITE_FONT_WEIGHT weight) {
+    IDWriteTextFormat* Font(float px, DWRITE_FONT_WEIGHT weight, bool wrap) {
         if (!dw) return nullptr;
         if (builtFor != family) { formats.clear(); builtFor = family; }
         const int key = int(px * scale * 10.0f) * 1000 + int(weight);
         for (const Format& f : formats) {
-            if (f.key == key) return f.f.Get();
+            if (f.key == key && f.wrap == wrap) return f.f.Get();
         }
         Format f;
         f.key = key;
+        f.wrap = wrap;
         if (FAILED(dw->CreateTextFormat(family.c_str(), nullptr, weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
                                         px * scale, L"", &f.f))) {
             dw->CreateTextFormat(L"Segoe UI", nullptr, weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, px * scale, L"", &f.f);
         }
         if (!f.f) return nullptr;
-        f.f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
-        // A line that doesn't fit ends in "…" instead of being cut mid-letter. Made once, here: a sign keeps a copy of
-        // the format it was made from, with that format's own sign, so making one at every draw builds a chain that is
-        // never freed (1.5.0 grew by gigabytes a day that way).
+        // Keep wrapped descriptions separate from single-line labels. Long
+        // translations wrap first and show an ellipsis only on overflow.
+        f.f->SetWordWrapping(wrap ? DWRITE_WORD_WRAPPING_WRAP : DWRITE_WORD_WRAPPING_NO_WRAP);
+        // A sign retains the previous format state, so create it only once.
         DWRITE_TRIMMING trim = {DWRITE_TRIMMING_GRANULARITY_CHARACTER, 0, 0};
         Microsoft::WRL::ComPtr<IDWriteInlineObject> ellipsis;
         if (SUCCEEDED(dw->CreateEllipsisTrimmingSign(f.f.Get(), &ellipsis))) f.f->SetTrimming(&trim, ellipsis.Get());
@@ -2513,19 +5318,18 @@ inline void Text(Ui& ui, const std::wstring& s, float px, DWRITE_FONT_WEIGHT wei
                  DWRITE_TEXT_ALIGNMENT a = DWRITE_TEXT_ALIGNMENT_LEADING,
                  DWRITE_PARAGRAPH_ALIGNMENT pa = DWRITE_PARAGRAPH_ALIGNMENT_CENTER, bool wrap = false) {
     if (s.empty() || r.right <= r.left || r.bottom <= r.top) return;
-    IDWriteTextFormat* f = ui.Font(px, weight);
+    IDWriteTextFormat* f = ui.Font(px, weight, wrap);
     ID2D1SolidColorBrush* b = ui.Color(color);
     if (!f || !b) return;
     f->SetTextAlignment(a);
     f->SetParagraphAlignment(pa);
-    f->SetWordWrapping(wrap ? DWRITE_WORD_WRAPPING_WRAP : DWRITE_WORD_WRAPPING_NO_WRAP);
     ui.rt->DrawTextW(s.c_str(), UINT32(s.size()), f, r, b, D2D1_DRAW_TEXT_OPTIONS_CLIP);
 }
 
 // A name too long for its line keeps its start and its end ("blender-4.2…x64.msi"): the end of a file name says
 // what kind of file it is. Measured with the font it is drawn in.
 inline std::wstring FitMiddle(Ui& ui, const std::wstring& s, float px, DWRITE_FONT_WEIGHT weight, float maxW) {
-    IDWriteTextFormat* f = ui.Font(px, weight);
+    IDWriteTextFormat* f = ui.Font(px, weight, false);
     if (!f || !ui.dw || s.size() < 6 || maxW <= 0.0f) return s;
     f->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
     const auto width = [&](const std::wstring& t) {
@@ -2607,6 +5411,7 @@ struct WeatherView {
 struct Hits {
     D2D1_RECT_F page{};   // the Sky / Now link, in the card's own units (relative to its top-left, unscaled)
     D2D1_RECT_F hero{};   // the picture and the temperature (also switch pages)
+    D2D1_RECT_F city{};   // the place's name (opens the Weather place window)
 };
 
 // rect: the island's expanded content (380 x 184 at scale 1); the island's corners are about 44 px round.
@@ -2632,6 +5437,7 @@ inline void DrawWeather(Ui& ui, D2D1_RECT_F rect, const WeatherView& v, double t
         ui.rt->FillRoundedRectangle(D2D1::RoundedRect(link, S(11), S(11)), brush);
     Text(ui, v.pageLink, 12, DWRITE_FONT_WEIGHT_SEMI_BOLD, link, White(0.96f), DWRITE_TEXT_ALIGNMENT_CENTER);
     if (hits) hits->page = local(D2D1::RectF(link.left - S(4), link.top - S(5), link.right + S(4), link.bottom + S(3)));
+    if (hits) hits->city = local(D2D1::RectF(L + S(24), T + S(8), R - S(104), T + S(31)));
 
     if (!v.skyPage) {
         const float x = L + inset;
@@ -3577,6 +6383,17 @@ inline bool WorthShowing(double ageSeconds, double bytesMoved, double knownTotal
     return ageSeconds >= 10.0 || bytesMoved >= 5.0 * 1024 * 1024 || knownTotal >= 5.0 * 1024 * 1024;
 }
 
+// Traffic alone isn't a download: a page, a video or a chat app loading its messages moves data too. Only an app made
+// for downloading is believed on its traffic; any other needs a fraction, or (a browser's partial files are followed on
+// their own) the file it is writing.
+inline bool CountsAsDownload(bool downloadApp, bool browser, bool taskbarFraction, bool titleFraction, bool writesFile) {
+    if (downloadApp || taskbarFraction) return true;
+    return !browser && (titleFraction || writesFile);
+}
+// "Stalled" says something unfinished stopped moving. With no size and no fraction nobody knows that it is unfinished:
+// the app is simply done.
+inline bool CanStall(bool partialFile, double progress, double total) { return partialFile || progress >= 0 || total > 0; }
+
 // ── taskbar ──────────────────────────────────────────────────────────────────
 // "Firefox - 1 running window pinned" → "Firefox". Other languages keep their own wording, so this only trims the
 // parts it recognises and leaves the rest.
@@ -3607,6 +6424,31 @@ inline double PercentFromText(const std::wstring& text) {
         }
         if (v >= 0 && v <= 100) return v / 100.0;
         return -1;
+    }
+    return -1;
+}
+// The progress in a taskbar button's description, "Operation 36.999115 percent complete". The same text also carries the
+// badge ("1 notification", "0 notifications"), so only a number standing next to a percent sign or word is progress.
+inline double PercentInHelp(const std::wstring& text) {
+    const std::wstring s = LowerStr(text);
+    const auto number = [](wchar_t c) { return IsDigitW(c) || c == L'.' || c == L','; };
+    const auto space = [](wchar_t c) { return c == L' ' || c == 0x00A0 || c == 0x202F; };
+    for (const wchar_t* word : {L"%", L"percent", L"per cent", L"prozent", L"procent", L"pourcent", L"pour cent", L"por ciento", L"por cento",
+                                L"per cento", L"процент", L"відсот", L"yüzde", L"パーセント", L"퍼센트", L"百分之"}) {
+        const std::wstring w = word;
+        for (size_t at = s.find(w); at != std::wstring::npos; at = s.find(w, at + w.size())) {
+            size_t e = at;
+            while (e > 0 && space(s[e - 1])) --e;
+            size_t b = e;
+            while (b > 0 && number(s[b - 1])) --b;
+            if (b == e) {   // the word comes first in some languages
+                b = at + w.size();
+                while (b < s.size() && space(s[b])) ++b;
+                e = b;
+                while (e < s.size() && number(s[e])) ++e;
+            }
+            if (const double p = PercentFromText(s.substr(b, e - b)); p >= 0) return p;
+        }
     }
     return -1;
 }
@@ -4215,6 +7057,7 @@ struct Item {
     bool canOpenApp = false;           // the badge opens its app (a known program, Steam or the Store)
     bool hasFile = false;              // there is a file or folder to show
     bool game = false;                 // a finished game: Play instead of Open
+    bool canPhone = false;             // Island Drop is paired: Send to phone
     std::wstring coverLabel;           // what a click on the cover does ("Show in folder"), or empty: nothing
 };
 
@@ -4225,12 +7068,16 @@ enum class Act : int {
     ShowFolder,   // the file, selected in File Explorer
     OpenFile,     // a finished file, with its default app
     Copy,         // a finished file onto the clipboard
+    Phone,        // a finished file to the paired phone
     Play,         // a finished game
     Dismiss,      // the Done card goes away
     History,      // a history row: where the file was saved
-    HistoryAll,   // the history page
-    Back,         // from the history page
-    Clear,        // forget the history (asks once)
+    HistoryAll,   // the list of finished downloads
+    Back,         // from it
+    Clear,        // everything off that list
+    Remove,       // one off it
+    DayHead,      // a day's line (only for hover)
+    ClearDay,     // that day's off it; item: the day's first row
     TopApp,       // one of the quiet card's busiest apps: bring it forward (or start it); item: its place
 };
 
@@ -4248,6 +7095,11 @@ struct Past {
     std::wstring rowLabel;             // what a click on the row does ("Show in folder")
     bool missing = false;              // moved or deleted since
     bool canOpenApp = false, canOpenFile = false, hasFolder = false, game = false;
+    bool asking = false;               // a program: "Open" was clicked once
+    std::wstring day;                  // "Today", "21 December": a new one starts a new part of the list
+    float hov = 0.0f;                  // the mouse is on it, eased
+    bool leaving = false;
+    ListCore::Life life;
 };
 
 struct TopApp {
@@ -4277,11 +7129,16 @@ struct View {
     // A download that just finished, while nothing else runs: the Done card.
     bool showDone = false;
     Item done;                         // title, source, where, amount (its size), eta (when it finished), art, badge
-    // Finished downloads: the quiet card's last two, or the history page's visible rows.
+    // Finished downloads: the quiet card's shelf of covers, and the list it opens into.
     std::vector<Past> pasts;
     int historyTotal = 0, historyFirst = 0;
     bool historyPage = false;
-    bool clearArmed = false;           // "Clear" was clicked once: the next click forgets everything
+    double clock = 0.0;                // the time the moments below are in
+    double pageAt = -1e9;              // the list opened or closed
+    double landAt = -1e9;              // the newest one's cover left the Done card for the shelf
+    float scroll = 0.0f;               // the list's, in the card's units
+    float allHov = 0.0f;
+    float back = 0.0f;                 // how far down the backdrop goes, in px: under Undo's strip too
     // The part of the card under the mouse (it brightens) and what it does (said in the bottom line).
     Act hoverAct = Act::None;
     int hoverItem = -1;
@@ -4307,10 +7164,10 @@ struct Hits {
         int item = -1;                 // the drawn item, or the history index; -1 for the Done card
         std::wstring label;            // said in the bottom line while the mouse is on it
     };
-    Button buttons[20];
+    Button buttons[64];
     int buttonCount = 0;
     void Add(D2D1_RECT_F r, Act act, int item, std::wstring label) {
-        if (buttonCount < 20) buttons[buttonCount++] = {r, act, item, std::move(label)};
+        if (buttonCount < 64) buttons[buttonCount++] = {r, act, item, std::move(label)};
     }
     const Button* At(float x, float y) const {
         for (int i = buttonCount - 1; i >= 0; --i) {   // the last drawn is on top
@@ -4345,11 +7202,11 @@ struct RoundClip {
     Ui& ui;
     Microsoft::WRL::ComPtr<ID2D1Geometry> geo;
     bool pushed = false;
-    RoundClip(Ui& u, D2D1_RECT_F r, float radius) : ui(u) {
+    RoundClip(Ui& u, D2D1_RECT_F r, float radius, float alpha = 1.0f) : ui(u) {
         geo = ui.painter->mask(r, radius);
         ID2D1Layer* layer = ui.painter->layer();
         if (geo && layer) {
-            ui.rt->PushLayer(D2D1::LayerParameters(r, geo.Get()), layer);
+            ui.rt->PushLayer(D2D1::LayerParameters(r, geo.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), alpha), layer);
             pushed = true;
         }
     }
@@ -4681,7 +7538,7 @@ inline D2D1_RECT_F Local(const Ui& ui, D2D1_RECT_F rect, D2D1_RECT_F r, float pa
 inline bool Hovered(const View& v, Act act, int item) { return v.hoverAct == act && v.hoverItem == item; }
 
 // The icon buttons' little drawings.
-enum class Glyph { Folder, Open, Copy, Play, Close };
+enum class Glyph { Folder, Open, Copy, Phone, Play, Close };
 inline void DrawGlyph(Ui& ui, D2D1_POINT_2F c, float s, Glyph g, D2D1_COLOR_F col) {
     ID2D1SolidColorBrush* b = ui.Color(col);
     if (!b) return;
@@ -4726,6 +7583,12 @@ inline void DrawGlyph(Ui& ui, D2D1_POINT_2F c, float s, Glyph g, D2D1_COLOR_F co
             ui.rt->DrawLine(D2D1::Point2F(r, t), D2D1::Point2F(r, bt), b, w, round);
             ui.rt->DrawLine(D2D1::Point2F(r, bt), D2D1::Point2F(c.x + h - o + gap, bt), b, w, round);
             ui.rt->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(c.x - h - o, c.y - h + o, c.x + h - o, c.y + h + o), s * 0.08f, s * 0.08f), b, w);
+            break;
+        }
+        case Glyph::Phone: {    // a phone, with a small arrow going to it
+            const D2D1_RECT_F p = D2D1::RectF(c.x - s * 0.22f, c.y - s * 0.4f, c.x + s * 0.22f, c.y + s * 0.4f);
+            ui.rt->DrawRoundedRectangle(D2D1::RoundedRect(p, s * 0.1f, s * 0.1f), b, w);
+            ui.rt->DrawLine(D2D1::Point2F(c.x - s * 0.06f, p.bottom - s * 0.13f), D2D1::Point2F(c.x + s * 0.06f, p.bottom - s * 0.13f), b, w, round);
             break;
         }
         case Glyph::Play: {     // a filled triangle
@@ -5107,64 +7970,195 @@ inline std::wstring PastLine(const Past& p) {
     return line;
 }
 
-inline void DrawQuiet(Ui& ui, D2D1_RECT_F rect, const View& v, Hits* hits) {
-    const float L = rect.left, T = rect.top, R = rect.right;
+// Where the finished ones' list is, in the card's units.
+constexpr float kPastTop = 42.0f, kPastBottom = 264.0f, kPastDay = 20.0f, kPastRow = 36.0f;
+constexpr size_t kShelfCovers = 5;
+
+// Nothing runs: today in numbers, and the finished ones' covers on a shelf (DrawPasts draws those). a: how much shows.
+inline void DrawQuiet(Ui& ui, D2D1_RECT_F rect, const View& v, float a, float lift, Hits* hits) {
+    if (a <= 0.01f) return;
+    const float L = rect.left, T = rect.top - ui.S(lift), R = rect.right;
     const auto S = [&](float x) { return ui.S(x); };
+    const auto fade = [&](D2D1_COLOR_F c) { c.a *= a; return c; };
+    const auto line = [&](const std::wstring& s, float px, DWRITE_FONT_WEIGHT w, float l, float r, float y, D2D1_COLOR_F c,
+                          DWRITE_TEXT_ALIGNMENT al = DWRITE_TEXT_ALIGNMENT_LEADING) {
+        Text(ui, s, px, w, D2D1::RectF(L + S(l), T + S(y - px), L + S(r), T + S(y + px)), fade(c), al);
+    };
+    const float W = (R - L) / ui.scale, right = W - 34.0f;
     const bool chart = v.dayCount > 1;
-    const float textR = chart ? R - S(34) - S(124) : R - S(34);
-    Text(ui, v.quietTitle, 18, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(34), T + S(18), textR, T + S(42)), White(1.0f));
-    Text(ui, v.quietSub, 12, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(L + S(34), T + S(42), textR, T + S(58)), SkyUI::kGrey);
+    line(v.quietTitle, 18, DWRITE_FONT_WEIGHT_SEMI_BOLD, 34, chart ? right - 124 : right, 30, White(1.0f));
+    if (!v.quietSub.empty()) line(v.quietSub, 12, DWRITE_FONT_WEIGHT_NORMAL, 34, chart ? right - 118 : right, 51, SkyUI::kGrey);
+    else line(v.todayLine, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, 34, chart ? right - 118 : right, 51, White(0.92f));
     if (chart) {
-        DrawDays(ui, D2D1::RectF(R - S(34) - S(114), T + S(22), R - S(34), T + S(56)), v);
-        Text(ui, v.monthText, 10.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(R - S(34) - S(170), T + S(64), R - S(34), T + S(80)), SkyUI::kGrey,
-             DWRITE_TEXT_ALIGNMENT_TRAILING);
+        const float was = ui.opacity;
+        ui.opacity *= a;
+        DrawDays(ui, D2D1::RectF(R - S(34) - S(114), T + S(20), R - S(34), T + S(50)), v);
+        ui.opacity = was;
+        line(v.monthText, 10.5f, DWRITE_FONT_WEIGHT_NORMAL, 214, right, 73, SkyUI::kGrey, DWRITE_TEXT_ALIGNMENT_TRAILING);
     }
-    Text(ui, v.todayLine, 13, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(34), T + S(64), R - S(34), T + S(82)), White(0.95f));
-    // The apps that moved the most today (three when the history link needs the room).
-    const bool historyLink = v.historyTotal > 0;
-    float x = L + S(34);
-    for (size_t i = 0; i < v.topApps.size() && i < (historyLink ? 3u : 4u); ++i) {
-        const TopApp& a = v.topApps[i];
-        const D2D1_RECT_F spot = D2D1::RectF(x - S(4), T + S(88), x + S(76), T + S(116));
+    // The apps that moved the most today.
+    for (size_t i = 0; i < v.topApps.size() && i < (chart ? 3u : 5u); ++i) {
+        const TopApp& app = v.topApps[i];
+        const float x = 34.0f + 60.0f * float(i);
+        const D2D1_RECT_F spot = D2D1::RectF(L + S(x - 3), T + S(61), L + S(x + 56), T + S(85));
         const bool hot = v.hoverAct == Act::TopApp && v.hoverItem == int(i);
-        if (hot && a.canOpen) FillRounded(ui, spot, S(8), White(0.08f));
-        DrawBadge(ui, D2D1::Point2F(x + S(12), T + S(102)), S(24), a.icon, a.letter, a.tint);
-        Text(ui, a.amount, 11, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(x + S(28), T + S(94), x + S(80), T + S(110)), hot ? White(0.95f) : SkyUI::kGrey);
-        if (hits && !a.label.empty()) hits->Add(Local(ui, rect, spot), Act::TopApp, int(i), a.label);
-        x += S(80);
-    }
-    if (historyLink) {
-        const D2D1_RECT_F link = D2D1::RectF(R - S(34) - S(64), T + S(94), R - S(34), T + S(110));
-        const bool hot = Hovered(v, Act::HistoryAll, -1);
-        Text(ui, L"History ›", 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, link, hot ? White(1.0f) : SkyUI::kGrey, DWRITE_TEXT_ALIGNMENT_TRAILING);
-        if (hits) hits->Add(Local(ui, rect, link, S(4)), Act::HistoryAll, -1, L"Every finished download");
-    }
-    float y = T + S(122);
-    if (!v.pasts.empty()) {
-        for (size_t i = 0; i < v.pasts.size() && i < 2; ++i) {
-            const Past& p = v.pasts[i];
-            const D2D1_RECT_F row = D2D1::RectF(L + S(30), y - S(1), R - S(30), y + S(16));
-            const bool hot = v.hoverItem == p.index && v.hoverAct == Act::History;
-            if (hot) FillRounded(ui, row, S(6), White(0.08f));
-            DrawPhaseGlyph(ui, D2D1::Point2F(L + S(40), y + S(8)), S(9), Phase::Done,
-                           p.missing ? White(0.4f) : D2D1::ColorF(0.55f, 0.95f, 0.65f, 0.95f));
-            Text(ui, PastLine(p), 11.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(L + S(52), y, R - S(40), y + S(16)),
-                 hot ? White(0.95f) : p.missing ? SkyUI::kDim : SkyUI::kGrey);
-            if (hits) hits->Add(Local(ui, rect, row), Act::History, p.index, p.rowLabel);
-            y += S(17);
+        if (hot && app.canOpen) FillRounded(ui, spot, S(7), White(0.08f * a));
+        {
+            const D2D1_POINT_2F c = D2D1::Point2F(L + S(x + 9), T + S(73));
+            RoundClip group(ui, D2D1::RectF(c.x - S(11), c.y - S(11), c.x + S(11), c.y + S(11)), 0, a);
+            DrawBadge(ui, c, S(18), app.icon, app.letter, app.tint);
         }
+        line(app.amount, 10.5f, DWRITE_FONT_WEIGHT_NORMAL, x + 22, x + 60, 73, hot ? White(0.95f) : SkyUI::kGrey);
+        if (hits && !app.label.empty()) hits->Add(Local(ui, rect, spot), Act::TopApp, int(i), app.label);
+    }
+    if (v.historyTotal > 0) {
+        const D2D1_RECT_F all = D2D1::RectF(R - S(78), T + S(107), R - S(34), T + S(137));
+        FillRounded(ui, all, S(15), White((0.09f + 0.09f * v.allHov) * a));
+        Text(ui, Loc(L"All") + (L" " + std::to_wstring(v.historyTotal)), 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, all, White(a), DWRITE_TEXT_ALIGNMENT_CENTER);
+        if (hits) hits->Add(Local(ui, rect, all, S(3)), Act::HistoryAll, -1, L"");
     } else {
-        for (size_t i = 0; i < v.recent.size() && i < 2; ++i) {
-            DrawPhaseGlyph(ui, D2D1::Point2F(L + S(40), y + S(8)), S(9), Phase::Done, D2D1::ColorF(0.55f, 0.95f, 0.65f, 0.95f));
-            Text(ui, v.recent[i], 11.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(L + S(52), y, R - S(40), y + S(16)), SkyUI::kGrey);
-            y += S(17);
+        for (size_t i = 0; i < v.recent.size() && i < 2; ++i) {   // the list is off: what finished lately
+            const float y = 108.0f + 19.0f * float(i);
+            DrawPhaseGlyph(ui, D2D1::Point2F(L + S(40), T + S(y)), S(9), Phase::Done, fade(D2D1::ColorF(0.55f, 0.95f, 0.65f, 0.95f)));
+            line(v.recent[i], 11.5f, DWRITE_FONT_WEIGHT_NORMAL, 52, right, y, SkyUI::kGrey);
+        }
+        if (v.recent.empty()) line(Loc(L"Downloads that finish show up here, newest first"), 11.5f, DWRITE_FONT_WEIGHT_NORMAL, 34, right, 122, SkyUI::kDim);
+    }
+    // What the thing under the mouse is; else what matters now; else the newest one.
+    const Past* over = nullptr;
+    for (const Past& p : v.pasts) if (!over && !p.leaving) over = &p;
+    for (const Past& p : v.pasts) if (!p.leaving && v.hoverAct == Act::History && v.hoverItem == p.index) over = &p;
+    const bool past = over && (v.hoverAct == Act::History || (v.hoverLabel.empty() && v.meteredText.empty() && v.backgroundText.empty()));
+    const std::wstring say = past ? PastLine(*over) : !v.hoverLabel.empty() ? v.hoverLabel : !v.meteredText.empty() ? v.meteredText : v.backgroundText;
+    line(say, 11, DWRITE_FONT_WEIGHT_NORMAL, 34, right, 169,
+         past ? (over->missing ? D2D1::ColorF(1.0f, 0.72f, 0.4f, 0.8f) : SkyUI::kGrey) : v.hoverLabel.empty() && !v.meteredText.empty() ? D2D1::ColorF(1.0f, 0.78f, 0.35f, 0.95f) : SkyUI::kGrey);
+}
+
+// The finished downloads. On the quiet card their covers stand on a shelf; opened (0..1), each flies into its row: by
+// day, every row with Open, Show in folder and x, every day and the whole list with Clear.
+inline void DrawPasts(Ui& ui, D2D1_RECT_F rect, const View& v, float opened, bool fromShelf, Hits* hits) {
+    using ListCore::Part;
+    using ListCore::Smooth;
+    const float L = rect.left, T = rect.top, R = rect.right, W = (R - L) / ui.scale;
+    const auto S = [&](float x) { return ui.S(x); };
+    const auto Q = [&](float l, float t, float r, float b) { return D2D1::RectF(L + S(l), T + S(t), L + S(r), T + S(b)); };
+    const auto fade = [](D2D1_COLOR_F c, float a) { c.a *= a; return c; };
+    const auto lerp = [](float a, float b, float k) { return a + (b - a) * k; };
+    const double t = v.clock;
+    const float right = W - 34.0f, list = Smooth(std::clamp((opened - 0.35f) / 0.65f, 0.0f, 1.0f));
+    const bool settled = opened > 0.99f;
+    // The newest one's cover comes from the Done card, and the others make room for it.
+    const float land = Smooth(Part(t, v.landAt, 0.45)), rest = Smooth(Part(t, v.landAt + 0.15, 0.35));
+    if (list > 0.01f) {
+        const bool back = Hovered(v, Act::Back, -1), clear = Hovered(v, Act::Clear, -1);
+        Text(ui, std::wstring(L"‹  ") + Loc(L"Finished"), 15, DWRITE_FONT_WEIGHT_SEMI_BOLD, Q(30, 12, 200, 36), White((back ? 1.0f : 0.94f) * list));
+        if (hits && settled) hits->Add(D2D1::RectF(22, 8, 130, 38), Act::Back, -1, L"");
+        if (v.historyTotal > 0) {
+            Text(ui, Loc(L"Clear all"), 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, Q(right - 100, 14, right, 34), fade(clear ? White(1.0f) : SkyUI::kGrey, list), DWRITE_TEXT_ALIGNMENT_TRAILING);
+            if (hits && settled) hits->Add(D2D1::RectF(right - 64, 10, right + 6, 38), Act::Clear, -1, L"");
+        } else {
+            float gone = list;   // once the last row is out of the way
+            for (const auto& p : v.pasts) gone = std::min(gone, 1.0f - p.life.Room(t));
+            Text(ui, Loc(L"Nothing here"), 15, DWRITE_FONT_WEIGHT_SEMI_BOLD, Q(34, 118, right, 140), White(0.9f * gone), DWRITE_TEXT_ALIGNMENT_CENTER);
+            Text(ui, Loc(L"Downloads that finish show up here, newest first"), 11.5f, DWRITE_FONT_WEIGHT_NORMAL, Q(34, 142, right, 158), fade(SkyUI::kGrey, gone),
+                 DWRITE_TEXT_ALIGNMENT_CENTER);
         }
     }
-    DrawBottomLine(ui, rect, v);
+    const bool clipped = opened > 0.02f;
+    if (clipped) ui.rt->PushAxisAlignedClip(D2D1::RectF(L, T + S(38.0f * opened), R, std::min(rect.bottom, T + S(lerp(184, 270, opened)))), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+    float y = kPastTop - v.scroll;
+    int shelf = 0;                       // the place on the shelf
+    for (size_t i = 0; i < v.pasts.size(); ++i) {
+        const Past& p = v.pasts[i];
+        if (i == 0 || p.day != v.pasts[i - 1].day) {
+            float head = 0.0f;           // the day goes with its last one
+            for (size_t j = i; j < v.pasts.size() && v.pasts[j].day == p.day; ++j) head = std::max(head, v.pasts[j].life.Room(t));
+            const float a = list * head * std::clamp((kPastBottom - 4.0f - y) / 14.0f, 0.0f, 1.0f) * std::clamp((y + 16.0f - 38.0f) / 12.0f, 0.0f, 1.0f);
+            if (a > 0.01f) {
+                const bool clear = Hovered(v, Act::ClearDay, p.index), on = clear || Hovered(v, Act::DayHead, p.index);
+                Text(ui, p.day, 11, DWRITE_FONT_WEIGHT_SEMI_BOLD, Q(34, y, 240, y + 20), fade(SkyUI::kGrey, a));
+                if (on) Text(ui, Loc(L"Clear"), 11, DWRITE_FONT_WEIGHT_SEMI_BOLD, Q(right - 80, y, right, y + 20), Lift(kDownTint, clear ? 0.45f : 0.0f, a), DWRITE_TEXT_ALIGNMENT_TRAILING);
+                if (hits && settled && head > 0.99f && a > 0.9f && !p.leaving) {
+                    hits->Add(D2D1::RectF(30, y + 1, right + 4, y + 19), Act::DayHead, p.index, L"");
+                    hits->Add(D2D1::RectF(right - 48, y, right + 6, y + 20), Act::ClearDay, p.index, L"");
+                }
+            }
+            y += kPastDay * head;
+        }
+        const float seen = p.life.Seen(t), sx = p.life.Slide(t), cy = y + 18.0f;
+        const float edge = std::clamp((kPastBottom - 4.0f - y) / 24.0f, 0.0f, 1.0f) * std::clamp((y + 36.0f - 40.0f) / 22.0f, 0.0f, 1.0f);
+        const float rowTop = y;
+        y += kPastRow * p.life.Room(t);
+        const int slotAt = p.leaving ? -1 : shelf++;
+        const bool onShelf = fromShelf && slotAt >= 0 && slotAt < int(kShelfCovers);
+        if (!onShelf && (list <= 0.01f || edge <= 0.01f)) continue;
+        // Its cover, between its place on the shelf and its row.
+        const float ki = !fromShelf ? 1.0f : v.historyPage ? Smooth(Part(t, v.pageAt + 0.025 * std::min(slotAt, 8), 0.32)) : 1.0f - Smooth(Part(t, v.pageAt + 0.02 * std::min(slotAt, 8), 0.32));
+        const bool hot = v.hoverItem == p.index && v.hoverAct == Act::History;
+        const float hov = p.hov * edge * (seen > 0.99f ? 1.0f : 0.0f);
+        const bool first = slotAt == 0;
+        const float slot = 34.0f + 52.0f * (first ? 0.0f : float(slotAt) - 1.0f + land), up = 4.0f * p.hov * (1.0f - ki) * (land > 0.99f ? 1.0f : 0.0f);
+        D2D1_RECT_F from = D2D1::RectF(slot, 92 - up, slot + 40, 152 - up);
+        if (first) from = D2D1::RectF(lerp(30, from.left, land), lerp(22, from.top, land), lerp(112, from.right, land), lerp(145, from.bottom, land));
+        const D2D1_RECT_F to = D2D1::RectF(36 + sx, cy - 15, 56 + sx, cy + 15);
+        const D2D1_RECT_F c = Q(lerp(from.left, to.left, ki), lerp(from.top, to.top, ki), lerp(from.right, to.right, ki), lerp(from.bottom, to.bottom, ki));
+        const float rad = lerp(first ? lerp(10, 7, land) : 7.0f, 4, ki), badge = lerp(first ? lerp(26, 17, land) : 17.0f, 13, ki);
+        const float ca = lerp(onShelf ? (first ? 1.0f : rest) : 0.0f, seen * edge * (fromShelf ? 1.0f : list), ki);
+        if (list > 0.01f && hov > 0.01f) FillRounded(ui, Q(28, rowTop + 1, W - 28, rowTop + 35), S(9), White(0.075f * hov * list));
+        if (ca > 0.01f) {
+            const D2D1_POINT_2F at = D2D1::Point2F(c.right - S(1), c.bottom - S(1));
+            {
+                RoundClip clip(ui, c, S(rad), ca);
+                DrawArt(ui, c, p.art);
+                if (p.missing) {
+                    if (ID2D1SolidColorBrush* b = ui.Color(D2D1::ColorF(0, 0, 0, 0.55f))) ui.rt->FillRectangle(c, b);
+                }
+            }
+            StrokeRounded(ui, c, S(rad), White((hot && ki < 0.5f ? 0.5f : 0.18f) * ca), S(1.0f));
+            {
+                RoundClip group(ui, D2D1::RectF(at.x - S(badge), at.y - S(badge), at.x + S(badge), at.y + S(badge)), 0, ca);
+                DrawBadge(ui, at, S(badge), p.badge, p.badgeLetter, p.art.tint);
+            }
+            if (settled && !p.leaving && ca > 0.9f) {
+                if (hits) hits->Add(D2D1::RectF(30, rowTop + 1, W - 30, rowTop + 35), Act::History, p.index, p.rowLabel);
+                BadgeButton(ui, rect, at, S(badge), v, hits, p.index, p.canOpenApp, p.source);
+            } else if (hits && onShelf && opened < 0.01f && land > 0.99f) {
+                hits->Add(D2D1::RectF(slot - 4, 88, slot + 46, 158), Act::History, p.index, p.rowLabel);
+            }
+        }
+        if (first && land < 0.99f) {     // the Done card's check stays behind
+            const float a = 1.0f - Smooth(Part(t, v.landAt, 0.2));
+            const D2D1_POINT_2F tick = D2D1::Point2F(L + S(33), T + S(25));
+            if (ID2D1SolidColorBrush* b = ui.Color(D2D1::ColorF(0.16f, 0.62f, 0.34f, a))) ui.rt->FillEllipse(D2D1::Ellipse(tick, S(11), S(11)), b);
+            DrawPhaseGlyph(ui, tick, S(13), Phase::Done, White(a));
+        }
+        const float a = list * seen * edge;
+        if (a <= 0.01f) continue;
+        const D2D1_COLOR_F amber = D2D1::ColorF(1.0f, 0.72f, 0.4f, 0.85f);
+        TextMiddle(ui, p.title, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, Q(68 + sx, cy - 16, 268 + sx, cy + 2), fade(p.missing ? White(0.55f) : White(1.0f), a));
+        Text(ui, p.asking ? std::wstring(Loc(L"It's a program · click Open again")) : p.missing ? std::wstring(Loc(L"Moved or deleted")) : p.sub, 10.5f, DWRITE_FONT_WEIGHT_NORMAL,
+             Q(68 + sx, cy + 1, 268 + sx, cy + 16), fade(p.asking || p.missing ? amber : SkyUI::kGrey, a));
+        Text(ui, p.when, 10.5f, DWRITE_FONT_WEIGHT_NORMAL, Q(right - 76 + sx, cy - 15, right + sx, cy + 1), fade(SkyUI::kGrey, a * (1.0f - hov)), DWRITE_TEXT_ALIGNMENT_TRAILING);
+        if (hov > 0.02f && !p.leaving) {
+            const auto button = [&](float x, Glyph g, Act act, D2D1_COLOR_F on) {
+                const bool in = Hovered(v, act, p.index);
+                const D2D1_POINT_2F c0 = D2D1::Point2F(L + S(x), T + S(cy));
+                if (ID2D1SolidColorBrush* b = ui.Color(in ? fade(on, hov * list) : White(0.13f * hov * list))) ui.rt->FillEllipse(D2D1::Ellipse(c0, S(11), S(11)), b);
+                DrawGlyph(ui, c0, S(11), g, White(hov * list));
+                if (hits && settled) hits->Add(D2D1::RectF(x - 12, cy - 12, x + 12, cy + 12), act, p.index, L"");
+            };
+            const D2D1_COLOR_F blue = D2D1::ColorF(0.17f, 0.52f, 0.72f, 0.95f);
+            if (p.game) button(W - 96, Glyph::Play, Act::Play, blue);
+            else if (p.canOpenFile) button(W - 96, Glyph::Open, Act::OpenFile, p.asking ? D2D1::ColorF(0.8f, 0.5f, 0.15f, 0.95f) : blue);
+            if (p.hasFolder) button(W - 70, Glyph::Folder, Act::ShowFolder, blue);
+            button(W - 44, Glyph::Close, Act::Remove, D2D1::ColorF(1.0f, 0.41f, 0.38f, 0.95f));
+        }
+    }
+    if (clipped) ui.rt->PopAxisAlignedClip();
 }
 
 // Just finished: the cover in full with a check, what it is and where it went, and what to do with it: Open (Play for
-// a game), Show in folder, Copy. The cover does the first; the badge opens the app; ✕ puts it away.
+// a game), Show in folder, Copy, Send to phone. The cover does the first; the badge opens the app; ✕ puts it away.
 inline void DrawDone(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits* hits) {
     (void)t;
     const Item& it = v.done;
@@ -5214,92 +8208,38 @@ inline void DrawDone(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits* hi
     if (it.hasFile) {
         DrawIconButton(ui, rect, next(), d, Glyph::Folder, v, hits, Act::ShowFolder, -1, L"Show in folder");
         if (!it.game) DrawIconButton(ui, rect, next(), d, Glyph::Copy, v, hits, Act::Copy, -1, L"Copy (paste it into a chat or a folder)");
+        if (it.canPhone) DrawIconButton(ui, rect, next(), d, Glyph::Phone, v, hits, Act::Phone, -1, L"Send to phone");
     }
     DrawBottomLine(ui, rect, v);
 }
 
-// Every finished download, newest first, four rows at a time (the wheel scrolls). A row shows where the file was saved;
-// on the row under the mouse, small icons open it or its folder, and its badge opens the app it came from.
-inline void DrawHistory(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits* hits) {
-    (void)t;
-    const float L = rect.left, T = rect.top, R = rect.right;
-    const auto S = [&](float x) { return ui.S(x); };
-    const bool backHot = Hovered(v, Act::Back, -1);
-    Text(ui, L"‹  Finished downloads", 12, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(34), T + S(12), R - S(120), T + S(28)),
-         backHot ? White(1.0f) : White(0.92f));
-    if (hits) hits->Add(D2D1::RectF(30, 8, 200, 30), Act::Back, -1, L"Back");
-    if (v.historyTotal > 0) {
-        const D2D1_RECT_F clear = D2D1::RectF(R - S(36) - S(80), T + S(12), R - S(36), T + S(28));
-        const bool hot = Hovered(v, Act::Clear, -1);
-        Text(ui, v.clearArmed ? L"Clear all?" : L"Clear", 12, DWRITE_FONT_WEIGHT_SEMI_BOLD, clear,
-             v.clearArmed ? D2D1::ColorF(1.0f, 0.72f, 0.4f, 1.0f) : hot ? White(1.0f) : SkyUI::kGrey, DWRITE_TEXT_ALIGNMENT_TRAILING);
-        if (hits) {
-            hits->Add(Local(ui, rect, clear, S(4)), Act::Clear, -1,
-                      v.clearArmed ? L"Click again to forget every finished download" : L"Forget these downloads (the files stay)");
-        }
-    } else {
-        Text(ui, L"Nothing has finished yet", 15, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(34), T + S(70), R - S(34), T + S(92)),
-             White(0.9f), DWRITE_TEXT_ALIGNMENT_CENTER);
-        Text(ui, L"Downloads that finish show up here, newest first", 11.5f, DWRITE_FONT_WEIGHT_NORMAL,
-             D2D1::RectF(L + S(34), T + S(94), R - S(34), T + S(110)), SkyUI::kGrey, DWRITE_TEXT_ALIGNMENT_CENTER);
-    }
-    for (size_t i = 0; i < v.pasts.size() && i < 4; ++i) {
-        const Past& p = v.pasts[i];
-        const float y = T + S(34) + S(33) * float(i);
-        const D2D1_RECT_F row = D2D1::RectF(L + S(30), y - S(2), R - S(30), y + S(30));
-        const bool hot = v.hoverItem == p.index && v.hoverAct != Act::None && v.hoverAct != Act::Back && v.hoverAct != Act::Clear;
-        if (hot) FillRounded(ui, row, S(7), White(0.07f));
-        if (hits) hits->Add(Local(ui, rect, row), Act::History, p.index, p.rowLabel);
-        const D2D1_RECT_F c = D2D1::RectF(L + S(34), y, L + S(34) + S(20), y + S(28));
-        {
-            RoundClip clip(ui, c, S(4));
-            DrawArt(ui, c, p.art);
-            if (p.missing) {
-                if (ID2D1SolidColorBrush* b = ui.Color(D2D1::ColorF(0, 0, 0, 0.55f))) ui.rt->FillRectangle(c, b);
-            }
-        }
-        StrokeRounded(ui, c, S(4), White(0.16f), S(1.0f));
-        const D2D1_POINT_2F badgeAt = D2D1::Point2F(c.right - S(1), c.bottom - S(1));
-        DrawBadge(ui, badgeAt, S(14), p.badge, p.badgeLetter, p.art.tint);
-        BadgeButton(ui, rect, badgeAt, S(14), v, hits, p.index, p.canOpenApp, p.source);
-        TextMiddle(ui, p.title, 12.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, D2D1::RectF(L + S(62), y - S(1), R - S(120), y + S(15)),
-             p.missing ? White(0.55f) : White(1.0f));
-        Text(ui, p.missing ? std::wstring(Loc(L"Moved or deleted")) : p.sub, 10.5f, DWRITE_FONT_WEIGHT_NORMAL,
-             D2D1::RectF(L + S(62), y + S(14), R - S(120), y + S(28)), p.missing ? D2D1::ColorF(1.0f, 0.72f, 0.4f, 0.8f) : SkyUI::kDim);
-        Text(ui, p.when, 10.5f, DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(R - S(120), y - S(1), R - S(36), y + S(15)), SkyUI::kGrey,
-             DWRITE_TEXT_ALIGNMENT_TRAILING);
-        if (hot) {   // the row's own icons, at its bottom right
-            const float d = S(18);
-            float ix = R - S(36) - d * 0.5f;
-            if (p.hasFolder) {
-                DrawIconButton(ui, rect, D2D1::Point2F(ix, y + S(21)), d, Glyph::Folder, v, hits, Act::ShowFolder, p.index, L"Show in folder");
-                ix -= d + S(6);
-            }
-            if (p.game) DrawIconButton(ui, rect, D2D1::Point2F(ix, y + S(21)), d, Glyph::Play, v, hits, Act::Play, p.index, L"Play", kDoneGreen);
-            else if (p.canOpenFile) DrawIconButton(ui, rect, D2D1::Point2F(ix, y + S(21)), d, Glyph::Open, v, hits, Act::OpenFile, p.index, L"Open");
-        }
-    }
-    if (v.hoverLabel.empty() && v.historyTotal > 4) {
-        const int last = std::min(v.historyTotal, v.historyFirst + 4);
-        Text(ui, std::to_wstring(v.historyFirst + 1) + L"–" + std::to_wstring(last) + L" of " + std::to_wstring(v.historyTotal), 10,
-             DWRITE_FONT_WEIGHT_NORMAL, D2D1::RectF(L + S(44), rect.bottom - S(20), R - S(44), rect.bottom - S(6)), SkyUI::kDim,
-             DWRITE_TEXT_ALIGNMENT_CENTER);
-    } else {
-        DrawBottomLine(ui, rect, v);
-    }
+// How far the list of finished downloads is open. Over a running download it just comes and goes.
+inline float ListOpened(const View& v) {
+    if (!v.items.empty() || v.showDone) return v.historyPage ? 1.0f : 0.0f;
+    const float k = ListCore::Smooth(ListCore::Part(v.clock, v.pageAt, 0.36));
+    return v.historyPage ? k : 1.0f - k;
 }
 
-// rect: the island's expanded content (380 x 184 at scale 1).
+// rect: the island's expanded content (380 x 184 at scale 1; taller while the list of finished downloads is open).
 inline void DrawTransfers(Ui& ui, D2D1_RECT_F rect, const View& v, double t, Hits* hits) {
     if (hits) *hits = Hits();
     double down = 0, up = 0;
     for (const Item& it : v.items) (it.upload ? up : down) += it.rate;
     const uint32_t tint = v.historyPage ? 0x3A4A6A : !v.items.empty() ? v.items[0].art.tint : v.showDone ? v.done.art.tint : 0x3A4A6A;
-    DrawBackdrop(ui, rect, tint, down, up, t, v.reducedMotion);
-    if (v.historyPage) DrawHistory(ui, rect, v, t, hits);
-    else if (v.items.empty()) {
-        if (v.showDone) DrawDone(ui, rect, v, t, hits);
-        else DrawQuiet(ui, rect, v, hits);
+    DrawBackdrop(ui, D2D1::RectF(rect.left, rect.top, rect.right, std::max(rect.bottom, rect.top + v.back)), tint, down, up, t, v.reducedMotion);
+    const D2D1_RECT_F card = D2D1::RectF(rect.left, rect.top, rect.right, rect.top + ui.S(184));   // without what the list needs
+    const bool quiet = v.items.empty() && !v.showDone;
+    const float opened = ListOpened(v);
+    if (v.historyPage || (quiet && opened > 0.0f)) {
+        if (quiet) DrawQuiet(ui, card, v, 1.0f - std::min(1.0f, opened * 2.2f), 10.0f * opened, nullptr);
+        DrawPasts(ui, rect, v, opened, quiet, hits);
+    } else if (v.items.empty()) {
+        if (v.showDone) {
+            DrawDone(ui, card, v, t, hits);
+        } else {
+            DrawQuiet(ui, card, v, ListCore::Smooth(ListCore::Part(v.clock, v.landAt + 0.15, 0.35)), 0.0f, hits);
+            DrawPasts(ui, card, v, 0.0f, true, hits);
+        }
     } else if (v.listPage) DrawList(ui, rect, v, t, hits);
     else if (v.items.size() == 1) DrawHero(ui, rect, v, t, hits);
     else DrawDeck(ui, rect, v, t, hits);
@@ -5416,7 +8356,7 @@ struct NetIoCounters {
 };
 
 // ── which app is which ───────────────────────────────────────────────────────
-enum class Kind : uint8_t { Unknown, Browser, Downloader, Torrent, Launcher, Sync, System, Explorer, Sensitive };
+enum class Kind : uint8_t { Unknown, Browser, Downloader, Torrent, Launcher, Sync, System, Explorer, Player, Sensitive };
 
 struct KnownApp {
     const wchar_t* exe;
@@ -5480,6 +8420,16 @@ inline const KnownApp* FindKnown(const std::wstring& leafLower) {
         {L"phoneexperiencehost.exe", Kind::System, L"Phone Link"}, {L"crossdeviceservice.exe", Kind::System, L"Phone Link"},
         // File Explorer: copies, read from its own progress window.
         {L"explorer.exe", Kind::Explorer, L"File Explorer"},
+        // Players: the bar on their taskbar button is how far the film is, and their traffic is the film.
+        {L"mpv.exe", Kind::Player, L"mpv"}, {L"mpvnet.exe", Kind::Player, L"mpv.net"}, {L"vlc.exe", Kind::Player, L"VLC"},
+        {L"mpc-hc.exe", Kind::Player, L"MPC-HC"}, {L"mpc-hc64.exe", Kind::Player, L"MPC-HC"}, {L"mpc-be.exe", Kind::Player, L"MPC-BE"},
+        {L"mpc-be64.exe", Kind::Player, L"MPC-BE"}, {L"potplayer.exe", Kind::Player, L"PotPlayer"}, {L"potplayer64.exe", Kind::Player, L"PotPlayer"},
+        {L"potplayermini.exe", Kind::Player, L"PotPlayer"}, {L"potplayermini64.exe", Kind::Player, L"PotPlayer"},
+        {L"smplayer.exe", Kind::Player, L"SMPlayer"}, {L"kmplayer.exe", Kind::Player, L"KMPlayer"}, {L"kmplayer64.exe", Kind::Player, L"KMPlayer"},
+        {L"gom.exe", Kind::Player, L"GOM Player"}, {L"gom64.exe", Kind::Player, L"GOM Player"}, {L"kodi.exe", Kind::Player, L"Kodi"},
+        {L"wmplayer.exe", Kind::Player, L"Windows Media Player"}, {L"microsoft.media.player.exe", Kind::Player, L"Media Player"},
+        {L"video.ui.exe", Kind::Player, L"Movies & TV"}, {L"foobar2000.exe", Kind::Player, L"foobar2000"}, {L"aimp.exe", Kind::Player, L"AIMP"},
+        {L"musicbee.exe", Kind::Player, L"MusicBee"}, {L"winamp.exe", Kind::Player, L"Winamp"},
         // Never looked inside: credentials, mail, security.
         {L"lsass.exe", Kind::Sensitive, L"Windows"}, {L"csrss.exe", Kind::Sensitive, L"Windows"}, {L"winlogon.exe", Kind::Sensitive, L"Windows"},
         {L"services.exe", Kind::Sensitive, L"Windows"}, {L"wininit.exe", Kind::Sensitive, L"Windows"}, {L"smss.exe", Kind::Sensitive, L"Windows"},
@@ -5704,6 +8654,8 @@ struct Finish {
     uint32_t seed = 0;
     std::wstring monogram, extension;
 };
+// The same file downloaded again is another one.
+inline uint64_t FinishKey(const Finish& f) { return f.id ^ (f.wall * 0x9E3779B97F4A7C15ull); }
 
 struct TopApp {
     std::wstring name, exePath;
@@ -5824,7 +8776,7 @@ public:
                 }
             }
             if (tp.progress < 0.0 && !tp.help.empty()) {
-                const double p = TransferCore::PercentFromText(tp.help);
+                const double p = TransferCore::PercentInHelp(tp.help);
                 if (p >= 0.0) tp.progress = p;
             }
             if (tp.progress < 0.0) continue;
@@ -6359,6 +9311,8 @@ private:
         TransferCore::Variability var;
         double firstSeen = 0, lastMove = 0, lastP = -1, moved = 0;
         double pausedSince = -1;   // paused in its own app since then (-1: not paused)
+        double movingFor = 0;      // seconds it really moved data
+        bool over = false;         // known by its traffic only, and that has stopped: not shown
     };
 
     // ── processes ────────────────────────────────────────────────────────────
@@ -6802,6 +9756,7 @@ private:
                 unmatched = true;
                 continue;
             }
+            if (a->kind == Kind::Player) continue;
             a->taskbarP = b.progress;
             a->taskbarPaused = b.paused;
             a->taskbarError = b.error;
@@ -7162,10 +10117,12 @@ private:
     }
 
 public:
-    // The user's "Clear" on the history page: forgets every finished download, here and on disk.
-    void ClearHistory() {
-        history_.clear();
-        recent_.clear();
+    // Taken off the list by the user: forgotten here and on disk (the files stay).
+    void Forget(const std::vector<uint64_t>& keys) {
+        if (keys.empty()) return;
+        const auto taken = [&](const Finish& f) { return std::find(keys.begin(), keys.end(), FinishKey(f)) != keys.end(); };
+        std::erase_if(history_, taken);
+        std::erase_if(recent_, taken);
         ++historyVersion_;
         SaveStore();
     }
@@ -7950,7 +10907,7 @@ private:
 
         // 3. Apps moving data with nothing better to show for it: one item per app (and its upload, if it uploads).
         for (auto& [k, a] : apps_) {
-            if (a.pids == 0 || a.kind == Kind::Sensitive || IsBackground(a.kind) || adapterOwners_.count(k)) continue;
+            if (a.pids == 0 || a.kind == Kind::Sensitive || a.kind == Kind::Player || IsBackground(a.kind) || adapterOwners_.count(k)) continue;
             const bool taskbar = a.taskbarP >= 0;
             const bool hasPartials = owned.count(k) > 0;
             if (a.kind == Kind::Explorer) {
@@ -7972,7 +10929,9 @@ private:
                 it.upload = false;
                 continue;
             }
-            const bool downloading = (a.downAct.on || (taskbar && !hasPartials)) && !hasPartials;
+            const bool downloadApp = a.kind == Kind::Downloader || a.kind == Kind::Torrent || a.kind == Kind::Launcher;
+            const bool downloading = (a.downAct.on || taskbar) && !hasPartials &&
+                                     TransferCore::CountsAsDownload(downloadApp, a.kind == Kind::Browser, taskbar, a.titleP >= 0, false);
             // Torrent clients that are only seeding go to the background line, not a card.
             const bool uploading = a.upAct.on && a.up > a.down * 1.5 && a.kind != Kind::Torrent;
             if (downloading && !uploading) {
@@ -8017,9 +10976,13 @@ private:
             if (moving > 16 * 1024 || (it.progress >= 0 && it.progress > tr.lastP + 0.0005)) tr.lastMove = t;
             if (it.progress >= 0) tr.lastP = it.progress;
             tr.moved += moving * dt;
-            tr.worth = tr.worth || TransferCore::WorthShowing(t - tr.firstSeen, tr.moved, it.total);
+            if (moving > 16 * 1024) tr.movingFor += dt;
+            const bool canStall = TransferCore::CanStall(tr.fromPartial || adapterOwners_.count(tr.appKey) > 0, it.progress, it.total);
+            tr.worth = tr.worth || TransferCore::WorthShowing(canStall ? t - tr.firstSeen : tr.movingFor, tr.moved, it.total);
             const bool flowing = it.phase == Phase::Downloading || it.phase == Phase::Uploading || it.phase == Phase::Copying || it.phase == Phase::Working;
-            if (flowing && t - tr.lastMove > 5.0 && t - tr.firstSeen > 5.0) it.phase = Phase::Stalled;
+            const bool still = flowing && t - tr.lastMove > 5.0 && t - tr.firstSeen > 5.0;
+            tr.over = still && !canStall;
+            if (still && canStall) it.phase = Phase::Stalled;
             if (it.phase != Phase::Paused) tr.pausedSince = -1;
             else if (tr.pausedSince < 0) tr.pausedSince = t;
             // ETA: from bytes when the size is known, else from how fast the fraction moves.
@@ -8053,7 +11016,7 @@ private:
         // until it moves again; only what the island paused stays on it, so it can be resumed from here.
         std::vector<const Track*> shown;
         for (const auto& [id, tr] : tracks_) {
-            if (tr.worth && !(tr.pausedSince >= 0 && t - tr.pausedSince > kPausedElsewhereShown)) shown.push_back(&tr);
+            if (tr.worth && !tr.over && !(tr.pausedSince >= 0 && t - tr.pausedSince > kPausedElsewhereShown)) shown.push_back(&tr);
         }
         const auto rank = [&](const Track* tr) {
             TransferCore::Rank r;
@@ -8284,11 +11247,15 @@ constexpr UINT WM_APP_NEW_EVENT = WM_APP + 0x443;
 // thread, so hotkey and backdrop changes are posted across and applied there.
 constexpr UINT WM_APP_APPLY_HOTKEY = WM_APP + 0x447;
 constexpr UINT WM_APP_APPLY_BACKDROP = WM_APP + 0x448;
+constexpr UINT WM_APP_OPEN_LINK = WM_APP + 0x449;  // lParam: new std::wstring*, freed by the window
+constexpr UINT WM_APP_COPY_FILE = WM_APP + 0x44A;  // lParam: new std::wstring* (a received image), freed by the window
+constexpr UINT WM_APP_CLICKER = WM_APP + 0x44C;  // from the phone. wParam: 1 next, 2 back, 3 the red dot is at lParam, 4 it is let go
 constexpr UINT WM_APP_CLIPBOARD_READY = WM_APP + 0x44B;  // lParam: new ClipPayload* from the copy worker
 constexpr int ID_HIDE_SHOW_HOTKEY = 1;
 constexpr int ID_LOOKUP_HOTKEY = 2;
 constexpr int ID_SONGID_HOTKEY = 3;
 constexpr int ID_MIC_MUTE_HOTKEY = 4;
+constexpr int ID_SEND_CLIP_HOTKEY = 5;
 constexpr float kRenderPadX = 28.0f;
 constexpr float kRenderPadY = 22.0f;
 constexpr UINT kClipboardImageThumbMaxDim = 160;  // longer-side cap for the clipboard image thumbnail
@@ -8454,16 +11421,14 @@ namespace FileTrayLayout {
     constexpr float kClearBtnTop = 16.0f;      // bin top edge, measured from the content top
     constexpr float kPasteBtnGap = 4.0f;       // gap between the paste button and the bin
 
-    // Pager ("<  2/4  >") and scrollbar, shown only when more rows exist than fit.
+    // Pager ("<  2/4  >"), shown only when more rows exist than fit.
     constexpr float kPagerBtnSize = 18.0f;
     constexpr float kPagerLabelW = 34.0f;
     constexpr float kPagerGapToPaste = 8.0f;
-    constexpr float kScrollbarWidth = 3.0f;
-    constexpr float kScrollbarGap = 5.0f;      // from the rows' right edge to the scrollbar
 
     // Distance from the content rect's right edge to the pager's right edge.
     constexpr float PagerRightInset() {
-        return kPadX + 2.0f * kClearBtnSize + kPasteBtnGap + kPagerGapToPaste;
+        return kPadX + 3.0f * kClearBtnSize + 2.0f * kPasteBtnGap + kPagerGapToPaste;
     }
     constexpr float PagerWidth() { return kPagerBtnSize * 2.0f + kPagerLabelW; }
 
@@ -8482,21 +11447,25 @@ namespace ClipTabLayout {
     constexpr float kListBottomInset = 12.0f;
     constexpr float kRowHeight = 26.0f;
     constexpr float kRowGap = 4.0f;
-    constexpr float kRowBtn = 20.0f;      // remove on the hovered row
+    constexpr float kRowBtn = 20.0f;      // send / remove on the hovered row
+    constexpr float kRowBtnGap = 2.0f;
     constexpr float kRowBtnInset = 3.0f;  // from the row's right edge
-    constexpr float kHeaderBtn = 24.0f;   // bin in the header
+    constexpr float kHeaderBtn = 24.0f;   // send and bin in the header
     constexpr float kHeaderTop = 16.0f;
+    constexpr float kHeaderGap = 4.0f;
 
     constexpr int Capacity(float contentHeight) {
         const float span = contentHeight - kListBottomInset - kListTop + kRowGap;
         const int capacity = static_cast<int>(span / (kRowHeight + kRowGap));
         return capacity < 1 ? 1 : capacity;
     }
-    constexpr float RowBtnCenterX(float width) {
-        return width - kPadX - kRowBtnInset - kRowBtn * 0.5f;
+    // Centre x of a row's buttons: 0 = remove (rightmost), 1 = send, 2 = pin.
+    constexpr float RowBtnCenterX(float width, int which) {
+        return width - kPadX - kRowBtnInset - kRowBtn * 0.5f - static_cast<float>(which) * (kRowBtn + kRowBtnGap);
     }
-    constexpr float HeaderBtnLeft(float width) {
-        return width - kPadX - kHeaderBtn;
+    // Left edge of a header button: 0 = bin (rightmost), 1 = send.
+    constexpr float HeaderBtnLeft(float width, int which) {
+        return width - kPadX - kHeaderBtn - static_cast<float>(which) * (kHeaderBtn + kHeaderGap);
     }
 }
 
@@ -8927,7 +11896,8 @@ enum class IslandKind {
     Split,
     Lookup,
     SongId,
-    Drop,       // Local transfer result
+    Drop,       // Island Drop transfer / result pill
+    DropPair,   // Island Drop pairing QR card
     SoundNote,  // smart audio: "Spotify stepped aside" / "Spotify is back"
     Call,       // a call holds the microphone: its time and a microphone button
     Status,     // "Welcome back", "Keep awake", "Internet lost" / "Back online"
@@ -9169,6 +12139,10 @@ struct Settings {
     int songIdSeconds = 8;
     UINT songIdModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
     UINT songIdVk = 0;
+
+    // Island Drop: send the clipboard to the phone (0 = no hotkey).
+    UINT sendClipModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
+    UINT sendClipVk = 0;
     // Mic mute hotkey (0 = no hotkey) and the red "muted" reminder dot.
     UINT micMuteModifiers = MOD_CONTROL | MOD_ALT | MOD_NOREPEAT;
     UINT micMuteVk = 0;
@@ -9191,7 +12165,14 @@ struct Settings {
     float tintOpacity = 0.72f;
     float pillOpacity = 0.96f;
     bool weather = true;
+    bool weatherInPill = true;
+    bool calendarTab = true;
+    bool clockDesign = true;
     std::wstring weatherCity;
+    // Picked in the "Weather place" window: 0 nothing, 1 a place, 2 this PC's location, 3 guess from the internet.
+    int weatherPlaceMode = 0;
+    double weatherLat = NAN, weatherLon = NAN;   // the place, or where Windows last said the PC was
+    std::wstring weatherPlaceName;
     bool weatherFahrenheit = false;
     int weatherAnimation = 2;          // Modules.WeatherAnimation: 0 off, 1 expanded only, 2 everywhere
     bool airQuality = false;            // Modules.AirQuality: the Air Quality tab (and its fetch)
@@ -9281,6 +12262,18 @@ struct Settings {
     bool fileTrayPager = true;     // Modules.FileTrayNavigation: show the < 1/4 > pager
     bool fileTrayScroll = false;   // Modules.FileTrayNavigation: wheel scrolling + scrollbar
 
+    // ── Island Drop ──────────────────────────────────────────────────────────
+    bool islandDrop = false;           // Modules.IslandDrop
+    std::wstring islandDropWorkerUrl;  // Modules.IslandDropWorkerUrl
+    std::wstring islandDropSaveFolder; // Modules.IslandDropSaveFolder (empty = Downloads + "Island")
+    bool islandDropAskWhere = false;   // Modules.IslandDropAskWhere: a Save dialog for every received file
+    bool islandDropAddToTray = true;   // Modules.IslandDropAddToTray: received files also go on the File Tray
+    bool islandDropClicker = true;     // Modules.IslandDropClicker: the phone clicks through slideshows
+    bool islandDropSharedTray = true;  // Modules.IslandDropSharedTray: one File Tray on both devices
+    bool phoneBattery = true;          // Modules.IslandDropPhoneBattery: the phone's battery chip and pills
+    bool islandDropClipboardSync = false; // Modules.IslandDropClipboardSync: copied text goes to the phone
+    bool islandDropOpenLinks = false;  // Modules.IslandDropOpenLinks: links from the phone open right away
+    bool islandDropCopyImages = true;  // Modules.IslandDropCopyImages: received images go onto the clipboard
 
     // ── Media auto-expand exclusions (#62) ───────────────────────────────────
     std::vector<std::wstring> mediaExpandBlocklist;
@@ -9565,6 +12558,7 @@ struct MediaSnapshot {
     bool canRepeat = false;
     bool shuffle = false;
     int repeat = 0;              // 0 off, 1 this song, 2 the whole list (MediaPlaybackAutoRepeatMode)
+    HWND youTube = nullptr;      // the browser window whose front tab is this video, on YouTube
 };
 
 // One SMTC media session the dock can switch to.
@@ -9583,6 +12577,7 @@ struct ClipboardSnapshot {
     std::wstring appName;
     PixelsRef appIcon;
     PixelsRef imagePreview;  // decoded thumbnail when the clipboard holds an image
+    bool canSend = false;    // Island Drop is paired: the pill shows "To phone"
     double expiresAt = 0.0;
 };
 
@@ -9723,6 +12718,7 @@ struct Activity {
 struct WeatherSnapshot {
     bool requestFailed = false;
     bool hasData = false;
+    int guess = 0;              // 1: the place is guessed from the internet address, 2: ditto, as Windows' location is off
     float temperature = 0.0f;   // in the chosen unit
     int weatherCode = 0;
     std::wstring city;
@@ -9896,6 +12892,21 @@ struct DoNotDisturbSnapshot {
     double expiresAt = 0.0;
 };
 
+// The paired phone, from Island Drop "status" / "ring-state" signals. battery < 0: never heard from it.
+struct PhoneSnapshot {
+    int battery = -1;
+    bool charging = false;
+    std::wstring name;
+    double at = 0.0;        // NowSeconds() when the last status arrived
+    bool ringing = false;   // the phone says it is ringing (Ring my phone)
+    int link = 0;           // how it's connected: 0 not, 1 on this Wi-Fi, 2 the relay is up
+    bool givesBack = false; // its app can hand back a file sent a moment ago
+    bool scans = false;     // and can scan pages with its camera
+    bool clicks = false;    // and can be a slideshow's clicker
+    bool watches = false;   // and can go on with a YouTube video
+    bool trays = false;     // and shares the File Tray
+};
+
 // Microphone mute. `muted` mirrors the default microphone all the time; `active` /
 // `expiresAt` drive the short "Microphone On / Off" pill.
 // The Sound tab: every app with sound, the outputs, the PC's volume (filled by the audio sessions thread).
@@ -9956,7 +12967,7 @@ struct PhoneMusicSnapshot {
     double shownAt = 0.0, expiresAt = 0.0;
 };
 
-// The away card's rows. kind: 0 an app's notifications, 1 finished downloads, 3 the music.
+// The away card's rows. kind: 0 an app's notifications, 1 finished downloads, 2 files from the phone, 3 the music.
 struct AwayRow {
     int kind = 0;
     std::wstring title, sub, action;
@@ -9996,7 +13007,21 @@ struct FileTrayItem {
     bool isText = false;     // a pasted text snippet rather than a file reference
     std::wstring text;       // full snippet when isText is set
     PixelsRef icon;
-    bool selected = false;   // picked with Ctrl+click: the header button removes the picked ones
+    bool selected = false;   // picked with Ctrl+click: the header buttons send or remove the picked ones
+    PixelsRef picture;       // for its tile on the shared tray, once looked at
+    bool looked = false;
+    double addedAt = NowSeconds();
+};
+
+// Something on the shared tray that is only on the phone so far.
+struct TrayGuest {
+    std::string id;
+    std::wstring name;
+    uint64_t sizeBytes = 0;
+    PixelsRef picture;
+    double addedAt = 0.0;
+    double askedAt = -100.0;   // when it was asked for
+    std::wstring path;         // where it was saved once it came over
 };
 
 // One entry of the Clipboard tab, with what its row shows.
@@ -10667,23 +13692,112 @@ struct SongIdSnapshot {
     PixelsRef cover;
 };
 
-// Local transfer results and clipboard feedback.
-enum class DropMode { Received, Error, Info };
+// ── Island Drop UI state (written by the Island Drop threads, read by the renderer) ──
+enum class DropMode { Receiving, Received, Sending, Sent, Error, Info };
 
 struct DropSnapshot {
     bool active = false;
     DropMode mode = DropMode::Info;
     std::wstring title;      // file name or message
-    std::wstring subtitle;
+    std::wstring subtitle;   // "from phone · 2.4 MB"
     std::wstring path;       // saved file (Received) -> Open / Show in folder
     std::wstring link; // Steam launch URL
+    float progress = 0.0f;   // 0..1 while Receiving / Sending
     PixelsRef icon;
     double expiresAt = 0.0;
     bool risky = false;      // `path` runs code when opened (.exe, .msi, .bat...): Open needs a second click
     bool openArmed = false;  // the first click on Open happened
+    // Files and photos to and from the phone.
+    uint64_t owner = 0;              // the transfer that draws it (0 = a message)
+    double since = 0.0;              // when it took this shape
+    std::vector<PixelsRef> photos;   // pictures of the first three
+    std::vector<std::wstring> photoPaths;   // and where those are (once saved)
+    int count = 0, nth = 0;          // "2 of 3" while several arrive together
+    std::vector<std::wstring> paths; // all of them, once they are here
+    std::wstring where;              // "In Downloads, Island"
+    bool card = false;               // photos: the big card instead of the pill
+    bool video = false;
+    bool copied = false;             // it's on the clipboard already
+    // A file just sent can be taken back while its pill is up.
+    enum class Back { No, Offered, Asked, Taken, Used } back = Back::No;
+    bool viaRelay = false;
+    double backAt = 0.0;             // when it was asked for or answered
+    // Pages from the phone's camera: asked for, its camera is open (or waits for a tap there), pages so far, on their way, here.
+    // Clicker, ClickerTap: the same pill, for a slideshow that just started. Carry...: a video going on on the phone
+    // (`words` is its name, `where` the time and the browser, `icon` its picture). Shot: a screenshot was just taken
+    // there (`words` is its id on the shelf).
+    enum class Scan { No, Asked, Tap, Open, Pages, Making, Here, Clicker, ClickerTap, Shot, Carry, CarryTap, Carried, CarryLost } scan = Scan::No;
+    bool Carrying() const { return scan >= Scan::Carry; }
+    bool CanCancelScan() const { return scan == Scan::Asked || scan == Scan::Tap || scan == Scan::Open || scan == Scan::Pages; }
+    int pages = 0;
+    // One photo: what was found in it.
+    enum class Read { No, Looking, Done } read = Read::No;
+    double readAt = 0.0;
+    std::wstring words;              // the text in it
+    std::wstring code;               // the web link of a QR code in it
+    enum class Pdf { No, Saving, Saved, Failed } pdf = Pdf::No;
 };
 
-// Transfer result button layout.
+// One of the phone's newest pictures: a small preview; the picture itself comes when it is wanted.
+struct ShelfPhoto {
+    std::string id;
+    std::wstring name, path;   // path: here, in the temporary folder, once it was fetched
+    uint64_t size = 0;
+    bool shot = false;         // a screenshot
+    bool gone = false;         // couldn't be fetched
+    PixelsRef picture;
+};
+constexpr size_t kShelfMax = 5;
+
+// The setup card: 1 get the app, 2 connect it, 3 connected (then it leaves as a small pill).
+struct DropPairSnapshot {
+    struct Code {
+        int size = 0;                                         // QR modules per side
+        std::shared_ptr<const std::vector<uint8_t>> modules;  // size*size, 1 = dark
+    };
+    bool active = false;
+    int step = 1;
+    Code app, pair;
+    std::wstring phone;      // its name, once it's found
+    double shownAt = 0.0;
+    double stepAt = 0.0;
+    double expiresAt = 0.0;
+};
+
+// "A friend", without the app: the card with the code. 1 scan it, 2 it's being fetched, 3 they have it.
+struct DropGuestSnapshot {
+    bool active = false;
+    bool ask = false;        // Windows will ask whether to let it through
+    int step = 1;
+    DropPairSnapshot::Code code;
+    std::wstring title;
+    float progress = 0.0f;
+    double shownAt = 0.0, stepAt = 0.0, expiresAt = 0.0;
+};
+
+// One thing sent to or received from the phone: the Phone page's list, and the send queue.
+enum class DropRowState { Waiting, Moving, Done, Failed, Cancelled };
+struct DropRow {
+    uint64_t key = 0;
+    bool down = false;       // from the phone
+    bool text = false;
+    bool open = false;       // a link dropped to be opened over there, not only sent
+    DropRowState state = DropRowState::Waiting;
+    std::string id;          // its message id on the same Wi-Fi, kept for every retry
+    std::wstring title;      // file name, or the text's first line
+    std::wstring path;
+    std::shared_ptr<const std::wstring> body;  // the whole text
+    std::wstring why;        // Failed / Cancelled
+    uint64_t size = 0;
+    int64_t stamp = 0;       // the file's last change when its id was made
+    int64_t at = 0;          // Unix ms
+    float progress = 0.0f;
+    std::vector<uint8_t> thumbPng;
+    PixelsRef thumb;
+};
+
+// Layout of the Island Drop pill, shared by DrawDrop and the click hit test.
+constexpr double kBackAnswerSeconds = 4.0;   // the phone has this long to answer "take it back"
 namespace DropLayout {
     constexpr float kWidth = 360.0f;
     constexpr float kWidth3 = 410.0f;  // a local file: Copy, Open, Show
@@ -10692,6 +13806,34 @@ namespace DropLayout {
     constexpr float kBtnH = 28.0f;
     constexpr float kBtnGap = 6.0f;
     constexpr float kPadR = 14.0f;
+    constexpr float kPairWidth = 432.0f;       // the setup card
+    constexpr float kPairHeight = 212.0f;
+    constexpr float kPairPillWidth = 304.0f;   // what it leaves as
+    constexpr float kPairPillHeight = 56.0f;
+    constexpr double kPairDoneSeconds = 3.4;   // "Galaxy S24 connected"
+    constexpr double kPairPillSeconds = 2.1;
+    constexpr float kMoveHeight = 68.0f;       // on its way: to the phone, from the phone
+    constexpr float kSendWidth = 392.0f;
+    constexpr float kReceiveWidth = 372.0f;
+    constexpr float kPhotosWidth = 420.0f;     // photos that arrived
+    constexpr float kPhotosHeight = 208.0f;
+    constexpr float kScanWidth = 356.0f;       // the phone is scanning
+    constexpr float kCarryWidth = 372.0f;      // a video goes on on the phone
+    constexpr float kShotWidth = 336.0f;       // a screenshot was taken on the phone
+    constexpr float kSideHeight = 196.0f;      // one photo or a scan, with its buttons beside it
+    constexpr float kSideWidth = 376.0f, kPageCardWidth = 332.0f, kPagesCardWidth = 372.0f;
+    constexpr double kReadSeconds = 2.0;       // a photo's buttons don't wait longer for what is in it
+    constexpr double kScanAnswerSeconds = 6.0;
+    constexpr float kTargetWidth = 420.0f;     // a file held over the island
+    constexpr float kTargetHeight = 156.0f;
+    constexpr float kGuestWidth = 396.0f;      // a friend without the app
+    constexpr float kGuestHeight = 196.0f;
+    constexpr float kTargetSplit = 287.0f;     // left of it the phone, right of it the tray
+    constexpr float kSetupWidth = 392.0f;      // the Phone page without a phone
+    constexpr float kSetupHeight = 190.0f;
+    constexpr float kPageWidth = 432.0f;       // and with one
+    constexpr float kPageHeight = 256.0f;
+    constexpr float kTrayHeight = 162.0f;      // the File Tray while the phone shares it
 
     // Left edge of button i (0 = leftmost) in content space, for `count` buttons.
     constexpr float BtnLeft(float width, int count, int i) {
@@ -10706,6 +13848,16 @@ struct DropHitGeometry {
     ULONGLONG stamp = 0;
 };
 DropHitGeometry g_dropHit;
+
+// The clipboard pill's "To phone" button (DrawClipboard writes, OverlayWndProc reads; render thread only).
+namespace ClipLayout {
+    constexpr float kBtnW = 78.0f;
+    constexpr float kBtnH = 28.0f;
+    constexpr float kPadR = 14.0f;
+    constexpr float kTtl = 2.5f;
+    constexpr float kTtlWithSend = 4.0f;
+}
+DropHitGeometry g_clipHit;
 
 // The notification pill's "Copy code" button (DrawNotification writes, OverlayWndProc reads).
 DropHitGeometry g_notifHit;
@@ -10750,8 +13902,19 @@ bool NotificationCopyButtonAt(int clientX, int clientY) {
     return x >= width - 113.0f && x <= width - 13.0f && std::fabs(y - height * 0.5f) <= 17.0f;
 }
 
-namespace ClipLayout {
-    constexpr float kTtl = 2.5f;
+bool ClipSendButtonAt(int clientX, int clientY) {
+    const DropHitGeometry& g = g_clipHit;
+    if (g.stamp == 0 || GetTickCount64() - g.stamp > 500) return false;
+    const float cx = (g.rect.left + g.rect.right) * 0.5f;
+    const float cy = (g.rect.top + g.rect.bottom) * 0.5f;
+    const float scale = g.scale < 0.05f ? 1.0f : g.scale;
+    const float x = (float(clientX) - cx) / scale + cx - g.rect.left;
+    const float y = (float(clientY) - cy) / scale + cy - g.rect.top;
+    const float width = g.rect.right - g.rect.left;
+    const float top = (g.rect.bottom - g.rect.top - ClipLayout::kBtnH) * 0.5f;
+    const float left = width - ClipLayout::kPadR - ClipLayout::kBtnW;
+    return y >= top - 4.0f && y <= top + ClipLayout::kBtnH + 4.0f && x >= left - 3.0f &&
+           x <= left + ClipLayout::kBtnW + 3.0f;
 }
 
 struct SharedState {
@@ -10775,6 +13938,9 @@ struct SharedState {
     StatusPillSnapshot status;
     AwayCardSnapshot away;
     PhoneMusicSnapshot phoneMusic;
+    PhoneSnapshot phone;
+    std::vector<ShelfPhoto> shelf;     // the phone's newest pictures, newest first (only while it is on this Wi-Fi)
+    double shelfCopiedAt = -100.0;     // one of them was just copied
     BatterySnapshot battery;
     SystemSnapshot system;
     WeatherSnapshot weather;
@@ -10787,9 +13953,13 @@ struct SharedState {
     std::array<float, kSpectrumBands> bands{};  // smoothed 0..1 magnitude per band (low -> high)
     bool muted = false;
     std::vector<FileTrayItem> fileTrayItems;
+    std::vector<TrayGuest> trayGuests;   // what is only on the phone (while the tray is shared)
     std::shared_ptr<const std::vector<ClipRow>> clipRows;  // the Clipboard tab, newest first
     std::vector<uint64_t> clipSelected;                   // its entries picked with Ctrl+click
     DropSnapshot drop;
+    DropPairSnapshot dropPair;
+    DropGuestSnapshot dropGuest;
+    std::shared_ptr<const std::vector<DropRow>> dropRows;  // newest first
     TrafficCollect::Snapshot traffic;   // the Transfers tab and rings, refreshed once a second
 };
 
@@ -10806,39 +13976,56 @@ inline D2D1_COLOR_F MicMutedColor() {
     return D2D1::ColorF(1.0f, 0.231f, 0.188f, 1.0f);  // #FF3B30
 }
 
-// Where the mic dot was last drawn, in client pixels (r == 0: not drawn). Render
-// thread only: written by DrawPrivacyDots, read by the click handler.
+// Render thread only. Publish hit targets with the frame that actually reached
+// the screen. A split island may draw a separate indicator on each pill.
 struct MicDotHitGeometry {
-    float x = 0.0f, y = 0.0f, r = 0.0f;
+    float x = 0, y = 0, r = 0;
+    bool collapsed = false;
+    bool Contains(float px, float py, float extra = 0) const {
+        const float dx = px - x, dy = py - y;
+        return r > 0 && dx * dx + dy * dy <= (r + extra) * (r + extra);
+    }
 };
-MicDotHitGeometry g_micDotHit;
+struct MicDotTargets {
+    MicDotHitGeometry dots[2]{};
+    int count = 0;
+    void Add(float x, float y, float scale, bool collapsed) {
+        if (count < 2 && scale > 0)
+            dots[count++] = {x, y, std::max(8.f, 12.f * scale), collapsed};
+    }
+    // D2D is bound to the dirty rectangle. Undo its translation once, after
+    // drawing, so every interaction uses the same client pixels as the cursor.
+    MicDotTargets InClientPixels(float left, float top) const {
+        MicDotTargets result = *this;
+        for (int i = 0; i < count; ++i) {
+            result.dots[i].x += left;
+            result.dots[i].y += top;
+        }
+        return result;
+    }
+    MicDotHitGeometry Hit(float x, float y) const {
+        for (int i = 0; i < count; ++i)
+            if (dots[i].Contains(x, y)) return dots[i];
+        return {};
+    }
+    bool HoldsHover(float x, float y, bool approaching) const {
+        for (int i = 0; i < count; ++i) {
+            const auto& dot = dots[i];
+            if (dot.collapsed && std::abs(x - dot.x) <= dot.r * (approaching ? 2.25f : 1.25f) &&
+                std::abs(y - dot.y) <= dot.r * 2.5f) return true;
+        }
+        return false;
+    }
+};
+MicDotTargets g_micDots, g_frameMicDots;
+MicDotHitGeometry g_pressedMicDot;
 
-// Local results offer Copy, Open and Show for files or Open for a Steam game.
+// Buttons on the Island Drop pill: Copy + Open + Show in folder for a saved file, Open for a link.
 int DropButtonCount(const DropSnapshot& d) {
     if (d.mode != DropMode::Received) return 0;
     if (!d.path.empty()) return 3;
     if (!d.link.empty()) return 1;
     return 0;
-}
-
-// Index of the pill button under a client point, or -1.
-int DropButtonAt(int clientX, int clientY, int count) {
-    const DropHitGeometry& g = g_dropHit;
-    if (count <= 0 || g.stamp == 0 || GetTickCount64() - g.stamp > 500) return -1;
-    const float cx = (g.rect.left + g.rect.right) * 0.5f;
-    const float cy = (g.rect.top + g.rect.bottom) * 0.5f;
-    const float scale = g.scale < 0.05f ? 1.0f : g.scale;
-    const float x = (float(clientX) - cx) / scale + cx - g.rect.left;
-    const float y = (float(clientY) - cy) / scale + cy - g.rect.top;
-    const float width = g.rect.right - g.rect.left;
-    const float height = g.rect.bottom - g.rect.top;
-    const float top = (height - DropLayout::kBtnH) * 0.5f;
-    if (y < top - 4.0f || y > top + DropLayout::kBtnH + 4.0f) return -1;
-    for (int i = 0; i < count; ++i) {
-        const float left = DropLayout::BtnLeft(width, count, i);
-        if (x >= left - 3.0f && x <= left + DropLayout::kBtnW + 3.0f) return i;
-    }
-    return -1;
 }
 
 struct SpringValue {
@@ -10853,19 +14040,21 @@ struct SpringValue {
 
     void Step(float totalDt, float stiffness, float damping) {
         const float kFixedDt = 0.0005f;
+        // Worked out on the distance left, not on `value`: near 257 a float moves in steps of 0.00003, a step here is
+        // smaller, and the island crept towards its width without ever arriving (and redrew all day because of it).
+        float left = value - target;
         while (totalDt > 0.0f) {
             float dt = std::min(totalDt, kFixedDt);
-            const float displacement = value - target;
-            const float acceleration = -stiffness * displacement - damping * velocity;
-            velocity += acceleration * dt;
-            value += velocity * dt;
+            velocity += (-stiffness * left - damping * velocity) * dt;
+            left += velocity * dt;
             totalDt -= dt;
         }
 
-        if (std::fabs(value - target) < 0.01f && std::fabs(velocity) < 0.01f) {
-            value = target;
+        if (std::fabs(left) < 0.01f && std::fabs(velocity) < 0.1f) {
+            left = 0.0f;
             velocity = 0.0f;
         }
+        value = target + left;
     }
 };
 
@@ -10908,6 +14097,7 @@ PixelsRef g_fallbackArt;
 std::atomic<uint64_t> g_artGenerationCounter = 0;
 
 HWND g_hwnd = nullptr;
+// Island Drop writes text from the phone to the clipboard; the Clipboard module skips that change.
 std::atomic<double> g_ignoreClipboardUntil{0.0};
 std::atomic<DWORD> g_ownClipboardSeq{0}; // Skip changes made by the mod.
 HANDLE g_stopEvent = nullptr;
@@ -11016,21 +14206,65 @@ double g_clockUserSeekSec = 0.0;
 std::atomic<int> g_hoveredSourceSlot{-1};
 std::atomic<int> g_pressedSourceSlot{-1};
 std::atomic<int> g_hoveredFileTrayRow = -1;  // row index under the cursor on the File Tray card
-std::atomic<int> g_hoveredFileTrayAction = -1;  // -2 = bin, -3 = paste, -4 = previous page, -5 = next page
-std::atomic<int> g_fileTrayScroll{0};           // index of the first visible row (newest-first order)
+std::atomic<int> g_hoveredFileTrayAction = -1;  // -2 = bin, -3 = paste, -4 = send to phone, -6 = previous page, -7 = next page
 std::atomic<bool> g_fileTrayPagerOn{true};      // Modules.FileTrayNavigation: pager shown
-std::atomic<bool> g_fileTrayWheelOn{false};     // Modules.FileTrayNavigation: wheel scroll + scrollbar
 // Clipboard tab (window thread).
 std::atomic<int> g_clipFirst{0};          // the first entry shown (the wheel scrolls the list)
 std::atomic<int> g_clipHoverRow{-1};      // shown row under the mouse
-std::atomic<int> g_clipHoverAction{-1}; // 2 = remove row, -2 = clear selection
+std::atomic<int> g_clipHoverAction{-1};   // 1 = that row's send, 2 = its remove, 3 = its pin; -2 = header bin, -4 = header send
 std::atomic<uint64_t> g_clipFlashId{0};   // the entry just copied again: its row says "Copied"
 std::atomic<double> g_clipFlashUntil{0.0};
 std::vector<ClipRow> g_clipRows;          // the list itself, newest first (g_stateMutex)
+std::atomic<int> g_dragKind{0};               // what hovers it: 0 files, 1 a web link, 2 text
 std::atomic<bool> g_trayDragOver{false};      // a file drag from outside is hovering the island
 std::atomic<bool> g_trayInternalDrag{false};  // a drag that started from the tray itself is running
 
+// Island Drop. Each thread owns its auto-reset wake event; never share them, an auto-reset
+// event wakes only one waiter.
+HANDLE g_dropWakeEvent = nullptr;        // transfer thread: sync inbox / send queue / pairing
+HANDLE g_dropSocketEvent = nullptr;      // socket thread: (re)connect with the current pairing
+HANDLE g_dropLinkEvent = nullptr;        // link thread: look for the phone now
+HANDLE g_dropFetchEvent = nullptr;       // fetch thread: the phone offers something
+HANDLE g_dropTransferThread = nullptr;
+HANDLE g_dropSocketThread = nullptr;
+HANDLE g_dropLinkThread = nullptr;
+HANDLE g_dropFetchThread = nullptr;
+HANDLE g_dropGuestThread = nullptr;
+HANDLE g_dropPdfThread = nullptr;    // a photo being saved as a PDF
+HANDLE g_dropReturnThread = nullptr; // a file the phone takes back
+HANDLE g_dropCarryThread = nullptr;  // a video on its way to the phone
+HANDLE g_dropShelfThread = nullptr;  // fetches a picture from the phone's shelf
+HANDLE g_dropTrayThread = nullptr;   // tells the phone what is on the tray
+std::atomic<bool> g_trayShared{false};  // the File Tray shows tiles, the phone's things among them
+std::atomic<bool> g_presenting{false};  // a slideshow is on screen: no screenshot peeks out over it
+namespace Carry { HWND FindTab(const std::wstring& title); }
+std::atomic<bool> g_dropReady{false};    // module on and a phone is paired
+std::atomic<int> g_dropZoneHover{0};     // split drop zone while dragging: 0 none, 1 tray, 2 phone, 3 a friend
+std::atomic<bool> g_dropTrayFirst{false};  // the File Tray or Clipboard tab was open: what is dropped stays here, the phone is at the side
+double g_dropUnpairAt = -100.0;            // the first click on the Phone page's Disconnect (window thread)
+void IslandDropWake();
+void IslandDropSeek();                    // look for a phone that is away right now
+void IslandDropQueueSend(const std::vector<std::wstring>& paths);
+void IslandDropRequestPairing();
+void IslandDropRequestUnpair();
+void IslandDropDismissPairCard();
+void IslandDropHaveApp();                 // setup: on to the second code
+void IslandDropSendFiles();               // asks which files
+void IslandDropCancelRow(uint64_t key);
+std::wstring IslandDropSaveFolderLabel();
+bool IslandDropAskWhere();
+void IslandDropChooseFolder();
+void IslandDropToggleAskWhere();
+void IslandDropSendClipboard(HWND hwnd);
+void IslandDropRingPhone(HWND hwnd);
+bool IslandDropOpenSpotify(bool showApp);  // asks the paired phone to start Spotify (Continue on phone)
 void SendMediaTransportCommand(int cmd);
+void IslandDropStopRing();
+void IslandDropRingTimedOut();
+constexpr UINT_PTR kPhotoDragTimerId = 0x4950;  // "IP": a photo is about to be dragged out
+constexpr UINT_PTR kRingTimerId = 0x4952;  // "IR": no answer to Ring my phone
+constexpr UINT_PTR kClickerTimerId = 0x4953, kLaserTimerId = 0x494C;  // "IS", "IL": is a slideshow up; the red dot moves
+constexpr UINT_PTR kClipSyncTimerId = 0x4943;  // "IC": a pause after the last copy, then sync to the phone
 constexpr UINT_PTR kClipHistoryTimerId = 0x4948;  // "IH": a copy has settled, add it to the Clipboard tab
 HANDLE g_historyWake = nullptr;
 HANDLE g_privacyWake = nullptr;
@@ -11041,14 +14275,157 @@ void ClipHistoryLoad();
 void ClipHistoryClear();
 void ClipCopyBack(HWND hwnd, uint64_t id);
 void ClipRemove(const std::vector<uint64_t>& ids);
-bool ClipScrollBy(HWND hwnd, int step);
+void ClipSendToPhone(const std::vector<uint64_t>& ids);
+void ClipSendTodayToPhone();
+int ClipUnsentToday();
+void FileTraySendToPhone();
 std::wstring SaveClipboardImageIn(HWND hwnd, const std::wstring& dir, bool* tooBig);
 bool CopyFileToClipboard(HWND hwnd, const std::wstring& path, bool quiet);
 struct ClipPayload;
 void ApplyClipboardPayload(HWND hwnd, const ClipPayload& p);
 void DeleteClipPayload(ClipPayload* p);
 void WaitClipCopyThread();
+void IslandDropSyncClipboard(HWND hwnd);
 std::wstring HotkeyLabel(UINT modifiers, UINT vk);
+namespace IslandDrop {
+std::string MimeForName(const std::wstring& name);
+void UsedHere(const std::wstring& path);   // opened, copied or shown: the phone can't take it back any more
+}
+// ── Island Drop's screens: what can be clicked, and when the next frame is due ───────────────────────────────────
+// Every button adds its place while it is drawn, so what you see and what reacts are always the same list (render
+// thread only: the renderer writes, OverlayWndProc reads; every frame starts with an empty list).
+enum class DropSpotKind {
+    None, Card, Row,                      // only for hover
+    SetUp, NotNow, HaveApp, Close,        // connecting a phone
+    SendFile, Scan, SendClipboard, Ring,  // the Phone page
+    RowCopy, RowFolder, RowCancel, RowRemove, RowsClear,
+    CopyAll, Open, Folder, Photo,         // what arrived (key: which photo)
+    TakeBack,                             // what was just sent (key: its row)
+    Disconnect,                           // the Phone page's; it asks once
+    ScanCancel,                           // the phone is scanning (key: the pill's owner)
+    GuestStop,                            // the friend's card
+    CopyWords, OpenCode, SavePdf,         // what is in a photo or a scan
+    Shelf, ShotCopy,                      // the phone's newest pictures (key: which one), its new screenshot
+    TrayHead,                             // the shared tray's header (only for hover) and its buttons
+    TrayPaste, TrayClear, TraySend,
+    ListUndo, ListExtra,                  // the strip under a list (key: which list)
+    TrayTile, TrayRemove,                 // key: which file, or kTrayGuest + which of the phone's things
+};
+struct DropSpot {
+    D2D1_RECT_F r = {};   // content px, like g_dropHit.rect
+    DropSpotKind kind = DropSpotKind::None;
+    uint64_t key = 0;
+    bool operator==(const DropSpot& o) const { return kind == o.kind && key == o.key; }
+};
+std::vector<DropSpot> g_dropSpots;
+DropSpot g_dropHover, g_dropPress;        // under the mouse; held down
+DropSpot g_dropCopied;                    // says "Copied" for a moment
+double g_dropCopiedAt = -100.0;
+int g_dropDragged = -1;                   // the photo being dragged out (its place is dimmed meanwhile)
+int g_dropRowFirst = 0;                   // the Phone page's first row shown
+std::string g_shelfDragId;                // the phone picture the button went down on (window thread)
+bool g_shelfDragging = false;             // it is being dragged out, or waited for
+constexpr uint64_t kTrayGuest = 1ull << 32;
+std::string g_trayDragId;                 // the phone's thing the button went down on
+bool g_trayDragging = false;              // it is waited for, to be dragged out
+constexpr double kTrayWait = 15.0;        // seconds until something asked for counts as not coming
+
+// The shared tray, oldest first: files here, and what is only on the phone.
+struct TrayTile {
+    int item = -1, guest = -1;
+    double at = 0.0;
+};
+std::vector<TrayTile> TrayTiles(const std::vector<FileTrayItem>& items, const std::vector<TrayGuest>& guests) {
+    std::vector<TrayTile> out;
+    for (size_t i = 0; i < items.size(); ++i) out.push_back({int(i), -1, items[i].addedAt});
+    for (size_t g = 0; g < guests.size(); ++g) {
+        const TrayGuest& p = guests[g];
+        const bool here = std::any_of(items.begin(), items.end(), [&](const FileTrayItem& i) {
+            if (i.isText || i.isDirectory) return false;
+            return (!p.path.empty() && _wcsicmp(i.path.c_str(), p.path.c_str()) == 0) ||
+                   (i.sizeBytes == p.sizeBytes && _wcsicmp(i.name.c_str(), p.name.c_str()) == 0);
+        });
+        if (!here) out.push_back({-1, int(g), p.addedAt});
+    }
+    std::stable_sort(out.begin(), out.end(), [](const TrayTile& a, const TrayTile& b) { return a.at < b.at; });
+    return out;
+}
+bool TraySharedNow(const Settings& settings, const SharedState& state) {
+    return settings.fileTrayModule && settings.islandDrop && settings.islandDropSharedTray && state.phone.link == 1 && state.phone.trays;
+}
+namespace IslandDrop {
+void KickTray(bool again = false);           // the tray changed; again: the phone just connected and knows nothing
+void WantTray(const std::string& id);        // ask the phone for one of its things
+void OffPhoneTray(std::vector<std::string> ids);
+}
+POINT g_dropMouse = {};                   // where the mouse is
+bool g_dropMouseIn = false;
+double g_dropMovingUntil = 0.0;           // something moves: full frame rate until then
+double g_dropNextFrameAt = 0.0;           // nothing moves, but one more frame is due then (0: none)
+
+// The last one drawn wins, so a button lies above the card it's on.
+DropSpot DropSpotAt(int clientX, int clientY) {
+    const DropHitGeometry& g = g_dropHit;
+    const float cx = (g.rect.left + g.rect.right) * 0.5f, cy = (g.rect.top + g.rect.bottom) * 0.5f;
+    const float scale = g.scale < 0.05f ? 1.0f : g.scale;
+    const float x = (float(clientX) - cx) / scale + cx, y = (float(clientY) - cy) / scale + cy;
+    for (size_t i = g_dropSpots.size(); i-- > 0;) {
+        const D2D1_RECT_F& r = g_dropSpots[i].r;
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return g_dropSpots[i];
+    }
+    return {};
+}
+inline bool DropClickable(const DropSpot& s) {
+    return s.kind != DropSpotKind::None && s.kind != DropSpotKind::Card && s.kind != DropSpotKind::Row && s.kind != DropSpotKind::TrayHead;
+}
+// The mouse moved (or left), or the screen changed under it: true if something lights up or goes dark.
+bool DropHoverAt(int clientX, int clientY, bool inside) {
+    g_dropMouse = {clientX, clientY};
+    g_dropMouseIn = inside;
+    const DropSpot now = inside ? DropSpotAt(clientX, clientY) : DropSpot{};
+    const bool let = !inside && g_dropPress.kind != DropSpotKind::None;
+    if (!inside) g_dropPress = {};
+    if (now == g_dropHover) return let;
+    g_dropHover = now;
+    return true;
+}
+
+// The Phone page: after "Not now" it stays away until a phone is connected or asked for.
+std::atomic<bool> g_dropPageHidden{false};
+bool PhonePageOn(const Settings& settings) {
+    return settings.islandDrop && (g_dropReady.load(std::memory_order_relaxed) || !g_dropPageHidden.load(std::memory_order_relaxed));
+}
+
+// A file from outside hovers the island, and there is a phone to send it to.
+bool DropTargetUp() {
+    return g_trayDragOver.load(std::memory_order_relaxed) && g_dropReady.load(std::memory_order_relaxed);
+}
+
+// The friend's card has the place of the setup card, unless that one is up.
+bool DropGuestUp(const SharedState& state, double now) {
+    return state.dropGuest.active && now < state.dropGuest.expiresAt && !(state.dropPair.active && now < state.dropPair.expiresAt);
+}
+
+// What the pill looks like for what it has to say.
+enum class DropShape { Message, Sending, Receiving, Photos, Scanning, Side };
+DropShape DropShapeOf(const DropSnapshot& d) {
+    if (d.owner && (d.mode == DropMode::Sending || d.mode == DropMode::Sent)) return DropShape::Sending;
+    if (d.owner && d.mode == DropMode::Receiving) return d.scan != DropSnapshot::Scan::No ? DropShape::Scanning : DropShape::Receiving;
+    if (d.card && d.mode == DropMode::Received) return d.scan != DropSnapshot::Scan::No || d.count <= 1 ? DropShape::Side : DropShape::Photos;
+    return DropShape::Message;
+}
+D2D1_SIZE_F DropShapeSize(const DropSnapshot& d) {
+    switch (DropShapeOf(d)) {
+        case DropShape::Sending: return D2D1::SizeF(DropLayout::kSendWidth, DropLayout::kMoveHeight);
+        case DropShape::Receiving: return D2D1::SizeF(DropLayout::kReceiveWidth, DropLayout::kMoveHeight);
+        case DropShape::Photos: return D2D1::SizeF(DropLayout::kPhotosWidth, DropLayout::kPhotosHeight);
+        case DropShape::Scanning: return D2D1::SizeF(d.Carrying() ? DropLayout::kCarryWidth : d.scan == DropSnapshot::Scan::Shot ? DropLayout::kShotWidth : DropLayout::kScanWidth, DropLayout::kMoveHeight);
+        case DropShape::Side: return D2D1::SizeF(d.scan == DropSnapshot::Scan::No ? DropLayout::kSideWidth : d.pages > 1 ? DropLayout::kPagesCardWidth : DropLayout::kPageCardWidth, DropLayout::kSideHeight);
+        case DropShape::Message: break;
+    }
+    return D2D1::SizeF(DropButtonCount(d) == 3 ? DropLayout::kWidth3 : DropLayout::kWidth, DropLayout::kHeight);
+}
+
 std::atomic<int> g_tabEdgeBump{0};            // +1 / -1: wheel or swipe pushed past the last / first tab
 std::atomic<double> g_tabLastPaintAt{0.0};    // last time the tab view painted a moving frame
 std::atomic<bool> g_tabAnimating{false};      // a tab transition is in motion (render loop paces frames for it)
@@ -11098,8 +14475,42 @@ BYTE g_brightnessPowerSource = 255;  // ACLineStatus of the previous sample
 std::atomic<double> g_lastNudgeTime = 0.0;
 std::atomic<double> g_lastLyricsViewTime = 0.0;
 
+// ==BtBattery begin==
+// A classic device tells its battery in steps, over the hands-free profile, some seconds after it connects. Until then
+// (and for a device that never does) Windows' driver has the middle step there: 60%. So a 60 counts only when it can be
+// true: the last real level was close to it, or it came later on, after another level.
+namespace BtBattery {
+constexpr int kPlaceholder = 60;
+constexpr double kSettles = 30.0;   // seconds after connecting in which the driver may put its 60 there
+
+struct Watch {
+    int known = -1;          // the last level that was real (-1 = never learned)
+    double since = -1.0e9;   // when it connected
+    bool waiting = false;    // Windows has the placeholder there
+};
+
+inline void Connected(Watch* w, double now) {
+    w->since = now;
+    w->waiting = false;
+}
+// What Windows has there (-1 = nothing) -> the level to show, or -1.
+inline int Accept(Watch* w, int raw, double now) {
+    if (raw < 0) return -1;
+    if (raw == kPlaceholder) {
+        const bool close = w->known >= 50 && w->known <= 70;
+        if (!close && (w->waiting || w->known < 0 || now - w->since < kSettles)) {
+            w->waiting = true;
+            return -1;
+        }
+    }
+    w->waiting = false;
+    return w->known = raw;
+}
+}  // namespace BtBattery
+// ==BtBattery end==
+
 std::mutex g_bluetoothBatteryCacheMutex;
-std::unordered_map<std::wstring, int> g_bluetoothBatteryCache;  // Bluetooth device Id -> last known battery percent (-1 = never learned)
+std::unordered_map<std::wstring, BtBattery::Watch> g_bluetoothBatteryCache;  // by Bluetooth device Id
 std::atomic<uint64_t> g_bluetoothConnectGeneration = 0;
 // Bluetooth tab: the Bluetooth thread re-reads batteries when g_btNextPoll is due; the tab, while
 // on screen, stamps g_btTabSeenAt so the numbers it shows are at most 30 s old.
@@ -11110,6 +14521,7 @@ std::atomic<double> g_btTabSeenAt{0.0};
 bool g_weatherSkyPage = false;
 D2D1_RECT_F g_weatherChipHit{};
 D2D1_RECT_F g_weatherHeroHit{};
+D2D1_RECT_F g_weatherCityHit{};
 std::atomic<double> g_weatherTabSeenAt{0.0};
 std::atomic<double> g_aqiTabSeenAt{0.0};
 
@@ -11136,16 +14548,97 @@ bool g_transferHasDone = false;
 std::vector<TrafficCollect::Finish> g_transferHistory;   // a copy of the collector's, refreshed when it changes
 uint32_t g_transferHistoryVersion = 0xFFFFFFFFu;
 bool g_transferHistoryPage = false;
+double g_transferPageAt = -100.0;           // when the list opened or closed
 int g_transferHistoryFirst = 0;             // the history page's first row (the wheel scrolls it)
 std::atomic<int> g_transferArtFirst{0};     // ...told to the Transfers thread, which gets those rows' icons ready
+
+// A tab's list. Where the mouse is decides what the wheel does: over the rows (and their bar) it scrolls the list and
+// never changes the tab; anywhere else (the title, the buttons, the tab dots, the edges) it changes the tab and never
+// scrolls the list. The bar can be dragged too. Every list that doesn't fit its tab goes through this (DrawListBar).
+enum class ListId { None, Phone, Clipboard, FileTray, Bluetooth, Sound, Downloads, Recent };
+struct ListSection {
+    ListId id = ListId::None;                     // None: no list on screen, or all of it fits
+    float left = 0.0f, x = 0.0f;                  // the rows' left end and the bar's middle, in the open island's own design px
+    float top = 0.0f, bottom = 0.0f, thumb = 0.0f;
+    int first = 0, last = 0;                      // the first row shown, and how far that can go
+    bool Over(float px, float py) const {
+        return id != ListId::None && px >= left && px <= x + 4.0f && py >= top - 4.0f && py <= bottom + 4.0f;
+    }
+    bool OnBar(float px, float py) const { return Over(px, py) && px >= x - 3.5f; }
+    float ThumbTop() const { return top + (bottom - top - thumb) * float(first) / float(std::max(1, last)); }
+    // The first row when the thumb is held `grab` px below its top and the mouse is at y.
+    int RowAt(float y, float grab) const {
+        const float room = std::max(1.0f, bottom - top - thumb);
+        return std::clamp(int(std::lround((y - grab - top) / room * float(last))), 0, last);
+    }
+};
+ListSection g_list;                         // of the frame on screen
+float g_listGrab = -1.0f;                   // dragging the bar: where on the thumb (-1: not dragging)
+int g_trayFirst = 0, g_btFirst = 0, g_soundFirst = 0;   // the File Tray's, Bluetooth's and Sound's first row shown
+
+void ListScrollTo(int first) {
+    first = std::clamp(first, 0, g_list.last);
+    if (g_list.id == ListId::None || first == g_list.first) return;
+    g_list.first = first;
+    switch (g_list.id) {
+        case ListId::Phone: g_dropRowFirst = first; break;
+        case ListId::Clipboard: g_clipFirst = first; break;
+        case ListId::FileTray: g_trayFirst = first; break;
+        case ListId::Bluetooth: g_btFirst = first; break;
+        case ListId::Sound: g_soundFirst = first; break;
+        case ListId::Downloads: g_transferListFirst = first; break;
+        case ListId::Recent: g_transferHistoryFirst = first; break;
+        case ListId::None: break;
+    }
+    g_clipHoverRow = g_clipHoverAction = -1;   // the rows moved under the mouse
+    g_hoveredFileTrayRow = g_hoveredFileTrayAction = -1;
+    g_layoutDirty = true;
+}
 uint64_t g_transferDismissedId = 0;         // the Done card the user put away
+
+// What was taken off each list, until Undo's time is over (render thread only, like the lists' screens).
+enum UndoPage : int { kUndoPhone, kUndoTray, kUndoClip, kUndoPast, kUndoPages };
+struct UndoBatch {
+    ListCore::Undo strip;
+    std::unordered_map<uint64_t, ListCore::Life> life;   // by the thing's key: what is leaving or coming back
+    std::vector<DropRow> rows;
+    std::vector<FileTrayItem> files;
+    std::vector<TrayGuest> guests;                       // on the phone's side of the tray
+    std::vector<std::string> phoneIds;                   // what the phone is told to take off once the time is over
+    std::vector<ClipRow> clips;
+    std::vector<uint64_t> pasts;
+    std::wstring what;                                   // the tray: the name of the only one taken
+    std::set<uint64_t> flown;                            // the tray: "Clear both" sent these into the bin
+    bool texts = false;                                  // the tray: a text snippet was among them, not only files
+    int kept = 0;                                        // the clipboard: pinned ones "Clear all" left
+};
+UndoBatch g_undo[kUndoPages];
+std::set<std::string> g_trayHidden;         // taken off here, the phone isn't told yet (g_stateMutex)
+void UndoTake(UndoPage page);               // Undo was clicked
+void UndoTick(double now);                  // the time is over: what was taken is forgotten
+void ListTook(UndoPage page, const std::vector<uint64_t>& keys, bool clear);
+inline uint64_t TrayKey(double addedAt) { return std::bit_cast<uint64_t>(addedAt); }   // when it came, to 0.1 us: no two share it
+void PhoneRowsRemove(uint64_t key);         // 0: everything that isn't on its way
+void TrayTakeOff(const std::function<bool(const FileTrayItem&)>& file, const std::function<bool(const TrayGuest&)>& guest, bool clear);
+void ClipPin(uint64_t id);
+void ClipRemovePinned();
+uint64_t g_clipPinId = 0;                   // pinned (or let go) last: its row travels to its new place
+double g_clipPinAt = -100.0;
+std::unordered_map<uint64_t, int> g_clipPinFrom;   // where the rows were before that
+
+// The history's ids that were taken off. The Transfers thread forgets them once Undo's time is over, or when it ends.
+std::vector<uint64_t> g_transferHidden;     // not shown any more (render thread)
+std::mutex g_transferForgetMutex;
+std::vector<uint64_t> g_transferForget, g_transferForgetSoon;
+void TransferPastRemove(const std::vector<uint64_t>& keys, bool clear);
+// Which finish: the same file downloaded again is another one.
+inline uint64_t TransferPastKey(const TrafficCollect::Finish& f) { return TrafficCollect::FinishKey(f); }
+constexpr float kFinishedHeight = 276.0f;   // the island while the list of finished downloads is open
 std::vector<uint64_t> g_transferSeenIds;    // finishes the user has seen on the card (the collapsed check goes)
-double g_transferClearArmedUntil = 0.0;     // "Clear" clicked once: a second click before this forgets the history
 double g_transferOpenArmedUntil = 0.0;      // a program's Open clicked once: a second click before this runs it
 std::wstring g_transferOpenArmedPath;
 TransferUI::Act g_transferHoverAct = TransferUI::Act::None;   // the card's part under the mouse
 int g_transferHoverItem = -1;
-std::atomic<bool> g_transferClearHistory{false};   // the window asks the Transfers thread to forget the history
 
 // The button under the mouse, as the card last drew it (null: none).
 const TransferUI::Hits::Button* TransferHoveredButton() {
@@ -11281,6 +14774,7 @@ std::atomic<bool> g_pausedForLock = false;
 // What happened while the PC was locked (under g_stateMutex), for the away card.
 std::vector<AwayCore::Notice> g_awayNotices;
 std::map<std::wstring, PixelsRef> g_awayIcons;       // app key -> icon
+std::vector<std::pair<std::wstring, std::wstring>> g_awayFiles;  // name, path (from the phone)
 uint64_t g_lockedWall = 0;                           // TrafficCollect::WallNow() at the lock
 struct AwayMusic { bool paused = false; double positionMs = 0.0; std::wstring title, artist; PixelsRef art; };
 AwayMusic g_awayMusic;
@@ -11300,7 +14794,7 @@ enum class QuickHitKind { Tile, Theme, Opacity, Shape, Status, AllSettings,
                           Command,       // value = a right-click menu command
                           CommandClose,  // the same, and the page closes (what it opens needs the island)
                           Source,        // value = index into g_quickSources (0 = automatic)
-                          SongTape, DeviceTape, ClassicMenu, ScrollBar };
+                          SongTape, DeviceTape, ClassicMenu, TraySend, Unpair, ScrollBar };
 struct QuickHit {
     D2D1_RECT_F r = {};
     QuickHitKind kind = QuickHitKind::Tile;
@@ -11317,6 +14811,8 @@ float g_quickScroll = 0.0f, g_quickScrollTarget = 0.0f, g_quickMaxScroll = 0.0f;
 float g_quickBarGrab = -1.0f;     // dragging the scroll bar: where on the thumb (-1 = not dragging)
 D2D1_RECT_F g_quickBar = {};      // the thumb's track (top, bottom) and length (right - left = thumb height)
 std::vector<std::wstring> g_quickSources;   // the app ids behind the Music source tiles ("" = automatic)
+double g_quickUnpairAt = -100.0;  // first click on Unpair; the second within 3 s does it
+double g_quickSlowAt = -100.0;    // when the page last read the values that cost a little (save folder, copies)
 // Dragging a lyrics timing tape: 1 this song, 2 all songs on this output.
 struct QuickTapeDrag { int which = 0; float startX = 0.0f; int startMs = 0; int ms = 0; bool moved = false; ULONGLONG savedAt = 0; };
 QuickTapeDrag g_quickTape;
@@ -11798,8 +15294,18 @@ bool MusicOutputIsBluetooth() {
 // renderer, the scroll handler and the hit tests can all share this. That
 // arithmetic used to be copy-pasted in seven places, which is exactly how they
 // drifted out of sync.
+// The primary page (clock or media) is always available.
+int PrimaryAndCalendarCount(const Settings& settings) {
+    return settings.calendarTab ? 2 : 1;
+}
+
+// Where Weather goes, and every tab after it: behind the Phone page (Island Drop), if that is on.
+int TabsBeforeWeather(const Settings& settings) {
+    return PrimaryAndCalendarCount(settings) + (PhonePageOn(settings) ? 1 : 0);
+}
+
 int ActiveTabCount(const Settings& settings) {
-    int count = 2;  // primary (media or clock) + calendar
+    int count = TabsBeforeWeather(settings);
     if (settings.weather) ++count;
     if (settings.weather && settings.airQuality) ++count;
     if (settings.transfers) ++count;
@@ -11819,7 +15325,7 @@ int NormalizedTabIndex(const Settings& settings) {
     return ((raw % total) + total) % total;
 }
 
-// Tab order is always: primary, calendar, weather?, hardware?, file tray?
+// Tab order is always: primary, calendar?, weather?, air quality?, transfers?, hardware?, file tray?, ...
 // The expensive GPU / network counters are only sampled while the hardware card
 // is actually on screen, so that check needs the card's real index rather than
 // assuming it is the last tab -- which stopped being true once the File Tray
@@ -11832,7 +15338,7 @@ int MediaTabIndex(const Settings& settings) {
             g_lyricsTabAvailable.load(std::memory_order_relaxed)) ? 1 : 0;
 }
 
-// Weather comes right after the calendar, then Air Quality.
+// Weather comes right after the Phone page, then Air Quality.
 // In the idle view (no media) the tab list never has a pinned Lyrics tab in front.
 // The Lyrics tab's place in the media view's tab list, or -1 without one (same order as the list in DrawMedia).
 int LyricsTabIndex(const Settings& settings) {
@@ -11850,30 +15356,70 @@ float MediaExpandedHeight(const Settings& settings) {
     return MediaLayout::kExpandedHeight + (lyricsView ? ImmersiveLayout::kExtraHeight : 0.0f);
 }
 
+// The Phone page comes right after the calendar, then Weather.
+int PhoneTabIndexIn(const Settings& settings, bool mediaView) {
+    return PhonePageOn(settings) ? PrimaryAndCalendarCount(settings) + (mediaView ? MediaTabIndex(settings) : 0) : -1;
+}
+
 int WeatherTabIndexIn(const Settings& settings, bool mediaView) {
-    return settings.weather ? 2 + (mediaView ? MediaTabIndex(settings) : 0) : -1;
+    return settings.weather ? TabsBeforeWeather(settings) + (mediaView ? MediaTabIndex(settings) : 0) : -1;
+}
+
+int FileTrayTabIndex(const Settings& settings);
+// The open island's size on the Phone page (false: another page is open).
+bool PhonePageSize(const Settings& settings, bool mediaView, float* width, float* height) {
+    if (g_trayShared.load(std::memory_order_relaxed) && FileTrayTabIndex(settings) >= 0 && NormalizedTabIndex(settings) == FileTrayTabIndex(settings)) {
+        *width = DropLayout::kPageWidth;
+        *height = DropLayout::kTrayHeight;
+        return true;
+    }
+    const int tab = PhoneTabIndexIn(settings, mediaView);
+    if (tab < 0 || NormalizedTabIndex(settings) != tab) return false;
+    const bool ready = g_dropReady.load(std::memory_order_relaxed);
+    *width = ready ? DropLayout::kPageWidth : DropLayout::kSetupWidth;
+    *height = ready ? DropLayout::kPageHeight : DropLayout::kSetupHeight;
+    return true;
 }
 
 bool AirQualityTabOn(const Settings& settings) { return settings.weather && settings.airQuality; }
 
+int TransfersTabIndexIn(const Settings& settings, bool mediaView);
+int ClipboardTabIndex(const Settings& settings);
+// The open island's height with a list on it: finished downloads need more room, and Undo a strip under the page.
+float ListPageHeight(const Settings& settings, bool mediaView, float height) {
+    const int tab = NormalizedTabIndex(settings);
+    int page = -1;
+    if (tab == TransfersTabIndexIn(settings, mediaView)) {
+        page = kUndoPast;
+        if (g_transferHistoryPage) height = kFinishedHeight;
+    } else if (tab == FileTrayTabIndex(settings)) {
+        page = kUndoTray;
+    } else if (tab == ClipboardTabIndex(settings)) {
+        page = kUndoClip;
+    } else if (tab == PhoneTabIndexIn(settings, mediaView)) {
+        page = kUndoPhone;
+    }
+    return page >= 0 && g_undo[page].strip.Open(NowSeconds()) ? height + ListCore::kStripHeight : height;
+}
+
 // Transfers comes right after Air quality.
 int TransfersTabIndexIn(const Settings& settings, bool mediaView) {
     if (!settings.transfers) return -1;
-    return 2 + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (mediaView ? MediaTabIndex(settings) : 0);
+    return TabsBeforeWeather(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (mediaView ? MediaTabIndex(settings) : 0);
 }
 
 int HardwareMonitorTabIndex(const Settings& settings) {
     if (!settings.hardwareMonitorModule) {
         return -1;
     }
-    return 2 + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) + MediaTabIndex(settings);
+    return TabsBeforeWeather(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) + MediaTabIndex(settings);
 }
 
 int FileTrayTabIndex(const Settings& settings) {
     if (!settings.fileTrayModule) {
         return -1;
     }
-    return 2 + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
+    return TabsBeforeWeather(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
            (settings.hardwareMonitorModule ? 1 : 0) + MediaTabIndex(settings);
 }
 
@@ -11882,7 +15428,7 @@ int ClipboardTabIndex(const Settings& settings) {
     if (!settings.clipboardTab) {
         return -1;
     }
-    return 2 + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
+    return TabsBeforeWeather(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
            (settings.hardwareMonitorModule ? 1 : 0) + (settings.fileTrayModule ? 1 : 0) + MediaTabIndex(settings);
 }
 
@@ -11891,7 +15437,7 @@ int SoundTabIndex(const Settings& settings) {
     if (!settings.soundTab) {
         return -1;
     }
-    return 2 + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
+    return 2 + (PhonePageOn(settings) ? 1 : 0) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
            (settings.hardwareMonitorModule ? 1 : 0) + (settings.fileTrayModule ? 1 : 0) +
            (settings.clipboardTab ? 1 : 0) + (settings.bluetoothTab ? 1 : 0) + MediaTabIndex(settings);
 }
@@ -11900,6 +15446,7 @@ int SoundTabIndex(const Settings& settings) {
 // File Explorer with the file selected (its folder when the file isn't there under that name, yet or any more).
 void ShowTransferFile(const std::wstring& path) {
     if (path.empty() || !TrafficCollect::UsablePath(path)) return;
+    IslandDrop::UsedHere(path);
     std::wstring show = path;
     if (GetFileAttributesW(show.c_str()) == INVALID_FILE_ATTRIBUTES) {
         show = show.substr(0, show.rfind(L'\\'));
@@ -11922,6 +15469,7 @@ bool OpenTransferFile(const std::wstring& path) {
     }
     g_transferOpenArmedPath.clear();
     g_transferOpenArmedUntil = 0.0;
+    IslandDrop::UsedHere(path);
     SHELLEXECUTEINFOW sei{sizeof(sei)};
     sei.fMask = SEE_MASK_NOASYNC;
     sei.lpVerb = L"open";
@@ -12014,6 +15562,25 @@ void OpenTransferPast(const TrafficCollect::Finish& f) {
 }
 
 // One icon's action. item: a drawn transfer (0, 1, ...), the Done card (-1) or a history row (kPastBase + its index).
+// A moment's date here, and how many days ago that was (0 = today).
+bool LocalDay(uint64_t wall, SYSTEMTIME* st, int* back) {
+    if (wall == 0) return false;
+    ULARGE_INTEGER u;
+    u.QuadPart = wall * 10000000ULL;
+    FILETIME utc{u.LowPart, u.HighPart}, local{};
+    if (!FileTimeToLocalFileTime(&utc, &local) || !FileTimeToSystemTime(&local, st)) return false;
+    SYSTEMTIME today{};
+    GetLocalTime(&today);
+    const auto dayOf = [](SYSTEMTIME d) {
+        d.wHour = d.wMinute = d.wSecond = d.wMilliseconds = 0;
+        d.wDayOfWeek = 0;
+        FILETIME f{};
+        SystemTimeToFileTime(&d, &f);
+        return int64_t(((uint64_t(f.dwHighDateTime) << 32) | f.dwLowDateTime) / 864000000000ULL);
+    };
+    *back = int(dayOf(today) - dayOf(*st));
+    return true;
+}
 void RunTransferAct(TransferUI::Act act, int item) {
     using TransferUI::Act;
     const TrafficCollect::Finish* past = nullptr;
@@ -12045,7 +15612,10 @@ void RunTransferAct(TransferUI::Act act, int item) {
             }
             break;
         case Act::Copy:
-            if (past && !past->path.empty()) CopyFileToClipboard(g_hwnd, past->path, false);
+            if (past && !past->path.empty()) IslandDrop::UsedHere(past->path), CopyFileToClipboard(g_hwnd, past->path, false);
+            break;
+        case Act::Phone:
+            if (past && !past->path.empty() && g_dropReady.load()) IslandDropQueueSend({past->path});
             break;
         case Act::Dismiss:
             if (g_transferHasDone) {
@@ -12065,24 +15635,29 @@ void RunTransferAct(TransferUI::Act act, int item) {
         case Act::HistoryAll:
             g_transferHistoryPage = true;
             g_transferHistoryFirst = 0;
-            g_transferClearArmedUntil = 0.0;
+            g_transferPageAt = NowSeconds();
             break;
         case Act::Back:
+            if (g_transferHistoryPage) g_transferPageAt = NowSeconds();
             g_transferHistoryPage = false;
             g_transferListPage = false;
-            g_transferClearArmedUntil = 0.0;
             break;
         case Act::Clear:
-            if (NowSeconds() < g_transferClearArmedUntil) {
-                g_transferClearHistory = true;
-                g_transferHistory.clear();
-                g_transferHistoryVersion = 0xFFFFFFFFu;
-                g_transferHasDone = false;
-                g_transferClearArmedUntil = 0.0;
-            } else {
-                g_transferClearArmedUntil = NowSeconds() + 4.0;
+        case Act::ClearDay:
+        case Act::Remove: {
+            std::vector<uint64_t> keys;
+            SYSTEMTIME st{};
+            int day = 0, other = 0;
+            if (past) LocalDay(past->wall, &st, &day);
+            for (const TrafficCollect::Finish& f : g_transferHistory) {
+                if (act == Act::Clear || (act == Act::Remove && past == &f) || (act == Act::ClearDay && past && LocalDay(f.wall, &st, &other) && other == day)) {
+                    keys.push_back(TransferPastKey(f));
+                }
             }
+            TransferPastRemove(keys, act != Act::Remove);
             break;
+        }
+        case Act::DayHead:
         case Act::None:
             break;
     }
@@ -12093,7 +15668,8 @@ void RunTransferAct(TransferUI::Act act, int item) {
 bool TransfersClickableAt(float x, float y) {
     const TransferUI::Hits& h = g_transferHits;
     const auto in = [&](const D2D1_RECT_F& r) { return r.right > r.left && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
-    if (h.At(x, y) || (h.hasBack && in(h.back)) || (h.hasMore && in(h.more))) return true;
+    const TransferUI::Hits::Button* on = h.At(x, y);
+    if ((on && on->act != TransferUI::Act::DayHead) || (h.hasBack && in(h.back)) || (h.hasMore && in(h.more))) return true;
     for (int i = 0; i < h.rowCount && i < 5; ++i) {
         if (in(h.rows[i])) return true;
     }
@@ -12192,11 +15768,39 @@ void StepIdleTab(int direction) {
 int TabDotHitTest(const MediaContentPoint& pt) {
     const int n = g_tabDotCount.load(std::memory_order_relaxed);
     if (!pt.valid || n <= 1 || pt.height < 90.0f) return -1;
+    if (g_list.Over(pt.x + g_mediaHitLeft.load(std::memory_order_relaxed), pt.y + g_mediaHitTop.load(std::memory_order_relaxed))) return -1;  // its bar is right beside them
     const float width = pt.width + std::max(0.0f, g_mediaHitTrim.load(std::memory_order_relaxed));
     const float dotX = width - 11.0f, spacing = 11.0f;
     const float y0 = pt.height * 0.5f - spacing * (n - 1) * 0.5f;
     if (std::fabs(pt.x - dotX) > 10.0f || pt.y < y0 - 12.0f || pt.y > y0 + spacing * (n - 1) + 12.0f) return -1;
     return std::clamp(static_cast<int>(std::lround((pt.y - y0) / spacing)), 0, n - 1);
+}
+
+// A point of the window in the open island's design px (as MediaContentFromClient does it), by the last frame drawn,
+// however long ago that was: an island nothing moves on isn't drawn again for a while, and its list is still there.
+bool ListPointFromClient(int clientX, int clientY, float* x, float* y) {
+    const float left = g_mediaHitLeft.load(std::memory_order_relaxed), right = g_mediaHitRight.load(std::memory_order_relaxed);
+    const float top = g_mediaHitTop.load(std::memory_order_relaxed), bottom = g_mediaHitBottom.load(std::memory_order_relaxed);
+    const float s = g_mediaHitScale.load(std::memory_order_relaxed), scale = s < 0.05f ? 1.0f : s;
+    const float cx = (left + right) * 0.5f, cy = (top + bottom) * 0.5f;
+    *x = (float(clientX) - cx) / scale + cx;
+    *y = (float(clientY) - cy) / scale + cy;
+    return right - left > 1.0f && bottom - top > 1.0f;
+}
+bool ListSectionAt(int clientX, int clientY) {
+    float x = 0.0f, y = 0.0f;
+    return !g_quickOpen.load() && !g_tabAnimating.load(std::memory_order_relaxed) && ListPointFromClient(clientX, clientY, &x, &y) && g_list.Over(x, y);
+}
+// A press on the list's bar takes hold of it; one beside the thumb brings it there.
+bool ListGrabAt(HWND hwnd, int clientX, int clientY) {
+    float x = 0.0f, y = 0.0f;
+    if (!ListSectionAt(clientX, clientY) || !ListPointFromClient(clientX, clientY, &x, &y) || !g_list.OnBar(x, y)) return false;
+    const float at = y - g_list.ThumbTop();
+    g_listGrab = at >= 0.0f && at <= g_list.thumb ? at : g_list.thumb * 0.5f;
+    ListScrollTo(g_list.RowAt(y, g_listGrab));
+    SetCapture(hwnd);
+    g_layoutDirty = true;
+    return true;
 }
 
 // ── Localization (#35) ───────────────────────────────────────────────────────
@@ -12596,7 +16200,7 @@ int FileTrayMaxScroll(int itemCount) {
 
 // Stored offset, clamped to what the current item count allows.
 int FileTrayScrollOffset(int itemCount) {
-    return ClampInt(g_fileTrayScroll.load(std::memory_order_relaxed), 0,
+    return ClampInt(g_trayFirst, 0,
                     FileTrayMaxScroll(itemCount));
 }
 
@@ -12604,7 +16208,7 @@ int FileTrayScrollOffset(int itemCount) {
 bool FileTrayScrollBy(int itemCount, int deltaRows) {
     const int current = FileTrayScrollOffset(itemCount);
     const int next = ClampInt(current + deltaRows, 0, FileTrayMaxScroll(itemCount));
-    g_fileTrayScroll.store(next, std::memory_order_relaxed);
+    g_trayFirst = next;
     return next != current;
 }
 
@@ -12644,18 +16248,6 @@ int FileTrayPagerHitTest(const MediaContentPoint& pt, int itemCount) {
     return -1;
 }
 
-// True over the row list and its scrollbar, but not the header or the pagination dots.
-bool FileTrayListHitTest(const MediaContentPoint& pt) {
-    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight) {
-        return false;
-    }
-    const float right = pt.width - FileTrayLayout::kPadX + FileTrayLayout::kScrollbarGap +
-                        FileTrayLayout::kScrollbarWidth + 2.0f;
-    return pt.x >= FileTrayLayout::kPadX && pt.x <= right &&
-           pt.y >= FileTrayLayout::kListTop &&
-           pt.y <= pt.height - FileTrayLayout::kListBottomInset;
-}
-
 // Whether a content-space point is on the Song Map's "Chorus" button.
 bool ChorusChipHitTest(const MediaContentPoint& rawPt) {
     if (g_chorusChipMs.load(std::memory_order_relaxed) < 0 ||
@@ -12674,14 +16266,14 @@ bool ChorusChipHitTest(const MediaContentPoint& rawPt) {
 // Index of the File Tray row under a content-space point, or -1. Rows are drawn
 // newest-first, so index 0 is the most recently dropped file.
 int FileTrayRowAtContentPoint(const MediaContentPoint& pt, int itemCount) {
-    if (!pt.valid || itemCount <= 0 || pt.height <= MediaLayout::kExpandedMinHeight) {
+    if (!pt.valid || itemCount <= 0 || pt.height <= MediaLayout::kExpandedMinHeight || g_trayShared.load(std::memory_order_relaxed)) {
         return -1;
     }
     if (pt.x < FileTrayLayout::kPadX || pt.x > pt.width - FileTrayLayout::kPadX) {
         return -1;
     }
 
-    const float listBottom = pt.height - FileTrayLayout::kListBottomInset;
+    const float listBottom = std::min(pt.height, MediaLayout::kExpandedHeight) - FileTrayLayout::kListBottomInset;
     if (pt.y < FileTrayLayout::kListTop || pt.y > listBottom) {
         return -1;
     }
@@ -12694,9 +16286,8 @@ int FileTrayRowAtContentPoint(const MediaContentPoint& pt, int itemCount) {
         return -1;
     }
 
-    const int capacity = FileTrayLayout::VisibleRowCapacity(pt.height);
-    const int remaining = itemCount - FileTrayScrollOffset(itemCount);
-    if (index < 0 || index >= capacity || index >= remaining) {
+    const int capacity = FileTrayLayout::VisibleRowCapacity(std::min(pt.height, MediaLayout::kExpandedHeight));
+    if (index < 0 || index >= capacity || index >= itemCount) {
         return -1;
     }
     return index;
@@ -12704,7 +16295,7 @@ int FileTrayRowAtContentPoint(const MediaContentPoint& pt, int itemCount) {
 
 // True when the point is over the bin button in the File Tray header.
 bool FileTrayClearHitTest(const MediaContentPoint& pt) {
-    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight) {
+    if (!pt.valid || g_trayShared.load(std::memory_order_relaxed) || pt.height <= MediaLayout::kExpandedMinHeight) {
         return false;
     }
     constexpr float kSlop = 3.0f;
@@ -12718,7 +16309,7 @@ bool FileTrayClearHitTest(const MediaContentPoint& pt) {
 
 // True when the point is over the paste button (left of the bin) in the File Tray header.
 bool FileTrayPasteHitTest(const MediaContentPoint& pt) {
-    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight) {
+    if (!pt.valid || g_trayShared.load(std::memory_order_relaxed) || pt.height <= MediaLayout::kExpandedMinHeight) {
         return false;
     }
     constexpr float kSlop = 3.0f;
@@ -12731,39 +16322,56 @@ bool FileTrayPasteHitTest(const MediaContentPoint& pt) {
            pt.y >= top - kSlop && pt.y <= bottom + kSlop;
 }
 
+// True when the point is over the send-to-phone button (left of paste) in the File Tray header.
+bool FileTraySendHitTest(const MediaContentPoint& pt) {
+    if (!pt.valid || g_trayShared.load(std::memory_order_relaxed) || pt.height <= MediaLayout::kExpandedMinHeight) {
+        return false;
+    }
+    constexpr float kSlop = 3.0f;
+    const float right = pt.width - FileTrayLayout::kPadX - 2.0f * (FileTrayLayout::kClearBtnSize + FileTrayLayout::kPasteBtnGap);
+    const float left = right - FileTrayLayout::kClearBtnSize;
+    const float top = FileTrayLayout::kClearBtnTop;
+    const float bottom = top + FileTrayLayout::kClearBtnSize;
+    return pt.x >= left - kSlop && pt.x <= right + kSlop &&
+           pt.y >= top - kSlop && pt.y <= bottom + kSlop;
+}
 
 // Clipboard tab: the shown row under a content point (0 = the top one shown), or -1.
 int ClipRowAt(const MediaContentPoint& pt, int shownCount) {
     if (!pt.valid || shownCount <= 0 || pt.height <= MediaLayout::kExpandedMinHeight) return -1;
     if (pt.x < ClipTabLayout::kPadX || pt.x > pt.width - ClipTabLayout::kPadX) return -1;
-    if (pt.y < ClipTabLayout::kListTop || pt.y > pt.height - ClipTabLayout::kListBottomInset) return -1;
+    if (pt.y < ClipTabLayout::kListTop || pt.y > std::min(pt.height, MediaLayout::kExpandedHeight) - ClipTabLayout::kListBottomInset) return -1;
     const float stride = ClipTabLayout::kRowHeight + ClipTabLayout::kRowGap;
     const int index = static_cast<int>((pt.y - ClipTabLayout::kListTop) / stride);
     if (pt.y > ClipTabLayout::kListTop + static_cast<float>(index) * stride + ClipTabLayout::kRowHeight) return -1;
-    if (index >= ClipTabLayout::Capacity(pt.height) || index >= shownCount) return -1;
+    if (index >= ClipTabLayout::Capacity(std::min(pt.height, MediaLayout::kExpandedHeight)) || index >= shownCount) return -1;
     return index;
 }
 
-// Clipboard tab remove button.
+// Clipboard tab: 1 = the row's send button, 2 = its remove button, 3 = its pin, 0 = none.
 int ClipRowButtonAt(const MediaContentPoint& pt, int row) {
     if (!pt.valid || row < 0) return 0;
     const float stride = ClipTabLayout::kRowHeight + ClipTabLayout::kRowGap;
     const float cy = ClipTabLayout::kListTop + static_cast<float>(row) * stride + ClipTabLayout::kRowHeight * 0.5f;
     const float half = ClipTabLayout::kRowBtn * 0.5f + 1.0f;
     if (std::fabs(pt.y - cy) > half) return 0;
-    if (std::fabs(pt.x - ClipTabLayout::RowBtnCenterX(pt.width)) <= half) return 2;
+    if (std::fabs(pt.x - ClipTabLayout::RowBtnCenterX(pt.width, 0)) <= half) return 2;
+    if (std::fabs(pt.x - ClipTabLayout::RowBtnCenterX(pt.width, 1)) <= half) return 1;
+    if (std::fabs(pt.x - ClipTabLayout::RowBtnCenterX(pt.width, 2)) <= half) return 3;
     return 0;
 }
 
-// Clipboard header bin.
+// Clipboard tab header: -2 = the bin, -4 = send to phone, 0 = neither.
 int ClipHeaderButtonAt(const MediaContentPoint& pt) {
     if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight) return 0;
     constexpr float kSlop = 2.0f;
     if (pt.y < ClipTabLayout::kHeaderTop - kSlop || pt.y > ClipTabLayout::kHeaderTop + ClipTabLayout::kHeaderBtn + kSlop) {
         return 0;
     }
-    const float left = ClipTabLayout::HeaderBtnLeft(pt.width);
-    if (pt.x >= left - kSlop && pt.x <= left + ClipTabLayout::kHeaderBtn + kSlop) return -2;
+    for (int which = 0; which < 2; ++which) {
+        const float left = ClipTabLayout::HeaderBtnLeft(pt.width, which);
+        if (pt.x >= left - kSlop && pt.x <= left + ClipTabLayout::kHeaderBtn + kSlop) return which == 0 ? -2 : -4;
+    }
     return 0;
 }
 
@@ -13340,6 +16948,7 @@ void ApplyBackdropMaterial(HWND);           // forward declaration; defined afte
 void NotifyKeyboardThreadSettingChanged();  // forward declaration; defined with the keyboard hook
 
 void ApplyLookupHotkey();  // forward declaration; defined with Quick Lookup
+void ApplySendClipHotkey();
 void ApplySongIdHotkey();  // forward declaration; defined with song recognition
 
 UINT ParseHotkeyModifiers(const std::wstring& value) {
@@ -13380,6 +16989,36 @@ UINT ParseHotkeyKeyName(std::wstring text, UINT fallback) {
     return fallback;
 }
 void ApplyMicMuteHotkey();  // likewise, defined with the mic mute
+
+// "48.14|11.58|Munich": a place as it is stored. False if it isn't one.
+bool DecodeWeatherPlace(const std::wstring& text, double* lat, double* lon, std::wstring* name) {
+    const size_t a = text.find(L'|'), b = a == std::wstring::npos ? a : text.find(L'|', a + 1);
+    if (b == std::wstring::npos || a == 0) return false;
+    wchar_t *endLat = nullptr, *endLon = nullptr;
+    const double la = wcstod(text.c_str(), &endLat), lo = wcstod(text.c_str() + a + 1, &endLon);
+    if (endLat != text.c_str() + a || endLon != text.c_str() + b || !(la >= -90 && la <= 90) || !(lo >= -180 && lo <= 180)) return false;
+    *lat = la;
+    *lon = lo;
+    *name = text.substr(b + 1, 60);
+    return true;
+}
+
+// What the "Weather place" window saved. It wins until the city in Mod Settings is changed.
+void LoadWeatherPlace(Settings* s) {
+    int mode = ClampInt(Wh_GetIntValue(L"WeatherPlaceMode", 0), 0, 3);
+    if (mode) {
+        wchar_t base[256] = {}, place[160] = {};
+        Wh_GetStringValue(L"WeatherPlaceBase", base, ARRAYSIZE(base));
+        Wh_GetStringValue(L"WeatherPlace", place, ARRAYSIZE(place));
+        if (s->weatherCity.substr(0, 200) != base) {
+            Wh_SetIntValue(L"WeatherPlaceMode", 0);
+            mode = 0;
+        } else if (mode != 3 && !DecodeWeatherPlace(place, &s->weatherLat, &s->weatherLon, &s->weatherPlaceName) && mode == 1) {
+            mode = 0;
+        }
+    }
+    s->weatherPlaceMode = mode;
+}
 
 void LoadSettings() {
     Settings next;
@@ -13597,6 +17236,35 @@ void LoadSettings() {
         }
     }
 
+    // ── Island Drop: send-clipboard hotkey ───────────────────────────────────
+    {
+        const std::wstring modStr = GetStringSettingCopy(L"Shortcuts.SendClipboardModifiers");
+        if (EqualsNoCase(modStr, L"ctrl_shift")) {
+            next.sendClipModifiers = MOD_CONTROL | MOD_SHIFT;
+        } else if (EqualsNoCase(modStr, L"alt_shift")) {
+            next.sendClipModifiers = MOD_ALT | MOD_SHIFT;
+        } else if (EqualsNoCase(modStr, L"win_alt")) {
+            next.sendClipModifiers = MOD_WIN | MOD_ALT;
+        } else if (EqualsNoCase(modStr, L"ctrl_alt_shift")) {
+            next.sendClipModifiers = MOD_CONTROL | MOD_ALT | MOD_SHIFT;
+        } else {
+            next.sendClipModifiers = MOD_CONTROL | MOD_ALT;
+        }
+        next.sendClipModifiers |= MOD_NOREPEAT;
+        // A single A-Z / 0-9 key; empty (or anything else) = no hotkey.
+        std::wstring keyStr = GetStringSettingCopy(L"Shortcuts.SendClipboardKey");
+        const size_t keyFirst = keyStr.find_first_not_of(L" \t\r\n\"'");
+        keyStr = keyFirst == std::wstring::npos ? std::wstring()
+                                                : keyStr.substr(keyFirst, keyStr.find_last_not_of(L" \t\r\n\"'") - keyFirst + 1);
+        next.sendClipVk = 0;
+        if (keyStr.size() == 1) {
+            const wchar_t ch = towupper(keyStr[0]);
+            if ((ch >= L'A' && ch <= L'Z') || (ch >= L'0' && ch <= L'9')) {
+                next.sendClipVk = static_cast<UINT>(ch);
+            }
+        }
+    }
+
     // ── Song recognition ─────────────────────────────────────────────────────
     next.songRecognition = Wh_GetIntSetting(L"Modules.SongRecognition") != 0;
     next.songIdUseMic = EqualsNoCase(GetStringSettingCopy(L"Modules.SongRecognitionSource"), L"mic");
@@ -13738,6 +17406,9 @@ void LoadSettings() {
     next.fileTrayModule = Wh_GetIntSetting(L"Modules.FileTrayModule") != 0;
     next.fileTrayMaxItems = ClampInt(Wh_GetIntSetting(L"Modules.FileTrayMaxItems"), 1, 25);
     next.fileTrayPersist = Wh_GetIntSetting(L"Modules.FileTrayPersist") != 0;
+
+    // ── Island Drop ──────────────────────────────────────────────────────────
+    next.islandDrop = Wh_GetIntSetting(L"Modules.IslandDrop") != 0;
     {
         // "pager" (default, also used for an unknown value), "scroll" or "both".
         const std::wstring nav = GetStringSettingCopy(L"Modules.FileTrayNavigation");
@@ -13752,7 +17423,27 @@ void LoadSettings() {
             next.fileTrayScroll = false;
         }
         g_fileTrayPagerOn.store(next.fileTrayPager, std::memory_order_relaxed);
-        g_fileTrayWheelOn.store(next.fileTrayScroll, std::memory_order_relaxed);
+    }
+    {
+        auto trimmed = [](std::wstring v) {
+            static const wchar_t kTrim[] = L" \t\r\n\"'";
+            const size_t a = v.find_first_not_of(kTrim);
+            if (a == std::wstring::npos) return std::wstring();
+            return v.substr(a, v.find_last_not_of(kTrim) - a + 1);
+        };
+        next.islandDropWorkerUrl = trimmed(GetStringSettingCopy(L"Modules.IslandDropWorkerUrl"));
+        while (!next.islandDropWorkerUrl.empty() && next.islandDropWorkerUrl.back() == L'/') {
+            next.islandDropWorkerUrl.pop_back();
+        }
+        next.islandDropSaveFolder = trimmed(GetStringSettingCopy(L"Modules.IslandDropSaveFolder"));
+        next.islandDropAskWhere = Wh_GetIntSetting(L"Modules.IslandDropAskWhere") != 0;
+        next.islandDropAddToTray = Wh_GetIntSetting(L"Modules.IslandDropAddToTray") != 0;
+        next.phoneBattery = Wh_GetIntSetting(L"Modules.IslandDropPhoneBattery") != 0;
+        next.islandDropClicker = Wh_GetIntSetting(L"Modules.IslandDropClicker") != 0;
+        next.islandDropSharedTray = Wh_GetIntSetting(L"Modules.IslandDropSharedTray") != 0;
+        next.islandDropClipboardSync = Wh_GetIntSetting(L"Modules.IslandDropClipboardSync") != 0;
+        next.islandDropOpenLinks = Wh_GetIntSetting(L"Modules.IslandDropOpenLinks") != 0;
+        next.islandDropCopyImages = Wh_GetIntSetting(L"Modules.IslandDropCopyImages") != 0;
     }
 
 
@@ -13799,12 +17490,17 @@ void LoadSettings() {
 
     next.tintOpacity = Clamp(Wh_GetIntSetting(L"Themes.TintIntensity") / 100.0f, 0.0f, 1.0f);
     const int settingOpacity = Wh_GetIntSetting(L"Themes.PillOpacity");
+    g_dropPageHidden = Wh_GetIntValue(L"DropPageHidden", 0) != 0;
     const int localOpacity = Wh_GetIntValue(L"PillOpacityOverride", -1);
     g_pillOpacityOverride.store(localOpacity);
     next.pillOpacity = Clamp((localOpacity >= 0 ? localOpacity : settingOpacity) / 100.0f,
                              0.35f, 1.0f);
     next.weather = Wh_GetIntSetting(L"Modules.Weather") != 0;
+    next.weatherInPill = Wh_GetIntSetting(L"Modules.WeatherInPill") != 0;
+    next.calendarTab = Wh_GetIntSetting(L"Modules.CalendarTab") != 0;
+    next.clockDesign = Wh_GetIntSetting(L"Modules.ClockDesign") != 0;
     next.weatherCity = GetStringSettingWithFallback(L"Modules.WeatherCity", L"Weather.WeatherCity", L"CalendarWeather.WeatherCity");
+    LoadWeatherPlace(&next);
     next.weatherFahrenheit = Wh_GetIntSetting(L"Modules.WeatherFahrenheit") != 0;
     {
         const std::wstring anim = GetStringSettingCopy(L"Modules.WeatherAnimation");
@@ -14131,13 +17827,18 @@ void LoadSettings() {
     bool hotkeySettingChanged = false;
     bool backdropChanged = false;
     bool capsLockChanged = false;
+    bool dropChanged = false;
     bool clipTabOff = false;
     {
         std::lock_guard lock(g_settingsMutex);
         cityChanged = next.weatherCity != g_settings.weatherCity || next.weather != g_settings.weather ||
-                      next.weatherFahrenheit != g_settings.weatherFahrenheit || next.airQuality != g_settings.airQuality;
+                      next.weatherFahrenheit != g_settings.weatherFahrenheit || next.airQuality != g_settings.airQuality ||
+                      next.weatherPlaceMode != g_settings.weatherPlaceMode || next.weatherPlaceName != g_settings.weatherPlaceName;
         if (cityChanged) ++g_weatherRevision;
         capsLockChanged = next.capsLock != g_settings.capsLock;
+        dropChanged = next.islandDrop != g_settings.islandDrop ||
+                      next.islandDropWorkerUrl != g_settings.islandDropWorkerUrl ||
+                      next.islandDropSaveFolder != g_settings.islandDropSaveFolder;
         hotkeySettingChanged =
             next.hideShowHotkeyEnabled != g_settings.hideShowHotkeyEnabled ||
             next.hideShowModifiers != g_settings.hideShowModifiers ||
@@ -14149,7 +17850,10 @@ void LoadSettings() {
             next.songIdModifiers != g_settings.songIdModifiers ||
             next.songIdVk != g_settings.songIdVk ||
             next.micMuteModifiers != g_settings.micMuteModifiers ||
-            next.micMuteVk != g_settings.micMuteVk;
+            next.micMuteVk != g_settings.micMuteVk ||
+            next.sendClipModifiers != g_settings.sendClipModifiers ||
+            next.sendClipVk != g_settings.sendClipVk ||
+            next.islandDrop != g_settings.islandDrop;
         backdropChanged =
             next.backdropMaterial != g_settings.backdropMaterial ||
             std::fabs(next.backdropTint - g_settings.backdropTint) > 0.001f ||
@@ -14179,6 +17883,9 @@ void LoadSettings() {
     }
     // Installs or removes WH_KEYBOARD_LL to match. The keyboard thread would pick
     // this up on its next backstop tick anyway; this just makes it immediate.
+    if (dropChanged) {
+        IslandDropWake();
+    }
     if (capsLockChanged) {
         NotifyKeyboardThreadSettingChanged();
     }
@@ -14654,6 +18361,7 @@ void ApplyHideShowHotkey() {
     // re-registered and released in the same places (render thread only).
     ApplyLookupHotkey();
     ApplySongIdHotkey();
+    ApplySendClipHotkey();
     ApplyMicMuteHotkey();
     if (!g_hwnd) {
         return;
@@ -16377,6 +20085,16 @@ DWORD WINAPI MediaThreadProc(void*) {
                         next.sourceIcon = FindMediaSourceIcon(next.sourceAppUserModelId);
                         next.sourceIconGeneration = next.sourceIcon->generation;
                     }
+                    // On YouTube, in a browser's front tab? Then the phone can go on with it.
+                    {
+                        bool phone = false;
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            phone = g_state.phone.watches && g_state.phone.link != 0;
+                        }
+                        if (phone && !next.title.empty() && ToLowerCopy(next.sourceAppUserModelId).find(L"spotify") == std::wstring::npos) next.youTube = Carry::FindTab(next.title);
+                    }
+
                     const bool sourceChanged = next.sourceAppUserModelId != prevSourceAppUserModelId;
                     const bool trackChanged = sourceChanged || next.title != prevTitle ||
                         next.artist != prevArtist || next.albumTitle != prevAlbum;
@@ -17302,8 +21020,11 @@ int TryReadClassicBluetoothBatteryPercent(uint64_t address, bool log = true) {
     return result;
 }
 
-int TryReadBluetoothBatteryPercent(winrt::hstring const& deviceId, bool log = true) {
+// `live`: asked from the device itself just now, not what Windows remembers.
+int TryReadBluetoothBatteryPercent(winrt::hstring const& deviceId, bool log = true, bool* live = nullptr) {
     int result = -1;
+    const std::wstring id = deviceId.c_str();
+    if (live) *live = false;
 
     // Try the classic per-devnode battery property first — this is what
     // Settings > Bluetooth & devices reads, and it's what covers most
@@ -17313,7 +21034,9 @@ int TryReadBluetoothBatteryPercent(winrt::hstring const& deviceId, bool log = tr
         using winrt::Windows::Devices::Bluetooth::BluetoothDevice;
         auto classicDevice = BluetoothDevice::FromIdAsync(deviceId).get();
         if (classicDevice) {
-            result = TryReadClassicBluetoothBatteryPercent(classicDevice.BluetoothAddress(), log);
+            const int raw = TryReadClassicBluetoothBatteryPercent(classicDevice.BluetoothAddress(), log);
+            std::lock_guard lock(g_bluetoothBatteryCacheMutex);
+            result = BtBattery::Accept(&g_bluetoothBatteryCache[id], raw, NowSeconds());
         }
     } catch (...) {
         // Not resolvable as a classic BluetoothDevice (BLE-only peripheral) — fall through.
@@ -17322,13 +21045,13 @@ int TryReadBluetoothBatteryPercent(winrt::hstring const& deviceId, bool log = tr
     if (result < 0) {
         // Fall back to BLE GATT Battery Service for BLE / dual-mode devices.
         result = TryReadBluetoothBatteryPercentBLE(deviceId);
-    }
-
-    if (result >= 0) {
-        // Remember this reading so a later disconnect (when the device can
-        // no longer be queried) can still show the last known level.
-        std::lock_guard lock(g_bluetoothBatteryCacheMutex);
-        g_bluetoothBatteryCache[std::wstring(deviceId.c_str())] = result;
+        if (result >= 0) {
+            // Remember this reading so a later disconnect (when the device can
+            // no longer be queried) can still show the last known level.
+            if (live) *live = true;
+            std::lock_guard lock(g_bluetoothBatteryCacheMutex);
+            g_bluetoothBatteryCache[id].known = result;
+        }
     }
 
     return result;
@@ -17339,10 +21062,14 @@ int TryReadBluetoothBatteryPercent(winrt::hstring const& deviceId, bool log = tr
 int GetLastKnownBluetoothBatteryPercent(const std::wstring& deviceId) {
     std::lock_guard lock(g_bluetoothBatteryCacheMutex);
     auto it = g_bluetoothBatteryCache.find(deviceId);
-    return it != g_bluetoothBatteryCache.end() ? it->second : -1;
+    return it != g_bluetoothBatteryCache.end() ? it->second.known : -1;
 }
 
 void BtListAdd(const std::wstring& id, const std::wstring& name, BluetoothDeviceCategory category) {
+    {
+        std::lock_guard lock(g_bluetoothBatteryCacheMutex);
+        BtBattery::Connected(&g_bluetoothBatteryCache[id], NowSeconds());
+    }
     {
         std::lock_guard lock(g_btListMutex);
         auto it = std::find_if(g_btList.begin(), g_btList.end(), [&](const BluetoothListedDevice& d) {
@@ -17464,45 +21191,59 @@ void HandleBluetoothConnected(
     snapshot.deviceName = name;
     snapshot.category = category;
     snapshot.expiresAt = NowSeconds() + 4.0;
-    snapshot.batteryPercent = CurrentSettings()->bluetoothShowBattery
-        ? TryReadBluetoothBatteryPercent(info.Id())
-        : -1;
-
     {
         std::lock_guard lock(g_stateMutex);
+        // Its second connection (classic, then low energy): the number that is up stays.
+        const BluetoothDeviceSnapshot& up = g_state.bluetoothDevice;
+        if (up.active && up.connected && !up.lowAlert && NowSeconds() < up.expiresAt && up.deviceName == name) snapshot.batteryPercent = up.batteryPercent;
         g_state.bluetoothDevice = std::move(snapshot);
     }
     TriggerNudge();
+    if (!CurrentSettings()->bluetoothShowBattery) return;
 
-    // Windows often hasn't populated the battery property at the exact
-    // instant the connection event fires — it needs a moment to actually
-    // query the device. Keep retrying in the background for a while; if a
-    // value shows up and this connection is still the one being displayed,
-    // patch it into the live state and re-render.
-    if (CurrentSettings()->bluetoothShowBattery && snapshot.batteryPercent < 0) {
-        std::thread([deviceId, myGeneration]() {
-            winrt::init_apartment(winrt::apartment_type::multi_threaded);
-            for (int attempt = 0; attempt < 6; ++attempt) {
-                Sleep(1500);
-                if (g_bluetoothConnectGeneration.load() != myGeneration) {
-                    break;  // a newer connect/disconnect event superseded this one
-                }
-
-                int battery = TryReadBluetoothBatteryPercent(winrt::hstring(deviceId));
-                if (battery >= 0) {
-                    std::lock_guard lock(g_stateMutex);
-                    if (g_bluetoothConnectGeneration.load() == myGeneration &&
-                        g_state.bluetoothDevice.connected) {
-                        g_state.bluetoothDevice.batteryPercent = battery;
-                        Wh_Log(L"Bluetooth: battery arrived late (%d%%) on retry %d.", battery, attempt + 1);
-                    }
-                    TriggerNudge();
-                    break;
+    // The pill doesn't wait for the battery. Windows still has the level from last time, or none, or its placeholder
+    // (BtBattery) at this instant, and the real one a few seconds later: so what it has counts once it changes or has
+    // stayed for two seconds, and is followed for as long as the pill is up.
+    std::thread([name, myGeneration]() {
+        winrt::init_apartment(winrt::apartment_type::multi_threaded);
+        const double start = NowSeconds();
+        int first = -2;
+        while (WaitForSingleObject(g_stopEvent, first == -2 ? 0 : 600) == WAIT_TIMEOUT && NowSeconds() - start < 9.0) {
+            if (g_bluetoothConnectGeneration.load() != myGeneration) break;  // a newer connect/disconnect
+            std::vector<std::wstring> ids;
+            {
+                std::lock_guard lock(g_btListMutex);
+                for (const BluetoothListedDevice& d : g_btList) {
+                    if (_wcsicmp(d.name.c_str(), name.c_str()) == 0) ids = d.ids;
                 }
             }
-            winrt::uninit_apartment();
-        }).detach();
-    }
+            int battery = -1;
+            bool live = false;
+            for (const std::wstring& id : ids) {
+                battery = TryReadBluetoothBatteryPercent(winrt::hstring(id), first == -2, &live);
+                if (battery >= 0) break;
+            }
+            if (first == -2) first = battery;
+            if (battery < 0 || !(live || battery != first || NowSeconds() - start >= 2.0)) continue;
+            bool changed = false;
+            {
+                std::lock_guard lock(g_stateMutex);
+                BluetoothDeviceSnapshot& up = g_state.bluetoothDevice;
+                const double now = NowSeconds();
+                if (g_bluetoothConnectGeneration.load() != myGeneration || !up.active || !up.connected || up.lowAlert || now >= up.expiresAt) break;
+                if (up.batteryPercent != battery) {
+                    up.batteryPercent = battery;
+                    up.expiresAt = std::max(up.expiresAt, now + 2.0);  // long enough to read it
+                    changed = true;
+                }
+            }
+            if (changed) {
+                g_layoutDirty = true;
+                TriggerNudge();
+            }
+        }
+        winrt::uninit_apartment();
+    }).detach();
 }
 
 void HandleBluetoothDisconnected(
@@ -17549,6 +21290,9 @@ void HandleBluetoothDisconnected(
 
     {
         std::lock_guard lock(g_stateMutex);
+        // Its other connection went a moment ago: that one may have known the level.
+        const BluetoothDeviceSnapshot& up = g_state.bluetoothDevice;
+        if (snapshot.batteryPercent < 0 && up.active && !up.connected && NowSeconds() < up.expiresAt && up.deviceName == name) snapshot.batteryPercent = up.batteryPercent;
         g_state.bluetoothDevice = std::move(snapshot);
     }
     TriggerNudge();
@@ -18180,6 +21924,7 @@ inline bool ParseWttr(const std::string& body, bool fahrenheit, int utcOffsetMin
 
     if (const Json* area = First(root.Get("nearest_area"))) {
         w->city = Text(ValueOf(area, "areaName"), 40);
+        if (w->city == L"Dehli") w->city = L"Delhi";   // wttr.in's own spelling
         w->lat = NumberIn(area, "latitude", -90, 90, NAN);
         w->lon = NumberIn(area, "longitude", -180, 180, NAN);
     }
@@ -18313,6 +22058,58 @@ inline bool ParseAirQuality(const std::string& body, AirQualitySnapshot* a, int*
     return a->valid;
 }
 
+// The town in OpenStreetMap's answer for a position; empty when it names none.
+inline std::wstring ParseTown(const std::string& body) {
+    Json root;
+    if (body.size() > (1u << 20) || !IslandDropCore::ParseJson(body, &root) || root.type != Json::Type::Object) return {};
+    const Json* address = root.Get("address");
+    if (!address || address->type != Json::Type::Object) return {};
+    for (const char* key : {"city", "town", "municipality", "village", "county", "state_district"}) {
+        std::wstring name = Text(address->Str(key), 40);
+        for (const wchar_t* office : {L" Municipal Corporation", L" City Corporation", L" Municipality", L" Tehsil", L" District"}) {
+            const size_t n = wcslen(office);
+            if (name.size() > n && name.compare(name.size() - n, n, office) == 0) name.resize(name.size() - n);
+        }
+        std::replace(name.begin(), name.end(), L'|', L' ');
+        if (!name.empty()) return name;
+    }
+    return {};
+}
+
+// A town from Open-Meteo's place search.
+struct Place {
+    double lat = NAN, lon = NAN;
+    std::wstring name;     // "Munich"
+    std::wstring where;    // "Bavaria, Germany": which one of that name
+};
+
+// False when the answer isn't one (an empty list of places is).
+inline bool ParsePlaces(const std::string& body, std::vector<Place>* out) {
+    out->clear();
+    Json root;
+    if (body.size() > (1u << 20) || !IslandDropCore::ParseJson(body, &root) || root.type != Json::Type::Object || root.Get("error")) return false;
+    const Json* list = root.Get("results");
+    if (!list) return true;   // nothing by that name
+    if (list->type != Json::Type::Array) return false;
+    for (const Json& r : list->arr) {
+        if (r.type != Json::Type::Object || out->size() >= 10) continue;
+        Place p;
+        p.lat = NumberIn(&r, "latitude", -90, 90, NAN);
+        p.lon = NumberIn(&r, "longitude", -180, 180, NAN);
+        p.name = Text(r.Str("name"), 40);
+        if (p.name.empty() || p.lat != p.lat || p.lon != p.lon) continue;
+        std::replace(p.name.begin(), p.name.end(), L'|', L' ');
+        for (const char* key : {"admin2", "admin1", "country"}) {
+            const std::wstring part = Text(r.Str(key), 40);
+            if (part.empty() || part == p.name || (std::string_view(key) == "admin2" && !r.Str("admin1").empty())) continue;
+            p.where += (p.where.empty() ? L"" : L", ") + part;
+        }
+        const bool twice = std::any_of(out->begin(), out->end(), [&](const Place& q) { return q.name == p.name && q.where == p.where; });
+        if (!twice) out->push_back(p);
+    }
+    return true;
+}
+
 }  // namespace WeatherData
 
 // Weather thread: air quality for these coordinates, at most every 30 minutes (or when the place moved).
@@ -18349,6 +22146,71 @@ void FetchAirQualityIfDue(double lat, double lon, unsigned revision) {
     g_layoutDirty = true;
 }
 
+// Where Windows says this PC is (GPS where there is one, else the Wi-Fi networks around). Up to 20 s; call it from a
+// worker thread. A position Windows only guessed from the internet address is no better than our own guess: NoFix.
+enum class PcLocation { Ok, Off, NoFix };
+PcLocation LocatePc(double* lat, double* lon, const std::atomic<bool>* cancel = nullptr) {
+    namespace Geo = winrt::Windows::Devices::Geolocation;
+    using winrt::Windows::Foundation::AsyncStatus;
+    PcLocation result = PcLocation::NoFix;
+    bool inited = false;
+    try {
+        winrt::init_apartment(winrt::apartment_type::multi_threaded);
+        inited = true;
+        const auto finished = [cancel](const auto& work, DWORD maxMs) {
+            const ULONGLONG until = GetTickCount64() + maxMs;
+            while (work.Status() == AsyncStatus::Started) {
+                if (GetTickCount64() > until || (cancel && *cancel) || WaitForSingleObject(g_stopEvent, 60) != WAIT_TIMEOUT) {
+                    work.Cancel();
+                    return false;
+                }
+            }
+            return work.Status() == AsyncStatus::Completed;
+        };
+        const auto access = Geo::Geolocator::RequestAccessAsync();
+        if (finished(access, 60000)) {   // Windows may be asking
+            if (access.GetResults() != Geo::GeolocationAccessStatus::Allowed) {
+                result = PcLocation::Off;
+            } else {
+                Geo::Geolocator locator;
+                locator.DesiredAccuracyInMeters(3000);
+                const auto find = locator.GetGeopositionAsync(std::chrono::minutes(30), std::chrono::seconds(15));
+                if (finished(find, 20000)) {
+                    const auto at = find.GetResults().Coordinate();
+                    const auto point = at.Point().Position();
+                    if (at.PositionSource() != Geo::PositionSource::IPAddress && at.Accuracy() < 30000 &&
+                        std::fabs(point.Latitude) <= 90 && std::fabs(point.Longitude) <= 180) {
+                        *lat = std::round(point.Latitude * 100.0) / 100.0;
+                        *lon = std::round(point.Longitude * 100.0) / 100.0;
+                        result = PcLocation::Ok;
+                    }
+                }
+            }
+        }
+    } catch (const winrt::hresult_error& e) {
+        if (e.code() == E_ACCESSDENIED) result = PcLocation::Off;
+    } catch (...) {
+    }
+    if (inited) winrt::uninit_apartment();
+    return result;
+}
+
+// The town at this PC's position, from OpenStreetMap. (wttr.in names a position after its nearest hamlet: a PC in
+// Mumbai got "Cooria".) Asked only when the PC has moved, as its free service requests.
+std::wstring TownAt(double lat, double lon) {
+    wchar_t path[160];
+    swprintf_s(path, L"/reverse?format=jsonv2&zoom=10&accept-language=en&lat=%.2f&lon=%.2f", lat, lon);
+    const HttpResult res = HttpGetEx(L"nominatim.openstreetmap.org", path, true,
+                                     L"DynamicIslandForWindows/" WH_MOD_VERSION L" (https://github.com/devcode90/Dynamic-Island-for-Windows)");
+    return res.ok && res.status == 200 ? WeatherData::ParseTown(res.body) : std::wstring();
+}
+
+std::wstring EncodeWeatherPlace(double lat, double lon, const std::wstring& name) {
+    wchar_t at[48];
+    swprintf_s(at, L"%.2f|%.2f|", lat, lon);
+    return at + name.substr(0, 60);
+}
+
 DWORD WINAPI WeatherThreadProc(void*) {
     // Initial delay to avoid slowing down startup
     WaitForSingleObject(g_stopEvent, 3000);
@@ -18359,6 +22221,9 @@ DWORD WINAPI WeatherThreadProc(void*) {
         bool isFahrenheit = false;
         bool weatherEnabled = true;
         bool airQualityEnabled = true;
+        int placeMode = 0;
+        double lat = NAN, lon = NAN;
+        std::wstring placeName;
         {
             // g_settingsMutex, not g_stateMutex: all three values below live in
             // g_settings, so the old g_stateMutex here guarded nothing and left
@@ -18368,6 +22233,10 @@ DWORD WINAPI WeatherThreadProc(void*) {
             cityOverride = g_settings.weatherCity;
             isFahrenheit = g_settings.weatherFahrenheit;
             airQualityEnabled = g_settings.airQuality;
+            placeMode = g_settings.weatherPlaceMode;
+            lat = g_settings.weatherLat;
+            lon = g_settings.weatherLon;
+            placeName = g_settings.weatherPlaceName;
         }
 
         if (!weatherEnabled) {
@@ -18375,15 +22244,44 @@ DWORD WINAPI WeatherThreadProc(void*) {
             continue;
         }
 
+        int guess = 0;
+        if (placeMode == 2) {
+            const double hadLat = lat, hadLon = lon;
+            const PcLocation found = LocatePc(&lat, &lon);
+            if (WaitForSingleObject(g_stopEvent, 0) != WAIT_TIMEOUT) break;
+            Wh_Log(L"Weather: Windows' location: %s", found == PcLocation::Ok ? L"found" : found == PcLocation::Off ? L"off" : L"not found");
+            const bool moved = !(std::fabs(lat - hadLat) < 0.03 && std::fabs(lon - hadLon) < 0.03);   // about 3 km
+            if (!moved) lat = hadLat, lon = hadLon;
+            if (found == PcLocation::Ok && (moved || placeName.empty())) {
+                placeName = TownAt(lat, lon);
+                std::lock_guard lock(g_settingsMutex);
+                if (g_settings.weatherPlaceMode == 2) {
+                    g_settings.weatherLat = lat;
+                    g_settings.weatherLon = lon;
+                    g_settings.weatherPlaceName = placeName;
+                    g_publishedSettings = std::make_shared<const Settings>(g_settings);
+                    Wh_SetStringValue(L"WeatherPlace", EncodeWeatherPlace(lat, lon, placeName).c_str());
+                }
+            }
+            if (lat != lat) guess = 2;   // never found yet
+        }
+        const bool atPlace = (placeMode == 1 || placeMode == 2) && lat == lat && lon == lon;
+        if (atPlace || placeMode == 3) cityOverride.clear();
+        else if (cityOverride.empty() && !guess) guess = 1;
+
         std::wstring url = L"/?format=j1";
-        if (!cityOverride.empty()) {
+        if (atPlace) {
+            wchar_t at[64];
+            swprintf_s(at, L"/%.2f,%.2f?format=j1", lat, lon);
+            url = at;
+        } else if (!cityOverride.empty()) {
             const std::wstring encodedCity = PercentEncodeUtf8(cityOverride);
             if (!encodedCity.empty()) {
                 url = L"/" + encodedCity + L"?format=j1";
             }
         }
 
-        Wh_Log(L"Weather: requesting from wttr.in (%s location)", cityOverride.empty() ? L"automatic" : L"custom");
+        Wh_Log(L"Weather: requesting from wttr.in (%s location)", atPlace ? L"picked" : cityOverride.empty() ? L"automatic" : L"custom");
         int utcOffsetMin = INT_MIN;
         {
             std::lock_guard lock(g_stateMutex);
@@ -18395,11 +22293,16 @@ DWORD WINAPI WeatherThreadProc(void*) {
                                       WeatherData::ParseWttr(res.body, isFahrenheit, utcOffsetMin, &fresh);
         if (weatherCommitted) {
             if (!cityOverride.empty()) fresh.city = cityOverride;
+            if (atPlace) {
+                if (!placeName.empty()) fresh.city = placeName;
+                fresh.lat = lat;
+                fresh.lon = lon;
+            }
+            fresh.guess = guess;
             if (fresh.utcOffsetMin == INT_MIN) fresh.utcOffsetMin = utcOffsetMin;  // polar day or night: keep the last
             fresh.lastUpdated = NowSeconds();
-            Wh_Log(L"Weather: %.1f, code %d, sunrise %d, sunset %d, moon %S %.0f%%",
-                   fresh.temperature, fresh.weatherCode, fresh.sunriseMin, fresh.sunsetMin, fresh.moonPhase.c_str(),
-                   fresh.moonIllumination);
+            // No sunrise or sunset here: together they give the place away, and logs get shared.
+            Wh_Log(L"Weather: updated, code %d", fresh.weatherCode);
             {
                 std::lock_guard lock(g_stateMutex);
                 if (revision != g_weatherRevision.load()) continue;
@@ -18487,6 +22390,357 @@ std::string UrlEncodeComponent(const std::wstring& value) {
     }
     return out;
 }
+
+// ── The "Weather place" window ───────────────────────────────────────────────
+// Search for a town (Open-Meteo's place search), use this PC's location, or let the internet address decide.
+// A plain dialog on a thread of its own; its web requests run on a second one, so typing never waits for them.
+namespace WeatherPlaceWindow {
+
+enum : int { kEdit = 100, kList, kStatus, kHere, kGuess };
+constexpr UINT kAnswer = WM_APP + 1;   // wParam: Answer*
+constexpr UINT_PTR kTypingTimer = 1;
+
+HANDLE g_thread = nullptr;
+std::mutex g_openMutex;
+
+struct Answer {
+    unsigned job = 0;
+    bool search = false, ok = false;
+    std::vector<WeatherData::Place> places;
+    PcLocation location = PcLocation::NoFix;
+    double lat = NAN, lon = NAN;
+};
+
+struct Window {
+    HWND hwnd = nullptr;
+    std::vector<WeatherData::Place> places;
+    HBRUSH back = nullptr, field = nullptr;   // dark theme only
+    // Shared with the worker:
+    std::mutex mutex;
+    HANDLE wake = nullptr, worker = nullptr;
+    unsigned job = 0;          // the newest one; older answers are thrown away
+    std::wstring query;        // empty: find this PC
+    std::atomic<bool> closing{false};
+};
+
+DWORD WINAPI WorkerProc(void* param) {
+    Window& w = *static_cast<Window*>(param);
+    unsigned done = 0;
+    for (;;) {
+        WaitForSingleObject(w.wake, INFINITE);
+        if (w.closing) return 0;
+        auto answer = std::make_unique<Answer>();
+        std::wstring query;
+        {
+            std::lock_guard lock(w.mutex);
+            if (w.job == done) continue;
+            answer->job = done = w.job;
+            query = w.query;
+        }
+        answer->search = !query.empty();
+        if (answer->search) {
+            const std::wstring path = L"/v1/search?count=10&language=en&format=json&name=" + PercentEncodeUtf8(query);
+            const HttpResult res = HttpGetEx(L"geocoding-api.open-meteo.com", path.c_str(), true, L"DynamicIsland/1.0");
+            answer->ok = res.ok && res.status == 200 && WeatherData::ParsePlaces(res.body, &answer->places);
+        } else {
+            answer->location = LocatePc(&answer->lat, &answer->lon, &w.closing);
+        }
+        if (w.closing) return 0;
+        if (PostMessageW(w.hwnd, kAnswer, reinterpret_cast<WPARAM>(answer.get()), 0)) answer.release();
+    }
+}
+
+void Ask(Window& w, const std::wstring& query) {
+    {
+        std::lock_guard lock(w.mutex);
+        ++w.job;
+        w.query = query;
+    }
+    SetEvent(w.wake);
+}
+
+// Saves the choice and has the weather thread fetch it now.
+void Choose(int mode, double lat, double lon, const std::wstring& name) {
+    {
+        std::lock_guard lock(g_settingsMutex);
+        Wh_SetStringValue(L"WeatherPlace", mode == 3 ? L"" : EncodeWeatherPlace(lat, lon, name).c_str());
+        Wh_SetStringValue(L"WeatherPlaceBase", g_settings.weatherCity.substr(0, 200).c_str());
+        Wh_SetIntValue(L"WeatherPlaceMode", mode);
+        g_settings.weatherPlaceMode = mode;
+        g_settings.weatherLat = lat;
+        g_settings.weatherLon = lon;
+        g_settings.weatherPlaceName = name;
+        g_publishedSettings = std::make_shared<const Settings>(g_settings);
+    }
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.weather = WeatherSnapshot();   // "Loading..." until the new place's weather is here
+        g_state.airQuality = AirQualitySnapshot();
+    }
+    g_layoutDirty = true;
+    if (g_settingsChangedEvent) SetEvent(g_settingsChangedEvent);
+}
+
+bool DarkApps() {
+    DWORD light = 1, size = sizeof(light);
+    RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", L"AppsUseLightTheme",
+                 RRF_RT_REG_DWORD, nullptr, &light, &size);
+    HIGHCONTRASTW contrast = {sizeof(contrast)};
+    if (SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(contrast), &contrast, 0) && (contrast.dwFlags & HCF_HIGHCONTRASTON)) return false;
+    return light == 0;
+}
+
+void Say(Window& w, const wchar_t* text) { SetDlgItemTextW(w.hwnd, kStatus, Loc(text)); }
+
+void ShowPlaces(Window& w) {
+    const HWND list = GetDlgItem(w.hwnd, kList);
+    SendMessageW(list, WM_SETREDRAW, FALSE, 0);
+    SendMessageW(list, LB_RESETCONTENT, 0, 0);
+    for (const WeatherData::Place& p : w.places) {
+        const std::wstring line = p.where.empty() ? p.name : p.name + L"  ·  " + p.where;
+        SendMessageW(list, LB_ADDSTRING, 0, reinterpret_cast<LPARAM>(line.c_str()));
+    }
+    if (!w.places.empty()) SendMessageW(list, LB_SETCURSEL, 0, 0);
+    SendMessageW(list, WM_SETREDRAW, TRUE, 0);
+    InvalidateRect(list, nullptr, TRUE);
+    EnableWindow(GetDlgItem(w.hwnd, IDOK), !w.places.empty());
+}
+
+void Start(Window& w) {
+    const bool dark = DarkApps();
+    if (dark) {
+        w.back = CreateSolidBrush(RGB(32, 32, 32));
+        w.field = CreateSolidBrush(RGB(45, 45, 45));
+        const BOOL on = TRUE;
+        DwmSetWindowAttribute(w.hwnd, 20 /* DWMWA_USE_IMMERSIVE_DARK_MODE */, &on, sizeof(on));
+        using SetTheme = HRESULT(WINAPI*)(HWND, LPCWSTR, LPCWSTR);
+        const HMODULE ux = LoadLibraryExW(L"uxtheme.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+        if (const auto setTheme = ux ? reinterpret_cast<SetTheme>(GetProcAddress(ux, "SetWindowTheme")) : nullptr) {
+            for (int id : {int(kHere), int(kGuess), int(IDOK), int(kList)}) setTheme(GetDlgItem(w.hwnd, id), L"DarkMode_Explorer", nullptr);
+            setTheme(GetDlgItem(w.hwnd, kEdit), L"DarkMode_CFD", nullptr);
+        }
+        if (ux) FreeLibrary(ux);
+    }
+    SendDlgItemMessageW(w.hwnd, kEdit, EM_LIMITTEXT, 60, 0);
+    // Under the island, on its screen.
+    MONITORINFO mi = {sizeof(mi)};
+    RECT r = {};
+    if (GetWindowRect(w.hwnd, &r) && GetMonitorInfoW(MonitorFromWindow(g_hwnd ? g_hwnd : w.hwnd, MONITOR_DEFAULTTOPRIMARY), &mi)) {
+        const int width = r.right - r.left, height = r.bottom - r.top;
+        SetWindowPos(w.hwnd, HWND_TOPMOST, (mi.rcWork.left + mi.rcWork.right - width) / 2,
+                     mi.rcWork.top + (mi.rcWork.bottom - mi.rcWork.top - height) / 3, 0, 0, SWP_NOSIZE);
+    }
+    EnableWindow(GetDlgItem(w.hwnd, IDOK), FALSE);
+    SetForegroundWindow(w.hwnd);
+    SetFocus(GetDlgItem(w.hwnd, kEdit));
+}
+
+void Take(Window& w, const Answer& a) {
+    {
+        std::lock_guard lock(w.mutex);
+        if (a.job != w.job) return;   // something newer was asked since
+    }
+    if (a.search) {
+        w.places = a.places;
+        ShowPlaces(w);
+        Say(w, !a.ok ? L"No answer. Check the internet connection and type again." : w.places.empty() ? L"No town by that name. Try another spelling."
+                                                                                                       : L"Pick the right one, then Use this city.");
+        return;
+    }
+    EnableWindow(GetDlgItem(w.hwnd, kHere), TRUE);
+    if (a.location == PcLocation::Ok) {
+        Choose(2, a.lat, a.lon, L"");
+        EndDialog(w.hwnd, 1);
+    } else if (a.location == PcLocation::Off) {
+        Say(w, L"Location is off in Windows. Turn it on in the page that opened, for desktop apps too, then press the button again.");
+        ShellExecuteW(nullptr, L"open", L"ms-settings:privacy-location", nullptr, nullptr, SW_SHOWNORMAL);
+    } else {
+        Say(w, L"Windows couldn't tell where this PC is. Search for your city instead.");
+    }
+}
+
+INT_PTR CALLBACK Proc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+    if (msg == WM_INITDIALOG) {
+        SetWindowLongPtrW(hwnd, DWLP_USER, lParam);
+        Window& w = *reinterpret_cast<Window*>(lParam);
+        w.hwnd = hwnd;
+        w.worker = CreateThread(nullptr, 0, WorkerProc, &w, 0, nullptr);
+        Start(w);
+        return FALSE;   // the focus is set
+    }
+    auto* w = reinterpret_cast<Window*>(GetWindowLongPtrW(hwnd, DWLP_USER));
+    if (!w) return FALSE;
+    switch (msg) {
+        case WM_COMMAND:
+            switch (LOWORD(wParam)) {
+                case kEdit:
+                    if (HIWORD(wParam) == EN_CHANGE) SetTimer(hwnd, kTypingTimer, 350, nullptr);
+                    break;
+                case kList:
+                    if (HIWORD(wParam) != LBN_DBLCLK) break;
+                    [[fallthrough]];
+                case IDOK: {
+                    const LRESULT at = SendDlgItemMessageW(hwnd, kList, LB_GETCURSEL, 0, 0);
+                    if (at < 0 || at >= static_cast<LRESULT>(w->places.size())) break;
+                    const WeatherData::Place& p = w->places[static_cast<size_t>(at)];
+                    Choose(1, p.lat, p.lon, p.name);
+                    EndDialog(hwnd, 1);
+                    break;
+                }
+                case kHere:
+                    KillTimer(hwnd, kTypingTimer);
+                    EnableWindow(GetDlgItem(hwnd, kHere), FALSE);
+                    Say(*w, L"Asking Windows where this PC is…");
+                    Ask(*w, L"");
+                    break;
+                case kGuess:
+                    Choose(3, NAN, NAN, L"");
+                    EndDialog(hwnd, 1);
+                    break;
+                case IDCANCEL:
+                    EndDialog(hwnd, 0);
+                    break;
+            }
+            return TRUE;
+        case WM_TIMER: {
+            KillTimer(hwnd, kTypingTimer);
+            wchar_t text[64] = {};
+            GetDlgItemTextW(hwnd, kEdit, text, ARRAYSIZE(text));
+            std::wstring query = text;
+            while (!query.empty() && iswspace(query.back())) query.pop_back();
+            while (!query.empty() && iswspace(query.front())) query.erase(0, 1);
+            EnableWindow(GetDlgItem(hwnd, kHere), TRUE);
+            if (query.size() < 2) {
+                std::lock_guard lock(w->mutex);
+                ++w->job;   // drops an answer still on its way
+                w->places.clear();
+            } else {
+                Say(*w, L"Searching…");
+                Ask(*w, query);
+                return TRUE;
+            }
+            ShowPlaces(*w);
+            Say(*w, L"");
+            return TRUE;
+        }
+        case kAnswer: {
+            const std::unique_ptr<Answer> answer(reinterpret_cast<Answer*>(wParam));
+            Take(*w, *answer);
+            return TRUE;
+        }
+        case WM_CTLCOLORDLG:
+        case WM_CTLCOLORSTATIC:
+        case WM_CTLCOLORBTN:
+        case WM_CTLCOLOREDIT:
+        case WM_CTLCOLORLISTBOX: {
+            if (!w->back) return FALSE;
+            const bool field = msg == WM_CTLCOLOREDIT || msg == WM_CTLCOLORLISTBOX;
+            const HDC dc = reinterpret_cast<HDC>(wParam);
+            SetTextColor(dc, RGB(240, 240, 240));
+            SetBkColor(dc, field ? RGB(45, 45, 45) : RGB(32, 32, 32));
+            return reinterpret_cast<INT_PTR>(field ? w->field : w->back);
+        }
+        case WM_CLOSE:
+            EndDialog(hwnd, 0);
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// The dialog's layout, in memory (a mod is one source file, without resources).
+std::vector<WORD> Template() {
+    std::vector<WORD> d;
+    const auto word = [&](int v) { d.push_back(static_cast<WORD>(v)); };
+    const auto dword = [&](DWORD v) { word(LOWORD(v)), word(HIWORD(v)); };
+    const auto str = [&](const wchar_t* s) {
+        do d.push_back(static_cast<WORD>(*s));
+        while (*s++);
+    };
+    int count = 0;
+    dword(WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_VISIBLE | DS_MODALFRAME | DS_SETFONT);
+    dword(0);
+    const size_t countAt = d.size();
+    word(0);
+    word(0), word(0), word(250), word(176);
+    word(0), word(0);
+    str(Loc(L"Weather place"));
+    word(9);
+    str(L"Segoe UI");
+    const auto item = [&](WORD cls, int id, DWORD style, int x, int y, int cx, int cy, const wchar_t* text) {
+        if (d.size() % 2) word(0);
+        dword(style | WS_CHILD | WS_VISIBLE);
+        dword(0);
+        word(x), word(y), word(cx), word(cy), word(id);
+        word(0xFFFF), word(cls);
+        str(Loc(text));
+        word(0);
+        ++count;
+    };
+    constexpr WORD kButton = 0x80, kEditBox = 0x81, kText = 0x82, kListBox = 0x83;
+    item(kText, 0xFFFF, SS_LEFT, 10, 9, 230, 10, L"Type your city or town:");
+    item(kEditBox, kEdit, WS_BORDER | WS_TABSTOP | ES_AUTOHSCROLL, 10, 21, 230, 14, L"");
+    item(kListBox, kList, WS_BORDER | WS_TABSTOP | WS_VSCROLL | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT, 10, 40, 230, 82, L"");
+    item(kText, kStatus, SS_LEFT, 10, 127, 230, 20, L"");
+    item(kButton, IDOK, BS_DEFPUSHBUTTON | WS_TABSTOP, 10, 153, 62, 15, L"Use this city");
+    item(kButton, kHere, BS_PUSHBUTTON | WS_TABSTOP, 76, 153, 80, 15, L"This PC's location");
+    item(kButton, kGuess, BS_PUSHBUTTON | WS_TABSTOP, 160, 153, 80, 15, L"Guess from internet");
+    d[countAt] = static_cast<WORD>(count);
+    return d;
+}
+
+DWORD WINAPI ThreadProc(void*) {
+    Window w;
+    w.wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    if (!w.wake) return 0;
+    const std::vector<WORD> layout = Template();
+    HMODULE self = nullptr;
+    GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                       reinterpret_cast<LPCWSTR>(&ThreadProc), &self);
+    if (WaitForSingleObject(g_stopEvent, 0) == WAIT_TIMEOUT) {
+        DialogBoxIndirectParamW(self, reinterpret_cast<LPCDLGTEMPLATEW>(layout.data()), nullptr, Proc, reinterpret_cast<LPARAM>(&w));
+    }
+    w.closing = true;
+    SetEvent(w.wake);
+    if (w.worker) {
+        WaitForSingleObject(w.worker, INFINITE);
+        CloseHandle(w.worker);
+    }
+    // An answer posted as the window closed.
+    MSG msg;
+    while (PeekMessageW(&msg, nullptr, kAnswer, kAnswer, PM_REMOVE)) delete reinterpret_cast<Answer*>(msg.wParam);
+    CloseHandle(w.wake);
+    if (w.back) DeleteObject(w.back);
+    if (w.field) DeleteObject(w.field);
+    return 0;
+}
+
+BOOL CALLBACK EachWindow(HWND hwnd, LPARAM close) {
+    if (!IsWindowVisible(hwnd)) return TRUE;
+    if (close) PostMessageW(hwnd, WM_CLOSE, 0, 0);
+    else SetForegroundWindow(hwnd);
+    return TRUE;
+}
+
+void Open() {
+    std::lock_guard lock(g_openMutex);
+    if (g_thread) {
+        if (WaitForSingleObject(g_thread, 0) == WAIT_TIMEOUT) {
+            EnumThreadWindows(GetThreadId(g_thread), EachWindow, 0);   // already open: bring it forward
+            return;
+        }
+        CloseHandle(g_thread);
+    }
+    g_thread = CreateThread(nullptr, 0, ThreadProc, nullptr, 0, nullptr);
+}
+
+// On unload, after g_stopEvent is set: as if cancelled.
+void Close() {
+    std::lock_guard lock(g_openMutex);
+    if (!g_thread) return;
+    for (int i = 0; i < 20 && WaitForSingleObject(g_thread, 50) == WAIT_TIMEOUT; ++i) EnumThreadWindows(GetThreadId(g_thread), EachWindow, 1);
+}
+
+}  // namespace WeatherPlaceWindow
 
 std::wstring AsciiToWide(const std::string& s) {
     std::wstring w;
@@ -21084,10 +25338,12 @@ void MoveMusic(const std::string& clientId, Token* tok, int move, bool onLock, b
     }
     const Device* phone = FindType(devs, "Smartphone");
     if (!phone) {
-        // Spotify lists a phone only while its app is running: give it a moment to show up.
-        if (!onLock) SetPhonePill(1, 12.0, Loc(L"Open Spotify on your phone…"));
-        for (int i = 0; i < 6 && !phone; ++i) {
+        // Spotify lists a phone only while its app is running: wake it through Island Drop, then look again.
+        const bool woke = IslandDropOpenSpotify(false);
+        if (!onLock) SetPhonePill(1, 25.0, woke ? std::wstring(Loc(L"Waking Spotify on your phone…")) : std::wstring());
+        for (int i = 0; i < 12 && !phone; ++i) {
             if (WaitForSingleObject(g_stopEvent, 1500) == WAIT_OBJECT_0) return;
+            if (woke && i == 2) IslandDropOpenSpotify(true);  // still not listed after ~4 s: open the app itself
             devs = Devices(clientId, tok, revoked, &status);
             if (*revoked) return;
             phone = FindType(devs, "Smartphone");
@@ -21327,6 +25583,129 @@ void OnHeartClicked() {
 
 // The heart in the expanded player, under the small visualizer (content space; hidden in the full lyrics view).
 inline D2D1_POINT_2F LikeHeartCenter(float contentWidth) { return D2D1::Point2F(contentWidth - 40.0f, 77.0f); }
+
+// A YouTube video goes on on the phone from the same second (PROTOCOL.md "Going on with a video").
+namespace Carry {
+constexpr float kButtonR = 14.0f;
+std::atomic<bool> g_shownPub{false};     // the button is drawn (render thread writes, the window reads)
+
+// Drawn only when a click would work: the phone can, it is connected, and the video is the browser's front tab.
+bool Offered(const SharedState& state) {
+    return state.phone.watches && state.phone.link != 0 && state.media.available && state.media.youTube != nullptr;
+}
+bool HitTest(const MediaContentPoint& pt) {
+    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight || !g_shownPub.load() || g_immersiveMixPub.load(std::memory_order_relaxed) > 0.5f) return false;
+    const D2D1_POINT_2F c = LikeHeartCenter(pt.width);
+    return std::hypot(pt.x - c.x, pt.y - c.y) <= kButtonR + 3.0f;
+}
+
+// The 11 characters that name a video, from an address as the browser shows it (often without "https://").
+std::string VideoId(std::wstring_view url) {
+    for (const std::wstring_view scheme : {std::wstring_view(L"https://"), std::wstring_view(L"http://")}) {
+        if (url.starts_with(scheme)) { url.remove_prefix(scheme.size()); break; }
+    }
+    const size_t slash = url.find(L'/');
+    if (slash == std::wstring_view::npos) return {};
+    const std::wstring host = ToLowerCopy(std::wstring(url.substr(0, slash)));
+    std::wstring_view rest = url.substr(slash + 1), id;
+    if (host == L"youtu.be") {
+        id = rest;
+    } else if (host == L"youtube.com" || host == L"www.youtube.com" || host == L"m.youtube.com" || host == L"music.youtube.com") {
+        if (rest.starts_with(L"watch?")) {
+            rest.remove_prefix(6);
+            while (!rest.empty()) {
+                const size_t end = rest.find_first_of(L"&#");
+                const std::wstring_view one = rest.substr(0, end);
+                if (one.starts_with(L"v=")) { id = one.substr(2); break; }
+                if (end == std::wstring_view::npos || rest[end] == L'#') break;
+                rest.remove_prefix(end + 1);
+            }
+        } else if (rest.starts_with(L"shorts/")) {
+            id = rest.substr(7);
+        } else if (rest.starts_with(L"live/")) {
+            id = rest.substr(5);
+        }
+    }
+    id = id.substr(0, id.find_first_of(L"/?&#"));
+    if (id.size() != 11) return {};
+    std::string out;
+    for (const wchar_t c : id) {
+        if (!((c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z') || (c >= L'0' && c <= L'9') || c == L'-' || c == L'_')) return {};
+        out.push_back(char(c));
+    }
+    return out;
+}
+
+// The browser window that shows this video in its front tab: its title is "<the video's name> - YouTube...".
+struct TabLook { std::wstring want; HWND found; };
+BOOL CALLBACK TabLookProc(HWND w, LPARAM p) {
+    auto* l = reinterpret_cast<TabLook*>(p);
+    wchar_t cls[64] = {}, text[1024] = {};
+    if (!IsWindowVisible(w) || GetClassNameW(w, cls, ARRAYSIZE(cls)) <= 0) return TRUE;
+    if (wcscmp(cls, L"Chrome_WidgetWin_1") != 0 && wcscmp(cls, L"MozillaWindowClass") != 0) return TRUE;
+    if (InternalGetWindowText(w, text, ARRAYSIZE(text)) > 0 && wcsstr(text, l->want.c_str())) l->found = w;
+    return l->found ? FALSE : TRUE;
+}
+HWND FindTab(const std::wstring& title) {
+    TabLook look{title + L" - YouTube", nullptr};
+    if (!title.empty()) EnumWindows(TabLookProc, reinterpret_cast<LPARAM>(&look));
+    return look.found;
+}
+
+// What the browser's address bar says. Its own controls only: never looks inside the web page.
+std::wstring AddressOf(HWND window) {
+    using Microsoft::WRL::ComPtr;
+    ComPtr<IUIAutomation2> uia;
+    if (FAILED(CoCreateInstance(__uuidof(CUIAutomation8), nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&uia))) || !uia) return {};
+    uia->put_ConnectionTimeout(1000);
+    uia->put_TransactionTimeout(1500);
+    ComPtr<IUIAutomationElement> root;
+    ComPtr<IUIAutomationCondition> all;
+    ComPtr<IUIAutomationCacheRequest> want;
+    if (FAILED(uia->ElementFromHandle(window, &root)) || !root || FAILED(uia->CreateTrueCondition(&all)) || FAILED(uia->CreateCacheRequest(&want))) return {};
+    want->AddProperty(UIA_ControlTypePropertyId);
+    want->AddProperty(UIA_ClassNamePropertyId);
+    want->AddProperty(UIA_AutomationIdPropertyId);
+    std::vector<ComPtr<IUIAutomationElement>> row{root};
+    const double until = NowSeconds() + 3.0;
+    int seen = 0;
+    for (int depth = 0; depth < 16 && !row.empty(); ++depth) {
+        std::vector<ComPtr<IUIAutomationElement>> next;
+        for (const auto& e : row) {
+            ComPtr<IUIAutomationElementArray> kids;
+            if (NowSeconds() > until) return {};
+            if (FAILED(e->FindAllBuildCache(TreeScope_Children, all.Get(), want.Get(), &kids)) || !kids) continue;
+            int n = 0;
+            kids->get_Length(&n);
+            for (int i = 0; i < n && ++seen < 600; ++i) {
+                ComPtr<IUIAutomationElement> k;
+                CONTROLTYPEID type = 0;
+                if (FAILED(kids->GetElement(i, &k)) || !k || FAILED(k->get_CachedControlType(&type)) || type == UIA_DocumentControlTypeId) continue;
+                BSTR cls = nullptr, id = nullptr;
+                k->get_CachedClassName(&cls);
+                k->get_CachedAutomationId(&id);
+                const bool bar = (cls && wcscmp(cls, L"OmniboxViewViews") == 0) || (id && wcscmp(id, L"urlbar-input") == 0);
+                SysFreeString(cls);
+                SysFreeString(id);
+                if (!bar) {
+                    next.push_back(std::move(k));
+                    continue;
+                }
+                VARIANT v;
+                VariantInit(&v);
+                std::wstring text;
+                if (SUCCEEDED(k->GetCurrentPropertyValue(UIA_ValueValuePropertyId, &v)) && v.vt == VT_BSTR && v.bstrVal) text = v.bstrVal;
+                VariantClear(&v);
+                return text;
+            }
+        }
+        row = std::move(next);
+    }
+    return {};
+}
+
+void Start();
+}  // namespace Carry
 bool MediaPhoneButtonHitTest(const MediaContentPoint& rawPt) {
     const MediaContentPoint pt = MediaPlayerZonePoint(rawPt);
     if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight || !g_phoneBtnShownPub.load()) return false;
@@ -23126,6 +27505,7 @@ void CaptureClipboard(HWND hwnd) {
     }
     if (marked) {
         clip.text = Loc(L"Copied \u00b7 hidden, marked private");
+        clip.canSend = false;  // "To phone" never offers what a password manager marked private
         clip.active = true;
     } else if (!text.empty()) {
         constexpr size_t maxChars = 96;
@@ -25398,6 +29778,30 @@ void ApplySongIdHotkey() {
     }
 }
 
+// Island Drop's "send clipboard to phone" hotkey: registered only while Island Drop is on.
+// Render thread only, like the others.
+bool g_sendClipHotkeyRegistered = false;
+
+void ApplySendClipHotkey() {
+    HWND hwnd = g_hwnd;
+    if (!hwnd) {
+        return;
+    }
+    if (g_sendClipHotkeyRegistered) {
+        UnregisterHotKey(hwnd, ID_SEND_CLIP_HOTKEY);
+        g_sendClipHotkeyRegistered = false;
+    }
+    const Settings settings = GetSettingsCopy();
+    if (!settings.islandDrop || settings.sendClipVk == 0) {
+        return;
+    }
+    if (RegisterHotKey(hwnd, ID_SEND_CLIP_HOTKEY, settings.sendClipModifiers, settings.sendClipVk)) {
+        g_sendClipHotkeyRegistered = true;
+    } else {
+        Wh_Log(L"Failed to register the send-clipboard hotkey (error %lu).", GetLastError());
+    }
+}
+
 
 // The mic mute hotkey. Render thread only, like the others.
 bool g_micMuteHotkeyRegistered = false;
@@ -25973,6 +30377,26 @@ bool BuildAwayCard(double awaySeconds) {
             rows.push_back(std::move(r));
         }
     }
+    if (!g_awayFiles.empty()) {
+        AwayRow r;
+        r.kind = 2;
+        // "1 file from Galaxy S24" (the phone's name as Island Drop knows it)
+        const std::wstring from = g_state.phone.name.empty() ? std::wstring(Loc(L"your phone")) : g_state.phone.name;
+        r.title = (g_awayFiles.size() == 1 ? std::wstring(Loc(L"1 file")) : std::to_wstring(g_awayFiles.size()) + L" " + Loc(L"files")) +
+                  L" " + Loc(L"from") + L" " + from;
+        for (size_t i = 0; i < g_awayFiles.size() && i < 3; ++i) r.sub += (i ? L", " : L"") + g_awayFiles[i].first;
+        if (g_awayFiles.size() == 1) {  // "IMG_2041.jpg · saved to Island"
+            const std::wstring& path = g_awayFiles[0].second;
+            const size_t end = path.find_last_of(L"\\/");
+            const size_t start = end == std::wstring::npos || end == 0 ? std::wstring::npos : path.find_last_of(L"\\/", end - 1);
+            if (end != std::wstring::npos && start != std::wstring::npos) {
+                r.sub += L" \u00b7 " + std::wstring(Loc(L"saved to")) + L" " + path.substr(start + 1, end - start - 1);
+            }
+        }
+        r.path = g_awayFiles.back().second;
+        r.action = g_awayFiles.size() == 1 ? Loc(L"Open") : Loc(L"Show");
+        rows.push_back(std::move(r));
+    }
     if (g_awayMusic.paused && g_state.media.available && !g_state.media.playing) {
         AwayRow r;
         r.kind = 3;
@@ -25991,6 +30415,7 @@ bool BuildAwayCard(double awaySeconds) {
     }
     g_awayNotices.clear();
     g_awayIcons.clear();
+    g_awayFiles.clear();
     if (rows.empty()) return false;
     AwayCardSnapshot& card = g_state.away;
     card.active = true;
@@ -26293,6 +30718,7 @@ static constexpr UINT kSongIdMenuIdBase = 80;
 static constexpr SongIdAction kSongIdMenuActions[] = {
     SongIdAction::OpenShazam, SongIdAction::SearchSpotify,
     SongIdAction::SearchYouTubeMusic, SongIdAction::SearchYouTube, SongIdAction::CopyText};
+static constexpr UINT kWeatherPlaceMenuId = 89;
 
 // Right-click nudge for the profile that is active right now (Bluetooth or speakers).
 // Stored separately from the Mod Settings value; effective offset = setting + nudge.
@@ -26373,8 +30799,10 @@ void ShowMediaSourcePopup(HWND hwnd, POINT screenPoint) {
     ApplyMediaSourceMenuCommand(cmd, items);
 }
 
-void ShowContextMenu(HWND hwnd, POINT screenPoint);
-void RunMenuCommand(HWND hwnd, UINT cmd, const std::vector<MediaSourceMenuItem>& mediaSourceItems = {});
+// `trayPath` is the File Tray file under the cursor (empty if none), for "Send to phone".
+void ShowContextMenu(HWND hwnd, POINT screenPoint, const std::wstring& trayPath = std::wstring());
+void RunMenuCommand(HWND hwnd, UINT cmd, const std::vector<MediaSourceMenuItem>& mediaSourceItems = {},
+                    const std::wstring& trayPath = std::wstring());
 
 // ── Quick settings: what a click does (window thread) ──
 // The panel's point under a client point, in design px from its top-left. False when it isn't showing.
@@ -26422,7 +30850,7 @@ std::wstring DiagnosticsText() {
     const int access = g_notifAccess.load();
     wchar_t out[1024];
     swprintf_s(out,
-               L"Dynamic Island for Windows 1.5.0\r\n"
+               L"Dynamic Island for Windows 1.5.1\r\n"
                L"Windows build %s, %d-bit host\r\n"
                L"Notifications permission: %s\r\n"
                L"Media session: %s\r\n"
@@ -26430,6 +30858,7 @@ std::wstring DiagnosticsText() {
                L"Apps with sound: %d\r\n"
                L"Smart audio: %s; Sound tab: %s; Pause on lock: %s; Internet alerts: %s\r\n"
                L"Expand on hover: %s; Size: %.0f%%; Text: %.0f%%\r\n",
+               L"Island Drop paired: %s; Expand on hover: %s; Size: %.0f%%; Text: %.0f%%\r\n",
                build, static_cast<int>(sizeof(void*) * 8),
                access == 1 ? L"allowed" : access == 2 ? L"denied" : L"not known yet",
                media ? (playing ? L"playing" : L"paused") : L"none",
@@ -26446,6 +30875,7 @@ void QuickOpen(bool open) {
     if (open) {
         g_quickOpenedAt = NowSeconds();
         g_quickScroll = g_quickScrollTarget = 0.0f;
+        g_quickSlowAt = g_quickUnpairAt = -100.0;
     }
     g_quickTape = {};
     g_quickBarGrab = -1.0f;
@@ -26586,6 +31016,26 @@ bool QuickClick(HWND hwnd, int clientX, int clientY) {
                 ShowContextMenu(hwnd, at);
                 break;
             }
+            case QuickHitKind::TraySend: {
+                std::vector<std::wstring> paths;
+                {
+                    std::lock_guard lock(g_stateMutex);
+                    for (const FileTrayItem& item : g_state.fileTrayItems) {
+                        if (!item.isText && !item.path.empty()) paths.push_back(item.path);
+                    }
+                }
+                IslandDropQueueSend(paths);
+                break;
+            }
+            case QuickHitKind::Unpair:
+                // Pairing again needs the phone in hand, and the tile sits among others: it asks once.
+                if (NowSeconds() - g_quickUnpairAt < 3.0) {
+                    g_quickUnpairAt = -100.0;
+                    RunMenuCommand(hwnd, 71);
+                } else {
+                    g_quickUnpairAt = NowSeconds();
+                }
+                break;
         }
         g_layoutDirty = true;
         return true;
@@ -26593,7 +31043,7 @@ bool QuickClick(HWND hwnd, int clientX, int clientY) {
     return true;
 }
 
-void ShowContextMenu(HWND hwnd, POINT screenPoint) {
+void ShowContextMenu(HWND hwnd, POINT screenPoint, const std::wstring& trayPath) {
     bool timerActive = false;
     bool timerRunning = false;
     {
@@ -26603,6 +31053,19 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
     }
 
     HMENU menu = CreatePopupMenu();
+    if (!trayPath.empty() && g_dropReady.load()) {
+        const size_t slash = trayPath.find_last_of(L"\\/");
+        std::wstring name = slash == std::wstring::npos ? trayPath : trayPath.substr(slash + 1);
+        if (name.size() > 40) name = name.substr(0, 39) + L"…";
+        std::wstring label = L"Send “";
+        for (wchar_t c : name) {
+            if (c == L'&') label += L'&';  // menus treat & as an accelerator marker
+            label += c;
+        }
+        label += L"” to phone";
+        AppendMenuW(menu, MF_STRING, 72, label.c_str());
+        AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+    }
     AppendMenuW(menu, MF_STRING | (g_hotkeyRegistered ? 0 : MF_GRAYED), 40, g_manuallyHidden.load() ? Loc(L"Show Island") : Loc(L"Hide Island"));
     AppendMenuW(menu, MF_STRING | (AnyTransientShown() ? 0 : MF_GRAYED), 1, Loc(L"Dismiss alert"));
     AppendMenuW(menu, MF_STRING | (CurrentSettings()->songRecognition ? 0 : (MF_GRAYED | MF_DISABLED)), 44,
@@ -26686,6 +31149,38 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         AppendMenuW(trayMenu, MF_STRING | (trayCount == 0 ? (MF_GRAYED | MF_DISABLED) : 0), 41,
                     clearLabel.c_str());
         AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(trayMenu), Loc(L"File Tray"));
+    }
+    {
+        const bool dropReady = g_dropReady.load();
+        HMENU dropMenu = CreatePopupMenu();
+        AppendMenuW(dropMenu, MF_STRING, 70, dropReady ? L"Show the code again" : L"Connect phone…");
+        AppendMenuW(dropMenu, MF_STRING | (dropReady ? 0 : (MF_GRAYED | MF_DISABLED)), 71, L"Disconnect phone");
+        AppendMenuW(dropMenu, MF_SEPARATOR, 0, nullptr);
+        {
+            const Settings hk = GetSettingsCopy();
+            std::wstring label = L"Send latest copy to phone";
+            if (hk.sendClipVk) label += L"\t" + HotkeyLabel(hk.sendClipModifiers, hk.sendClipVk);
+            AppendMenuW(dropMenu, MF_STRING | (dropReady ? 0 : (MF_GRAYED | MF_DISABLED)), 75, label.c_str());
+            if (hk.clipboardTab) {
+                const int unsent = ClipUnsentToday();
+                const std::wstring today = unsent > 0 ? L"Send today's copies to phone (" + std::to_wstring(unsent) + L" new)"
+                                                      : std::wstring(L"Send today's copies to phone");
+                AppendMenuW(dropMenu, MF_STRING | (dropReady && unsent > 0 ? 0 : (MF_GRAYED | MF_DISABLED)), 79, today.c_str());
+            }
+        }
+        {
+            bool ringing = false;
+            {
+                std::lock_guard lock(g_stateMutex);
+                ringing = g_state.phone.ringing;
+            }
+            AppendMenuW(dropMenu, MF_STRING | (dropReady ? 0 : (MF_GRAYED | MF_DISABLED)), ringing ? 78 : 77,
+                        ringing ? L"Stop ringing my phone" : L"Ring my phone");
+        }
+        const std::wstring folderLabel = L"Choose save folder…  (" + IslandDropSaveFolderLabel() + L")";
+        AppendMenuW(dropMenu, MF_STRING, 73, folderLabel.c_str());
+        AppendMenuW(dropMenu, MF_STRING | (IslandDropAskWhere() ? MF_CHECKED : 0), 74, L"Ask where to save each file");
+        AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(dropMenu), L"Island Drop");
     }
     AppendMenuW(menu, MF_STRING, 2, g_pinnedExpanded.load() ? L"Unpin expanded" : L"Pin expanded");
     {
@@ -26803,7 +31298,7 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
     AppendMenuW(themeMenu, MF_STRING | (activeTheme >= kCustomThemeIndex ? MF_CHECKED : 0),
                 kThemeMenuIdBase + static_cast<UINT>(kCustomThemeIndex), L"Custom Colors");
     AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(themeMenu), L"Theme");
-    if (HMENU characters = CreatePopupMenu()) {
+    if (HMENU characters = CurrentSettings()->clockDesign ? CreatePopupMenu() : nullptr) {
         for (int i = 0; i < kClockCharacterCount; ++i) {
             AppendMenuW(characters, MF_STRING, kClockCharacterBase + i, kClockCharacters[i]);
         }
@@ -26814,6 +31309,7 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
         AppendMenuW(menu, MF_POPUP, reinterpret_cast<UINT_PTR>(characters), L"Clock character");
     }
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+    if (GetSettingsCopy().weather) AppendMenuW(menu, MF_STRING, kWeatherPlaceMenuId, L"Weather place…");
     AppendMenuW(menu, MF_STRING, 9, L"Open Windhawk settings");
 
     SetForegroundWindow(hwnd);
@@ -26828,7 +31324,7 @@ void ShowContextMenu(HWND hwnd, POINT screenPoint) {
 }
 
 // What a menu command does. The classic right-click menu and Quick settings both run these.
-void RunMenuCommand(HWND hwnd, UINT cmd, const std::vector<MediaSourceMenuItem>& mediaSourceItems) {
+void RunMenuCommand(HWND hwnd, UINT cmd, const std::vector<MediaSourceMenuItem>& mediaSourceItems, const std::wstring& trayPath) {
     // Theme ids are a contiguous range rather than individual cases, so adding a
     // palette to kThemePalettes needs no change here.
     if (cmd >= kThemeMenuIdBase &&
@@ -26862,6 +31358,9 @@ void RunMenuCommand(HWND hwnd, UINT cmd, const std::vector<MediaSourceMenuItem>&
     }
 
     switch (cmd) {
+        case kWeatherPlaceMenuId:
+            WeatherPlaceWindow::Open();
+            break;
         case 1:
             DismissTransientState();
             g_clickExpanded = false;
@@ -27098,20 +31597,43 @@ void RunMenuCommand(HWND hwnd, UINT cmd, const std::vector<MediaSourceMenuItem>&
         case 42:
             PasteIntoFileTray(hwnd);
             break;
+        case 70:
+            IslandDropRequestPairing();
+            break;
+        case 71:
+            IslandDropRequestUnpair();
+            break;
+        case 72:
+            IslandDropQueueSend({trayPath});
+            break;
+        case 73:
+            IslandDropChooseFolder();
+            break;
+        case 74:
+            IslandDropToggleAskWhere();
+            break;
+        case 75:
+            IslandDropSendClipboard(hwnd);
+            break;
+        case 79:
+            ClipSendTodayToPhone();
+            break;
         case 76:
             ToggleMicMute();
             break;
         case kKeepAwakeMenuId:
             SetKeepAwake(g_keepAwakeUntil.load() > 0.0 ? 0.0 : 3600.0);
             break;
+        case 77:
+            IslandDropRingPhone(hwnd);
+            break;
+        case 78:
+            IslandDropStopRing();
+            break;
         case 41: {
             // Clear the File Tray. Only the island's references are dropped --
             // nothing on disk is touched.
-            {
-                std::lock_guard lock(g_stateMutex);
-                g_state.fileTrayItems.clear();
-            }
-            SaveFileTray();
+            TrayTakeOff([](const FileTrayItem&) { return true; }, [](const TrayGuest&) { return false; }, true);
             g_hoveredFileTrayRow = -1;
             g_layoutDirty = true;
             break;
@@ -27810,6 +32332,7 @@ class Renderer {
             D2D1_ANTIALIAS_MODE_ALIASED);
         target_->Clear(D2D1::ColorF(0, 0.0f));
         BeginFrameResources();
+        DropFrameBegin(now);
 
         EnsureBrushes(settings, state, now);
         settingsOpacity_ = settings.pillOpacity;
@@ -27817,6 +32340,7 @@ class Renderer {
         // True while the island is collapsing to nothing (auto-hide / fullscreen).
         islandHiding_ = primary.width < 1.0f && primary.height < 1.0f && !secondary;
 
+        g_frameMicDots = {};
         const float hoverScale = (settings.expandOnHover && (hover || pinned)) ? 1.025f : 1.0f;
         const float scale = hoverScale;
         hoverScale_ = scale;
@@ -27877,6 +32401,7 @@ class Renderer {
         }
 
         target_->PopAxisAlignedClip();
+        DropFrameEnd();
         hr = target_->EndDraw();
         if (FAILED(hr)) {
             if (hr == D2DERR_RECREATE_TARGET) {
@@ -27910,6 +32435,8 @@ class Renderer {
 
         const bool presented = UpdateLayeredWindowIndirect(hwnd_, &info) != FALSE;
         if (presented) {
+            g_micDots = g_frameMicDots.InClientPixels(static_cast<float>(dirty.left),
+                                                       static_cast<float>(dirty.top));
             stageValid_ = true;
             lastOrigin_ = stage.origin;
             lastBounds_ = bounds;
@@ -27964,6 +32491,7 @@ class Renderer {
         textBrush_.Reset();
         skyPainter_.brush.Reset();   // tied to the old render target
         transferBitmaps_.clear();
+        dropBitmaps_.clear();
         mutedBrush_.Reset();
         tintBrush_.Reset();
         shadowBrush_.Reset();
@@ -27993,6 +32521,7 @@ class Renderer {
         glowSlot_ = {};
         dropletGlossSlot_ = {};
         dropletBodyGrad_ = LinearGradientSlot{};
+        leanGrad_ = LinearGradientSlot{};
         boldTextFormat_.Reset();
         hugeTextFormat_.Reset();
         clockFormat_.Reset();
@@ -28055,7 +32584,7 @@ class Renderer {
         metrics.clockWidth =
             MeasureTextWidthCached(WidestDigitForm(clock), fmt, idleClockWidthCache_);
 
-        metrics.hasWeather = settings.weather;
+        metrics.hasWeather = settings.weather && settings.weatherInPill;
         if (metrics.hasWeather) {
             // Mirrors the label DrawIdleDashboard builds, including the no-data
             // placeholder, so the reserved slot matches what gets drawn.
@@ -28920,7 +33449,8 @@ class Renderer {
             settingsOpacity_ = savedOpacity;
         }
 
-        DrawPillSurface(rect, radius, activity.kind, settings);
+        const Neck neck = firstPill ? LeanNeck(rect, radius, settings) : Neck{};
+        DrawPillSurface(rect, radius, activity.kind, settings, neck.around ? &neck : nullptr);
 
         if (activity.kind == IslandKind::BatteryLow) {
             const float pulse = 0.5f + 0.5f * std::sin(static_cast<float>(now * 2.0 * 3.14159265 * 2.1));
@@ -28959,7 +33489,21 @@ class Renderer {
             }
         }
 
-        if (drawContent) switch (activity.kind) {
+        const bool held = firstPill && Holding(now) && !DropTargetUp();
+        if (firstPill && !held && held_.at >= 0.0) held_ = Held{};
+        if (firstPill && !held && activity.kind != IslandKind::Drop && !heldDrop_.photos.empty()) heldDrop_ = DropSnapshot{};
+        const float next = held && !held_.opening ? DropIn(HeldAge(now), HeldNextAt(), 0.2) : 1.0f;
+        if (held && drawContent) DrawHeld(unscaledRect, now);
+        ID2D1Layer* nextLayer = next > 0.01f && next < 1.0f ? AcquireLayer() : nullptr;
+        if (nextLayer) target_->PushLayer(D2D1::LayerParameters(D2D1::InfiniteRect(), nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), next), nextLayer);
+        D2D1_MATRIX_3X2_F stillTransform;
+        target_->GetTransform(&stillTransform);
+        if (nextLayer && activity.kind == IslandKind::Idle) {
+            const float grow = 0.8f + 0.2f * DropIn(HeldAge(now), HeldNextAt(), 0.26);
+            target_->SetTransform(D2D1::Matrix3x2F::Scale(grow, grow, pillCenter) * stillTransform);
+        }
+        if (DropTargetUp() && drawContent) DrawDropTarget(state, unscaledRect, settings.fileTrayModule, now);
+        else if (drawContent && next > 0.01f) switch (activity.kind) {
             case IslandKind::Media:
                 DrawMedia(state, unscaledRect, settings, now);
                 DrawSongTip();
@@ -29022,13 +33566,18 @@ class Renderer {
                 DrawSongId(state, unscaledRect, settings, now);
                 break;
             case IslandKind::Drop:
-                DrawDrop(state, unscaledRect);
+                DrawDrop(state, unscaledRect, settings, now);
+                break;
+            case IslandKind::DropPair:
+                DrawDropPair(state, unscaledRect, settings, now);
                 break;
             case IslandKind::Idle:
             default:
                 DrawIdleDashboard(state, unscaledRect, settings, now);
                 break;
         }
+        target_->SetTransform(stillTransform);
+        if (nextLayer) target_->PopLayer();
 
         // ── Apple-style privacy indicator dots ───────────────────────────────
         // Green dot = camera in use, Orange dot = mic in use.
@@ -29516,6 +34065,11 @@ class Renderer {
     }
 
     void DrawEdgeLights(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, float radius, double now) {
+        // Something arrived from the phone.
+        const bool received = state.drop.active && state.drop.mode == DropMode::Received;
+        const std::wstring key = received ? state.drop.title + L"|" + state.drop.path + L"|" + state.drop.link : std::wstring();
+        if (received && key != edgeReceivedKey_) edgeCometAt_ = now;
+        edgeReceivedKey_ = key;
         // The charger went in (polled once a second).
         if (now - edgePowerPolledAt_ > 1.0) {
             edgePowerPolledAt_ = now;
@@ -29537,6 +34091,13 @@ class Renderer {
         const float L = OutlineLength(o, rad);
         const auto ease = [](float x) { x = Clamp(x, 0.0f, 1.0f); return x * x * (3.0f - 2.0f * x); };
         const auto easeOut = [](float x) { x = Clamp(x, 0.0f, 1.0f); return 1.0f - (1.0f - x) * (1.0f - x) * (1.0f - x); };
+        const D2D1_COLOR_F accent = currentAccent_.a > 0.0f ? currentAccent_ : D2D1::ColorF(0x4cc9f0);
+        const float ca = static_cast<float>(now - edgeCometAt_);
+        if (edgeCometAt_ >= 0.0 && ca >= 0.0f && ca < 1.3f) {
+            const float u = ca / 1.3f;
+            const float a = ease(u / 0.12f) * (1.0f - ease((u - 0.85f) / 0.15f));
+            DrawComet(o, rad, L * easeOut(u) * 1.05f, VividColor(accent, 0.0f, 0.35f, 1.0f), L * 0.28f, a, s);
+        }
         const D2D1_COLOR_F green = D2D1::ColorF(0.19f, 0.82f, 0.35f);
         const double edgeChargeAt_ = g_chargeInAt.load(std::memory_order_relaxed);
         const float edgeChargeLevel_ = g_chargeInLevel.load(std::memory_order_relaxed);
@@ -29552,7 +34113,7 @@ class Renderer {
                 target_->FillEllipse(D2D1::Ellipse(p, 2.6f * s, 2.6f * s), AcquireBrush(D2D1::ColorF(1, 1, 1, a)));
             }
         }
-        if (edgeChargeAt_ >= 0.0 && ga >= 0.0f && ga < 2.6f) {
+        if ((edgeCometAt_ >= 0.0 && ca >= 0.0f && ca < 1.3f) || (edgeChargeAt_ >= 0.0 && ga >= 0.0f && ga < 2.6f)) {
             fxPadNext_ = std::max(fxPadNext_, 16.0f * s);
         }
     }
@@ -29839,7 +34400,6 @@ class Renderer {
     }
 
     void DrawPrivacyDots(const SharedState& state, const Settings& settings, D2D1_RECT_F rect, double now) {
-        g_micDotHit.r = 0.0f;
         const float height = rect.bottom - rect.top;
         if (height > 55.0f) return;
 
@@ -29855,14 +34415,10 @@ class Renderer {
         const float x = rect.right - margin - dotR;
 
         if (!cam) {
-            // Remember the mic dot in client pixels: `rect` is unscaled around the
-            // pill's centre, which the render transform scales by sizeScale.
-            const float scale = settings.sizeScale > 0.05f ? settings.sizeScale : 1.0f;
-            const float cx = (rect.left + rect.right) * 0.5f;
-            const float cy = (rect.top + rect.bottom) * 0.5f;
-            g_micDotHit.x = cx + (x - cx) * scale;
-            g_micDotHit.y = cy + (dotY - cy) * scale;
-            g_micDotHit.r = 12.0f * scale;
+            D2D1_MATRIX_3X2_F m;
+            target_->GetTransform(&m);
+            g_frameMicDots.Add(x * m._11 + dotY * m._21 + m._31,
+                               x * m._12 + dotY * m._22 + m._32, m._11, true);
         }
 
         if (cam) {
@@ -29999,7 +34555,8 @@ class Renderer {
         return true;
     }
 
-    void DrawPillSurface(D2D1_RECT_F rect, float radius, IslandKind kind, const Settings& settings) {
+    struct Neck;
+    void DrawPillSurface(D2D1_RECT_F rect, float radius, IslandKind kind, const Settings& settings, const Neck* neck = nullptr) {
         // The dark tint scrim exists to deepen an opaque background. With a real
         // backdrop enabled it would just mud up the blur, so it is skipped.
         if (tintBrush_ && settings.backdropMaterial == BackdropMaterial::None) {
@@ -30033,14 +34590,24 @@ class Renderer {
             FillAccentBloom(rect, radius, bloom * settings.accentBloom);
         }
 
+        if (neck) {
+            if (ID2D1SolidColorBrush* brush = AcquireBrush(neck->ink)) target_->FillGeometry(neck->fill.Get(), brush);
+        }
+
         D2D1_COLOR_F borderColor;
         float strokeWidth = 1.0f;
         if (PillBorder(kind, settings, &borderColor, &strokeWidth)) {
+            if (neck) borderColor = LeanLine(borderColor);
             if (ID2D1SolidColorBrush* border = AcquireBrush(borderColor)) {
                 D2D1_RECT_F borderRect = D2D1::RectF(rect.left + 0.5f, rect.top + 0.5f,
                                                      rect.right - 0.5f, rect.bottom - 0.5f);
-                DrawIslandShape(borderRect, radius, settings.w11Style, settings.notchStyle, border, strokeWidth);
+                if (neck) target_->DrawGeometry(neck->around.Get(), border, strokeWidth);
+                else DrawIslandShape(borderRect, radius, settings.w11Style, settings.notchStyle, border, strokeWidth);
             }
+        } else if (neck) {   // the island has no line, so the neck's fades out towards it
+            const D2D1_COLOR_F line = LeanLine(D2D1::ColorF(1.0f, 1.0f, 1.0f, 0.0f));
+            const D2D1_GRADIENT_STOP stops[] = {{0.15f, D2D1::ColorF(line.r, line.g, line.b, 0.0f)}, {1.0f, line}};
+            if (ID2D1LinearGradientBrush* brush = UseLinearGradient(leanGrad_, stops, 2, neck->from, neck->tip)) target_->DrawGeometry(neck->around.Get(), brush, 1.0f);
         }
     }
 
@@ -30487,6 +35054,7 @@ class Renderer {
         if (night) in.moonUp = true;
         v.sky = in;
         v.city = w.city;
+        if (w.guess) v.city += std::wstring(L" · ") + Loc(w.guess == 2 ? L"location not found, click to change" : L"a guess, click to change");
         wchar_t temp[16];
         swprintf_s(temp, L"%.0f\x00B0", w.temperature);
         v.temp = temp;
@@ -30596,6 +35164,7 @@ class Renderer {
         SkyUI::DrawWeather(SkyUiFor(settings, scale), rect, view, animate ? now : 1.7, &hits);
         g_weatherChipHit = hits.page;
         g_weatherHeroHit = hits.hero;
+        g_weatherCityHit = hits.city;
         textBrush_->SetOpacity(0.96f);
         mutedBrush_->SetOpacity(0.75f);
     }
@@ -30668,6 +35237,11 @@ class Renderer {
     bool transferPillShown_ = false;                    // rings on the collapsed island (expanding opens on Transfers)
     float transferPillWidth_ = 0.0f;
     double transferPillWidthAt_ = -100.0;
+    float transferScroll_ = 0.0f;                      // the finished ones' list, in the card's units, and the last row it can start with
+    double transferScrollAt_ = 0.0;
+    int transferLast_ = 0;
+    uint64_t transferWasDone_ = 0;                     // the finish whose card is up, and when its cover left for the shelf
+    double transferLandAt_ = -1e9;
     double transferBuiltAt_ = -100.0;                   // when the Transfers card was last built (pages reset after a pause)
     TextWidthCache idleTransferWidthCache_;
 
@@ -30829,7 +35403,8 @@ class Renderer {
         // Coming back to the card after a while starts on its first page, not the history.
         if (now - transferBuiltAt_ > 3.0) {
             g_transferHistoryPage = false;
-            g_transferClearArmedUntil = 0.0;
+            g_transferPageAt = transferLandAt_ = -1e9;
+            transferWasDone_ = 0;
         }
         transferBuiltAt_ = now;
         std::vector<const TrafficCollect::Item*> order;
@@ -30917,7 +35492,7 @@ class Renderer {
         v.history = s.history;
         v.listPage = g_transferListPage && v.items.size() > 1;
         if (!v.listPage) g_transferListPage = false;
-        g_transferListFirst = std::clamp(g_transferListFirst, 0, std::max(0, int(v.items.size()) - 5));
+        g_transferListFirst = std::clamp(g_transferListFirst, 0, std::max(0, int(v.items.size()) - 4));
         v.listFirst = g_transferListFirst;
         if (s.metered && remaining > 200.0 * 1024 * 1024) {
             v.meteredText = std::wstring(Loc(L"Metered connection")) + L" \u00B7 " + TransferCore::FormatSize(remaining) + L" " + Loc(L"still to come");
@@ -30958,12 +35533,14 @@ class Renderer {
         const double tNow = TrafficCollect::Now();
         for (const TrafficCollect::Finish& f : s.recent) {
             if (v.recent.size() >= 3) break;
+            if (std::find(g_transferHidden.begin(), g_transferHidden.end(), TransferPastKey(f)) != g_transferHidden.end()) continue;
             std::wstring line = TransferCore::MiddleEllipsis(f.title, 44);
             if (f.game) line += std::wstring(L" \u00B7 ") + Loc(L"Ready to play");
             else if (f.size > 0) line += L" \u00B7 " + TransferCore::FormatSize(f.size);
             line += L" \u00B7 " + TransferCore::FormatClock(nowMin - int((tNow - f.at) / 60.0), h24);
             v.recent.push_back(std::move(line));
         }
+        const bool canPhone = g_dropReady.load();
         // Just finished, nothing else running: the Done card.
         g_transferHasDone = false;
         if (const TrafficCollect::Finish* f = TransferDoneOf(s)) {
@@ -30979,54 +35556,115 @@ class Renderer {
             d.progress = 1.0f;
             if (f->size > 0 && !f->game) d.amount = TransferCore::FormatSize(f->size);
             else if (f->game) d.amount = Loc(L"Ready to play");
-            d.eta = std::wstring(Loc(L"Done")) + L" " + TransferWhen(f->wall, h24);
+            d.eta = std::wstring(Loc(L"Done")) + L" " + TransferWhen(f->wall, h24, false);
             if (hasFile) {
                 const std::wstring dir = f->path.substr(0, f->path.rfind(L'\\'));
                 d.where = dir.size() > 3 ? TransferCore::SafeDisplay(TransferCore::LeafName(dir)) : dir;
             }
             d.hasFile = hasFile;
             d.game = f->game && f->steamAppId != 0;
+            d.canPhone = canPhone && hasFile;
             d.canOpenApp = TransferCanOpenApp(f->exePath, f->source, f->steamAppId);
             FillTransferArt(d.art, d.badge, d.badgeLetter, *f, now);
         }
-        // The history: the quiet card's last two, or the page's four rows.
+        // The finished ones: on the quiet card a shelf of covers, opened a list by day.
         if (g_transferHistoryVersion != s.historyVersion) {
-            g_transferHistory = s.finished;
             g_transferHistoryVersion = s.historyVersion;
+            std::erase_if(g_transferHidden, [&](uint64_t key) {   // forgotten by now
+                return std::none_of(s.finished.begin(), s.finished.end(), [&](const TrafficCollect::Finish& f) { return TransferPastKey(f) == key; });
+            });
+        }
+        g_transferHistory.clear();
+        v.clock = now;
+        v.pageAt = v.reducedMotion ? -1e9 : g_transferPageAt;
+        v.historyPage = g_transferHistoryPage;
+        const bool quiet = v.items.empty() && !v.showDone, listed = v.historyPage || now < g_transferPageAt + 0.6;
+        const std::unordered_map<uint64_t, ListCore::Life>& lives = g_undo[kUndoPast].life;
+        std::vector<const TrafficCollect::Finish*> from;
+        for (const TrafficCollect::Finish& f : s.finished) {
+            const uint64_t key = TransferPastKey(f);
+            const auto life = lives.find(key);
+            const bool hidden = std::find(g_transferHidden.begin(), g_transferHidden.end(), key) != g_transferHidden.end();
+            if (hidden && (life == lives.end() || life->second.Over(now))) continue;
+            TransferUI::Past p;
+            p.leaving = hidden;
+            if (life != lives.end()) p.life = life->second;
+            p.index = hidden ? -2 : TransferUI::kPastBase + int(g_transferHistory.size());
+            if (!hidden) g_transferHistory.push_back(f);
+            SYSTEMTIME st{};
+            int back = 0;
+            if (LocalDay(f.wall, &st, &back)) {
+                static const wchar_t* months[12] = {L"January", L"February", L"March", L"April", L"May", L"June", L"July",
+                                                    L"August", L"September", L"October", L"November", L"December"};
+                p.day = back == 0 ? std::wstring(Loc(L"Today")) : back == 1 ? std::wstring(Loc(L"Yesterday")) : std::to_wstring(st.wDay) + L" " + Loc(months[(st.wMonth + 11) % 12]);
+                if (listed) p.when = TransferCore::FormatClock(st.wHour * 60 + st.wMinute, h24);
+            }
+            if (!listed) p.when = TransferWhen(f.wall, h24, false);
+            from.push_back(&f);
+            v.pasts.push_back(std::move(p));
         }
         v.historyTotal = int(g_transferHistory.size());
-        v.historyPage = g_transferHistoryPage;
-        g_transferHistoryFirst = std::clamp(g_transferHistoryFirst, 0, std::max(0, v.historyTotal - 4));
-        v.historyFirst = g_transferHistoryPage ? g_transferHistoryFirst : 0;
-        g_transferArtFirst.store(v.historyFirst, std::memory_order_relaxed);
-        v.clearArmed = NowSeconds() < g_transferClearArmedUntil;
-        if (v.historyPage || (v.items.empty() && !v.showDone)) {
-            const int rows = v.historyPage ? 4 : 2;
-            for (int i = v.historyFirst; i < v.historyTotal && i < v.historyFirst + rows; ++i) {
-                const TrafficCollect::Finish& f = g_transferHistory[size_t(i)];
-                TransferUI::Past p;
-                p.index = TransferUI::kPastBase + i;
-                p.title = TransferCore::MiddleEllipsis(f.title, v.historyPage ? 48 : 40);
-                p.source = f.source;
-                p.missing = f.missing;
-                const bool hasFile = !f.path.empty() && TrafficCollect::UsablePath(f.path);
-                p.hasFolder = hasFile && !f.missing;
-                p.canOpenFile = p.hasFolder;
-                p.game = f.game && f.steamAppId != 0;
-                p.canOpenApp = TransferCanOpenApp(f.exePath, f.source, f.steamAppId);
-                std::wstring size = f.game ? std::wstring(Loc(L"Ready to play")) : f.size > 0 ? TransferCore::FormatSize(f.size) : std::wstring();
-                if (v.historyPage) p.sub = f.source.empty() ? size : size.empty() ? f.source : f.source + L" \u00B7 " + size;
-                else p.sub = size;
-                p.when = TransferWhen(f.wall, h24);
-                p.rowLabel = f.missing ? std::wstring(Loc(L"Moved or deleted · opens the folder it was in"))
-                             : hasFile ? std::wstring(Loc(L"Show in folder"))
-                             : f.steamAppId ? std::wstring(Loc(L"Open it in Steam"))
-                             : p.canOpenApp ? L"Open " + (f.source.empty() ? std::wstring(L"the app") : f.source)
-                                            : std::wstring();
-                FillTransferArt(p.art, p.badge, p.badgeLetter, f, now);
-                v.pasts.push_back(std::move(p));
-            }
+        // How far the list goes: the last row it can start with, and where that is.
+        std::vector<float> tops;
+        float height = 0.0f;
+        for (size_t i = 0; i < v.pasts.size(); ++i) {
+            if (v.pasts[i].leaving) continue;
+            tops.push_back(height);
+            bool head = true;
+            for (size_t j = i; j-- > 0 && head;) if (!v.pasts[j].leaving) { head = v.pasts[j].day != v.pasts[i].day; break; }
+            height += TransferUI::kPastRow + (head ? TransferUI::kPastDay : 0.0f);
         }
+        int last = 0;
+        while (last + 1 < int(tops.size()) && height - tops[size_t(last)] > 226.0f) ++last;
+        transferLast_ = last;
+        g_transferHistoryFirst = v.historyPage ? std::clamp(g_transferHistoryFirst, 0, last) : 0;
+        const float to = v.historyPage && !tops.empty() ? tops[size_t(g_transferHistoryFirst)] : 0.0f, dt = Clamp(float(now - transferScrollAt_), 0.0f, 0.034f);
+        transferScrollAt_ = now;
+        transferScroll_ = v.reducedMotion ? to : transferScroll_ + (to - transferScroll_) * std::min(1.0f, dt * 16.0f);
+        if (std::fabs(to - transferScroll_) < 0.2f) transferScroll_ = to;
+        else DropMoving(now);
+        v.scroll = transferScroll_;
+        // A finished one that leaves its card goes to the shelf.
+        if (v.showDone) {
+            transferWasDone_ = TransferPastKey(g_transferDone);
+        } else if (transferWasDone_) {
+            if (quiet && !v.historyPage && !v.reducedMotion && !g_transferHistory.empty() && TransferPastKey(g_transferHistory[0]) == transferWasDone_) transferLandAt_ = now;
+            transferWasDone_ = 0;
+        }
+        v.landAt = transferLandAt_;
+        // Only what is on screen gets its pictures.
+        int shown = 0;
+        size_t firstArt = v.pasts.size();
+        for (size_t i = 0; i < v.pasts.size(); ++i) {
+            TransferUI::Past& p = v.pasts[i];
+            const int at = p.leaving ? shown : shown++;
+            if (at < g_transferHistoryFirst - 2 || at > g_transferHistoryFirst + 9 || !(listed || quiet)) continue;
+            firstArt = std::min(firstArt, i);
+            const TrafficCollect::Finish& f = *from[i];
+            p.title = TransferCore::MiddleEllipsis(f.title, listed ? 48 : 40);
+            p.source = f.source;
+            p.missing = f.missing;
+            const bool hasFile = !f.path.empty() && TrafficCollect::UsablePath(f.path);
+            p.hasFolder = hasFile && !f.missing;
+            p.canOpenFile = p.hasFolder;
+            p.asking = !f.path.empty() && f.path == g_transferOpenArmedPath && now < g_transferOpenArmedUntil;
+            p.game = f.game && f.steamAppId != 0;
+            p.canOpenApp = TransferCanOpenApp(f.exePath, f.source, f.steamAppId);
+            const std::wstring size = f.game ? std::wstring(Loc(L"ready to play")) : f.size > 0 ? TransferCore::FormatSize(f.size) : std::wstring();
+            p.sub = f.source.empty() ? size : size.empty() ? f.source : size + L" \u00B7 " + f.source;
+            p.rowLabel = f.missing ? std::wstring(L"Moved or deleted \u00B7 opens the folder it was in")
+                         : hasFile ? std::wstring(L"Show in folder")
+                         : f.steamAppId ? std::wstring(L"Open it in Steam")
+                         : p.canOpenApp ? L"Open " + (f.source.empty() ? std::wstring(L"the app") : f.source)
+                                        : std::wstring();
+            FillTransferArt(p.art, p.badge, p.badgeLetter, f, now);
+            const bool over = !p.leaving && g_transferHoverItem == p.index && p.index >= TransferUI::kPastBase && g_transferHoverAct != TransferUI::Act::DayHead &&
+                              g_transferHoverAct != TransferUI::Act::ClearDay;
+            p.hov = p.leaving ? 0.0f : DropEase((0xB1ull << 56) | (TransferPastKey(f) >> 8), over, now);
+        }
+        g_transferArtFirst.store(firstArt < from.size() ? int(from[firstArt] - s.finished.data()) : 0, std::memory_order_relaxed);
+        v.allHov = DropEase(0xB2ull << 56, g_transferHoverAct == TransferUI::Act::HistoryAll, now);
+        if (now < g_transferPageAt + 0.8 || now < transferLandAt_ + 0.6 || !lives.empty()) DropMoving(now);
         // The mouse: what is under it brightens, and the bottom line says what a click does.
         v.hoverAct = g_transferHoverAct;
         v.hoverItem = g_transferHoverItem;
@@ -31038,23 +35676,10 @@ class Renderer {
     }
 
     // "11:22 AM" today; "Yesterday 6:40 PM"; else "28 Nov" (for the Done card, "at 11:22 AM" / "yesterday at ...").
-    static std::wstring TransferWhen(uint64_t wall, bool h24) {
-        if (wall == 0) return {};
-        ULARGE_INTEGER u;
-        u.QuadPart = wall * 10000000ULL;
-        FILETIME utc{u.LowPart, u.HighPart}, local{};
-        SYSTEMTIME st{}, today{};
-        if (!FileTimeToLocalFileTime(&utc, &local) || !FileTimeToSystemTime(&local, &st)) return {};
-        GetLocalTime(&today);
-        const auto dayOf = [](const SYSTEMTIME& t) {
-            SYSTEMTIME d = t;
-            d.wHour = d.wMinute = d.wSecond = d.wMilliseconds = 0;
-            d.wDayOfWeek = 0;
-            FILETIME f{};
-            SystemTimeToFileTime(&d, &f);
-            return int64_t(((uint64_t(f.dwHighDateTime) << 32) | f.dwLowDateTime) / 864000000000ULL);
-        };
-        const int64_t back = dayOf(today) - dayOf(st);
+    static std::wstring TransferWhen(uint64_t wall, bool h24, bool sentence) {
+        SYSTEMTIME st{};
+        int back = 0;
+        if (!LocalDay(wall, &st, &back)) return {};
         const std::wstring clock = TransferCore::FormatClock(st.wHour * 60 + st.wMinute, h24);
         if (back == 0) return clock;
         if (back == 1) return std::wstring(Loc(L"Yesterday")) + L" " + clock;
@@ -31081,9 +35706,18 @@ class Renderer {
         rect.right = std::max(rect.right, rect.left + MediaLayout::kExpandedWidth * scale);
         rect.bottom = std::max(rect.bottom, rect.top + MediaLayout::kExpandedHeight * scale);
         g_transfersTabSeenAt.store(now, std::memory_order_relaxed);
-        const TransferUI::View view = BuildTransfersView(state.traffic, settings, now);
+        DropHitsBegin(rect);
+        TransferUI::View view = BuildTransfersView(state.traffic, settings, now);
+        view.back = rect.bottom - rect.top;
+        const float page = DropMix(MediaLayout::kExpandedHeight, kFinishedHeight, TransferUI::ListOpened(view));
+        rect.bottom = view.historyPage || now < g_transferPageAt + 0.5 ? rect.top + kFinishedHeight * scale : rect.top + MediaLayout::kExpandedHeight * scale;
         TransferUI::DrawTransfers(SkyUiFor(settings, scale), rect, view, view.reducedMotion ? 1.7 : now, &g_transferHits);
+        const float barX = rect.right - 19.5f * scale, barTop = rect.top + 34.0f * scale, barBottom = rect.top + 162.0f * scale;
+        if (view.historyPage) DrawListBar(ListId::Recent, view.historyTotal, view.historyTotal - transferLast_, g_transferHistoryFirst, rect.left + 30.0f * scale, barX, rect.top + 44.0f * scale,
+                                          rect.top + 260.0f * scale, now);
+        else if (view.listPage) DrawListBar(ListId::Downloads, int(view.items.size()), 4, g_transferListFirst, rect.left + 30.0f * scale, barX, barTop, barBottom, now);
         if (view.showDone) MarkTransferSeen(g_transferDone.id);   // seen: the collapsed island's check can go
+        DrawUndoStrip(kUndoPast, DropCard(rect, MediaLayout::kExpandedWidth), 34, 346, page, now);
         textBrush_->SetOpacity(0.96f);
         mutedBrush_->SetOpacity(0.75f);
     }
@@ -31238,6 +35872,43 @@ class Renderer {
                           brush.Get(), stroke, round.Get());
     }
 
+    // "Send to phone": a phone with an arrow going up into it. Header buttons and the Clipboard tab's rows.
+    void DrawPhoneButton(D2D1_RECT_F box, bool hovered, bool enabled, bool round = false) {
+        const float s = box.right - box.left;
+        const D2D1_POINT_2F c = D2D1::Point2F((box.left + box.right) * 0.5f, (box.top + box.bottom) * 0.5f);
+        if (enabled && hovered) {
+            ComPtr<ID2D1SolidColorBrush> bg;
+            if (SUCCEEDED(target_->CreateSolidColorBrush(WithAlpha(material_.accent, 0.20f * settingsOpacity_), &bg)) && bg) {
+                if (round) target_->FillEllipse(D2D1::Ellipse(c, s * 0.5f, s * 0.5f), bg.Get());
+                else target_->FillRoundedRectangle(D2D1::RoundedRect(box, s * 0.32f, s * 0.32f), bg.Get());
+            }
+        }
+        D2D1_COLOR_F ink = enabled ? (hovered ? material_.accent : material_.textSecondary)
+                                   : WithAlpha(material_.textSecondary, 0.35f);
+        ink.a *= settingsOpacity_;
+        ComPtr<ID2D1SolidColorBrush> brush;
+        if (FAILED(target_->CreateSolidColorBrush(ink, &brush)) || !brush) return;
+        ComPtr<ID2D1StrokeStyle> rounded;
+        d2dFactory_->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                                                   D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+                                       nullptr, 0, &rounded);
+        const float stroke = std::max(1.1f, 0.075f * s);
+        // Body and speaker.
+        target_->DrawRoundedRectangle(
+            D2D1::RoundedRect(D2D1::RectF(c.x - 0.19f * s, c.y - 0.31f * s, c.x + 0.19f * s, c.y + 0.31f * s),
+                              0.08f * s, 0.08f * s),
+            brush.Get(), stroke, rounded.Get());
+        target_->DrawLine(D2D1::Point2F(c.x - 0.05f * s, c.y - 0.21f * s), D2D1::Point2F(c.x + 0.05f * s, c.y - 0.21f * s),
+                          brush.Get(), stroke * 0.85f, rounded.Get());
+        // Arrow up.
+        target_->DrawLine(D2D1::Point2F(c.x, c.y + 0.17f * s), D2D1::Point2F(c.x, c.y - 0.08f * s),
+                          brush.Get(), stroke, rounded.Get());
+        target_->DrawLine(D2D1::Point2F(c.x - 0.09f * s, c.y + 0.01f * s), D2D1::Point2F(c.x, c.y - 0.08f * s),
+                          brush.Get(), stroke, rounded.Get());
+        target_->DrawLine(D2D1::Point2F(c.x + 0.09f * s, c.y + 0.01f * s), D2D1::Point2F(c.x, c.y - 0.08f * s),
+                          brush.Get(), stroke, rounded.Get());
+    }
+
     // Round chevron button for the File Tray pager. dir: -1 = previous, +1 = next.
     void DrawTrayPagerButton(D2D1_POINT_2F c, float size, int dir, bool enabled, bool hovered) {
         if (enabled && hovered) {
@@ -31278,8 +35949,8 @@ class Renderer {
         const D2D1_POINT_2F nextC = D2D1::Point2F(right - btn * 0.5f, midY);
         const D2D1_POINT_2F prevC = D2D1::Point2F(
             right - FileTrayLayout::PagerWidth() * scale + btn * 0.5f, midY);
-        DrawTrayPagerButton(prevC, btn, -1, offset > 0, action == -4);
-        DrawTrayPagerButton(nextC, btn, 1, offset < FileTrayMaxScroll(total), action == -5);
+        DrawTrayPagerButton(prevC, btn, -1, offset > 0, action == -6);
+        DrawTrayPagerButton(nextC, btn, 1, offset < FileTrayMaxScroll(total), action == -7);
 
         if (smallTextFormat_) {
             wchar_t label[24] = {};
@@ -31314,98 +35985,1712 @@ class Renderer {
     // File Tray (#33): a shelf for files dragged onto the island. Rows are built
     // from the shared DrawCard primitive so the shelf matches every other
     // dashboard, with the real Explorer icon for each file.
+    // ── Island Drop ─────────────────────────────────────────────────────────
     // One line of text, ellipsized to `width`, vertically centred on `centerY`.
-    void DrawLine(const std::wstring& text, IDWriteTextFormat* fmt, float left, float width, float centerY,
-                  ID2D1SolidColorBrush* brush) {
-        if (text.empty() || !fmt || width < 8.0f) return;
-        DWRITE_TEXT_METRICS tm = {};
-        ComPtr<IDWriteTextLayout> layout = MakeLineLayout(text, fmt, width, &tm, true);
-        if (layout) {
-            target_->DrawTextLayout(D2D1::Point2F(left, centerY - tm.height * 0.5f), layout.Get(), brush,
-                                    D2D1_DRAW_TEXT_OPTIONS_CLIP);
+
+
+    // ── Island Drop's screens (design: drop_mockups.cpp) ────────────────────────────────────────────────────────
+    // Numbers are logical px from the card's own top-left corner, the same ones the mockup used.
+    struct DropAt {
+        float x0 = 0.0f, y0 = 0.0f;
+        D2D1_POINT_2F P(float x, float y) const { return D2D1::Point2F(x0 + x, y0 + y); }
+        D2D1_RECT_F R(float l, float t, float r, float b) const { return D2D1::RectF(x0 + l, y0 + t, x0 + r, y0 + b); }
+        DropAt Moved(float dx, float dy) const { return DropAt{x0 + dx, y0 + dy}; }
+    };
+    struct DropEased { float v = 0.0f; double at = 0.0; uint64_t frame = 0; };
+    struct DropBitmap { PixelsRef source; ComPtr<ID2D1Bitmap> bitmap; double usedAt = 0.0; };
+    static constexpr DWRITE_FONT_WEIGHT kDropNormal = DWRITE_FONT_WEIGHT_NORMAL;
+    static constexpr DWRITE_FONT_WEIGHT kDropSemi = DWRITE_FONT_WEIGHT_SEMI_BOLD;
+    static constexpr DWRITE_TEXT_ALIGNMENT kDropLeft = DWRITE_TEXT_ALIGNMENT_LEADING;
+    static constexpr DWRITE_TEXT_ALIGNMENT kDropMid = DWRITE_TEXT_ALIGNMENT_CENTER;
+    static constexpr DWRITE_TEXT_ALIGNMENT kDropEnd = DWRITE_TEXT_ALIGNMENT_TRAILING;
+
+    static float DropEaseOut(float t) { t = Clamp(t, 0.0f, 1.0f); return 1.0f - (1.0f - t) * (1.0f - t) * (1.0f - t); }
+    static float DropSpan(float t, float a, float b) { return Clamp((t - a) / (b - a), 0.0f, 1.0f); }
+    static float DropMix(float a, float b, float t) { return a + (b - a) * t; }
+    static D2D1_COLOR_F DropMix(D2D1_COLOR_F a, D2D1_COLOR_F b, float t) {
+        return D2D1::ColorF(DropMix(a.r, b.r, t), DropMix(a.g, b.g, t), DropMix(a.b, b.b, t), DropMix(a.a, b.a, t));
+    }
+    static D2D1_COLOR_F DropFade(D2D1_COLOR_F c, float a) { c.a *= a; return c; }
+    // 0 before `at`, eased to 1 over `dur` seconds; the other way round; and a small overshoot for things that land.
+    static float DropIn(double now, double at, double dur = 0.28) { return DropEaseOut(Clamp(float((now - at) / dur), 0.0f, 1.0f)); }
+    static float DropOut(double now, double at, double dur = 0.18) { return 1.0f - SmoothStep01(Clamp(float((now - at) / dur), 0.0f, 1.0f)); }
+    static float DropPop(double now, double at) {
+        if (now <= at) return 0.0f;
+        const float k = float(std::min(now - at, 10.0));
+        return 1.0f - std::exp(-11.0f * k) * std::cos(17.0f * k);
+    }
+    static float DropHash(int x, int y) {
+        uint32_t h = uint32_t(x) * 374761393u + uint32_t(y) * 668265263u;
+        h = (h ^ (h >> 13)) * 1274126177u;
+        return float((h ^ (h >> 16)) & 0xFFFF) / 65535.0f;
+    }
+    // Frames. Something is moving now; or nothing is, but one more frame is due at `at`; or both, around a moment.
+    static void DropMoving(double now) { g_dropMovingUntil = std::max(g_dropMovingUntil, now + 0.12); }
+    static void DropFrameAt(double now, double at) {
+        if (at > now) g_dropNextFrameAt = g_dropNextFrameAt > now ? std::min(g_dropNextFrameAt, at) : at;
+    }
+    static void DropPulse(double now) { DropFrameAt(now, now + 1.0 / 30.0); }
+    static void DropMovingFrom(double now, double at, double dur) {
+        if (now >= at && now < at + dur) DropMoving(now);
+        else DropFrameAt(now, at);
+    }
+
+    // ── Coming and going ──
+    // A card used to vanish the moment its time was up, while the island still had to shrink: what came next (the big
+    // clock, on an island that small) flashed up and was cut off. Now the last frame of the card is kept: it folds up
+    // with the island, and only then the next thing appears. Photos do better than a picture of them: they travel.
+    struct Held {
+        double at = -1.0;                 // since when; < 0: nothing is held
+        bool opening = false, photos = false;
+        float width = 0.0f, height = 0.0f;  // the pill it was drawn in, unscaled
+        float rest = 44.0f;                 // the height the island is going to
+        ComPtr<ID2D1Bitmap> frame;
+    };
+    static constexpr float kGulpAt = 0.26f;
+    static float DropSmooth(float t) { return SmoothStep01(Clamp(t, 0.0f, 1.0f)); }
+    float HeldAge(double now) const { return float(now - held_.at) * Clamp(CurrentSettings()->animationSpeed, 0.25f, 4.0f); }
+    float HeldNextAt() const { return held_.photos ? kGulpAt + 0.08f : held_.height < 90.0f ? 0.13f : 0.22f; }
+
+public:
+    // Call before the first frame of what comes next. `opening`: the island grows, the old content only fades.
+    void Hold(IslandKind was, bool opening, float rest, double now) {
+        held_ = Held{};
+        if (pillCount_ != 1 || !dibBits_ || !target_ || TransferReducedMotion()) return;
+        const float scale = std::max(0.1f, CurrentSettings()->sizeScale);
+        const D2D1_RECT_F& pill = pillRects_[0];
+        const int l = std::max(0, int(std::ceil(pill.left))), t = std::max(0, int(std::ceil(pill.top)));
+        const int rt = std::min(bitmapWidth_, int(pill.right)), b = std::min(bitmapHeight_, int(pill.bottom));
+        if (rt - l < 8 || b - t < 8) return;
+        held_.photos = !opening && was == IslandKind::Drop && !heldDrop_.photos.empty();
+        if (!held_.photos) {
+            GdiFlush();
+            const uint8_t* from = dibBits_ + (size_t(t) * bitmapCapW_ + l) * 4;
+            if (FAILED(target_->CreateBitmap(D2D1::SizeU(UINT32(rt - l), UINT32(b - t)), from, UINT32(bitmapCapW_) * 4,
+                                             D2D1::BitmapProperties(D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED)), &held_.frame))) {
+                return;
+            }
+        }
+        held_.width = (pill.right - pill.left) / scale;
+        held_.height = (pill.bottom - pill.top) / scale;
+        held_.opening = opening;
+        held_.rest = Clamp(rest / scale, 0.0f, 80.0f);
+        held_.at = now;
+    }
+    bool Holding(double now) const { return held_.at >= 0.0 && HeldAge(now) < 0.8f; }
+    bool Closing(double now) const { return !held_.opening && Holding(now); }
+    // The island grows again before it was done: what comes next fades in from here.
+    void HoldCut(double now) {
+        if (Closing(now) && HeldAge(now) < HeldNextAt()) {
+            held_ = Held{};
         }
     }
-
-    void DrawCenteredGlyph(const wchar_t* glyph, D2D1_RECT_F box, ID2D1Brush* brush) {
-        if (!iconFormat_) return;
-        iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
-        iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-        target_->DrawTextW(glyph, static_cast<UINT32>(wcslen(glyph)), iconFormat_.Get(), box, brush,
-                           D2D1_DRAW_TEXT_OPTIONS_CLIP);
-        iconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-        iconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+    // The photos went in: the pill takes a small gulp. Unscaled px on its width.
+    float HoldGulp(double now) const {
+        if (!Closing(now) || !held_.photos) return 0.0f;
+        const float t = HeldAge(now) - kGulpAt;
+        return t > 0.0f ? 9.0f * std::exp(-9.0f * t) * std::sin(15.0f * t) : 0.0f;
+    }
+    // How far it leans (0..1) and towards where: unscaled px from its middle.
+    // How far it leans (0..1), and where to: from its middle, in unscaled pixels.
+    void Lean(float amount, float x, float y) { lean_ = amount, leanX_ = x, leanY_ = y; }
+    // Every pass of the loop, before Render: what the island is about to show, and the height it has and is going to.
+    // With a second pill beside it a card can't fold away; then it fades before its time is up, as it always did.
+    void Follow(IslandKind kind, bool alone, float height, float targetHeight, double now) {
+        const auto resting = [](IslandKind k) {
+            return k == IslandKind::Idle || k == IslandKind::Media || k == IslandKind::Timer;
+        };
+        const float scale = CurrentSettings()->sizeScale, tall = 60.0f * scale;
+        if (kind != lastKind_ && alone && alone_) {
+            if (!resting(lastKind_) && resting(kind) && height >= tall && targetHeight < height - 8.0f * scale) Hold(lastKind_, false, targetHeight, now);
+            else if (lastKind_ == IslandKind::Idle && !resting(kind) && height < tall && targetHeight > height + 8.0f * scale) Hold(lastKind_, true, targetHeight, now);
+            else HoldCut(now);
+        } else if (kind != lastKind_ || targetHeight > height + 12.0f * scale) {
+            HoldCut(now);
+        }
+        alone_ = alone;
+        lastKind_ = kind;
     }
 
-    // Local transfer result pill.
-    void DrawDrop(const SharedState& state, D2D1_RECT_F rect) {
+private:
+    float DropGone(double now, const DropSnapshot& d, double dur) const {
+        return alone_ && !TransferReducedMotion() ? 1.0f : DropOut(now, d.expiresAt - dur, dur);
+    }
+    // Where a photo is, from the middle of the island's top edge: nowhere, stacked in the pill, spread on the card.
+    struct PhotoAt { float cx, cy, hw, hh, rad; };
+    static PhotoAt PhotoMix(const PhotoAt& a, const PhotoAt& b, float k) {
+        return {DropMix(a.cx, b.cx, k), DropMix(a.cy, b.cy, k), DropMix(a.hw, b.hw, k), DropMix(a.hh, b.hh, k), DropMix(a.rad, b.rad, k)};
+    }
+    static PhotoAt PhotoSeed(D2D1_RECT_F rect) { return {0, std::min(22.0f, (rect.bottom - rect.top) * 0.5f), 3, 3, 3}; }
+    static PhotoAt PhotoStacked(int i) {
+        const float h = 22.0f - float(i) * 2.0f;
+        return {-DropLayout::kReceiveWidth * 0.5f + 14.0f + float(i) * 13.0f + h, 34, h, h, 11};
+    }
+    static float PhotoHalf(int n) { return (376.0f - 14.0f * float(n - 1)) / (2.0f * float(n)); }
+    static PhotoAt PhotoSpread(int i, int n) {
+        const float half = PhotoHalf(n);
+        return {22.0f + half + float(i) * (2.0f * half + 14.0f) - DropLayout::kPhotosWidth * 0.5f, 98, half, 48, 14};
+    }
+    // How far the island has opened, by its own size, so the photos can't run ahead of it: to the pill, to the card.
+    float DropPillOpen(D2D1_RECT_F rect, double now) const {
+        if (dropFromW_ > DropLayout::kReceiveWidth - 40.0f) return DropSpan(float(now - dropOwnerAt_), 0.0f, 0.2f);
+        return Clamp((rect.right - rect.left - dropFromW_) / (DropLayout::kReceiveWidth - dropFromW_), 0.0f, 1.0f);
+    }
+    static float DropCardOpen(D2D1_RECT_F rect, float height = DropLayout::kPhotosHeight) {
+        return Clamp((rect.bottom - rect.top - DropLayout::kMoveHeight) / (height - DropLayout::kMoveHeight), 0.0f, 1.06f);
+    }
+    // One photo or a scan's pages, left of their words.
+    static PhotoAt SideAt(const DropSnapshot& d, int i) {
+        if (d.scan == DropSnapshot::Scan::No) return {-98, 98, 74, 79, 26};
+        const PixelsRef& p = d.photos[size_t(i)];
+        const float shape = p && p->height ? float(p->width) / float(p->height) : 0.72f, most = d.pages > 1 ? 70.0f : 78.0f, wide = d.pages > 1 ? 54.0f : 66.0f;
+        const float hw = std::min(most * shape, wide);
+        return {d.pages > 1 ? -112.0f + 14.0f * float(i) : -92.0f, 98.0f - 5.0f * float(i), hw, hw / shape, 5};
+    }
+    static D2D1_RECT_F PhotoRect(const DropAt& mid, const PhotoAt& r) { return mid.R(r.cx - r.hw, r.cy - r.hh, r.cx + r.hw, r.cy + r.hh); }
+
+    // What was there, in the island as it is now.
+    void DrawHeld(D2D1_RECT_F rect, double now) {
+        const float age = HeldAge(now), h = rect.bottom - rect.top;
+        const DropAt mid{(rect.left + rect.right) * 0.5f, rect.top};
+        DropMoving(now);
+        if (held_.photos) {
+            DropHitsBegin(rect);
+            const int n = std::clamp(int(heldDrop_.photos.size()), 1, 3);
+            const bool side = DropShapeOf(heldDrop_) == DropShape::Side;
+            const D2D1_SIZE_F was = DropShapeSize(heldDrop_);
+            const float left = Clamp((h - held_.rest) / (was.height - held_.rest), 0.0f, 1.0f), middle = std::min(22.0f, h * 0.5f);
+            const float in = DropSmooth((age - kGulpAt + 0.07f) / 0.17f), a = 1.0f - DropSmooth((in - 0.55f) / 0.45f);
+            const float words = 1.0f - DropSmooth(age / 0.09f);
+            if (words > 0.01f) DropInside(rect, words, [&] {
+                const DropAt b = DropCard(rect, was.width).Moved(0, (1.0f - words) * -5.0f);
+                if (side) DrawDropSideWords(heldDrop_, b, 1.0f, *CurrentSettings(), now);
+                else DrawDropPhotoWords(heldDrop_, b, 0.0f, *CurrentSettings(), now);
+            });
+            DropInside(rect, 1.0f, [&] {
+                for (int i = n - 1; i >= 0; --i) {
+                    const float k = DropSmooth(1.0f - left + (i ? 0.10f * left : 0.0f)), sz = std::max(3.0f, std::min(12.0f, middle - 5.0f) - float(i));
+                    const PhotoAt pile{(float(i) - float(n - 1) * 0.5f) * 5.0f, middle, sz, sz, 6};
+                    const PhotoAt at = PhotoMix(PhotoMix(side ? SideAt(heldDrop_, i) : PhotoSpread(i, n), pile, k), PhotoSeed(rect), in);
+                    DropPicture(heldDrop_.photos[size_t(i)], PhotoRect(mid, at), at.rad, a, now);
+                }
+            });
+            g_dropSpots.clear();
+            return;
+        }
+        if (!held_.frame) return;
+        const float a = 1.0f - DropSmooth(age / (held_.opening ? 0.1f : 0.2f));
+        if (a <= 0.01f) return;
+        const float k = held_.opening ? 1.0f : std::min({1.0f, h / std::max(1.0f, held_.height), (rect.right - rect.left) / std::max(1.0f, held_.width)});
+        const D2D1_SIZE_F px = held_.frame->GetSize();
+        if (px.width < 1.0f || px.height < 1.0f) return;
+        // Without its rim, which would show as a second outline inside the island's own.
+        const float w = held_.width * k, hh = held_.height * k, rim = 2.0f * k, top = (h - hh) * 0.5f;
+        const D2D1_RECT_F to = mid.R(-w * 0.5f, top, w * 0.5f, top + hh);
+        ComPtr<ID2D1BitmapBrush> brush;
+        if (FAILED(target_->CreateBitmapBrush(held_.frame.Get(), &brush)) || !brush) return;
+        brush->SetTransform(D2D1::Matrix3x2F::Scale(w / px.width, hh / px.height) * D2D1::Matrix3x2F::Translation(to.left, to.top));
+        const float rad = std::max(0.0f, ContentIslandRadius(held_.height) * k - rim);
+        DropInside(rect, a, [&] {
+            target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(to.left + rim, to.top + rim, to.right - rim, to.bottom - rim), rad, rad), brush.Get());
+        });
+    }
+
+    // The island leans towards something dragged near it: its outline is pulled out where that is nearest, on any side
+    // and around the corners alike.
+    struct Neck {
+        ComPtr<ID2D1PathGeometry> fill, around;   // what is added to the island; the outline of both together
+        D2D1_COLOR_F ink = {};
+        D2D1_POINT_2F from = {}, tip = {};
+    };
+    struct EdgePoint { D2D1_POINT_2F at, out; float along; };   // a point of the outline, the way out there, and how far round it is
+    // The island's outline, clockwise from the top left; about one point a pixel.
+    static std::vector<EdgePoint> IslandEdge(D2D1_RECT_F r, float topRadius, float bottomRadius) {
+        const float most = std::min(r.right - r.left, r.bottom - r.top) * 0.5f;
+        const float a = Clamp(topRadius, 0.0f, most), b = Clamp(bottomRadius, 0.0f, most);
+        std::vector<EdgePoint> pts;
+        float along = 0.0f;
+        const auto add = [&](float x, float y, float ox, float oy) {
+            if (!pts.empty()) along += std::hypot(x - pts.back().at.x, y - pts.back().at.y);
+            pts.push_back({D2D1::Point2F(x, y), D2D1::Point2F(ox, oy), along});
+        };
+        const auto line = [&](float x0, float y0, float x1, float y1, float ox, float oy) {
+            const int n = std::max(1, int(std::hypot(x1 - x0, y1 - y0)));
+            for (int i = 0; i <= n; ++i) add(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, ox, oy);
+        };
+        const auto turn = [&](float cx, float cy, float rad, float from) {
+            const int n = int(rad * 1.6f);
+            for (int i = 1; i < n; ++i) {
+                const float t = from + 1.5707963f * i / n, x = std::cos(t), y = std::sin(t);
+                add(cx + x * rad, cy + y * rad, x, y);
+            }
+        };
+        line(r.left + a, r.top, r.right - a, r.top, 0, -1);
+        turn(r.right - a, r.top + a, a, -1.5707963f);
+        line(r.right, r.top + a, r.right, r.bottom - b, 1, 0);
+        turn(r.right - b, r.bottom - b, b, 0.0f);
+        line(r.right - b, r.bottom, r.left + b, r.bottom, 0, 1);
+        turn(r.left + b, r.bottom - b, b, 1.5707963f);
+        line(r.left, r.bottom - b, r.left, r.top + a, -1, 0);
+        turn(r.left + a, r.top + a, a, 3.1415927f);
+        return pts;
+    }
+    Neck LeanNeck(D2D1_RECT_F rect, float radius, const Settings& settings) {
+        Neck n;
+        if (lean_ <= 0.01f || !d2dFactory_ || TransferReducedMotion() || rect.right - rect.left < 8.0f || rect.bottom - rect.top < 8.0f) return n;
+        const float s = settings.sizeScale;
+        const float px = (rect.left + rect.right) * 0.5f + leanX_ * s, py = (rect.top + rect.bottom) * 0.5f + leanY_ * s;
+        const std::vector<EdgePoint> edge = IslandEdge(rect, settings.notchStyle ? 0.0f : radius, radius);
+        const float all = edge.back().along + std::hypot(edge.back().at.x - edge.front().at.x, edge.back().at.y - edge.front().at.y);
+        const EdgePoint* near_ = &edge.front();
+        float best = 1e9f;
+        for (const EdgePoint& e : edge) {
+            const float d = std::hypot(e.at.x - px, e.at.y - py);
+            if (d < best) best = d, near_ = &e;
+        }
+        const EdgePoint root = *near_;
+        // Straight at what is dragged; right at the edge that has no direction yet, so there the edge's own.
+        const float k = Clamp((best - 2.0f) / 10.0f, 0.0f, 1.0f);
+        const bool inside = px > rect.left && px < rect.right && py > rect.top && py < rect.bottom;
+        D2D1_POINT_2F way = root.out;
+        if (!inside && best > 2.0f) way = D2D1::Point2F(root.out.x + ((px - root.at.x) / best - root.out.x) * k, root.out.y + ((py - root.at.y) / best - root.out.y) * k);
+        // No further than the window goes.
+        const float roomX = way.x < 0 ? rect.left : float(bitmapWidth_) - rect.right, roomY = way.y < 0 ? rect.top : float(bitmapHeight_) - rect.bottom;
+        float len = 25.0f * s * lean_;
+        if (std::fabs(way.x) > 0.05f) len = std::min(len, std::max(0.0f, roomX - 2.0f) / std::fabs(way.x));
+        if (std::fabs(way.y) > 0.05f) len = std::min(len, std::max(0.0f, roomY - 2.0f) / std::fabs(way.y));
+        if (len < 0.5f) return n;
+        fxPadNext_ = std::max(fxPadNext_, len);
+        const float half = std::min(44.0f * s, all * 0.24f);
+        // How much of the pull a point gets: all of it at the root, none from `half` on, and smooth in between.
+        const auto pull = [&](float along, float whole) {
+            float d = std::fabs(along - root.along * whole / all);
+            d = std::min(d, whole - d) / half;
+            if (d >= 1.0f) return 0.0f;
+            const float q = 1.0f - d * d;
+            return q * q;
+        };
+        n.ink = pillBgColor_;
+        n.ink.a = Clamp(n.ink.a * settingsOpacity_, 0.0f, 1.0f);
+        if (settings.backdropMaterial != BackdropMaterial::None) n.ink.a = std::min(n.ink.a, settings.backdropFillAlpha);
+        // On a solid island it starts inside, so no seam shows; on glass it only touches, or the overlap would show.
+        const float in = n.ink.a > 0.98f ? 3.0f * s : 0.0f;
+        const bool flush = settings.notchStyle || settings.borderMergedMode;
+        const auto pulled = [&](const EdgePoint& e, float whole) {
+            const float p = pull(e.along, whole) * len;
+            // An island that hangs from the edge of the screen stays on it: its top only moves along.
+            const float down = flush ? SmoothStep01(Clamp((e.at.y - rect.top) / ((rect.bottom - rect.top) * 0.6f), 0.0f, 1.0f)) : 1.0f;
+            return D2D1::Point2F(e.at.x + way.x * p, e.at.y + way.y * p * down);
+        };
+        ComPtr<ID2D1PathGeometry> fill, around;
+        ComPtr<ID2D1GeometrySink> k1, k2;
+        if (FAILED(d2dFactory_->CreatePathGeometry(&fill)) || FAILED(fill->Open(&k1))) return n;
+        // The stretch that moves, wherever on the way round it lies: out along the pulled edge, back along the island's own.
+        const size_t count = edge.size(), at = size_t(near_ - edge.data());
+        size_t first = 0, last = 0;
+        while (first < count / 2 && pull(edge[(at + count - first) % count].along, all) > 0.0f) ++first;
+        while (last < count / 2 && pull(edge[(at + last) % count].along, all) > 0.0f) ++last;
+        k1->SetFillMode(D2D1_FILL_MODE_WINDING);
+        k1->BeginFigure(edge[(at + count - first) % count].at, D2D1_FIGURE_BEGIN_FILLED);
+        for (size_t i = 1; i <= first + last; ++i) k1->AddLine(pulled(edge[(at + count - first + i) % count], all));
+        for (size_t i = first + last + 1; i-- > 0;) {
+            const EdgePoint& e = edge[(at + count - first + i) % count];
+            const float d = in * std::min(1.0f, pull(e.along, all) * 6.0f);
+            k1->AddLine(D2D1::Point2F(e.at.x - e.out.x * d, e.at.y - e.out.y * d));
+        }
+        k1->EndFigure(D2D1_FIGURE_END_CLOSED);
+        if (FAILED(k1->Close())) return n;
+        // The line around both, half a pixel in, as the island draws its own.
+        const std::vector<EdgePoint> rim = IslandEdge(D2D1::RectF(rect.left + 0.5f, rect.top + 0.5f, rect.right - 0.5f, rect.bottom - 0.5f), settings.notchStyle ? 0.0f : radius, radius);
+        const float rimAll = rim.back().along + std::hypot(rim.back().at.x - rim.front().at.x, rim.back().at.y - rim.front().at.y);
+        if (FAILED(d2dFactory_->CreatePathGeometry(&around)) || FAILED(around->Open(&k2))) return n;
+        k2->BeginFigure(pulled(rim.front(), rimAll), D2D1_FIGURE_BEGIN_HOLLOW);
+        for (size_t i = 1; i < rim.size(); ++i) k2->AddLine(pulled(rim[i], rimAll));
+        k2->EndFigure(D2D1_FIGURE_END_CLOSED);
+        if (FAILED(k2->Close())) return n;
+        n.from = root.at, n.tip = D2D1::Point2F(root.at.x + way.x * len, root.at.y + way.y * len);
+        n.fill = fill, n.around = around;
+        return n;
+    }
+    // The outline lights up as the island leans. A dark one (the default) turns light grey, or it would stay unseen.
+    D2D1_COLOR_F LeanLine(D2D1_COLOR_F c) const {
+        const float dark = 1.0f - Clamp((0.3f * c.r + 0.59f * c.g + 0.11f * c.b) / 0.45f, 0.0f, 1.0f), k = lean_ * dark;
+        c.r += (0.78f - c.r) * k, c.g += (0.80f - c.g) * k, c.b += (0.84f - c.b) * k;
+        c.a += (std::min(1.0f, std::min(c.a, 0.35f) + 0.35f) - c.a) * (c.a < 0.7f || dark > 0.5f ? lean_ : 0.0f);
+        return c;
+    }
+    // Every frame starts with nothing to click; what is drawn adds itself.
+    void DropFrameBegin(double now) {
+        ++dropFrame_;
+        g_dropSpots.clear();
+        g_dropNextFrameAt = 0.0;
+        g_list.id = ListId::None;
+        if (dropFrame_ % 120 == 0) {
+            for (auto it = dropBitmaps_.begin(); it != dropBitmaps_.end();) it = now - it->second.usedAt > 10.0 ? dropBitmaps_.erase(it) : std::next(it);
+        }
+    }
+    // And it ends by looking at what is under the mouse now: the screen may have changed without it moving.
+    void DropFrameEnd() {
+        if (g_dropMouseIn && DropHoverAt(g_dropMouse.x, g_dropMouse.y, true)) g_layoutDirty = true;
+    }
+
+    // The bar of a list that doesn't fit (x: its middle; left: where the rows begin). It lights up while the wheel would scroll the list.
+    void DrawListBar(ListId id, int total, int shown, int first, float left, float x, float top, float bottom, double now) {
+        if (total <= shown) return;
+        ListSection list;
+        list.id = id;
+        list.left = left;
+        list.x = x;
+        list.top = top;
+        list.bottom = bottom;
+        list.thumb = std::max(14.0f, (bottom - top) * float(shown) / float(total));
+        list.last = total - shown;
+        list.first = std::clamp(first, 0, list.last);
+        bool over = false;
+        if (!g_tabAnimating.load(std::memory_order_relaxed)) {   // nothing to scroll while it slides by
+            g_list = list;
+            over = g_listGrab >= 0.0f || (g_dropMouseIn && ListSectionAt(g_dropMouse.x, g_dropMouse.y));
+        }
+        const float hot = DropEase(16 + uint64_t(id), over, now), half = 1.0f + 1.2f * hot, y = list.ThumbTop();
+        FillRound(D2D1::RectF(x - half, top, x + half, bottom), half, WithAlpha(material_.textPrimary, 0.10f + 0.06f * hot));
+        FillRound(D2D1::RectF(x - half, y, x + half, y + list.thumb), half, WithAlpha(material_.textPrimary, 0.42f + 0.45f * hot));
+    }
+
+    D2D1_COLOR_F DropWhite(float a = 1.0f) const { return WithAlpha(material_.textPrimary, 0.97f * a); }
+    D2D1_COLOR_F DropGrey(float a = 1.0f) const { return WithAlpha(material_.textPrimary, 0.62f * a); }
+    D2D1_COLOR_F DropVeil(float a) const { return WithAlpha(material_.textPrimary, a); }
+    D2D1_COLOR_F DropAccent(float a = 1.0f) const { return WithAlpha(material_.accent, a); }
+    static D2D1_COLOR_F DropGreen(float a = 1.0f) { return D2D1::ColorF(0x30D158, a); }
+    static D2D1_COLOR_F DropAmber(float a = 1.0f) { return D2D1::ColorF(0xFF9F0A, a); }
+    static D2D1_COLOR_F DropRed(float a = 1.0f) { return D2D1::ColorF(0xFF453A, a); }
+    static D2D1_COLOR_F DropCheckInk(float a = 1.0f) { return D2D1::ColorF(0x04210C, a); }
+    // Text on the accent colour: dark on a light accent, white on a dark one.
+    D2D1_COLOR_F DropOnAccent(float a = 1.0f) const {
+        const D2D1_COLOR_F& c = material_.accent;
+        return 0.299f * c.r + 0.587f * c.g + 0.114f * c.b > 0.45f ? D2D1::ColorF(0x031018, a) : D2D1::ColorF(1, 1, 1, 0.97f * a);
+    }
+    D2D1_COLOR_F DropAccentLit(float k) const { return DropMix(DropAccent(), DropMix(DropAccent(), D2D1::ColorF(1, 1, 1, 1), 0.35f), k); }
+
+    void DropFill(D2D1_RECT_F r, float rad, D2D1_COLOR_F c) {
+        if (c.a <= 0.003f || r.right <= r.left || r.bottom <= r.top) return;
+        FillRound(r, std::min({rad, (r.right - r.left) * 0.5f, (r.bottom - r.top) * 0.5f}), c);
+    }
+    void DropLine(D2D1_RECT_F r, float rad, D2D1_COLOR_F c, float width) {
+        if (c.a <= 0.003f) return;
+        if (ID2D1SolidColorBrush* b = AcquireBrush(c)) target_->DrawRoundedRectangle(D2D1::RoundedRect(r, rad, rad), b, width);
+    }
+    // Part of a ring, 0..1, clockwise from the top.
+    void DropRingPart(D2D1_POINT_2F c, float r, float width, float part, D2D1_COLOR_F col) {
+        ComPtr<ID2D1PathGeometry> g;
+        ComPtr<ID2D1GeometrySink> k;
+        if (part >= 0.999f) return DropRing(c, r, width, col);
+        if (part <= 0.004f || !d2dFactory_ || FAILED(d2dFactory_->CreatePathGeometry(&g)) || FAILED(g->Open(&k))) return;
+        const float a = part * 6.2831853f;
+        k->BeginFigure(D2D1::Point2F(c.x, c.y - r), D2D1_FIGURE_BEGIN_HOLLOW);
+        k->AddArc(D2D1::ArcSegment(D2D1::Point2F(c.x + r * std::sin(a), c.y - r * std::cos(a)), D2D1::SizeF(r, r), 0.0f,
+                                   D2D1_SWEEP_DIRECTION_CLOCKWISE, part > 0.5f ? D2D1_ARC_SIZE_LARGE : D2D1_ARC_SIZE_SMALL));
+        k->EndFigure(D2D1_FIGURE_END_OPEN);
+        if (FAILED(k->Close())) return;
+        if (ID2D1SolidColorBrush* brush = AcquireBrush(col)) target_->DrawGeometry(g.Get(), brush, width, roundStroke_.Get());
+    }
+    void DropRing(D2D1_POINT_2F c, float r, float width, D2D1_COLOR_F col) {
+        if (col.a <= 0.003f) return;
+        if (ID2D1SolidColorBrush* b = AcquireBrush(col)) target_->DrawEllipse(D2D1::Ellipse(c, r, r), b, width);
+    }
+    void DropText(const DropAt& b, const std::wstring& t, float x, float cy, float px, D2D1_COLOR_F c, DWRITE_FONT_WEIGHT w = kDropNormal,
+                  DWRITE_TEXT_ALIGNMENT a = kDropLeft, float maxW = 400.0f) {
+        UiText(t, b.x0 + x, b.y0 + cy, px, w, c, maxW, a);
+    }
+
+    // Everything `fn` draws, faded together and (rad > 0) cut to a rounded rectangle.
+    template <typename Fn>
+    void DropGroup(D2D1_RECT_F clip, float rad, float alpha, Fn&& fn) {
+        if (alpha <= 0.01f) return;
+        ComPtr<ID2D1RoundedRectangleGeometry> mask;
+        if (rad > 0.0f) d2dFactory_->CreateRoundedRectangleGeometry(D2D1::RoundedRect(clip, rad, rad), &mask);
+        ID2D1Layer* layer = AcquireLayer();
+        if (layer) target_->PushLayer(D2D1::LayerParameters(clip, mask.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), alpha), layer);
+        fn();
+        if (layer) target_->PopLayer();
+    }
+    // The same, cut to the island's own outline.
+    template <typename Fn>
+    void DropInside(D2D1_RECT_F rect, float alpha, Fn&& fn) {
+        if (alpha <= 0.01f) return;
+        ComPtr<ID2D1Geometry> mask = CreateIslandMaskGeometry(rect, ContentIslandRadius(rect.bottom - rect.top), CurrentSettings()->notchStyle);
+        ID2D1Layer* layer = AcquireLayer();
+        if (layer) target_->PushLayer(D2D1::LayerParameters(rect, mask.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), alpha), layer);
+        fn();
+        if (layer) target_->PopLayer();
+    }
+    // Drawn smaller or bigger around c. For letters that grow and shrink: a font size for every step would each be kept.
+    template <typename Fn>
+    void DropScaled(D2D1_POINT_2F c, float k, Fn&& fn) {
+        if (k < 0.02f) return;
+        D2D1_MATRIX_3X2_F was;
+        target_->GetTransform(&was);
+        if (std::fabs(k - 1.0f) > 0.001f) target_->SetTransform(D2D1::Matrix3x2F::Scale(k, k, c) * *D2D1::Matrix3x2F::ReinterpretBaseType(&was));
+        fn();
+        target_->SetTransform(was);
+    }
+    // A card of a fixed size, centred on the island while it grows and pinned to its top.
+    static DropAt DropCard(D2D1_RECT_F rect, float w) { return DropAt{(rect.left + rect.right) * 0.5f - w * 0.5f, rect.top}; }
+
+    void DropHitsBegin(D2D1_RECT_F rect) {
         g_dropHit.rect = rect;
         g_dropHit.scale = CurrentSettings()->sizeScale;
         g_dropHit.stamp = GetTickCount64();
+        g_dropSpots.clear();
+    }
+    void DropSpotAdd(D2D1_RECT_F r, DropSpotKind kind, uint64_t key = 0) { g_dropSpots.push_back({r, kind, key}); }
+    static bool DropHovered(DropSpotKind kind, uint64_t key = 0) { return g_dropHover.kind == kind && g_dropHover.key == key; }
 
-        const float w = rect.right - rect.left;
-        const float h = rect.bottom - rect.top;
-        if (h < 34.0f || w < 170.0f) return;
-        const DropSnapshot& d = state.drop;
-        const float cy = (rect.top + rect.bottom) * 0.5f;
+    // An eased 0..1 switch, remembered by name. One that wasn't on screen in the last frame starts where it should be.
+    float DropEase(uint64_t id, bool on, double now, float seconds = 0.14f) {
+        if (dropEase_.size() > 400) dropEase_.clear();
+        DropEased& e = dropEase_[id];
+        const float to = on ? 1.0f : 0.0f;
+        if (e.frame == 0 || e.frame + 1 < dropFrame_) e.v = to;
+        const float dt = Clamp(float(now - e.at), 0.0f, 0.034f);
+        e.at = now;
+        e.frame = dropFrame_;
+        e.v = to > e.v ? std::min(to, e.v + dt / seconds) : std::max(to, e.v - dt / seconds);
+        if (e.v != to) DropMoving(now);
+        return SmoothStep01(e.v);
+    }
+    static uint64_t DropId(DropSpotKind kind, uint64_t key) { return (uint64_t(kind) << 56) | (key & 0x007FFFFFFFFFFFFFull); }
 
-        // Badge: the file's own icon when we have one, a glyph otherwise.
-        const float badgeSz = std::min(46.0f, h - 18.0f);
-        const D2D1_RECT_F badge = D2D1::RectF(rect.left + 12.0f, cy - badgeSz * 0.5f,
-                                              rect.left + 12.0f + badgeSz, cy + badgeSz * 0.5f);
-        const float br = badgeSz * 0.32f;
-        target_->FillRoundedRectangle(D2D1::RoundedRect(badge, br, br), raisedStrongBrush_.Get());
-        if (d.icon) {
-            DrawRoundedBitmapPixels(*d.icon, D2D1::RectF(badge.left + 5, badge.top + 5, badge.right - 5, badge.bottom - 5),
-                                    br * 0.6f, dropIconBitmap_, dropIconGeneration_, 1.0f);
-        } else {
-            const wchar_t* glyph = d.mode == DropMode::Error ? L"\uE783"
-                                   : d.mode == DropMode::Info    ? L""
-                                                                 : L"";
-            textBrush_->SetOpacity(0.95f);
-            DrawCenteredGlyph(glyph, badge, textBrush_.Get());
-        }
-
-        // Result badge.
-        D2D1_COLOR_F dotColor = material_.accent;
-        if (d.mode == DropMode::Received) dotColor = D2D1::ColorF(0.19f, 0.83f, 0.38f, 1.0f);
-        if (d.mode == DropMode::Error) dotColor = D2D1::ColorF(1.0f, 0.27f, 0.23f, 1.0f);
-        if (d.mode != DropMode::Info) {
-            if (ID2D1SolidColorBrush* dot = AcquireBrush(dotColor)) {
-                target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(badge.right - 3.0f, badge.bottom - 3.0f), 5.0f, 5.0f),
-                                     dot);
+    // A picture filling a rounded rectangle, cropped to fit.
+    void DropPicture(const PixelsRef& p, D2D1_RECT_F r, float rad, float alpha, double now) {
+        if (!p || alpha <= 0.01f || r.right - r.left < 0.5f || r.bottom - r.top < 0.5f) return;
+        const BitmapPixels* key = &*p;
+        auto found = dropBitmaps_.find(key);
+        if (found == dropBitmaps_.end()) {
+            if (dropBitmaps_.size() >= 48) {
+                for (auto it = dropBitmaps_.begin(); it != dropBitmaps_.end();) it = now - it->second.usedAt > 5.0 ? dropBitmaps_.erase(it) : std::next(it);
+                if (dropBitmaps_.size() >= 48) dropBitmaps_.clear();
             }
-        }
-
-        const int buttons = DropButtonCount(d);
-        const float tx = badge.right + 12.0f;
-        const float textRight = buttons ? rect.left + DropLayout::BtnLeft(w, buttons, 0) - 10.0f : rect.right - 16.0f;
-        textBrush_->SetOpacity(0.97f);
-        DrawLine(d.title, textFormat_.Get(), tx, textRight - tx, cy - 9.0f, textBrush_.Get());
-        mutedBrush_->SetOpacity(0.78f);
-        DrawLine(d.subtitle, smallTextFormat_.Get(), tx, textRight - tx, cy + 9.0f, mutedBrush_.Get());
-
-
-        static const wchar_t* kThree[] = {L"Copy", L"Open", L"Folder"};
-        for (int i = 0; i < buttons; ++i) {
-            const float left = rect.left + DropLayout::BtnLeft(w, buttons, i);
-            const D2D1_RECT_F b = D2D1::RectF(left, cy - DropLayout::kBtnH * 0.5f, left + DropLayout::kBtnW,
-                                              cy + DropLayout::kBtnH * 0.5f);
-            ID2D1SolidColorBrush* fill = i == 0 ? AcquireBrush(WithAlpha(material_.accent, 0.24f))
-                                                : raisedStrongBrush_.Get();
-            if (fill) target_->FillRoundedRectangle(D2D1::RoundedRect(b, 10.0f, 10.0f), fill);
-            const wchar_t* label = Loc(buttons == 1 ? (d.link.rfind(L"steam://", 0) == 0 ? L"Play" : L"Open") : kThree[i]);
-            if (boldTextFormat_) {
-                textBrush_->SetOpacity(0.96f);
-                target_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), boldTextFormat_.Get(), b,
-                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            if (!p->width || !p->height || p->bgra.size() < size_t(p->width) * p->height * 4) return;
+            DropBitmap b;
+            b.source = p;   // keeps the address from being used again
+            if (FAILED(target_->CreateBitmap(D2D1::SizeU(p->width, p->height), p->bgra.data(), p->width * 4,
+                                             D2D1::BitmapProperties(D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED)), &b.bitmap))) {
+                return;
             }
+            found = dropBitmaps_.emplace(key, std::move(b)).first;
         }
-        textBrush_->SetOpacity(0.96f);
-        mutedBrush_->SetOpacity(0.75f);
+        found->second.usedAt = now;
+        ComPtr<ID2D1BitmapBrush> brush;
+        if (FAILED(target_->CreateBitmapBrush(found->second.bitmap.Get(), &brush)) || !brush) return;
+        const float w = r.right - r.left, h = r.bottom - r.top, pw = float(p->width), ph = float(p->height), k = std::max(w / pw, h / ph);
+        brush->SetTransform(D2D1::Matrix3x2F::Scale(k, k) * D2D1::Matrix3x2F::Translation((r.left + r.right - pw * k) * 0.5f, (r.top + r.bottom - ph * k) * 0.5f));
+        brush->SetOpacity(alpha);
+        rad = std::min({rad, w * 0.5f, h * 0.5f});
+        target_->FillRoundedRectangle(D2D1::RoundedRect(r, rad, rad), brush.Get());
     }
 
+    // A name that keeps its start and its end when it's too long.
+    std::wstring DropFit(const std::wstring& s, float px, float maxW, const Settings& settings) {
+        const std::wstring key = std::to_wstring(int(px * 10)) + L"|" + std::to_wstring(int(maxW)) + L"|" + s;
+        if (auto it = dropFit_.find(key); it != dropFit_.end()) return it->second;
+        if (dropFit_.size() > 120) dropFit_.clear();
+        return dropFit_[key] = SkyUI::FitMiddle(SkyUiFor(settings, 1.0f), s, px, kDropSemi, maxW);
+    }
+
+    // Two small landscapes for the page before a phone is connected: hills in haze under a low sun.
+    const PixelsRef& DropScene(int v) {
+        if (dropScene_[v]) return dropScene_[v];
+        struct Look { float top[3], low[3], hill[3]; float sunX, sunY; };
+        static const Look looks[] = {{{64, 118, 190}, {250, 196, 150}, {36, 62, 84}, 178, 96}, {{46, 40, 92}, {255, 138, 96}, {44, 24, 58}, 84, 132}};
+        const Look& k = looks[v];
+        BitmapPixels px;
+        px.width = px.height = 128;
+        px.bgra.resize(128 * 128 * 4);
+        for (int iy = 0; iy < 128; ++iy) {
+            for (int ix = 0; ix < 128; ++ix) {
+                const float x = ix * 2.0f, y = iy * 2.0f, t = std::min(1.0f, y / 170.0f);
+                float c[3];
+                for (int i = 0; i < 3; ++i) c[i] = DropMix(k.top[i], k.low[i], t * t);
+                const float sd = std::hypot(x - k.sunX, y - k.sunY);
+                const float sun = Clamp((22.0f - sd) * 0.6f, 0.0f, 1.0f), halo = std::exp(-sd * sd / 3600.0f) * 0.45f;
+                for (int i = 0; i < 3; ++i) c[i] = DropMix(c[i], i == 2 ? 214.0f : i == 1 ? 240.0f : 255.0f, std::max(sun, halo));
+                for (int layer = 0; layer < 4; ++layer) {
+                    const float f = 0.011f + layer * 0.006f, ph = v * 1.9f + layer * 2.3f;
+                    const float ridge = 138.0f + layer * 27.0f + 17.0f * std::sin(x * f + ph) + 8.0f * std::sin(x * f * 2.7f + ph * 1.7f) + 2.5f * std::sin(x * 0.21f + ph);
+                    const float into = Clamp((y - ridge) * 0.5f + 0.5f, 0.0f, 1.0f), haze = std::max(0.0f, 0.62f - layer * 0.2f);
+                    for (int i = 0; i < 3; ++i) c[i] = DropMix(c[i], DropMix(k.hill[i], k.low[i], haze), into);
+                }
+                uint8_t* p = px.bgra.data() + (size_t(iy) * 128 + ix) * 4;
+                for (int i = 0; i < 3; ++i) p[2 - i] = uint8_t(std::clamp(c[i], 0.0f, 255.0f));
+                p[3] = 255;
+            }
+        }
+        return dropScene_[v] = PixelsRef(std::move(px));
+    }
+
+    // A soft round light.
+    void DropGlow(D2D1_POINT_2F c, float r, D2D1_COLOR_F col) {
+        if (r < 1.0f) return;
+        const D2D1_GRADIENT_STOP stops[] = {{0.0f, col}, {0.55f, DropFade(col, 0.35f)}, {1.0f, DropFade(col, 0.0f)}};
+        ComPtr<ID2D1GradientStopCollection> set;
+        ComPtr<ID2D1RadialGradientBrush> brush;
+        if (FAILED(target_->CreateGradientStopCollection(stops, 3, &set)) ||
+            FAILED(target_->CreateRadialGradientBrush(D2D1::RadialGradientBrushProperties(c, D2D1::Point2F(0, 0), r, r), set.Get(), &brush))) {
+            return;
+        }
+        target_->FillEllipse(D2D1::Ellipse(c, r, r), brush.Get());
+    }
+
+    // The phone as a picture of progress: an outline that fills from the bottom. wave: the level's surface moves.
+    void DropPhone(const DropAt& b, float cx, float cy, float h, float fill, D2D1_COLOR_F line, D2D1_COLOR_F level, double wave = 0.0) {
+        const float w = h * 0.56f, l = cx - w * 0.5f, top = cy - h * 0.5f, rad = h * 0.15f;
+        DropFill(b.R(l, top, l + w, top + h), rad, DropVeil(0.07f * line.a));
+        if (fill > 0.001f) {
+            DropGroup(b.R(l + 1, top + 1, l + w - 1, top + h - 1), rad - 1, 1.0f, [&] {
+                const float y = top + h - 1 - (h - 2) * std::min(fill, 1.0f);
+                ComPtr<ID2D1PathGeometry> g;
+                ComPtr<ID2D1GeometrySink> s;
+                ID2D1SolidColorBrush* brush = AcquireBrush(level);
+                if (!brush || FAILED(d2dFactory_->CreatePathGeometry(&g)) || FAILED(g->Open(&s))) return;
+                s->BeginFigure(b.P(l, top + h), D2D1_FIGURE_BEGIN_FILLED);
+                const float amp = wave > 0 && fill < 0.995f ? h * 0.018f : 0.0f;
+                const float phase = float(std::fmod(wave * 7.0, 6.283185307179586));
+                for (int i = 0; i <= 12; ++i) s->AddLine(b.P(l + w * i / 12.0f, y + amp * std::sin(i * 0.9f + phase)));
+                s->AddLine(b.P(l + w, top + h));
+                s->EndFigure(D2D1_FIGURE_END_CLOSED);
+                s->Close();
+                target_->FillGeometry(g.Get(), brush);
+            });
+        }
+        DropLine(b.R(l, top, l + w, top + h), rad, line, h > 40 ? 1.8f : 1.5f);
+        DropFill(b.R(cx - w * 0.14f, top + h * 0.075f, cx + w * 0.14f, top + h * 0.075f + std::max(1.2f, h * 0.03f)), h * 0.02f, line);
+    }
+
+    // A button, and its place for clicks. main: the one action that matters most. Returns its right edge.
+    float DropButton(const DropAt& b, const wchar_t* text, const wchar_t* glyph, float l, float cy, bool main, DropSpotKind kind, uint64_t key, double now,
+                     float h = 30.0f, bool enabled = true) {
+        const float tw = text ? UiTextWidth(text, 12.5f, kDropSemi) : 0.0f;
+        const float w = text ? tw + (glyph ? 46.0f : 30.0f) : h, cx = l + w * 0.5f;
+        const float hover = DropEase(DropId(kind, key), enabled && DropHovered(kind, key), now);
+        const bool down = enabled && g_dropPress.kind == kind && g_dropPress.key == key;
+        const float k = 1.0f - 0.04f * DropEase(DropId(kind, key) | (1ull << 55), down, now, 0.07f);
+        const D2D1_COLOR_F ink = main ? DropOnAccent() : DropWhite();
+        DropFill(b.R(cx - w * 0.5f * k, cy - h * 0.5f * k, cx + w * 0.5f * k, cy + h * 0.5f * k), h * 0.5f, main ? DropAccentLit(hover) : DropVeil(0.10f + 0.09f * hover));
+        if (glyph) UiGlyph(glyph, b.P(text ? l + 19.0f : cx, cy), 12.5f, ink);
+        if (text) UiText(text, b.x0 + (glyph ? l + 32.0f : cx), b.y0 + cy - 0.5f, 12.5f, kDropSemi, ink, tw + 8.0f, glyph ? kDropLeft : kDropMid);
+        if (enabled) DropSpotAdd(b.R(l - 2, cy - h * 0.5f - 3, l + w + 2, cy + h * 0.5f + 3), kind, key);
+        return l + w;
+    }
+
+    // The white plate with code 1 turning into code 2 cell by cell (swap 0..1), then flying apart from the middle
+    // (burst 0..1) to make room for the "connected" picture.
+    void DropQrPlate(const DropAt& b, float l, float t, float size, const DropPairSnapshot& c, float swap, float burst) {
+        DropFill(b.R(l, t, l + size, t + size), 14.0f, D2D1::ColorF(1, 1, 1, 1.0f - SmoothStep01(DropSpan(burst, 0.0f, 0.75f))));
+        ID2D1SolidColorBrush* ink = AcquireBrush(burst > 0.12f ? DropAccent() : D2D1::ColorF(0.02f, 0.03f, 0.05f, 1.0f));
+        if (!ink || burst >= 1.0f) return;
+        for (int which = 0; which < 2; ++which) {
+            const DropPairSnapshot::Code& q = which ? c.pair : c.app;
+            if (q.size <= 0 || !q.modules || q.modules->size() < size_t(q.size) * q.size || (which == 0 && swap >= 1.0f) || (which == 1 && swap <= 0.0f)) continue;
+            const float m = size / float(q.size + 6), o = m * 3.0f;
+            for (int y = 0; y < q.size; ++y) {
+                for (int x = 0; x < q.size; ++x) {
+                    if (!(*q.modules)[size_t(y) * q.size + x]) continue;
+                    const float turn = DropHash(x / 2, y / 2) * 0.7f;
+                    float k = SmoothStep01(DropSpan(swap, turn, turn + 0.3f));
+                    if (which == 0) k = 1.0f - k;
+                    float cx = l + o + (x + 0.5f) * m, cy = t + o + (y + 0.5f) * m, grow = 1.0f;
+                    if (burst > 0.0f) {
+                        const float dx = cx - l - size * 0.5f, dy = cy - t - size * 0.5f, dist = std::hypot(dx, dy) / (size * 0.7f);
+                        const float go = SmoothStep01(DropSpan(burst, dist * 0.45f, dist * 0.45f + 0.5f));
+                        cx += dx * go * 0.35f, cy += dy * go * 0.35f;
+                        grow = 1.0f - go;
+                    }
+                    // A hair of overlap, so neighbouring squares never show a seam.
+                    const float r = m * 0.5f * k * grow + (k * grow > 0.98f ? 0.16f : 0.0f);
+                    if (r > 0.02f) target_->FillRectangle(b.R(cx - r, cy - r, cx + r, cy + r), ink);
+                }
+            }
+        }
+    }
+
+    // Connecting a phone: the code on the left, what to do on the right, then "connected", then it leaves as a pill.
+    // A friend without the app: one code for any phone's camera, then how far their download is.
+    void DrawDropGuest(const DropGuestSnapshot& g, D2D1_RECT_F rect, const Settings& settings, double now) {
+        const bool done = g.step == 3;
+        const double doneAt = done ? g.stepAt : 1e12;
+        DropMovingFrom(now, g.shownAt, 1.0);
+        DropMovingFrom(now, g.stepAt, 1.0);
+        dropGuestShown_ = g.step == 1 ? 0.0f : TransferReducedMotion() ? g.progress : dropGuestShown_ + (g.progress - dropGuestShown_) * 0.18f;
+        if (g.step == 2 && std::fabs(g.progress - dropGuestShown_) > 0.002f) DropMoving(now);
+        DropInside(rect, DropIn(now, g.shownAt + 0.1, 0.25), [&] {
+            const DropAt b = DropCard(rect, DropLayout::kGuestWidth);
+            DropSpotAdd(rect, DropSpotKind::Card);
+            DropPairSnapshot code;
+            code.app = g.code;
+            DropQrPlate(b, 20, 20, 156, code, 0.0f, 0.0f);
+            DropFill(b.R(24, 24, 172, 172), 12, D2D1::ColorF(1, 1, 1, 0.85f * DropIn(now, doneAt, 0.3)));
+            const float tick = DropPop(now, doneAt);
+            if (tick > 0.02f) {
+                FillCircle(b.P(98, 98), 30.0f * tick, DropGreen());
+                UiGlyph(L"\xE73E", b.P(98, 98), 24.0f, DropCheckInk(Clamp(tick, 0.0f, 1.0f)));
+            }
+            DropText(b, DropFit(g.title, 14.5f, 178, settings), 196, 46, 14.5f, DropWhite(), kDropSemi, kDropLeft, 184);
+            DropText(b, done ? Loc(L"Your friend has it") : g.step == 2 ? Loc(L"Your friend is getting it") : Loc(L"Scan with any phone camera"), 196, 68, 12,
+                     done ? DropGreen() : g.step == 2 ? DropAccent() : DropWhite(), kDropNormal, kDropLeft, 190);
+            if (g.step == 1) {
+                DropText(b, g.ask ? Loc(L"If Windows asks, choose Allow") : Loc(L"On your Wi-Fi or hotspot"), 196, 94, 11.5f, g.ask ? DropAmber() : DropGrey(), kDropNormal, kDropLeft, 190);
+                DropText(b, Loc(L"Works once, for 10 minutes"), 196, 111, 11.5f, DropGrey(), kDropNormal, kDropLeft, 190);
+            } else {
+                DropFill(b.R(196, 92, 372, 96), 2, DropVeil(0.14f));
+                DropFill(b.R(196, 92, 196 + 176 * Clamp(done ? 1.0f : dropGuestShown_, 0.0f, 1.0f), 96), 2, done ? DropGreen() : DropAccent());
+            }
+            DropButton(b, done ? Loc(L"Done") : Loc(L"Stop"), nullptr, 196, 152, false, DropSpotKind::GuestStop, 0, now);
+        });
+    }
+
+    void DrawDropPair(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, double now) {
+        DropHitsBegin(rect);
+        if (DropGuestUp(state, now)) return DrawDropGuest(state.dropGuest, rect, settings, now);
+        const DropPairSnapshot& c = state.dropPair;
+        constexpr double kNever = 1e12;
+        const bool linked = c.step >= 3;
+        const double have = c.step == 1 ? kNever : c.step == 2 && c.stepAt > c.shownAt ? c.stepAt : -kNever;   // a phone known from before starts at step 2
+        const double link = linked ? c.stepAt : kNever, shrink = linked ? c.stepAt + DropLayout::kPairDoneSeconds : kNever;
+        const double rest = linked ? c.expiresAt - 0.15 : kNever;
+        for (const double at : {c.shownAt, have, link, shrink, rest}) {
+            if (std::fabs(at) < kNever * 0.5) DropMovingFrom(now, at, 1.4);
+        }
+        const bool still = TransferReducedMotion();
+
+        DropInside(rect, DropIn(now, c.shownAt + 0.12, 0.3) * DropOut(now, shrink, 0.14), [&] {
+            const DropAt b = DropCard(rect, DropLayout::kPairWidth);
+            if (!linked) DropSpotAdd(rect, DropSpotKind::Card);
+            const float swap = Clamp(float((now - have - 0.08) / 0.75), 0.0f, 1.0f), burst = Clamp(float((now - link) / 0.8), 0.0f, 1.0f);
+            DropQrPlate(b, 22, 22, 168, c, swap, burst);
+            const float x = 212, textW = 208;
+            const float a1 = DropOut(now, have + 0.05, 0.16), a2 = DropIn(now, have + 0.25, 0.3) * DropOut(now, link, 0.15), a3 = DropIn(now, link + 0.25, 0.3);
+            // Two steps, so you always see how much is left.
+            const float done[2] = {DropIn(now, have + 0.1, 0.4), DropIn(now, link, 0.4)};
+            for (int i = 0; i < 2; ++i) {
+                const float l = x + i * 34.0f;
+                DropFill(b.R(l, 33, l + 28, 36), 1.5f, DropVeil(0.16f));
+                if (i == 0 || now >= have) DropFill(b.R(l, 33, l + 28, 36), 1.5f, DropMix(DropAccent(), DropGreen(), done[i]));
+            }
+            DropText(b, now >= link ? Loc(L"All set") : now < have + 0.15 ? Loc(L"Step 1 of 2") : Loc(L"Step 2 of 2"), x + 76, 34.5f, 11, DropGrey());
+            if (a1 > 0.01f) {
+                DropText(b, Loc(L"Get the phone app"), x, 64, 18, DropWhite(a1), kDropSemi, kDropLeft, textW);
+                DropText(b, Loc(L"Point your phone\u2019s camera at the"), x, 90, 12.5f, DropGrey(a1), kDropNormal, kDropLeft, textW);
+                DropText(b, Loc(L"code. It downloads the app."), x, 107, 12.5f, DropGrey(a1), kDropNormal, kDropLeft, textW);
+                DropText(b, Loc(L"Android may ask you to allow it."), x, 124, 12.5f, DropGrey(a1), kDropNormal, kDropLeft, textW);
+                DropGroup(rect, 0, a1, [&] { DropButton(b, Loc(L"I have the app"), nullptr, x, 163, false, DropSpotKind::HaveApp, 0, now, 32, c.step == 1); });
+            }
+            if (a2 > 0.01f) {
+                const DropAt m = b.Moved(0, (1.0f - DropIn(now, have + 0.25, 0.3)) * 8.0f);
+                DropText(m, Loc(L"Connect it"), x, 64, 18, DropWhite(a2), kDropSemi, kDropLeft, textW);
+                DropText(m, Loc(L"In the app, tap Scan code, then"), x, 90, 12.5f, DropGrey(a2), kDropNormal, kDropLeft, textW);
+                DropText(m, Loc(L"point it here."), x, 107, 12.5f, DropGrey(a2), kDropNormal, kDropLeft, textW);
+                if (!linked) {
+                    const float wait = still ? 0.0f : 0.5f + 0.5f * float(std::sin(now * 4.5));
+                    DropRing(m.P(x + 5, 163), 5.0f + 4.0f * wait, 1.2f, DropAccent(0.55f * a2 * (1.0f - wait * 0.7f)));
+                    if (!still) DropPulse(now);
+                }
+                FillCircle(m.P(x + 5, 163), 3.6f, linked ? DropGreen(a2) : DropAccent(a2));
+                DropText(m, linked ? std::wstring(Loc(L"Found")) + L" " + c.phone : std::wstring(Loc(L"Waiting for your phone")), x + 18, 162.5f, 12.5f, DropWhite(a2), kDropSemi,
+                         kDropLeft, textW - 18);
+            }
+            // Connected: the code's squares fly apart and the phone stands in their place.
+            if (a3 > 0.01f) {
+                const float p = DropPop(now, link + 0.3), q = DropPop(now, link + 0.5);
+                DropGlow(b.P(106, 106), 96.0f * p, DropGreen(0.22f));
+                DropPhone(b, 106, 106, 112.0f * std::max(0.02f, p), 0, DropWhite(0.93f), DropAccent());
+                if (q > 0.02f) {
+                    FillCircle(b.P(106, 106), 17.0f * q, DropGreen());
+                    UiGlyph(L"\xE73E", b.P(106, 106), 14.0f, DropCheckInk(Clamp(q, 0.0f, 1.0f)));
+                }
+                const DropAt m = b.Moved(0, (1.0f - a3) * 8.0f);
+                DropText(m, c.phone + L" " + Loc(L"connected"), x, 64, 18, DropWhite(a3), kDropSemi, kDropLeft, textW);
+                DropText(m, Loc(L"Drop a file on the island to send it."), x, 90, 12.5f, DropGrey(a3), kDropNormal, kDropLeft, textW + 8);
+                DropText(m, Loc(L"Share to Island on the phone to"), x, 107, 12.5f, DropGrey(a3), kDropNormal, kDropLeft, textW);
+                DropText(m, Loc(L"send it here."), x, 124, 12.5f, DropGrey(a3), kDropNormal, kDropLeft, textW);
+                UiGlyph(L"\xE72E", m.P(x + 6, 166), 11.0f, DropGrey(a3));
+                DropText(m, Loc(L"Only these two devices can read it"), x + 19, 165.5f, 11.5f, DropGrey(a3), kDropNormal, kDropLeft, textW - 11);
+            }
+            // Closes it; shows under the mouse only.
+            const float near1 = linked ? 0.0f : DropEase(DropId(DropSpotKind::Close, 1), g_dropHover.kind != DropSpotKind::None, now);
+            if (near1 > 0.01f) {
+                const float hot = DropEase(DropId(DropSpotKind::Close, 0), DropHovered(DropSpotKind::Close), now);
+                FillCircle(b.P(410, 22), 11.0f, DropVeil((0.08f + 0.12f * hot) * near1));
+                UiGlyph(L"\xE711", b.P(410, 22), 9.0f, DropWhite((0.6f + 0.4f * hot) * near1));
+            }
+            if (!linked) DropSpotAdd(b.R(396, 8, 424, 36), DropSpotKind::Close);
+        });
+        if (now < shrink) return;
+        DropInside(rect, DropIn(now, shrink + 0.18, 0.25) * DropOut(now, rest, 0.15), [&] {
+            const DropAt b = DropCard(rect, DropLayout::kPairPillWidth);
+            const int battery = state.phone.battery;
+            DropPhone(b, 30, 28, 32, battery >= 0 ? battery / 100.0f : 1.0f, DropWhite(0.93f), DropGreen(0.8f));
+            DropText(b, c.phone, 52, 20, 13.5f, DropWhite(), kDropSemi, kDropLeft, 180);
+            DropText(b, state.phone.link == 2 ? Loc(L"Connected through your relay") : Loc(L"Connected on this Wi-Fi"), 52, 37, 11.5f, DropGrey(), kDropNormal, kDropLeft, 190);
+            if (battery >= 0) DropText(b, std::to_wstring(battery) + L"%", 280, 28, 13, DropGreen(), kDropSemi, kDropEnd, 60);
+        });
+    }
+
+    // A file over the island: where to let go. The phone takes most of the room, the tray stays one move away.
+    void DrawDropTarget(const SharedState& state, D2D1_RECT_F rect, bool tray, double now) {
+        if (dropTargetFrame_ + 1 < dropFrame_) dropTargetAt_ = now;
+        dropTargetFrame_ = dropFrame_;
+        DropMovingFrom(now, dropTargetAt_, 0.5);
+        const int zone = g_dropZoneHover.load(std::memory_order_relaxed);
+        const int kind = g_dragKind.load(std::memory_order_relaxed);
+        const bool here = state.phone.link != 0, link = kind == 1, friends = kind == 0, split = tray || link || friends;
+        const bool stay = tray && g_dropTrayFirst.load(std::memory_order_relaxed);   // the big half is the tray's
+        DropInside(rect, DropIn(now, dropTargetAt_ + 0.06, 0.22), [&] {
+            const DropAt b = DropCard(rect, DropLayout::kTargetWidth);
+            const float right = split ? DropLayout::kTargetSplit - 5.0f : 406.0f, px = right - 44.0f;
+            const float hot = DropEase(1, zone == (stay ? 1 : 2), now), keep = DropEase(2, zone == (stay ? 2 : 1), now);
+            const auto area = [&](float l, float r, float k, float base, float t = 14, float e = 142, float rad = 30) {
+                DropFill(b.R(l, t, r, e), rad, DropMix(DropVeil(base), DropAccent(0.20f), k));
+                if (k > 0.02f) DropLine(b.R(l + 0.8f, t + 0.8f, r - 0.8f, e - 0.8f), rad - 0.6f, DropAccent(0.9f * k), 1.6f);
+            };
+            area(14, right, hot, 0.07f);
+            if (stay) UiGlyph(L"\xE7B8", b.P(px, 78), 38.0f + 4.0f * hot, DropMix(DropWhite(0.57f), DropWhite(), hot));
+            else DropPhone(b, px, 78, 78.0f + 6.0f * hot, 0, DropMix(DropWhite(0.57f), DropWhite(), hot), DropAccent());
+            if (!stay && hot > 0.02f && !TransferReducedMotion()) {
+                const float wave = float(std::fmod(now * 1.1, 1.0));
+                for (int i = 0; i < 2; ++i) {   // it is listening
+                    const float k = std::fmod(wave + i * 0.5f, 1.0f);
+                    DropRing(b.P(px, 78), 16.0f + 46.0f * k, 1.3f, DropAccent(0.5f * (1.0f - k) * hot));
+                }
+                DropMoving(now);
+            }
+            if (stay) {
+                DropText(b, Loc(L"File Tray"), 36, 104, 16, DropWhite(), kDropSemi, kDropLeft, px - 62);
+                DropText(b, Loc(L"Let go to keep it here"), 36, 123, 12, DropMix(DropGrey(), DropAccent(), hot), kDropSemi, kDropLeft, px - 62);
+            } else {
+                DropText(b, state.phone.name.empty() ? std::wstring(Loc(L"Your phone")) : state.phone.name, 36, 104, 16, DropWhite(), kDropSemi, kDropLeft, px - 62);
+                DropText(b, here && link ? Loc(L"Let go to open it there") : here ? Loc(L"Let go to send") : Loc(L"Let go: it sends when it\u2019s back"), 36, 123, 12, DropMix(DropGrey(), here ? DropAccent() : DropAmber(), hot),
+                         kDropSemi, kDropLeft, px - 62);
+            }
+            const float left = DropLayout::kTargetSplit + 5.0f;
+            const D2D1_COLOR_F ink = DropMix(DropGrey(), DropWhite(), keep);
+            if (friends) {   // someone without the app; with the tray on, the two share the right end
+                const float pal = DropEase(3, zone == 3, now);
+                const D2D1_COLOR_F lit = DropMix(DropGrey(), DropWhite(), pal);
+                if (tray) {
+                    area(left, 406, pal, 0.05f, 14, 73, 22);
+                    area(left, 406, keep, 0.05f, 83, 142, 22);
+                    UiGlyph(L"\xE716", b.P(349, 35), 17, lit);
+                    DropText(b, Loc(L"A friend"), 349, 57, 12, lit, kDropSemi, kDropMid, 106);
+                    UiGlyph(stay ? L"\xE8EA" : L"\xE7B8", b.P(349, 104), 17, ink);
+                    DropText(b, stay ? Loc(L"To phone") : Loc(L"Keep in tray"), 349, 126, 12, ink, kDropSemi, kDropMid, 106);
+                } else {
+                    area(left, 406, pal, 0.05f);
+                    UiGlyph(L"\xE716", b.P(349, 62), 26, lit);
+                    DropText(b, Loc(L"A friend"), 349, 104, 14, DropWhite(), kDropSemi, kDropMid, 106);
+                    DropText(b, Loc(L"No app needed"), 349, 123, 11.5f, DropMix(DropGrey(), DropAccent(), pal), kDropNormal, kDropMid, 106);
+                }
+            } else if (split) {
+                area(left, 406, keep, 0.05f);
+                UiGlyph(stay ? L"\xE8EA" : link ? L"\xE8D2" : L"\xE7B8", b.P(349, 66), 22, ink);
+                DropText(b, stay ? Loc(L"To phone") : link ? Loc(L"Send as text") : Loc(L"Keep in tray"), 349, 104, 12, ink, kDropSemi, kDropMid, 106);
+            }
+        });
+    }
+
+    static const wchar_t* DropGlyphFor(const std::wstring& name, bool text) {
+        if (text) return L"\xE8D2";
+        const std::string mime = IslandDrop::MimeForName(name);
+        return mime.rfind("image/", 0) == 0 ? L"\xE91B" : mime.rfind("video/", 0) == 0 ? L"\xE714" : mime.rfind("audio/", 0) == 0 ? L"\xE8D6" : L"\xE8A5";
+    }
+    // Something's small tile: its picture, its icon, or a symbol.
+    void DropTile(const DropAt& b, const DropSnapshot& d, float cx, float cy, float half, float rad, double now) {
+        if (half < 0.5f) return;
+        const D2D1_RECT_F r = b.R(cx - half, cy - half, cx + half, cy + half);
+        if (!d.photos.empty()) {
+            DropPicture(d.photos[0], r, rad, 1.0f, now);
+            if (d.video) UiGlyph(L"\xE768", b.P(cx, cy), 13, D2D1::ColorF(1, 1, 1, 0.95f));
+            return;
+        }
+        DropFill(r, rad, DropVeil(0.10f));
+        if (d.icon) DropPicture(d.icon, b.R(cx - half * 0.64f, cy - half * 0.64f, cx + half * 0.64f, cy + half * 0.64f), 0.0f, 1.0f, now);
+        else UiGlyph(L"\xE8D2", b.P(cx, cy), 16, DropWhite());
+    }
+
+    // The pill: something on its way, what became of it, the photos that arrived, or a message.
+    void DrawDrop(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, double now) {
+        const DropSnapshot& d = state.drop;
+        if (d.owner != dropOwner_ || (d.owner == 0 && d.since != dropOwnerSince_)) {
+            dropOwner_ = d.owner;
+            dropOwnerSince_ = d.since;
+            dropOwnerAt_ = now;
+            dropShown_ = 0.0f;
+            dropFromW_ = rect.right - rect.left;
+            recvOwner_ = 0;
+        }
+        const float dt = Clamp(float(now - dropLast_), 0.0f, 0.1f), to = Clamp(d.progress, 0.0f, 1.0f);
+        dropLast_ = now;
+        dropShown_ = to <= dropShown_ ? to : dropShown_ + (to - dropShown_) * std::min(1.0f, dt * 10.0f);
+        if (std::fabs(to - dropShown_) > 0.002f) DropMoving(now);
+        DropMovingFrom(now, dropOwnerAt_, 0.9);
+        DropMovingFrom(now, d.since, 1.2);
+        DropMovingFrom(now, d.expiresAt - 0.16, 0.2);
+        DropHitsBegin(rect);
+        switch (DropShapeOf(d)) {
+            case DropShape::Sending: DrawDropSending(d, rect, settings, now); break;
+            case DropShape::Receiving: DrawDropReceiving(d, rect, settings, now); break;
+            case DropShape::Photos: DrawDropPhotos(d, rect, settings, now); break;
+            case DropShape::Scanning: DrawDropScanning(d, rect, settings, now); break;
+            case DropShape::Side: DrawDropSide(d, rect, settings, now); break;
+            case DropShape::Message: DrawDropMessage(d, rect, settings, now); break;
+        }
+    }
+
+    // On its way to the phone: the phone at the end of the pill fills with what it has.
+    void DrawDropSending(const DropSnapshot& d, D2D1_RECT_F rect, const Settings& settings, double now) {
+        const bool ok = d.mode == DropMode::Sent, still = TransferReducedMotion();
+        const double done = ok ? d.since : 1e12;
+        const float p = ok ? 1.0f : dropShown_;
+        if (!ok && !still) DropMoving(now);
+        DropInside(rect, DropIn(now, dropOwnerAt_ + 0.05, 0.22) * DropGone(now, d, 0.15), [&] {
+            using Back = DropSnapshot::Back;
+            const DropAt b = DropCard(rect, DropLayout::kSendWidth);
+            const bool offered = ok && d.back == Back::Offered, taken = ok && d.back == Back::Taken, asked = ok && d.back == Back::Asked;
+            const bool silent = asked && now - d.backAt > kBackAnswerSeconds;   // no answer from the phone
+            const float away = taken ? DropIn(now, d.backAt, 0.3) : 0.0f, text = ok && d.back != Back::No ? 176.0f : 250.0f;
+            DropGroup(b.R(10, 10, 58, 58), 0, 1.0f - 0.65f * away, [&] { DropTile(b, d, 34, 34, 22.0f * DropPop(now, dropOwnerAt_ + 0.05), 12, now); });
+            DropText(b, DropFit(d.title, 14, text, settings), 68, 21 + (d.back != Back::No ? 4 * DropIn(now, done, 0.2) : 0), 14, DropWhite(), kDropSemi, kDropLeft, text + 6);
+            const std::wstring line = taken ? Loc(L"Taken back")
+                                      : silent ? (d.viaRelay ? Loc(L"Off your relay \u00b7 no answer from the phone") : Loc(L"Your phone didn't answer"))
+                                      : asked ? Loc(L"Taking it back\u2026")
+                                      : d.back == Back::Used ? Loc(L"Already opened on your phone") : d.subtitle;
+            const bool amber = taken || silent || d.back == Back::Used;
+            DropText(b, line, 68, 38 + (d.back != Back::No ? 5 * DropIn(now, done, 0.2) : 0), 11.5f, amber ? DropAmber() : asked ? DropGrey() : ok ? DropGreen() : DropGrey(), kDropNormal, kDropLeft,
+                     offered ? text + 6 : 262);
+            const float bar = DropOut(now, done, 0.2);
+            DropFill(b.R(68, 52, 318, 55), 1.5f, DropVeil(0.14f * bar));
+            DropFill(b.R(68, 52, 68 + 250 * p, 55), 1.5f, DropAccent(bar));
+            // The phone fills up. Then a file's place is taken by "Take back", and a ring that runs out with it.
+            const float phone = d.back == Back::No ? 1.0f : DropOut(now, done, 0.15);
+            if (phone > 0.01f) {
+                DropPhone(b, 358, 34, 42, p, DropWhite(0.93f * phone), DropFade(DropMix(DropAccent(), DropGreen(), DropIn(now, done, 0.2)), phone), still ? 0.0 : now);
+                const float q = d.back == Back::No ? DropPop(now, done) : 0.0f;
+                if (q > 0.02f) UiGlyph(L"\xE73E", b.P(358, 35), 13, DropCheckInk(Clamp(q, 0.0f, 1.0f)));
+            }
+            if (offered) {
+                DropGroup(b.R(240, 10, 384, 58), 0, DropIn(now, done + 0.08, 0.2), [&] {
+                    const float left = Clamp(float((d.expiresAt - now) / 5.0), 0.0f, 1.0f), w = UiTextWidth(Loc(L"Take back"), 12.5f, kDropSemi) + 30.0f;
+                    DropButton(b, Loc(L"Take back"), nullptr, 350 - w, 34, false, DropSpotKind::TakeBack, d.owner, now);
+                    DropRing(b.P(365, 34), 6.5f, 1.8f, DropWhite(0.18f));
+                    DropRingPart(b.P(365, 34), 6.5f, 1.8f, left, DropWhite());
+                });
+                DropMoving(now);
+            } else if (taken) {
+                UiGlyph(L"\xE7A7", b.P(358, 34), std::max(1.0f, 15 * DropPop(now, d.backAt)), DropAmber());
+            }
+        });
+    }
+
+    // Arriving from the phone: each photo develops from the bottom as its bytes land.
+    void DrawDropReceiving(const DropSnapshot& d, D2D1_RECT_F rect, const Settings& settings, double now) {
+        DropInside(rect, 1.0f, [&] {
+            const DropAt b = DropCard(rect, DropLayout::kReceiveWidth), mid{(rect.left + rect.right) * 0.5f, rect.top};
+            const int count = std::max(1, d.count), tiles = std::min(3, count);
+            const float at = dropShown_ * float(count);   // 1.4: the first is here, the second is at 40%
+            const float open = DropPillOpen(rect, now), seen = DropSmooth(open * 4.0f);
+            for (int i = tiles - 1; i >= 0; --i) {
+                const float k = Clamp(at - float(i), 0.0f, 1.0f);
+                const PhotoAt r = PhotoMix(PhotoSeed(rect), PhotoStacked(i), DropSmooth(open));
+                const D2D1_RECT_F q = PhotoRect(mid, r);
+                const float e = 1.5f * DropSmooth(open);
+                if (tiles > 1) DropFill(D2D1::RectF(q.left - e, q.top - e, q.right + e, q.bottom + e), r.rad + e, WithAlpha(material_.base, seen));
+                const PixelsRef pic = i < int(d.photos.size()) ? d.photos[size_t(i)] : PixelsRef();
+                if (!pic) {
+                    DropFill(q, r.rad, DropVeil((0.10f + 0.03f * float(i)) * seen));
+                    if (i == 0 && r.hw > 6.0f) UiGlyph(DropGlyphFor(d.title, false), mid.P(r.cx, r.cy), 16.0f * r.hw / 22.0f, DropWhite(seen));
+                    continue;
+                }
+                DropPicture(pic, q, r.rad, 0.22f * seen, now);
+                target_->PushAxisAlignedClip(D2D1::RectF(q.left, q.bottom - (q.bottom - q.top) * k, q.right, q.bottom), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+                DropPicture(pic, q, r.rad, seen, now);
+                target_->PopAxisAlignedClip();
+            }
+            recvOwner_ = d.owner;
+            recvTiles_ = tiles;
+            recvTitle_ = d.title;
+            recvSub_ = d.subtitle;
+            recvEnd_ = count > 1 ? std::to_wstring(std::clamp(d.nth, 1, count)) + L" " + Loc(L"of") + L" " + std::to_wstring(count)
+                                 : std::to_wstring(int(dropShown_ * 100.0f + 0.5f)) + L"%";
+            DrawDropReceivingWords(b, DropIn(now, dropOwnerAt_ + 0.16, 0.2), settings);
+        });
+    }
+    void DrawDropReceivingWords(const DropAt& b, float a, const Settings& settings) {
+        if (a <= 0.01f) return;
+        const float x = 68.0f + 14.0f * float(recvTiles_ - 1), dx = (1.0f - a) * -10.0f;
+        DropText(b, DropFit(recvTitle_, 14, 290 - x, settings), x + dx, 25, 14, DropWhite(a), kDropSemi, kDropLeft, 296 - x);
+        DropText(b, recvSub_, x + dx, 43, 11.5f, DropFade(DropGrey(), a), kDropNormal, kDropLeft, 300 - x);
+        DropText(b, recvEnd_, 350, 34, 12.5f, DropAccent(a), kDropSemi, kDropEnd, 60);
+    }
+
+    // The photos that arrived, big enough to see, and everything you would do next.
+    void DrawDropPhotos(const DropSnapshot& d, D2D1_RECT_F rect, const Settings& settings, double now) {
+        if (heldDrop_.since != d.since || heldDrop_.photos.size() != d.photos.size() || heldDrop_.copied != d.copied) heldDrop_ = d;
+        const float gone = DropGone(now, d, 0.15);
+        const DropAt b = DropCard(rect, DropLayout::kPhotosWidth), mid{(rect.left + rect.right) * 0.5f, rect.top};
+        DropSpotAdd(rect, DropSpotKind::Card);
+        const int n = std::clamp(int(d.photos.size()), 1, 3), more = std::max(0, d.count - n);
+        const float open = DropPillOpen(rect, now), card = DropCardOpen(rect), half = PhotoHalf(n);
+        const float spread = DropSmooth(card) + std::max(0.0f, card - 1.0f), words = DropIn(now, d.since + 0.14, 0.22) * gone;
+        const float before = recvOwner_ && recvOwner_ == d.owner ? DropOut(now, d.since, 0.1) : 0.0f;
+        if (before > 0.01f) DropInside(rect, 1.0f, [&] { DrawDropReceivingWords(DropCard(rect, DropLayout::kReceiveWidth), before, settings); });
+        float any = 0.0f;
+        DropInside(rect, gone, [&] {
+            for (int i = n - 1; i >= 0; --i) {
+                if (i >= int(d.photos.size())) continue;
+                const bool away = g_dropDragged == i;
+                const float hov = away ? 0.0f : DropEase(DropId(DropSpotKind::Photo, uint64_t(i)), DropHovered(DropSpotKind::Photo, uint64_t(i)), now);
+                any = std::max(any, hov);
+                PhotoAt r = PhotoMix(PhotoMix(PhotoSeed(rect), PhotoStacked(i), DropSmooth(open)), PhotoSpread(i, n), spread);
+                r.cy -= 3.0f * hov, r.hw += 2.0f * hov, r.hh += 2.0f * hov;
+                const D2D1_RECT_F q = PhotoRect(mid, r);
+                const float seen = DropSmooth(open * 4.0f);
+                if (card < 0.5f && n > 1) DropFill(D2D1::RectF(q.left - 1.5f, q.top - 1.5f, q.right + 1.5f, q.bottom + 1.5f), r.rad + 1.5f, WithAlpha(material_.base, seen * (1.0f - 2.0f * card)));
+                DropPicture(d.photos[size_t(i)], q, r.rad, (away ? 0.35f : 1.0f) * seen, now);
+                if (more && i == n - 1) {
+                    DropFill(q, r.rad, D2D1::ColorF(0, 0, 0, 0.5f * words));
+                    DropText(mid, L"+" + std::to_wstring(more), r.cx, r.cy, 20, D2D1::ColorF(1, 1, 1, 0.97f * words), kDropSemi, kDropMid, 80);
+                }
+                if (hov > 0.02f) DropLine(q, r.rad, DropWhite(0.88f * hov), 1.5f);
+                const float cx = 22.0f + half + float(i) * (2.0f * half + 14.0f);
+                DropSpotAdd(b.R(cx - half, 50, cx + half, 146), DropSpotKind::Photo, uint64_t(i));
+            }
+        });
+        DropInside(rect, words, [&] { DrawDropPhotoWords(d, b.Moved(0, (1.0f - words) * 7.0f), any, settings, now); });
+    }
+    // The words and buttons around the photos: the last to come and the first to leave.
+    void DrawDropPhotoWords(const DropSnapshot& d, const DropAt& b, float any, const Settings& settings, double now) {
+        const float whereW = std::min(170.0f, UiTextWidth(d.where, 11.5f, kDropNormal) + 4.0f);
+        DropText(b, DropFit(d.title, 14.5f, 366 - whereW, settings), 22, 26, 14.5f, DropWhite(), kDropSemi, kDropLeft, 370 - whereW);
+        DropText(b, d.where, 398, 26, 11.5f, DropGrey(), kDropNormal, kDropEnd, whereW);
+        const bool flash = g_dropCopied.kind == DropSpotKind::CopyAll && now - g_dropCopiedAt < 1.6;
+        if (flash) DropFrameAt(now, g_dropCopiedAt + 1.62);
+        const bool copied = flash || (d.copied && d.count <= 1);
+        float x = DropButton(b, copied ? Loc(L"Copied") : d.count > 1 ? Loc(L"Copy all") : Loc(L"Copy"), copied ? L"\xE73E" : L"\xE8C8", 22, 176, true, DropSpotKind::CopyAll, 0, now);
+        x = DropButton(b, Loc(L"Open"), L"\xE8A7", x + 8, 176, false, DropSpotKind::Open, 0, now);
+        x = DropButton(b, Loc(L"Folder"), L"\xE8B7", x + 8, 176, false, DropSpotKind::Folder, 0, now);
+        DropText(b, d.count > 1 ? Loc(L"or drag one out") : Loc(L"or drag it out"), 398, 175.5f, 11.5f, DropMix(DropGrey(), DropWhite(), any), kDropNormal, kDropEnd, 390 - x);
+    }
+
+    // The phone is scanning: what it is doing right now.
+    void DrawDropScanning(const DropSnapshot& d, D2D1_RECT_F rect, const Settings& settings, double now) {
+        using Scan = DropSnapshot::Scan;
+        if (d.Carrying()) return DrawDropCarry(d, rect, settings, now);
+        if (d.scan == DropSnapshot::Scan::Shot) return DrawDropShot(d, rect, settings, now);
+        DropFrameAt(now, d.backAt + DropLayout::kScanAnswerSeconds);
+        DropSpotAdd(rect, DropSpotKind::Card);
+        scanLast_ = d;
+        DropInside(rect, DropIn(now, dropOwnerAt_ + 0.06, 0.2) * DropGone(now, d, 0.12), [&] {
+            const DropAt b = DropCard(rect, DropLayout::kScanWidth);
+            DrawDropScanWords(d, b, 1.0f, settings, now);
+            if (d.CanCancelScan()) DropButton(b, Loc(L"Cancel"), nullptr, 342 - DropCancelWidth(), 34, false, DropSpotKind::ScanCancel, d.owner, now);
+            if (d.scan == Scan::Making) {
+                DropRing(b.P(328, 34), 9, 2.4f, DropVeil(0.16f));
+                DropRingPart(b.P(328, 34), 9, 2.4f, dropShown_, DropAccent());
+            }
+        });
+    }
+    // A screenshot was taken on the phone.
+    void DrawDropShot(const DropSnapshot& d, D2D1_RECT_F rect, const Settings& settings, double now) {
+        DropSpotAdd(rect, DropSpotKind::Card);
+        DropInside(rect, DropIn(now, dropOwnerAt_ + 0.06, 0.2) * DropGone(now, d, 0.12), [&] {
+            const DropAt b = DropCard(rect, DropLayout::kShotWidth);
+            DropPicture(d.icon, b.R(14, 9, 50, 59), 7, 1.0f, now);
+            DropText(b, Loc(L"Screenshot"), 62, 25, 14, DropWhite(), kDropSemi, kDropLeft, 160);
+            DropText(b, DropFit(L"Just now on " + d.title, 11.5f, 160, settings), 62, 43, 11.5f, DropGrey(), kDropNormal, kDropLeft, 164);
+            DropButton(b, d.copied ? Loc(L"Copied") : Loc(L"Copy"), d.copied ? L"\xE73E" : L"\xE8C8", d.copied ? 228.0f : 240.0f, 34, !d.copied, DropSpotKind::ShotCopy, d.owner, now);
+        });
+    }
+    // A video on its way to the phone, then playing there.
+    void DrawDropCarry(const DropSnapshot& d, D2D1_RECT_F rect, const Settings& settings, double now) {
+        using Scan = DropSnapshot::Scan;
+        DropInside(rect, DropIn(now, dropOwnerAt_ + 0.06, 0.2) * DropGone(now, d, 0.12), [&] {
+            const DropAt b = DropCard(rect, DropLayout::kCarryWidth);
+            if (d.icon) {
+                DropPicture(d.icon, b.R(12, 12, 56, 56), 10, 1.0f, now);
+            } else {
+                FillCircle(b.P(34, 34), 21, DropAccent(0.2f));
+                UiGlyph(L"\xE8EA", b.P(34, 34), 17, DropAccent());
+            }
+            const bool there = d.scan == Scan::Carried;
+            const std::wstring line = there ? L"Playing on " + d.title
+                                      : d.scan == Scan::CarryTap ? std::wstring(Loc(L"Unlock it and tap Island's notification"))
+                                      : d.scan == Scan::CarryLost ? std::wstring(Loc(L"Your phone didn't answer")) : d.where;
+            const float room = there ? 248.0f : 288.0f;
+            DropText(b, DropFit(d.words, 14, room - 4, settings), 68, 25, 14, DropWhite(), kDropSemi, kDropLeft, room);
+            DropText(b, DropFit(line, 11.5f, room - 4, settings), 68, 43, 11.5f, there ? DropGreen() : d.scan == Scan::CarryLost ? DropRed() : DropGrey(), kDropNormal, kDropLeft, room);
+            const float q = there ? DropPop(now, d.backAt) : 0.0f;
+            if (q > 0.02f) {
+                FillCircle(b.P(344, 34), 11.0f * q, DropGreen());
+                UiGlyph(L"\xE73E", b.P(344, 34), 12, DropCheckInk(Clamp(q, 0.0f, 1.0f)));
+            }
+        });
+    }
+    float DropCancelWidth() { return UiTextWidth(Loc(L"Cancel"), 12.5f, kDropSemi) + 30.0f; }
+    void DrawDropScanWords(const DropSnapshot& d, const DropAt& b, float a, const Settings& settings, double now) {
+        using Scan = DropSnapshot::Scan;
+        const bool silent = d.scan == Scan::Asked && now - d.backAt > DropLayout::kScanAnswerSeconds, show = d.scan == Scan::Clicker || d.scan == Scan::ClickerTap;
+        const std::wstring many = std::to_wstring(d.pages) + (d.pages == 1 ? L" page" : L" pages");
+        const std::wstring title = silent ? std::wstring(Loc(L"Your phone didn't answer"))
+                                   : show ? std::wstring(Loc(L"You\u2019re presenting"))
+                                   : d.scan == Scan::Making ? std::wstring(d.pages > 1 ? Loc(L"Making one PDF") : Loc(L"Getting the page"))
+                                                            : L"Scanning on " + d.title;
+        const std::wstring line = silent ? std::wstring(Loc(L"Check that Island is running there"))
+                                  : d.scan == Scan::Clicker ? std::wstring(Loc(L"Your phone is the clicker"))
+                                  : d.scan == Scan::ClickerTap ? std::wstring(Loc(L"Your phone asks if it should be the clicker"))
+                                  : d.scan == Scan::Asked ? std::wstring(Loc(L"Opening its camera"))
+                                  : d.scan == Scan::Tap   ? std::wstring(Loc(L"Unlock it and tap Island's notification"))
+                                  : d.scan == Scan::Open  ? std::wstring(Loc(L"In your phone\u2019s camera"))
+                                  : d.scan == Scan::Pages ? many + L" so far"
+                                                          : many;
+        FillCircle(b.P(30, 34), 21, silent ? DropFade(DropRed(), 0.2f * a) : DropAccent(0.2f * a));
+        UiGlyph(show ? L"\xE8EA" : L"\xE722", b.P(30, 34), 17, silent ? DropFade(DropRed(), a) : DropAccent(a));
+        const float room = d.scan == Scan::Making ? 240.0f : d.CanCancelScan() ? 342.0f - DropCancelWidth() - 10.0f - 62.0f : 276.0f;
+        DropText(b, DropFit(title, 14, room - 4, settings), 62, 25, 14, DropWhite(a), kDropSemi, kDropLeft, room);
+        DropText(b, DropFit(line, 11.5f, room, settings), 62, 43, 11.5f, d.pages && !silent ? DropAccent(a) : DropFade(DropGrey(), a), kDropNormal, kDropLeft, room);
+    }
+
+    // One photo with what was found in it, or a scan: the picture on the left, what you would do next beside it.
+    void DrawDropSide(const DropSnapshot& d, D2D1_RECT_F rect, const Settings& settings, double now) {
+        if (heldDrop_.since != d.since || heldDrop_.photos.size() != d.photos.size() || heldDrop_.copied != d.copied || heldDrop_.read != d.read || heldDrop_.pdf != d.pdf) heldDrop_ = d;
+        const float gone = DropGone(now, d, 0.15), w = DropShapeSize(d).width;
+        const DropAt b = DropCard(rect, w), mid{(rect.left + rect.right) * 0.5f, rect.top};
+        DropSpotAdd(rect, DropSpotKind::Card);
+        const int n = std::clamp(int(d.photos.size()), 0, 3);
+        const float open = DropPillOpen(rect, now), card = DropCardOpen(rect, DropLayout::kSideHeight), words = DropIn(now, d.since + 0.14, 0.22) * gone;
+        const float spread = DropSmooth(card) + std::max(0.0f, card - 1.0f), before = DropOut(now, d.since, 0.1);
+        if (before > 0.01f && recvOwner_ && recvOwner_ == d.owner) DropInside(rect, 1.0f, [&] { DrawDropReceivingWords(DropCard(rect, DropLayout::kReceiveWidth), before, settings); });
+        else if (before > 0.01f && scanLast_.owner == d.owner) DropInside(rect, 1.0f, [&] { DrawDropScanWords(scanLast_, DropCard(rect, DropLayout::kScanWidth), before, settings, now); });
+        const bool away = g_dropDragged == 0;
+        const float hov = away ? 0.0f : DropEase(DropId(DropSpotKind::Photo, 0), DropHovered(DropSpotKind::Photo, 0), now);
+        DropInside(rect, gone, [&] {
+            for (int i = n - 1; i >= 0; --i) {
+                const PhotoAt from = d.scan == DropSnapshot::Scan::No ? PhotoMix(PhotoSeed(rect), PhotoStacked(0), DropSmooth(open)) : PhotoAt{-DropLayout::kScanWidth * 0.5f + 30.0f, 34, 9, 12, 3};
+                PhotoAt r = PhotoMix(from, SideAt(d, i), spread);
+                r.cy -= 3.0f * hov, r.hw += 1.5f * hov, r.hh += 1.5f * hov;
+                const float seen = DropSmooth(open * 4.0f) * (i ? DropSmooth(card * 2.0f - 1.0f) : 1.0f);
+                const D2D1_RECT_F q = PhotoRect(mid, r);
+                if (n > 1 && i < n - 1) DropFill(D2D1::RectF(q.left - 1.0f, q.top - 1.0f, q.right + 1.0f, q.bottom + 1.0f), r.rad + 1.0f, WithAlpha(material_.base, 0.75f * seen));
+                DropPicture(d.photos[size_t(i)], q, r.rad, (away ? 0.35f : i ? 0.85f : 1.0f) * seen, now);
+                if (i == 0 && hov > 0.02f) DropLine(q, r.rad, DropWhite(0.88f * hov), 1.5f);
+                if (i == 0) DropSpotAdd(q, DropSpotKind::Photo, 0);
+            }
+        });
+        DropInside(rect, words, [&] { DrawDropSideWords(d, b.Moved(0, (1.0f - words) * 7.0f), words, settings, now); });
+    }
+    void DrawDropSideWords(const DropSnapshot& d, const DropAt& b, float in, const Settings& settings, double now) {
+        using Pdf = DropSnapshot::Pdf;
+        const float w = DropShapeSize(d).width;
+        const auto flash = [&](DropSpotKind kind) {
+            const bool on = g_dropCopied.kind == kind && now - g_dropCopiedAt < 1.6;
+            if (on) DropFrameAt(now, g_dropCopiedAt + 1.62);
+            return on;
+        };
+        const bool copied = flash(DropSpotKind::CopyAll) || d.copied;
+        const auto copy = [&](float x, float y) { return DropButton(b, copied ? Loc(L"Copied") : Loc(L"Copy"), copied ? L"\xE73E" : L"\xE8C8", x, y, true, DropSpotKind::CopyAll, 0, now); };
+        const auto pdf = [&](const wchar_t* name, float x, float y) {
+            const wchar_t* text = d.pdf == Pdf::Saving ? Loc(L"Saving\u2026") : d.pdf == Pdf::Saved ? Loc(L"Saved") : d.pdf == Pdf::Failed ? Loc(L"Couldn't save") : name;
+            return DropButton(b, text, d.pdf == Pdf::Saved ? L"\xE73E" : L"\xE8A5", x, y, false, DropSpotKind::SavePdf, 0, now, 30, d.pdf == Pdf::No || d.pdf == Pdf::Failed);
+        };
+        if (d.scan != DropSnapshot::Scan::No) {
+            const bool many = d.pages > 1;
+            const float x = many ? 170.0f : 150.0f;
+            DropText(b, DropFit(d.title, 14.5f, w - x - 18, settings), x, many ? 40.0f : 42.0f, 14.5f, DropWhite(), kDropSemi, kDropLeft, w - x - 14);
+            DropText(b, d.subtitle, x, many ? 59.0f : 61.0f, 11.5f, DropGrey(), kDropNormal, kDropLeft, w - x - 14);
+            if (!many) {
+                copy(x, 114);
+                pdf(Loc(L"Save PDF"), x, 152);
+            } else {
+                copy(x, 120);
+                const float e = DropButton(b, Loc(L"Open"), L"\xE8A5", x, 158, false, DropSpotKind::Open, 0, now);
+                DropButton(b, nullptr, L"\xE8B7", e + 8, 158, false, DropSpotKind::Folder, 0, now);
+            }
+            return;
+        }
+        const float x = 180;
+        DropText(b, DropFit(d.title, 14, w - x - 18, settings), x, d.code.empty() ? 36.0f : 28.0f, 14, DropWhite(), kDropSemi, kDropLeft, w - x - 14);
+        // The buttons wait for what is in the photo, so none changes under the mouse.
+        const bool done = d.read != DropSnapshot::Read::Looking;
+        const double at = done ? std::max(d.since + 0.25, d.readAt) : d.since + DropLayout::kReadSeconds;
+        DropMovingFrom(now, at, 0.5);
+        if (now < at) return DropFrameAt(now, at);
+        const auto row = [&](int i, float y, const std::function<void()>& draw) {
+            const float a = DropIn(now, at + 0.1 * i, 0.22);
+            if (a > 0.01f) DropGroup(b.R(x - 4, y - 20, w, y + 20), 0, a * in, draw);
+        };
+        if (!d.code.empty()) {   // where the code leads, before anyone goes there
+            const size_t host = d.code.find(L"://") + 3;
+            DropText(b, DropFit(L"Code: " + d.code.substr(host, d.code.find_first_of(L"/?#", host) - host), 11.5f, w - x - 18, settings), x, 47, 11.5f, DropFade(DropGrey(), DropIn(now, at, 0.22)), kDropNormal, kDropLeft, w - x - 14);
+        }
+        row(0, 78, [&] {
+            if (d.words.empty()) { copy(x, 78); return; }
+            const bool did = flash(DropSpotKind::CopyWords);
+            DropButton(b, did ? Loc(L"Text copied") : Loc(L"Copy the text"), did ? L"\xE73E" : L"\xE8D2", x, 78, true, DropSpotKind::CopyWords, 0, now);
+        });
+        row(1, 115, [&] {
+            if (d.code.empty()) DropButton(b, Loc(L"Open"), L"\xE8A7", x, 115, false, DropSpotKind::Open, 0, now);
+            else DropButton(b, Loc(L"Open its link"), L"\xE71B", x, 115, false, DropSpotKind::OpenCode, 0, now);
+        });
+        row(2, 152, [&] {
+            const float e = pdf(Loc(L"PDF"), x, 152);
+            DropButton(b, nullptr, L"\xE8B7", e + 8, 152, false, DropSpotKind::Folder, 0, now);
+        });
+    }
+
+    // A file, a text, a link, or something to say: Copy, Open and Folder where they make sense.
+    void DrawDropMessage(const DropSnapshot& d, D2D1_RECT_F rect, const Settings& settings, double now) {
+        DropInside(rect, DropIn(now, dropOwnerAt_ + 0.06, 0.22) * DropGone(now, d, 0.12), [&] {
+            const int buttons = DropButtonCount(d);
+            const float w = DropShapeSize(d).width, cy = DropLayout::kHeight * 0.5f;
+            const DropAt b = DropCard(rect, w);
+            const bool bad = d.mode == DropMode::Error, good = d.mode == DropMode::Received || d.mode == DropMode::Sent;
+            if (d.icon || !d.photos.empty()) {
+                DropTile(b, d, 34, cy, 21, 11, now);
+            } else {
+                DropFill(b.R(13, cy - 21, 55, cy + 21), 11, DropVeil(0.10f));
+                UiGlyph(bad ? L"\xE7BA" : !d.link.empty() ? L"\xE71B" : good ? L"\xE8D2" : L"\xE8EA", b.P(34, cy), 17, bad ? DropRed() : DropWhite());
+            }
+            if (good) {
+                FillCircle(b.P(53, cy + 18), 7.4f, WithAlpha(material_.base, 1.0f));
+                FillCircle(b.P(53, cy + 18), 5.8f, DropGreen());
+                UiGlyph(L"\xE73E", b.P(53, cy + 18), 6.5f, DropCheckInk());
+            }
+            const float right = buttons ? DropLayout::BtnLeft(w, buttons, 0) - 10.0f : w - 18.0f;
+            DropText(b, DropFit(d.title, 14, right - 70, settings), 68, cy - 9, 14, DropWhite(), kDropSemi, kDropLeft, right - 66);
+            DropText(b, d.subtitle, 68, cy + 9, 11.5f, DropGrey(), kDropNormal, kDropLeft, right - 66);
+            static const wchar_t* kThree[] = {L"Copy", L"Open", L"Folder"};
+            for (int i = 0; i < buttons; ++i) {
+                const DropSpotKind kind = buttons == 1 || i == 1 ? DropSpotKind::Open : i == 0 ? DropSpotKind::CopyAll : DropSpotKind::Folder;
+                const float l = DropLayout::BtnLeft(w, buttons, i), r = l + DropLayout::kBtnW, h2 = DropLayout::kBtnH * 0.5f;
+                const float hov = DropEase(DropId(kind, 0), DropHovered(kind), now);
+                DropFill(b.R(l, cy - h2, r, cy + h2), h2, i == 0 ? DropAccentLit(hov) : DropVeil(0.10f + 0.09f * hov));
+                const wchar_t* label = Loc(buttons == 1 ? (d.link.rfind(L"steam://", 0) == 0 ? L"Play" : L"Open") : kThree[i]);
+                DropText(b, label, (l + r) * 0.5f, cy - 0.5f, 12.5f, i == 0 ? DropOnAccent() : DropWhite(), kDropSemi, kDropMid, DropLayout::kBtnW);
+                DropSpotAdd(b.R(l - 3, cy - h2 - 4, r + 3, cy + h2 + 4), kind);
+            }
+        });
+    }
+
+    // "Just now", "10:31", "Yesterday", "12 Dec".
+    static std::wstring DropWhen(int64_t ms, const Settings& settings) {
+        if (ms <= 0) return std::wstring();
+        const int64_t nowMs = IslandDropCore::UnixMs();
+        if (nowMs - ms < 60000) return Loc(L"Just now");
+        const auto local = [](int64_t unixMs) {
+            ULARGE_INTEGER u;
+            u.QuadPart = uint64_t(unixMs) * 10000ull + 116444736000000000ull;
+            const FILETIME utc = {u.LowPart, u.HighPart};
+            SYSTEMTIME s = {}, l = {};
+            FileTimeToSystemTime(&utc, &s);
+            SystemTimeToTzSpecificLocalTime(nullptr, &s, &l);
+            return l;
+        };
+        const auto sameDay = [](const SYSTEMTIME& a, const SYSTEMTIME& b) { return a.wYear == b.wYear && a.wMonth == b.wMonth && a.wDay == b.wDay; };
+        const SYSTEMTIME at = local(ms);
+        if (sameDay(at, local(nowMs))) return FormatIslandTime(at, settings.clockFollowSystem, settings.use24HourClock, false);
+        if (sameDay(at, local(nowMs - 86400000))) return Loc(L"Yesterday");
+        wchar_t buf[32] = {};
+        GetDateFormatEx(LOCALE_NAME_USER_DEFAULT, 0, &at, L"d MMM", buf, ARRAYSIZE(buf), nullptr);
+        return buf;
+    }
+
+    // The Phone page before a phone is connected: what it does, and one button.
+    void DrawDropSetupPage(const DropAt& b, double now) {
+        const bool still = TransferReducedMotion();
+        const float bob = still ? 0.0f : float(std::sin(now * 2.4)) * 3.0f;
+        if (!still) DropPulse(now);
+        DropPhone(b, 322, 95, 104, 0, DropWhite(0.62f), DropAccent());
+        DropPicture(DropScene(0), b.R(262, 74 + bob, 306, 118 + bob), 11, 1.0f, now);
+        DropPicture(DropScene(1), b.R(300, 92 - bob, 336, 128 - bob), 9, 1.0f, now);
+        DropText(b, Loc(L"Connect your phone"), 26, 40, 19, DropWhite(), kDropSemi, kDropLeft, 250);
+        DropText(b, Loc(L"Send files, photos and text"), 26, 69, 13, DropGrey(), kDropNormal, kDropLeft, 236);
+        DropText(b, Loc(L"both ways, straight from here."), 26, 87, 13, DropGrey(), kDropNormal, kDropLeft, 236);
+        const float r = DropButton(b, Loc(L"Set up"), nullptr, 26, 150, true, DropSpotKind::SetUp, 0, now, 32);
+        const std::wstring later = Loc(L"Not now");
+        const float hov = DropEase(DropId(DropSpotKind::NotNow, 0), DropHovered(DropSpotKind::NotNow), now), w = UiTextWidth(later, 12.5f, kDropSemi);
+        DropText(b, later, r + 18, 149.5f, 12.5f, DropMix(DropGrey(), DropWhite(), hov), kDropSemi, kDropLeft, w + 8);
+        DropSpotAdd(b.R(r + 8, 134, r + 28 + w, 166), DropSpotKind::NotNow);
+    }
+
+    // A round button of a row. on: its colour under the mouse; live: it can be clicked.
+    void DropRound(const DropAt& b, const wchar_t* glyph, float x, float y, float r, DropSpotKind kind, uint64_t key, D2D1_COLOR_F on, double now, bool live) {
+        const float hov = DropEase(DropId(kind, key), live && DropHovered(kind, key), now);
+        FillCircle(b.P(x, y), r, DropMix(DropVeil(0.13f), DropFade(on, 0.95f), hov));
+        UiGlyph(glyph, b.P(x, y), r * 0.92f, DropWhite());
+        if (live) DropSpotAdd(b.R(x - r - 1, y - r - 1, x + r + 1, y + r + 1), kind, key);
+    }
+    // What was taken off a list.
+    std::wstring UndoSays(UndoPage page, float room, const Settings& settings) {
+        const UndoBatch& u = g_undo[page];
+        const std::wstring n = std::to_wstring(u.strip.count) + L" ", dot = L" \u00b7 ";
+        switch (page) {
+            case kUndoPhone: return n + Loc(L"removed") + dot + Loc(L"the files stay on your PC");
+            case kUndoTray: {
+                const std::wstring stay = u.texts ? std::wstring() : dot + Loc(u.strip.count == 1 ? L"the file stays" : L"the files stay");
+                if (u.strip.count == 1 && !u.what.empty()) {
+                    const std::wstring rest = std::wstring(L" ") + Loc(L"removed") + stay;
+                    return DropFit(u.what, 11.5f, std::max(40.0f, room - UiTextWidth(rest, 11.5f, kDropNormal) - 6.0f), settings) + rest;
+                }
+                return n + Loc(g_trayShared.load(std::memory_order_relaxed) ? L"removed on both" : L"removed") + stay;
+            }
+            case kUndoClip:
+                if (!u.strip.cleared) return n + Loc(L"removed");
+                return n + Loc(L"cleared") + (u.kept ? L", " + std::to_wstring(u.kept) + L" " + Loc(L"pinned kept") : std::wstring());
+            default: return n + Loc(L"removed") + dot + Loc(L"files stay");
+        }
+    }
+    // The strip under a list: what went, and Undo with the time left as a ring, which stands still under the mouse.
+    // y: where the page above it ends; l, r: the list's edges.
+    double undoAt_[kUndoPages] = {};
+    void DrawUndoStrip(UndoPage page, const DropAt& b, float l, float r, float y, double now) {
+        UndoBatch& u = g_undo[page];
+        const double since = now - undoAt_[page];
+        undoAt_[page] = now;
+        const float a = u.strip.Shown(now);
+        if (a <= 0.01f && !u.strip.Open(now)) return;
+        const bool open = u.strip.Open(now), held = open && (DropHovered(DropSpotKind::ListUndo, page) || DropHovered(DropSpotKind::ListExtra, page));
+        if (held && since < 0.5) u.strip.last = std::min(now, u.strip.last + since);
+        if (now < u.strip.first + 0.4 || !open) DropMoving(now);
+        else DropFrameAt(now, now + 0.05);
+        const float cy = y + 11 + (1 - a) * 6;
+        const wchar_t* undo = Loc(L"Undo");
+        const wchar_t* extra = page == kUndoClip && u.strip.cleared && u.kept ? Loc(L"Clear pinned") : nullptr;
+        const float ul = r - UiTextWidth(undo, 12, kDropSemi) - 40, ew = extra ? UiTextWidth(extra, 12, kDropSemi) + 24 : 0.0f, room = ul - l - (extra ? ew + 16 : 10);
+        DropText(b, UndoSays(page, room, *CurrentSettings()), l, cy, 11.5f, DropGrey(a), kDropNormal, kDropLeft, room);
+        const float hov = DropEase(DropId(DropSpotKind::ListUndo, page), open && DropHovered(DropSpotKind::ListUndo, page), now);
+        DropFill(b.R(ul, cy - 12, r, cy + 12), 12, DropAccent((0.16f + 0.16f * hov) * a));
+        DropRing(b.P(ul + 14, cy), 7.5f, 1.4f, DropAccent(0.22f * a));
+        DropRingPart(b.P(ul + 14, cy), 7.5f, 1.4f, u.strip.Left(now), DropAccent(a));
+        UiGlyph(L"\xE7A7", b.P(ul + 14, cy), 6.8f, DropAccent(a));
+        DropText(b, undo, ul + 27, cy - 0.5f, 12, DropAccent(a), kDropSemi, kDropLeft, 80);
+        if (open) DropSpotAdd(b.R(ul - 2, cy - 14, r + 2, cy + 14), DropSpotKind::ListUndo, page);
+        if (extra) {
+            const float on = DropEase(DropId(DropSpotKind::ListExtra, page), open && DropHovered(DropSpotKind::ListExtra, page), now);
+            DropFill(b.R(ul - 8 - ew, cy - 12, ul - 8, cy + 12), 12, DropVeil((0.11f + 0.08f * on) * a));
+            DropText(b, extra, ul - 8 - ew * 0.5f, cy - 0.5f, 12, DropWhite(a), kDropSemi, kDropMid, ew);
+            if (open) DropSpotAdd(b.R(ul - 9 - ew, cy - 14, ul - 6, cy + 14), DropSpotKind::ListExtra, page);
+        }
+        if (g_tabAnimating.load(std::memory_order_relaxed)) g_dropSpots.clear();
+    }
+
+    // One thing sent or received. y: the row's middle, a: how much of it shows.
+    void DrawDropRow(const DropAt& b, const DropRow& r, float y, float a, bool here, const Settings& settings, double now, float right, bool leaving) {
+        if (a <= 0.01f || y < 84.0f || y > 280.0f) return;
+        const bool live = !leaving && y > 112.0f && y < 246.0f && a > 0.9f;
+        const bool waiting = r.state == DropRowState::Waiting, moving = r.state == DropRowState::Moving, done = r.state == DropRowState::Done;
+        const bool over = live && g_dropHover.key == r.key &&
+                          (g_dropHover.kind == DropSpotKind::Row || g_dropHover.kind == DropSpotKind::RowCopy || g_dropHover.kind == DropSpotKind::RowFolder ||
+                           g_dropHover.kind == DropSpotKind::RowCancel || g_dropHover.kind == DropSpotKind::RowRemove);
+        const float hov = leaving ? 0.0f : DropEase(DropId(DropSpotKind::Row, r.key), over, now) * a;
+        const bool useful = done && (r.text ? bool(r.body) : !r.path.empty());
+        DropFill(b.R(12, y - 21, right, y + 21), 14, DropVeil(0.06f * hov));
+        if (live) DropSpotAdd(b.R(12, y - 21, right, y + 21), DropSpotKind::Row, r.key);
+
+        const D2D1_RECT_F tile = b.R(22, y - 16, 54, y + 16);
+        if (r.thumb) {
+            DropPicture(r.thumb, tile, 9, a, now);
+        } else {
+            DropFill(tile, 9, DropVeil(0.10f * a));
+            UiGlyph(DropGlyphFor(r.title, r.text), b.P(38, y), 14, DropWhite(a));
+        }
+        FillCircle(b.P(53, y + 14), 7.4f, WithAlpha(material_.base, a));
+        FillCircle(b.P(53, y + 14), 5.8f, r.down ? D2D1::ColorF(0x3A3F49, a) : DropAccent(a));
+        UiGlyph(r.down ? L"\xE74B" : L"\xE74A", b.P(53, y + 14), 6.5f, r.down ? D2D1::ColorF(1, 1, 1, 0.97f * a) : DropOnAccent(a));
+
+        std::wstring sub = std::wstring(r.down ? Loc(L"From phone") : Loc(L"To phone")) + L" \u00b7 " + DropWhen(r.at, settings);
+        D2D1_COLOR_F ink = DropGrey(a);
+        const bool fresh = done && IslandDropCore::UnixMs() - r.at < 60000;
+        if (fresh && !r.down) ink = DropGreen(a);
+        if (waiting) {
+            sub = here ? Loc(L"Next in line") : Loc(L"Sends by itself when your phone is back");
+            if (!here) ink = DropAmber(a);
+        } else if (moving) {
+            sub = r.down ? Loc(L"Arriving") : Loc(L"Sending");
+            if (r.progress > 0.005f) sub += L" \u00b7 " + std::to_wstring(int(r.progress * 100.0f)) + L"%";
+            ink = DropAccent(a);
+        } else if (!done) {
+            const bool failed = r.state == DropRowState::Failed;
+            sub = !r.why.empty() ? r.why : std::wstring(failed ? Loc(L"Didn\u2019t go through") : Loc(L"Cancelled"));
+            if (failed) ink = DropRed(a);
+        }
+        // The text makes room for the row's buttons.
+        const float room = waiting || moving ? 268.0f : !over ? 300.0f : useful ? (r.text ? 208.0f : 174.0f) : 296.0f;
+        DropText(b, r.text ? L"\u201c" + r.title + L"\u201d" : DropFit(r.title, 13, room - 4.0f, settings), 68, y - 8, 13, DropWhite(a), kDropSemi, kDropLeft, room);
+        DropText(b, sub, 68, y + 9, 11.5f, ink, kDropNormal, kDropLeft, room);
+
+        if (waiting) {
+            UiGlyph(L"\xE823", b.P(350, y), 13, here ? DropGrey(a) : DropAmber(a));
+            DropGroup(b.R(360, y - 21, 414, y + 21), 0, a, [&] { DropButton(b, nullptr, L"\xE711", 372, y, false, DropSpotKind::RowCancel, r.key, now, 28, live); });
+        } else if (moving) {
+            // The spinner; under the mouse it becomes "stop".
+            const double turn = TransferReducedMotion() ? 0.0 : now * 5.0;
+            for (int i = 0; i < 8; ++i) {
+                const float an = float(std::fmod(i * 0.7853981633974483 + turn, 6.283185307179586));
+                FillCircle(b.P(386 + 8 * std::cos(an), y + 8 * std::sin(an)), 1.5f, DropAccent((0.2f + 0.1f * float(i)) * (a - hov)));
+            }
+            if (!TransferReducedMotion()) DropMoving(now);
+            if (!r.down) DropGroup(b.R(360, y - 21, 414, y + 21), 0, hov, [&] { DropButton(b, nullptr, L"\xE711", 372, y, false, DropSpotKind::RowCancel, r.key, now, 28, live); });
+        } else {
+            const float q = fresh && !r.down ? (1.0f - hov) * a : 0.0f;
+            FillCircle(b.P(386, y), 10.0f, DropGreen(q));
+            UiGlyph(L"\xE73E", b.P(386, y), 9.5f, DropCheckInk(q));
+            if (hov > 0.02f) {
+                DropGroup(b.R(196, y - 21, 424, y + 21), 0, hov, [&] {
+                    if (useful) {
+                        const bool did = g_dropCopied.kind == DropSpotKind::RowCopy && g_dropCopied.key == r.key && now - g_dropCopiedAt < 1.6;
+                        if (did) DropFrameAt(now, g_dropCopiedAt + 1.62);
+                        const wchar_t* label = did ? Loc(L"Copied") : Loc(L"Copy");
+                        DropButton(b, label, did ? L"\xE73E" : L"\xE8C8", (r.text ? 366.0f : 332.0f) - UiTextWidth(label, 12.5f, kDropSemi) - 46.0f, y, false, DropSpotKind::RowCopy, r.key, now, 28, live);
+                        if (!r.text) DropButton(b, nullptr, L"\xE8B7", 340, y, false, DropSpotKind::RowFolder, r.key, now, 28, live);
+                    }
+                    DropRound(b, L"\xE711", 388, y, 14, DropSpotKind::RowRemove, r.key, D2D1::ColorF(0xFF6961), now, live);
+                });
+            }
+        }
+        if (fresh) DropFrameAt(now, now + 5.0);   // until "Just now" is over
+    }
+
+    // The Phone page: how the phone is doing, what you can do with it, and everything sent and received.
+    void DrawPhonePage(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, double now) {
+        DrawPhonePageBody(state, rect, settings, now);
+        if (g_tabAnimating.load(std::memory_order_relaxed)) g_dropSpots.clear();   // nothing to hit while it slides by
+    }
+
+    // The phone's newest pictures: they rise one after the other and swell under the pointer.
+    double shelfAt_ = 0.0;
+    void DrawPhoneShelf(const SharedState& state, const DropAt& b, double now) {
+        const bool copied = now - state.shelfCopiedAt < 1.8;
+        if (copied) DropFrameAt(now, state.shelfCopiedAt + 1.8);
+        float any = 0.0f;
+        for (int i = int(std::min(state.shelf.size(), kShelfMax)) - 1; i >= 0; --i) {
+            const ShelfPhoto& p = state.shelf[size_t(i)];
+            const bool taken = g_dropDragged == i;
+            const float hov = DropEase(DropId(DropSpotKind::Shelf, uint64_t(i)), DropHovered(DropSpotKind::Shelf, uint64_t(i)) && !taken, now);
+            const float rise = DropPop(now, shelfAt_ + 0.14 + i * 0.045), half = (33.0f + 4.0f * hov) * std::max(0.02f, rise), cx = 57.5f + float(i) * 77.0f;
+            const D2D1_RECT_F q = b.R(cx - half, 166.0f - half, cx + half, 166.0f + half);
+            any = std::max(any, hov);
+            DropPicture(p.picture, q, std::min(11.0f, half), (taken || p.gone ? 0.35f : 1.0f) * Clamp(rise * 2.0f, 0.0f, 1.0f), now);
+            if (hov > 0.02f) DropLine(q, std::min(11.0f, half), DropWhite(0.85f * hov), 1.5f);
+            if (!p.gone) DropSpotAdd(b.R(cx - 36, 130, cx + 36, 202), DropSpotKind::Shelf, uint64_t(i));
+        }
+        DropText(b, Loc(L"Newest on your phone"), 22, 119, 11.5f, DropGrey(), kDropSemi, kDropLeft, 220);
+        DropText(b, copied ? Loc(L"Copied") : Loc(L"Drag one out"), 400, 119, 11.5f, copied ? DropGreen() : DropMix(DropGrey(), DropWhite(), any), kDropNormal, kDropEnd, 120);
+    }
+
+    void DrawPhonePageBody(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, double now) {
+        DropHitsBegin(rect);
+        const bool opened = dropPageFrame_ + 1 < dropFrame_;
+        dropPageFrame_ = dropFrame_;
+        if (!g_dropReady.load(std::memory_order_relaxed)) {
+            dropTopKey_ = 0;
+            return DrawDropSetupPage(DropCard(rect, DropLayout::kSetupWidth), now);
+        }
+        const DropAt b = DropCard(rect, DropLayout::kPageWidth);
+        const PhoneSnapshot& ph = state.phone;
+        const bool here = ph.link != 0, low = ph.battery >= 0 && ph.battery <= 20 && !ph.charging;
+        if (opened && !here) IslandDropSeek();
+        const float away = DropEase(3, !here, now, 0.3f), level = 0.8f - 0.55f * away;
+        DropPhone(b, 38, 38, 42, ph.battery >= 0 ? ph.battery / 100.0f : 0.0f, DropMix(DropWhite(), DropGrey(), away), low ? DropRed(level) : DropGreen(level));
+        // Disconnect: a small button that says its name under the mouse, and asks once.
+        const bool listed = state.dropRows && !state.dropRows->empty(), sure = now - g_dropUnpairAt < 3.0;
+        const float open = DropEase(DropId(DropSpotKind::Disconnect, 0), sure || DropHovered(DropSpotKind::Disconnect), now), edge = listed ? 338.0f : 414.0f;
+        const wchar_t* ask = sure ? Loc(L"Sure?") : Loc(L"Disconnect");
+        const float wide = DropMix(24.0f, UiTextWidth(ask, 11.5f, kDropSemi) + 22.0f, open);
+        if (sure) DropFrameAt(now, g_dropUnpairAt + 3.0);
+        DropText(b, DropFit(ph.name.empty() ? std::wstring(Loc(L"Your phone")) : ph.name, 16, open > 0.5f ? 180.0f : edge - 96.0f, settings), 62, 29, 16, DropWhite(), kDropSemi, kDropLeft, 274);
+        DropFill(b.R(edge - wide, 18, edge, 42), 12, DropMix(DropVeil(0.07f), sure ? DropRed(0.85f) : DropVeil(0.16f), open));
+        UiGlyph(L"\xE711", b.P(edge - 12, 30), 9.0f, DropGrey(1.0f - open));
+        if (open > 0.5f) DropText(b, ask, edge - wide * 0.5f, 29.5f, 11.5f, DropWhite(open * 2.0f - 1.0f), kDropSemi, kDropMid, wide - 8.0f);
+        DropSpotAdd(b.R(edge - wide - 2, 15, edge + 2, 45), DropSpotKind::Disconnect);
+        FillCircle(b.P(66, 48), 3.2f, DropMix(DropGreen(), DropAmber(), away));
+        std::wstring line = !here ? Loc(L"Can't find your phone") : ph.link == 2 ? Loc(L"Through your relay") : Loc(L"On this Wi-Fi");
+        if (here && ph.battery >= 0) line += L" \u00b7 " + std::to_wstring(ph.battery) + L"%" + (ph.charging ? std::wstring(L" \u00b7 ") + Loc(L"charging") : std::wstring());
+        const bool roomy = 75.0f + UiTextWidth(line, 12, kDropNormal) < edge - wide - 6.0f;
+        DropText(b, line, 75, 47.5f, 12, DropGrey(roomy ? 1.0f : 1.0f - open), kDropNormal, kDropLeft, 262);
+        if (state.dropRows && !state.dropRows->empty()) {   // what is on its way stays
+            const bool any = std::any_of(state.dropRows->begin(), state.dropRows->end(),
+                                         [](const DropRow& r) { return r.state != DropRowState::Waiting && r.state != DropRowState::Moving; });
+            const float on = 0.35f + 0.65f * DropEase(4, any, now), hc = DropEase(DropId(DropSpotKind::RowsClear, 0), any && DropHovered(DropSpotKind::RowsClear), now);
+            DropFill(b.R(346, 18, 414, 42), 12, DropVeil((0.07f + 0.08f * hc) * on));
+            DropText(b, Loc(L"Clear list"), 380, 29.5f, 11.5f, DropWhite((0.75f + 0.25f * hc) * on), kDropSemi, kDropMid, 66);
+            if (any) DropSpotAdd(b.R(344, 15, 416, 45), DropSpotKind::RowsClear);
+        }
+        float x = DropButton(b, Loc(L"Send a file"), L"\xE8A5", 22, 86, true, DropSpotKind::SendFile, 0, now);
+        if (ph.scans) {
+            DropGroup(b.R(x, 64, x + 130, 108), 0, 1.0f - 0.6f * away, [&] {   // it can't scan from afar
+                x = DropButton(b, Loc(L"Scan"), L"\xE722", x + 8, 86, false, DropSpotKind::Scan, 0, now, 30, here);
+            });
+        }
+        x = DropButton(b, Loc(L"Clipboard"), L"\xE77F", x + 8, 86, false, DropSpotKind::SendClipboard, 0, now);
+        DropGroup(b.R(x, 64, 432, 108), 0, 1.0f - 0.6f * away, [&] {   // it can't ring from afar
+            DropButton(b, ph.ringing ? Loc(L"Stop") : nullptr, L"\xEA8F", x + 8, 86, false, DropSpotKind::Ring, 0, now, 30, here || ph.ringing);
+        });
+
+        const int total = state.dropRows ? int(state.dropRows->size()) : 0;
+        // Its newest pictures take the place of two rows.
+        const bool shelf = !state.shelf.empty() && ph.link == 1;
+        if (opened) shelfAt_ = now;
+        if (shelf) DrawPhoneShelf(state, b, now);
+        const int fits = shelf ? 1 : 3;
+        const float first = shelf ? 227.0f : 133.0f, listTop = shelf ? 204.0f : 108.0f;
+        static const std::vector<DropRow> kNone;
+        const std::vector<DropRow>& rows = state.dropRows ? *state.dropRows : kNone;
+        const UndoBatch& undo = g_undo[kUndoPhone];
+        const auto list = ListCore::Merge(rows, undo.rows, undo.life, now, [](const DropRow& r) { return r.key; }, [](const DropRow& x, const DropRow& y) { return x.key > y.key; });
+        if (!undo.life.empty()) DropMoving(now);
+        DrawUndoStrip(kUndoPhone, b, 34, 398, DropLayout::kPageHeight, now);
+        if (list.empty()) {
+            dropTopKey_ = 0;
+            if (!shelf) DropText(b, Loc(L"Nothing yet. Files you send and receive show up here."), 22, 133, 12, DropGrey(), kDropNormal, kDropLeft, 380);
+            return;
+        }
+        g_dropRowFirst = opened ? 0 : std::clamp(g_dropRowFirst, 0, std::max(0, total - fits));
+        // A new row pushes the others down (one that comes back makes its own room).
+        const uint64_t topKey = rows.empty() ? 0 : rows[0].key;
+        if (topKey != dropTopKey_) {
+            dropPushAt_ = !opened && dropTopKey_ != 0 && topKey > dropTopKey_ && g_dropRowFirst == 0 && !undo.life.count(topKey) ? now : -100.0;
+            dropTopKey_ = topKey;
+        }
+        const float push = SmoothStep01(Clamp(float((now - dropPushAt_) / 0.3), 0.0f, 1.0f));
+        if (push < 1.0f) DropMoving(now);
+        const float to = float(g_dropRowFirst), dt = Clamp(float(now - dropScrollAt_), 0.0f, 0.034f);
+        dropScrollAt_ = now;
+        dropScroll_ = opened ? to : dropScroll_ + (to - dropScroll_) * std::min(1.0f, dt * 16.0f);
+        if (std::fabs(to - dropScroll_) < 0.004f) dropScroll_ = to;
+        else DropMoving(now);
+        target_->PushAxisAlignedClip(b.R(0, listTop, 432, 254), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        for (const auto& s : list) {
+            if (s.pos < dropScroll_ - 1.5f || s.pos > dropScroll_ + 5.0f) continue;
+            const bool top = s.it->key == dropTopKey_;
+            const float y = first + 44.0f * (s.pos - dropScroll_) - (top ? 0.0f : 44.0f * (1.0f - push));
+            // Rows come and go at the list's edges.
+            const float edge = std::min(DropSpan(y, first - 44.0f, first - 3.0f), 1.0f - (shelf ? DropSpan(y, 230.0f, 268.0f) : DropSpan(y, 224.0f, 262.0f)));
+            DrawDropRow(b.Moved(s.life.Slide(now), 0), *s.it, y, (top ? push : 1.0f) * edge * s.life.Seen(now), here, settings, now, total > fits ? 405.0f : 414.0f, s.index < 0);
+        }
+        target_->PopAxisAlignedClip();
+        DrawListBar(ListId::Phone, total, fits, g_dropRowFirst, b.P(12, 0).x, b.P(410.5f, 0).x, b.P(0, shelf ? 208.0f : 114.0f).y, b.P(0, shelf ? 246.0f : 242.0f).y, now);
+    }
+
+    // The tray both devices share: tiles, the phone's things among the files here (design: drop3_mockups.cpp "tray").
+    std::unordered_map<std::wstring, double> traySeen_;
+    uint64_t trayFrame_ = 0;
+    size_t trayTiles_ = 0;
+    void DrawSharedTray(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, double now) {
+        DropHitsBegin(rect);
+        const bool opened = trayFrame_ + 1 < dropFrame_;
+        trayFrame_ = dropFrame_;
+        const DropAt b = DropCard(rect, DropLayout::kPageWidth);
+        const std::vector<TrayTile> tiles = TrayTiles(state.fileTrayItems, state.trayGuests);
+        const int total = int(tiles.size());
+        // Those, and among them the ones on their way out or back.
+        const UndoBatch& undo = g_undo[kUndoTray];
+        std::vector<TrayShown> things, going;
+        for (const TrayTile& t : tiles) {
+            things.push_back({t.item >= 0 ? &state.fileTrayItems[size_t(t.item)] : nullptr, t.guest >= 0 ? &state.trayGuests[size_t(t.guest)] : nullptr,
+                              uint64_t(t.item >= 0 ? t.item : t.guest) + (t.item >= 0 ? 0 : kTrayGuest), t.at});
+        }
+        for (const TrayTile& t : TrayTiles(undo.files, undo.guests)) {
+            going.push_back({t.item >= 0 ? &undo.files[size_t(t.item)] : nullptr, t.guest >= 0 ? &undo.guests[size_t(t.guest)] : nullptr, ~0ull, t.at});
+        }
+        auto list = ListCore::Merge(things, going, undo.life, now, [](const TrayShown& t) { return TrayKey(t.at); }, [](const TrayShown& x, const TrayShown& y) { return x.at < y.at; });
+        if (!undo.life.empty()) DropMoving(now);
+        // Into the bin and out of it: how far, and the bin's little jump as each arrives.
+        const auto flight = [&](const ListCore::Life& l) {
+            const float t = now < l.back ? ListCore::Part(now, l.gone, 0.36) : 1.0f - ListCore::Part(now, l.back, 0.34);
+            return now < l.back ? t : t * t * t;
+        };
+        float bump = 0.0f, places = 0.0f;
+        bool flying = false;
+        for (auto& s : list) {
+            s.pos = places;
+            const bool flown = undo.flown.count(TrayKey(s.it->at)) != 0;
+            places += flown ? 1.0f : s.life.Room(now);
+            if (flown && s.index < 0) flying = true, bump = std::max(bump, float(std::exp(-std::fabs(now - s.life.gone - 0.34) * 16.0)));
+        }
+        int picked = 0, files = 0;
+        for (const FileTrayItem& i : state.fileTrayItems) picked += i.selected ? 1 : 0, files += i.isText ? 0 : 1;
+
+        // The header: where it is shared with; under the mouse, or with files picked, its buttons.
+        DropText(b, Loc(L"Shared tray"), 24, 30, 15, DropWhite(), kDropSemi, kDropLeft, 150);
+        const DropSpotKind at = g_dropHover.kind;
+        const bool head = picked > 0 || flying || at == DropSpotKind::TrayHead || at == DropSpotKind::TrayPaste || at == DropSpotKind::TrayClear || at == DropSpotKind::TraySend;
+        const float k = DropEase(DropId(DropSpotKind::TrayHead, 0), head, now);
+        DropSpotAdd(b.R(150, 6, 420, 48), DropSpotKind::TrayHead);
+        const std::wstring same = std::wstring(Loc(L"Same on")) + L" " + (state.phone.name.empty() ? std::wstring(Loc(L"your phone")) : state.phone.name);
+        const float w = std::min(UiTextWidth(same, 11.5f, kDropNormal), 220.0f);
+        DropText(b, same, 408, 30, 11.5f, DropGrey(1.0f - k), kDropNormal, kDropEnd, 220);
+        UiGlyph(L"\xE8EA", b.P(408 - w - 13, 30.5f), 12, DropGreen(1.0f - k));
+        if (k > 0.02f) {
+            DropGroup(b.R(150, 6, 420, 48), 0, k, [&] {
+                const bool any = total > 0;
+                DrawTrayBinButton(b.R(384 - 3 * bump, 18 - 3 * bump, 408 + 3 * bump, 42 + 3 * bump), any || flying, at == DropSpotKind::TrayClear);
+                DrawTrayPasteButton(b.R(356, 18, 380, 42), at == DropSpotKind::TrayPaste);
+                DrawPhoneButton(b.R(328, 18, 352, 42), at == DropSpotKind::TraySend, files > 0);
+                std::wstring say;
+                if (at == DropSpotKind::TrayClear && any) say = picked ? std::wstring(Loc(L"Remove")) + L" " + std::to_wstring(picked) : std::wstring(Loc(L"Clear both"));
+                else if (at == DropSpotKind::TrayPaste) say = Loc(L"Paste");
+                else if (at == DropSpotKind::TraySend && files) say = picked ? std::wstring(Loc(L"Send")) + L" " + std::to_wstring(picked) : std::wstring(Loc(L"Send all"));
+                else if (picked) say = std::to_wstring(picked) + L" " + Loc(L"picked");
+                else if (any) say = std::to_wstring(total) + L" " + Loc(total == 1 ? L"item" : L"items");
+                DropText(b, say, 320, 30, 11.5f, picked ? DropAccent() : DropGrey(), kDropNormal, kDropEnd, 160);
+            });
+            if (total > 0) DropSpotAdd(b.R(382, 14, 412, 46), DropSpotKind::TrayClear);
+            DropSpotAdd(b.R(354, 14, 382, 46), DropSpotKind::TrayPaste);
+            if (files > 0) DropSpotAdd(b.R(326, 14, 354, 46), DropSpotKind::TraySend);
+        }
+
+        // Four at a time, the newest at the right end.
+        if (total > int(trayTiles_)) g_trayFirst = 0;
+        trayTiles_ = size_t(total);
+        g_trayFirst = std::clamp(g_trayFirst, 0, std::max(0, total - 4));
+        const float from = std::max(0.0f, places - float(g_trayFirst) - 4.0f);
+        std::unordered_map<std::wstring, double> seen;
+        const auto slotOf = [&](float pos) { return 72.0f + (pos - from) * 96.0f; };
+        for (int pass = 0; pass < 2; ++pass) {   // the flying ones over the others
+            for (const auto& s : list) {
+                const FileTrayItem* f = s.it->f;
+                const TrayGuest* g = s.it->g;
+                const bool flown = undo.flown.count(TrayKey(s.it->at)) != 0 && (s.index < 0 || s.life.back < ListCore::kNever);
+                if (int(flown) != pass) continue;
+                const std::wstring key = (f ? f->name : g->name) + L"|" + std::to_wstring(f ? f->sizeBytes : g->sizeBytes);
+                const bool back = s.index >= 0 && s.life.back < ListCore::kNever;
+                const auto was = traySeen_.find(key);
+                const double since = opened || back || s.index < 0 ? now - 10.0 : was != traySeen_.end() ? was->second : now;
+                if (s.index >= 0) seen[key] = since;
+                if (now - since < 0.8) DropMoving(now);
+                TrayAt at;
+                at.x = at.cx = slotOf(s.pos);
+                at.live = s.index >= 0 && !back;
+                if (at.x < 24.0f || at.x > 408.0f) continue;
+                if (at.x < 72.0f || at.x > 360.0f) at.a = at.name = 1.0f - Clamp(std::max(72.0f - at.x, at.x - 360.0f) / 48.0f, 0.0f, 1.0f);
+                if (flown) {
+                    const float go = flight(s.life), k = ListCore::Smooth(go);
+                    at.cx = DropMix(at.x, 396.0f, k);
+                    at.cy = DropMix(84.0f, 30.0f, k) - 26.0f * std::sin(3.14159265f * k);
+                    at.size = 1.0f - 0.86f * k;
+                    at.a *= Clamp((1.0f - go) * 5.0f, 0.0f, 1.0f);
+                    at.name *= Clamp(1.0f - go * 4.0f, 0.0f, 1.0f);
+                } else if (s.index < 0) {
+                    at.size = 1.0f - ListCore::Smooth(ListCore::Part(now, s.life.gone, 0.18));
+                    at.name *= at.size;
+                } else if (back) {
+                    at.size = DropPop(now, s.life.back);
+                    at.name *= Clamp(at.size, 0.0f, 1.0f);
+                }
+                if (at.size > 0.02f && at.a > 0.01f) DrawTrayTile(state, b, f, g, s.it->spot, at, DropPop(now, since), settings, now);
+            }
+        }
+        traySeen_ = std::move(seen);
+        for (int slot = total; slot < 4; ++slot) {
+            const float x = 72.0f + float(slot) * 96.0f;
+            if (ID2D1SolidColorBrush* dash = AcquireBrush(DropWhite(0.13f))) {
+                if (!trayDash_) {
+                    D2D1_STROKE_STYLE_PROPERTIES p = D2D1::StrokeStyleProperties();
+                    p.dashStyle = D2D1_DASH_STYLE_DASH;
+                    d2dFactory_->CreateStrokeStyle(p, nullptr, 0, &trayDash_);
+                }
+                target_->DrawRoundedRectangle(D2D1::RoundedRect(b.R(x - 32, 52, x + 32, 116), 16, 16), dash, 1.2f, trayDash_.Get());
+            }
+        }
+        const float none = DropEase(5, list.empty(), now, 0.2f);
+        if (list.empty()) DropText(b, Loc(L"Drag files here, or add some on your phone"), 216, 134, 11.5f, DropGrey(none), kDropNormal, kDropMid, 380);
+        DrawListBar(ListId::FileTray, total, 4, g_trayFirst, b.P(24, 0).x, b.P(414, 0).x, b.P(0, 52).y, b.P(0, 142).y, now);
+        DrawUndoStrip(kUndoTray, b, 34, 398, DropLayout::kTrayHeight, now);
+        if (g_tabAnimating.load(std::memory_order_relaxed)) g_dropSpots.clear();
+    }
+
+    ComPtr<ID2D1StrokeStyle> trayDash_;
+    struct TrayShown {
+        const FileTrayItem* f = nullptr;
+        const TrayGuest* g = nullptr;
+        uint64_t spot = 0;
+        double at = 0.0;
+    };
+    // Where a tile is: its place (x, its name stays there), its own middle, its size and how much shows.
+    struct TrayAt { float x = 0.0f, cx = 0.0f, cy = 84.0f, size = 1.0f, a = 1.0f, name = 1.0f; bool live = true; };
+    void DrawTrayTile(const SharedState& state, const DropAt& b, const FileTrayItem* f, const TrayGuest* g, uint64_t key, const TrayAt& p, float pop,
+                      const Settings& settings, double now) {
+        const float x = p.cx, cy = p.cy, shown = Clamp(pop * 2.0f, 0.0f, 1.0f) * p.a, hov = !p.live ? 0.0f : DropEase(DropId(DropSpotKind::TrayTile, key), DropHovered(DropSpotKind::TrayTile, key) || DropHovered(DropSpotKind::TrayRemove, key), now);
+        const float half = (32.0f + 2.0f * hov) * std::max(0.02f, pop) * p.size;
+        const D2D1_RECT_F q = b.R(x - half, cy - half, x + half, cy + half);
+        const float rad = std::min(16.0f, half * 0.5f);
+        const std::wstring& name = f ? f->name : g->name;
+        // On its way over: how far, from its transfer once that runs.
+        float part = -1.0f;
+        if (g && now - g->askedAt < kTrayWait) part = 0.0f, DropMoving(now);
+        if (g && g->askedAt > 0.0 && state.dropRows) {
+            for (const DropRow& r : *state.dropRows) if (r.down && r.state == DropRowState::Moving && r.title == g->name) part = std::max(0.0f, r.progress), DropMoving(now);
+        }
+        const PixelsRef& pic = f ? f->picture : g->picture;
+        if (pic) {
+            DropPicture(pic, q, rad, shown, now);
+        } else {
+            FileTrayItem as;
+            if (g) as.name = g->name;
+            D2D1_COLOR_F col;
+            const wchar_t* glyph = QuickFileLook(f ? *f : as, &col);
+            col.a = shown;
+            DropFill(q, rad, col);
+            const size_t dot = name.find_last_of(L'.');
+            std::wstring ext = (f && (f->isText || f->isDirectory)) || dot == std::wstring::npos ? std::wstring() : name.substr(dot + 1);
+            if (ext.size() > 4) ext.clear();
+            for (wchar_t& c : ext) c = towupper(c);
+            DropScaled(b.P(x, cy), std::min(1.0f, pop * p.size), [&] {
+                if (!ext.empty()) DropText(b, ext, x, cy, 19.5f, D2D1::ColorF(1, 1, 1, shown), DWRITE_FONT_WEIGHT_BOLD, kDropMid, 64);
+                else UiGlyph(glyph, b.P(x, cy), 26, D2D1::ColorF(1, 1, 1, shown));
+            });
+        }
+        if (f && f->selected) DropLine(q, rad, DropAccent(), 2.0f);
+        else if (hov > 0.02f) DropLine(q, rad, DropWhite(0.7f * hov), 1.5f);
+        if (part >= 0.0f) {
+            DropFill(q, rad, D2D1::ColorF(0, 0, 0, 0.5f));
+            DropRing(b.P(x, cy), 12, 2.5f, DropWhite(0.22f));
+            if (part > 0.004f) {
+                DropRingPart(b.P(x, cy), 12, 2.5f, part, DropAccent());
+            } else {
+                const double turn = TransferReducedMotion() ? 0.0 : now * 5.0;
+                FillCircle(b.P(x + 12 * float(std::cos(turn)), cy + 12 * float(std::sin(turn))), 2.0f, DropAccent());
+            }
+        } else if (g) {   // still only on the phone
+            FillCircle(b.P(x + half - 6 * p.size, cy + half - 6 * p.size), 9.5f * p.size, D2D1::ColorF(0, 0, 0, 0.85f * shown));
+            const D2D1_POINT_2F at = b.P(x + half - 6 * p.size, cy + half - 6 * p.size);
+            DropScaled(at, p.size, [&] { UiGlyph(L"\xE8EA", at, 10, DropGreen(shown)); });
+        }
+        DropText(b, DropFit(name, 11, 88, settings), p.x, 134, 11, DropWhite(Clamp(pop * 2.0f, 0.0f, 1.0f) * p.name), kDropNormal, kDropMid, 94);
+        if (!p.live) return;
+        DropSpotAdd(b.R(x - 46, 50, x + 46, 146), DropSpotKind::TrayTile, key);
+        if (hov > 0.02f && part < 0.0f) {
+            const bool on = DropHovered(DropSpotKind::TrayRemove, key);
+            const D2D1_POINT_2F c = b.P(x + 27, 57);
+            FillCircle(c, 10.0f, on ? DropRed(hov) : D2D1::ColorF(0x2A2C31, hov));
+            UiGlyph(L"\xE711", c, 8.5f, DropWhite(hov));
+            DropSpotAdd(b.R(x + 15, 45, x + 39, 69), DropSpotKind::TrayRemove, key);
+        }
+    }
+
+    size_t trayTotal_ = 0;
     void DrawFileTrayDashboard(const SharedState& state, D2D1_RECT_F rect,
-                               const Settings& settings, float scale) {
+                                   const Settings& settings, float scale, double now) {
+        if (g_trayShared.load(std::memory_order_relaxed)) return DrawSharedTray(state, rect, settings, now);
+        DropHitsBegin(rect);
+        rect.bottom = rect.top + MediaLayout::kExpandedHeight * scale;   // without the strip
+        DrawUndoStrip(kUndoTray, DropCard(rect, MediaLayout::kExpandedWidth), 32, 348, MediaLayout::kExpandedHeight, now);
+        // Newest first, and among them the ones on their way out or back.
+        const UndoBatch& undo = g_undo[kUndoTray];
+        std::vector<const FileTrayItem*> things, going;
+        for (size_t i = state.fileTrayItems.size(); i-- > 0;) things.push_back(&state.fileTrayItems[i]);
+        for (const FileTrayItem& i : undo.files) going.push_back(&i);
+        const auto list = ListCore::Merge(things, going, undo.life, now, [](const FileTrayItem* i) { return TrayKey(i->addedAt); },
+                                          [](const FileTrayItem* x, const FileTrayItem* y) { return x->addedAt > y->addedAt; });
+        if (!undo.life.empty()) DropMoving(now);
         const float padX = FileTrayLayout::kPadX * scale;
 
         // Header: title on the left, count chip on the right.
@@ -31429,6 +37714,8 @@ class Renderer {
         const float pasteGap = FileTrayLayout::kPasteBtnGap * scale;
         const D2D1_RECT_F pasteBox = D2D1::RectF(clearBox.left - pasteGap - clearSize, clearTop,
                                                  clearBox.left - pasteGap, clearTop + clearSize);
+        const D2D1_RECT_F sendBox = D2D1::RectF(pasteBox.left - pasteGap - clearSize, clearTop,
+                                                pasteBox.left - pasteGap, clearTop + clearSize);
         const int trayAction = g_hoveredFileTrayAction.load(std::memory_order_relaxed);
         size_t picked = 0;
         for (const FileTrayItem& item : state.fileTrayItems) picked += item.selected ? 1 : 0;
@@ -31437,7 +37724,10 @@ class Renderer {
             // The count, or what the header button under the mouse would do.
             wchar_t countBuf[64] = {};
             bool accent = picked > 0;
-            if (trayAction == -2) {
+            if (trayAction == -4) {
+                swprintf_s(countBuf, picked ? Loc(L"Send %zu to phone") : Loc(L"Send all %zu to phone"), picked ? picked : total);
+                accent = true;
+            } else if (trayAction == -2) {
                 if (picked) swprintf_s(countBuf, Loc(L"Remove %zu"), picked);
                 else wcscpy_s(countBuf, Loc(L"Clear all"));
             } else if (picked) {
@@ -31450,7 +37740,7 @@ class Renderer {
             const float countRight = pagerOn
                 ? rect.right - (FileTrayLayout::PagerRightInset() +
                                 FileTrayLayout::PagerWidth() + 8.0f) * scale
-                : pasteBox.left - 8.0f * scale;
+                : sendBox.left - 8.0f * scale;
             const D2D1_RECT_F countRect = D2D1::RectF(headerRect.left, headerRect.top,
                                                       countRight, headerRect.bottom);
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
@@ -31463,6 +37753,7 @@ class Renderer {
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
         }
 
+        DrawPhoneButton(sendBox, trayAction == -4, total > 0);
         DrawTrayPasteButton(pasteBox, trayAction == -3);
         DrawTrayBinButton(clearBox, total > 0, trayAction == -2);
         if (settings.fileTrayPager && static_cast<int>(total) > FileTrayRestCapacity()) {
@@ -31473,7 +37764,7 @@ class Renderer {
         const float listTop = rect.top + FileTrayLayout::kListTop * scale;
         const float listBottom = rect.bottom - FileTrayLayout::kListBottomInset * scale;
 
-        if (state.fileTrayItems.empty()) {
+        if (list.empty()) {
             // Empty state: a dashed drop target rather than a bare label, so it
             // reads as an invitation.
             const D2D1_RECT_F dropRect = D2D1::RectF(rect.left + padX, listTop,
@@ -31494,8 +37785,11 @@ class Renderer {
                 textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
                 const wchar_t* hint = Loc(L"Drag files here");
                 mutedBrush_->SetOpacity(0.80f);
+                const DWRITE_PARAGRAPH_ALIGNMENT was = textFormat_->GetParagraphAlignment();
+                textFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
                 target_->DrawTextW(hint, static_cast<UINT32>(wcslen(hint)), textFormat_.Get(),
                                    dropRect, mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+                textFormat_->SetParagraphAlignment(was);
                 textFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
             }
             mutedBrush_->SetOpacity(0.75f);
@@ -31506,15 +37800,23 @@ class Renderer {
         const float rowGap = FileTrayLayout::kRowGap * scale;
         const int capacity = FileTrayLayout::VisibleRowCapacity((rect.bottom - rect.top) / scale);
 
-        // Newest first: the file just dropped is the one the user wants. Rows
-        // scrolled past (scrollOffset of them) are skipped.
-        const int scrollOffset = FileTrayScrollOffset(static_cast<int>(total));
-        int drawn = 0;
-        for (auto it = state.fileTrayItems.rbegin() + scrollOffset;
-             it != state.fileTrayItems.rend() && drawn < capacity; ++it, ++drawn) {
-            const FileTrayItem& item = *it;
-            const float rowTop = listTop + drawn * (rowH + rowGap);
-            const D2D1_RECT_F row = D2D1::RectF(rect.left + padX, rowTop, rect.right - padX, rowTop + rowH);
+        // Newest first: the file just dropped is the one the user wants.
+        if (total > trayTotal_) g_trayFirst = 0;
+        trayTotal_ = total;
+        g_trayFirst = std::clamp(g_trayFirst, 0, std::max(0, static_cast<int>(total) - capacity));
+        target_->PushAxisAlignedClip(D2D1::RectF(rect.left, listTop - 1.0f, rect.right, listTop + static_cast<float>(capacity) * (rowH + rowGap) - rowGap + 1.0f),
+                                     D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        for (const auto& s : list) {
+            const float place = s.pos - static_cast<float>(g_trayFirst);
+            if (place <= -1.0f || place >= static_cast<float>(capacity)) continue;
+            const FileTrayItem& item = **s.it;
+            const int drawn = s.index < 0 ? -100 : s.index - g_trayFirst;
+            const float rowTop = listTop + place * (rowH + rowGap), slide = s.life.Slide(now) * scale;
+            const D2D1_RECT_F row = D2D1::RectF(rect.left + padX + slide, rowTop, rect.right - padX + slide, rowTop + rowH);
+            const float seen = s.life.Seen(now);
+            if (seen <= 0.01f) continue;
+            ID2D1Layer* fade = seen < 0.99f ? AcquireLayer() : nullptr;
+            if (fade) target_->PushLayer(D2D1::LayerParameters(row, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), seen), fade);
 
             const bool hovered = (g_hoveredFileTrayRow.load(std::memory_order_relaxed) == drawn);
             DrawCard(row, 9.0f * scale, hovered);
@@ -31578,38 +37880,11 @@ class Renderer {
                 smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
                 smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
             }
+            if (fade) target_->PopLayer();
         }
+        target_->PopAxisAlignedClip();
 
-        // Scrollbar on the right edge, only while some rows are out of view.
-        if (settings.fileTrayScroll && static_cast<int>(total) > FileTrayRestCapacity()) {
-            const int totalRows = static_cast<int>(total);
-            const float trackH = static_cast<float>(capacity) * rowH +
-                                 static_cast<float>(capacity - 1) * rowGap;
-            const float barX = rect.right - padX + FileTrayLayout::kScrollbarGap * scale;
-            const float barW = FileTrayLayout::kScrollbarWidth * scale;
-            const D2D1_RECT_F track = D2D1::RectF(barX, listTop, barX + barW, listTop + trackH);
-
-            if (ID2D1SolidColorBrush* trackBrush = AcquireBrush(material_.raisedStrong)) {
-                target_->FillRoundedRectangle(D2D1::RoundedRect(track, barW * 0.5f, barW * 0.5f),
-                                              trackBrush);
-            }
-
-            const float thumbH = std::max(14.0f * scale,
-                                          trackH * static_cast<float>(capacity) /
-                                              static_cast<float>(totalRows));
-            const int maxScroll = FileTrayMaxScroll(totalRows);
-            const float t = maxScroll > 0
-                ? static_cast<float>(scrollOffset) / static_cast<float>(maxScroll)
-                : 0.0f;
-            const float thumbTop = track.top + (trackH - thumbH) * t;
-            if (ID2D1SolidColorBrush* thumbBrush =
-                    AcquireBrush(WithAlpha(material_.accent, 0.80f * settingsOpacity_))) {
-                target_->FillRoundedRectangle(
-                    D2D1::RoundedRect(D2D1::RectF(track.left, thumbTop, track.right, thumbTop + thumbH),
-                                      barW * 0.5f, barW * 0.5f),
-                    thumbBrush);
-            }
-        }
+        if (settings.fileTrayScroll) DrawListBar(ListId::FileTray, static_cast<int>(total), capacity, g_trayFirst, rect.left + padX, rect.right - 19.5f * scale, listTop, listTop + static_cast<float>(capacity) * (rowH + rowGap) - rowGap, NowSeconds());
 
         textBrush_->SetOpacity(0.96f);
         mutedBrush_->SetOpacity(0.75f);
@@ -31618,6 +37893,11 @@ class Renderer {
     // Clipboard tab: what was copied today, newest first. A row is the picture's thumbnail (or the file's icon,
     // or a text glyph), a one-line preview, and how long ago; hovering swaps the time for remove.
     void DrawClipboardDashboard(const SharedState& state, D2D1_RECT_F rect, float scale) {
+        const double now = NowSeconds();
+        DropHitsBegin(rect);
+        rect.bottom = rect.top + MediaLayout::kExpandedHeight * scale;   // without the strip
+        const DropAt b = DropCard(rect, MediaLayout::kExpandedWidth);
+        DrawUndoStrip(kUndoClip, b, 32, 348, MediaLayout::kExpandedHeight, now);
         const float padX = ClipTabLayout::kPadX * scale;
         const D2D1_RECT_F headerRect = D2D1::RectF(rect.left + padX, rect.top + 18.0f * scale,
                                                    rect.right - padX, rect.top + 38.0f * scale);
@@ -31637,27 +37917,48 @@ class Renderer {
             return std::find(state.clipSelected.begin(), state.clipSelected.end(), id) != state.clipSelected.end();
         };
         const size_t pickedCount = state.clipSelected.size();
+        int unsent = 0;
+        for (const ClipRow& r : rows) unsent += r.item.sent ? 0 : 1;
+        int pinned = 0, older = 0;   // pinned ones stay past midnight
+        SYSTEMTIME clock{};
+        GetLocalTime(&clock);
+        const int64_t midnight = static_cast<int64_t>(time(nullptr)) - (clock.wHour * 3600 + clock.wMinute * 60 + clock.wSecond);
+        for (const ClipRow& r : rows) pinned += r.item.pinned ? 1 : 0, older += r.item.at < midnight ? 1 : 0;
+        const UndoBatch& undo = g_undo[kUndoClip];
+        const auto list = ListCore::Merge(rows, undo.clips, undo.life, now, [](const ClipRow& r) { return r.item.id; },
+                                          [](const ClipRow& x, const ClipRow& y) { return ClipCore::ClipBefore(x.item, y.item); });
+        // Pinned, or let go: every row travels from where it was.
+        const float moved = TransferReducedMotion() ? 1.0f : ListCore::Smooth(ListCore::Part(now, g_clipPinAt + 0.05, 0.32));
+        if (!undo.life.empty() || now < g_clipPinAt + 0.6) DropMoving(now);
 
         const float width = (rect.right - rect.left) / scale;
         const float btn = ClipTabLayout::kHeaderBtn * scale;
         const float btnTop = rect.top + ClipTabLayout::kHeaderTop * scale;
-        const D2D1_RECT_F binBox = D2D1::RectF(rect.left + ClipTabLayout::HeaderBtnLeft(width) * scale, btnTop,
-                                               rect.left + ClipTabLayout::HeaderBtnLeft(width) * scale + btn, btnTop + btn);
+        const D2D1_RECT_F binBox = D2D1::RectF(rect.left + ClipTabLayout::HeaderBtnLeft(width, 0) * scale, btnTop,
+                                               rect.left + ClipTabLayout::HeaderBtnLeft(width, 0) * scale + btn, btnTop + btn);
+        const D2D1_RECT_F sendBox = D2D1::RectF(rect.left + ClipTabLayout::HeaderBtnLeft(width, 1) * scale, btnTop,
+                                                rect.left + ClipTabLayout::HeaderBtnLeft(width, 1) * scale + btn, btnTop + btn);
         const int action = g_clipHoverAction.load(std::memory_order_relaxed);
 
         if (smallTextFormat_) {
             // The count, or what the header button under the mouse would do.
             wchar_t label[64] = {};
             bool accent = pickedCount > 0;
-            if (action == -2 && total > 0) {
+            if (action == -4 && total > 0) {
+                if (pickedCount) swprintf_s(label, Loc(L"Send %zu to phone"), pickedCount);
+                else if (unsent) swprintf_s(label, unsent == 1 ? Loc(L"Send 1 new to phone") : Loc(L"Send %d new to phone"), unsent);
+                else wcscpy_s(label, Loc(L"All sent to your phone"));
+                accent = true;
+            } else if (action == -2 && total > 0) {
                 if (pickedCount) swprintf_s(label, Loc(L"Remove %zu"), pickedCount);
-                else wcscpy_s(label, Loc(L"Clear all"));
+                else wcscpy_s(label, Loc(pinned == total ? Loc(L"Clear pinned") : Loc(L"Clear all")));
             } else if (pickedCount) {
                 swprintf_s(label, Loc(L"%zu picked"), pickedCount);
             } else if (total > 0) {
-                swprintf_s(label, Loc(L"%d today"), total);
+                if (pinned == total) swprintf_s(label, L"%d %s", pinned, Loc(L"pinned"));
+                else swprintf_s(label, L"%d %s", total - older, Loc(L"today"));
             }
-            const D2D1_RECT_F countRect = D2D1::RectF(headerRect.left, headerRect.top, binBox.left - 8.0f * scale,
+            const D2D1_RECT_F countRect = D2D1::RectF(headerRect.left, headerRect.top, sendBox.left - 8.0f * scale,
                                                       headerRect.bottom);
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
             ID2D1SolidColorBrush* ink = accent ? accentBrush_.Get() : mutedBrush_.Get();
@@ -31667,11 +37968,12 @@ class Renderer {
             accentBrush_->SetOpacity(1.0f);
             smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
         }
+        DrawPhoneButton(sendBox, action == -4, total > 0);
         DrawTrayBinButton(binBox, total > 0, action == -2);
 
         const float listTop = rect.top + ClipTabLayout::kListTop * scale;
         const float listBottom = rect.bottom - ClipTabLayout::kListBottomInset * scale;
-        if (rows.empty()) {
+        if (list.empty()) {
             const D2D1_RECT_F box = D2D1::RectF(rect.left + padX, listTop, rect.right - padX, listBottom);
             ComPtr<ID2D1SolidColorBrush> dash;
             if (SUCCEEDED(target_->CreateSolidColorBrush(WithAlpha(material_.hairline, material_.hairline.a * 1.6f), &dash)) &&
@@ -31708,13 +38010,32 @@ class Renderer {
         const bool flashing = NowSeconds() < g_clipFlashUntil.load(std::memory_order_relaxed);
         const uint64_t flashId = g_clipFlashId.load(std::memory_order_relaxed);
 
-        for (int shown = 0; shown < capacity && first + shown < total; ++shown) {
-            const ClipRow& r = rows[static_cast<size_t>(first + shown)];
+        target_->PushAxisAlignedClip(D2D1::RectF(rect.left, listTop - 1.0f, rect.right, listTop + static_cast<float>(capacity) * (rowH + rowGap) - rowGap + 1.0f),
+                                     D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+        for (size_t n = 0, carried = list.size(); n <= list.size(); ++n) {
+            // The one just pinned comes last: it passes over the others.
+            if (n < list.size() && moved < 1.0f && list[n].it->item.id == g_clipPinId) {
+                carried = n;
+                continue;
+            }
+            const size_t which = n < list.size() ? n : carried;
+            if (which >= list.size()) break;
+            const auto& s = list[which];
+            const ClipRow& r = *s.it;
             const ClipCore::ClipItem& item = r.item;
-            const float rowTop = listTop + static_cast<float>(shown) * (rowH + rowGap);
-            const D2D1_RECT_F row = D2D1::RectF(rect.left + padX, rowTop, rect.right - padX, rowTop + rowH);
-            const bool hovered = hoverRow == shown;
-            DrawCard(row, 8.0f * scale, hovered);
+            float place = s.pos - static_cast<float>(first);
+            if (const auto was = g_clipPinFrom.find(item.id); moved < 1.0f && was != g_clipPinFrom.end()) place = DropMix(static_cast<float>(was->second - first), place, moved);
+            if (place <= -1.0f || place >= static_cast<float>(capacity)) continue;
+            const int shown = s.index < 0 ? -100 : s.index - first;
+            const float rowTop = listTop + place * (rowH + rowGap), slide = s.life.Slide(now) * scale, seen = s.life.Seen(now);
+            if (seen <= 0.01f) continue;
+            const D2D1_RECT_F row = D2D1::RectF(rect.left + padX + slide, rowTop, rect.right - padX + slide, rowTop + rowH);
+            const bool hovered = hoverRow == shown && moved >= 1.0f;
+            ID2D1Layer* fade = seen < 0.99f ? AcquireLayer() : nullptr;
+            if (fade) target_->PushLayer(D2D1::LayerParameters(row, nullptr, D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), seen), fade);
+            if (n == list.size()) FillRound(row, 8.0f * scale, DropFade(D2D1::ColorF(0x23262D), std::sin(3.14159265f * moved)));
+            if (item.pinned) FillRound(row, 8.0f * scale, DropAccent(hovered ? 0.15f : 0.10f));
+            else DrawCard(row, 8.0f * scale, hovered);
             if (picked(item.id)) DrawPickedRow(row, 8.0f * scale);
 
             // Thumbnail, icon or glyph, in a 24 x 18 slot.
@@ -31765,28 +38086,40 @@ class Renderer {
                 if (item.paths.size() > 1) text += L"  +" + std::to_wstring(item.paths.size() - 1);
             }
 
-            // Show the age or the remove button on hover.
-            const float sideW = hovered ? (ClipTabLayout::kRowBtn + ClipTabLayout::kRowBtnInset + 4.0f) * scale
-                                        : 50.0f * scale;
+            // Right side: how long ago (and a check once it's on the phone), or the buttons while hovered.
+            const float sideW = hovered ? (3.0f * ClipTabLayout::kRowBtn + 2.0f * ClipTabLayout::kRowBtnGap + ClipTabLayout::kRowBtnInset + 4.0f) * scale
+                                        : (item.pinned ? 72.0f : 50.0f) * scale;
             if (hovered) {
                 const int rowAction = g_clipHoverAction.load(std::memory_order_relaxed);
                 const float cy = (row.top + row.bottom) * 0.5f;
-                const float b = ClipTabLayout::kRowBtn * scale;
-                const float removeX = rect.left + ClipTabLayout::RowBtnCenterX(width) * scale;
-                DrawTrayRemoveButton(D2D1::Point2F(removeX, cy), b * 0.9f, rowAction == 2, true);
+                const auto button = [&](int which, const wchar_t* glyph, bool in, D2D1_COLOR_F on, float lit) {
+                    const D2D1_POINT_2F c = D2D1::Point2F(rect.left + ClipTabLayout::RowBtnCenterX(width, which) * scale, cy);
+                    const float k = in ? 1.0f : lit, r = 10.0f * scale;
+                    FillCircle(c, r, DropMix(DropVeil(0.13f), DropFade(on, 0.95f), k));
+                    UiGlyph(glyph, c, r * 0.92f, DropWhite());
+                };
+                button(2, item.pinned ? L"\xE841" : L"\xE718", rowAction == 3, D2D1::ColorF(0x1E7FA3), item.pinned ? 0.8f : 0.0f);
+                button(1, L"\xE8EA", rowAction == 1, DropAccent(), 0.0f);
+                button(0, L"\xE711", rowAction == 2, D2D1::ColorF(0xFF6961), 0.0f);
             } else if (smallTextFormat_) {
                 const bool flash = flashing && flashId == item.id;
                 std::wstring side = flash ? std::wstring(Loc(L"Copied")) : ClipCore::ClipAgo(unixNow, item.at);
+                if (!flash && item.sent) side = L"\u2713 " + side;
                 const D2D1_RECT_F sideRect = D2D1::RectF(row.right - sideW, row.top, row.right - 9.0f * scale, row.bottom);
                 smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
                 smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
-                ID2D1SolidColorBrush* ink = flash ? accentBrush_.Get() : mutedBrush_.Get();
+                ID2D1SolidColorBrush* ink = flash || item.sent ? accentBrush_.Get() : mutedBrush_.Get();
                 ink->SetOpacity(flash ? 0.95f : 0.70f);
                 target_->DrawTextW(side.c_str(), static_cast<UINT32>(side.size()), smallTextFormat_.Get(), sideRect, ink,
                                    D2D1_DRAW_TEXT_OPTIONS_NONE);
                 accentBrush_->SetOpacity(1.0f);
                 smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
                 smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+                if (item.pinned) {
+                    const float pop = item.id == g_clipPinId && !TransferReducedMotion() ? DropPop(now, g_clipPinAt) : 1.0f;
+                    const D2D1_POINT_2F c = D2D1::Point2F(rect.left + ClipTabLayout::RowBtnCenterX(width, 2) * scale + slide, (row.top + row.bottom) * 0.5f);
+                    DropScaled(c, pop, [&] { UiGlyph(L"\xE841", c, 10.5f * scale, DropAccent()); });
+                }
             }
 
             if (smallTextFormat_ && !text.empty()) {
@@ -31807,24 +38140,11 @@ class Renderer {
                 smallTextFormat_->SetTrimming(&oldTrim, oldSign.Get());
                 smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
             }
+            if (fade) target_->PopLayer();
         }
+        target_->PopAxisAlignedClip();
 
-        // A thin scroll bar when the day's list is longer than what fits.
-        if (total > capacity) {
-            const float x = rect.right - padX + 6.0f * scale;  // just right of the rows, clear of the tab dots
-            const float span = listBottom - listTop;
-            const float thumbH = std::max(10.0f * scale, span * static_cast<float>(capacity) / static_cast<float>(total));
-            const float y = listTop + (span - thumbH) * static_cast<float>(first) / static_cast<float>(std::max(1, total - capacity));
-            ComPtr<ID2D1SolidColorBrush> track, bar;
-            if (SUCCEEDED(target_->CreateSolidColorBrush(WithAlpha(material_.textSecondary, 0.12f * settingsOpacity_), &track)) && track) {
-                target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x - 1.0f * scale, listTop, x + 1.0f * scale, listBottom),
-                                                                1.0f * scale, 1.0f * scale), track.Get());
-            }
-            if (SUCCEEDED(target_->CreateSolidColorBrush(WithAlpha(material_.textSecondary, 0.55f * settingsOpacity_), &bar)) && bar) {
-                target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x - 1.0f * scale, y, x + 1.0f * scale, y + thumbH),
-                                                                1.0f * scale, 1.0f * scale), bar.Get());
-            }
-        }
+        DrawListBar(ListId::Clipboard, total, capacity, first, rect.left + padX, rect.right - 19.5f * scale, listTop, listTop + static_cast<float>(capacity) * (rowH + rowGap) - rowGap, NowSeconds());
         textBrush_->SetOpacity(0.96f);
         mutedBrush_->SetOpacity(0.75f);
     }
@@ -31876,8 +38196,10 @@ class Renderer {
         const float rowH = FileTrayLayout::kRowHeight * scale;
         const float rowGap = FileTrayLayout::kRowGap * scale;
         const int capacity = FileTrayLayout::VisibleRowCapacity((rect.bottom - rect.top) / scale);
+        g_btFirst = std::clamp(g_btFirst, 0, std::max(0, static_cast<int>(devices.size()) - capacity));
         int drawn = 0;
-        for (const BluetoothListedDevice& dev : devices) {
+        for (size_t i = static_cast<size_t>(g_btFirst); i < devices.size(); ++i) {
+            const BluetoothListedDevice& dev = devices[i];
             if (drawn >= capacity) break;
             const float rowTop = listTop + drawn * (rowH + rowGap);
             const D2D1_RECT_F row = D2D1::RectF(rect.left + padX, rowTop, rect.right - padX, rowTop + rowH);
@@ -31942,16 +38264,7 @@ class Renderer {
             ++drawn;
         }
 
-        if (static_cast<int>(devices.size()) > capacity && smallTextFormat_) {
-            wchar_t moreBuf[32] = {};
-            swprintf_s(moreBuf, L"%d more", static_cast<int>(devices.size()) - capacity);
-            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
-            mutedBrush_->SetOpacity(0.65f);
-            target_->DrawTextW(moreBuf, static_cast<UINT32>(wcslen(moreBuf)), smallTextFormat_.Get(),
-                               D2D1::RectF(rect.left + padX, listBottom - 12.0f * scale, rect.right - padX, listBottom),
-                               mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
-            smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
-        }
+        DrawListBar(ListId::Bluetooth, static_cast<int>(devices.size()), capacity, g_btFirst, rect.left + padX, rect.right - 19.5f * scale, listTop, listTop + static_cast<float>(capacity) * (rowH + rowGap) - rowGap, NowSeconds());
         textBrush_->SetOpacity(0.96f);
         mutedBrush_->SetOpacity(0.75f);
     }
@@ -32371,8 +38684,77 @@ class Renderer {
         mutedBrush_->SetOpacity(0.75f);
     }
 
+    // The paired phone's battery in the expanded clock's top-right corner: phone glyph, "78%", a bolt
+    // while charging. Dimmed when the last report is over 30 minutes old (phone offline).
+    void DrawPhoneChip(const SharedState& state, D2D1_RECT_F rect, float scale) {
+        IDWriteTextFormat* fmt = smallTextFormat_ ? smallTextFormat_.Get() : textFormat_.Get();
+        if (!fmt || !dwriteFactory_) return;
+        if (!chipIconFormat_) {
+            dwriteFactory_->CreateTextFormat(
+                usingFluentIcons_ ? L"Segoe Fluent Icons" : L"Segoe MDL2 Assets", nullptr,
+                DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL,
+                12.0f, L"", &chipIconFormat_);
+            if (chipIconFormat_) {
+                chipIconFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+                chipIconFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                chipIconFormat_->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
+            }
+        }
+        const PhoneSnapshot& ph = state.phone;
+        const std::wstring text = std::to_wstring(ph.battery) + L"%";
+        ComPtr<IDWriteTextLayout> layout;
+        if (FAILED(dwriteFactory_->CreateTextLayout(text.c_str(), static_cast<UINT32>(text.size()), fmt, 200.0f, 30.0f,
+                                                    &layout)) || !layout) {
+            return;
+        }
+        DWRITE_TEXT_METRICS tm = {};
+        layout->GetMetrics(&tm);
 
-    void DrawTimeDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, double now, float scale, SYSTEMTIME& local) {
+        const bool stale = NowSeconds() - ph.at > 30 * 60.0;
+        const bool low = !ph.charging && ph.battery <= 20;
+        const float h = 22.0f * scale;
+        const float icon = 14.0f * scale;
+        const float pad = 8.0f * scale;
+        const float gap = 3.0f * scale;
+        const float w = pad + icon + gap + tm.width + (ph.charging ? gap + icon * 0.8f : 0.0f) + pad;
+        const float right = rect.right - 14.0f * scale;
+        const float top = rect.top + 12.0f * scale;
+        const D2D1_RECT_F chip = D2D1::RectF(right - w, top, right, top + h);
+        const float alpha = stale ? 0.45f : 1.0f;
+
+        ComPtr<ID2D1SolidColorBrush> bg;
+        target_->CreateSolidColorBrush(WithAlpha(material_.raised, material_.raised.a * settingsOpacity_ * alpha), &bg);
+        if (bg) target_->FillRoundedRectangle(D2D1::RoundedRect(chip, h * 0.5f, h * 0.5f), bg.Get());
+
+        float x = chip.left + pad;
+        const float cy = (chip.top + chip.bottom) * 0.5f;
+        textBrush_->SetOpacity(0.92f * alpha);
+        if (chipIconFormat_) {
+            const wchar_t* phone = L"\uE8EA";  // CellPhone
+            target_->DrawTextW(phone, 1, chipIconFormat_.Get(), D2D1::RectF(x, cy - icon * 0.5f, x + icon, cy + icon * 0.5f),
+                               textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        }
+        x += icon + gap;
+        ComPtr<ID2D1SolidColorBrush> lowBrush;
+        if (low) target_->CreateSolidColorBrush(WithAlpha(MicMutedColor(), alpha), &lowBrush);
+        target_->DrawTextLayout(D2D1::Point2F(x, cy - tm.height * 0.5f), layout.Get(),
+                                lowBrush ? lowBrush.Get() : textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        x += tm.width + gap;
+        if (ph.charging && chipIconFormat_) {
+            ComPtr<ID2D1SolidColorBrush> green;
+            target_->CreateSolidColorBrush(D2D1::ColorF(0.19f, 0.83f, 0.38f, alpha), &green);
+            const wchar_t* bolt = L"\uE945";  // LightningBolt
+            if (green) {
+                target_->DrawTextW(bolt, 1, chipIconFormat_.Get(),
+                                   D2D1::RectF(x, cy - icon * 0.5f, x + icon * 0.8f, cy + icon * 0.5f), green.Get(),
+                                   D2D1_DRAW_TEXT_OPTIONS_NONE);
+            }
+        }
+        textBrush_->SetOpacity(0.98f);
+    }
+
+    void DrawTimeDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings,
+                           double now, float scale, SYSTEMTIME& local, bool badgeInteractive) {
         (void)now;
         const bool micActive = state.system.micActive && settings.privacyDots && settings.privacyDotsMic;
         const bool camActive = state.system.cameraActive && settings.privacyDots && settings.privacyDotsCam;
@@ -32404,7 +38786,7 @@ class Renderer {
             paint->SetColor(color);
             target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x,y), r,r), paint);
         };
-        if (settings.clockAccentGlow) {
+        if (settings.clockDesign && settings.clockAccentGlow) {
             const D2D1_GRADIENT_STOP haze[] = {
                 {0, WithAlpha(sky, dark ? .70f : .37f)}, {.55f, WithAlpha(sky, .27f)}, {1, WithAlpha(sky, 0)}};
             if (auto* brush = UseRadialGradient(clockHaze_, haze, 3, D2D1::Point2F(288,141), 335,193))
@@ -32429,7 +38811,7 @@ class Renderer {
             return path.Get();
         };
         const auto silver = D2D1::ColorF(dark ? 0xE4FAFF : 0x263F72);
-        if (paint) {
+        if (settings.clockDesign && paint) {
             if (night || character >= 3) {
                 for (auto p : {D2D1::Point2F(45,33), {106,19}, {158,34}, {211,18}, {227,108},
                                {254,29}, {315,16}, {355,44}, {280,113}, {346,117}, {301,46},
@@ -32732,12 +39114,12 @@ class Renderer {
         auto timeText = FormatIslandTime(local, settings.clockFollowSystem, settings.use24HourClock, settings.showSeconds);
         const auto dateText = FormatIslandDate(local, settings.dateFormat, L"dddd, MMMM d");
         std::wstring suffix;
-        if (timeText.size()>3 && (timeText.ends_with(L" AM") || timeText.ends_with(L" PM"))) {
+        if (settings.clockDesign && timeText.size()>3 && (timeText.ends_with(L" AM") || timeText.ends_with(L" PM"))) {
             suffix = timeText.substr(timeText.size()-2);
             timeText.resize(timeText.size()-3);
         }
         auto line = [&](const std::wstring& str, IDWriteTextFormat* fmt, float x, float y, float width,
-                        float maxHeight, D2D1_COLOR_F color) -> float {
+                        float maxHeight, D2D1_COLOR_F color, bool center = false) -> float {
             if (!fmt || !paint || str.empty() || !dwriteFactory_) return 0;
             ComPtr<IDWriteTextLayout> layout;
             if (FAILED(dwriteFactory_->CreateTextLayout(str.c_str(),static_cast<UINT32>(str.size()),fmt,4096,200,&layout))) return 0;
@@ -32747,6 +39129,7 @@ class Renderer {
             DWRITE_TEXT_METRICS tm{};
             if (FAILED(layout->GetMetrics(&tm)) || tm.width<=0 || tm.height<=0) return 0;
             const float k = std::min({1.f,width/tm.width,maxHeight/tm.height});
+            if (center) x += (width - k * tm.width) * .5f;
             target_->SetTransform(D2D1::Matrix3x2F::Scale(k,k) *
                                   D2D1::Matrix3x2F::Translation(x-k*tm.left,y-k*(tm.top+tm.height*.5f)) * scene);
             paint->SetColor(color);
@@ -32757,12 +39140,19 @@ class Renderer {
         const float shift = privacy ? -10.f : 0.f;
         const float ty = (settings.dateFirst ? 97.f : 66.f)+shift;
         const float dy = (settings.dateFirst ? 51.f : 113.f)+shift;
-        const float span = line(timeText,timeDashboardFormat_.Get(),29,ty,suffix.empty()?202.f:167.f,80,ink);
-        if (!suffix.empty()) {
-            line(suffix,dateDashboardFormat_.Get(),36+span,ty+9,31,23,
-                    dark ? MixColor(light,ink,.44f) : ink);
+        if (!settings.clockDesign) {
+            const float timeY = (settings.dateFirst ? 111.f : 72.f) + shift;
+            const float dateY = (settings.dateFirst ? 54.f : 129.f) + shift;
+            line(timeText,timeDashboardFormat_.Get(),26,timeY,328,76,ink,true);
+            line(dateText,dateDashboardFormat_.Get(),26,dateY,328,24,WithAlpha(ink,.83f),true);
+        } else {
+            const float span = line(timeText,timeDashboardFormat_.Get(),29,ty,suffix.empty()?202.f:167.f,80,ink);
+            if (!suffix.empty()) {
+                line(suffix,dateDashboardFormat_.Get(),36+span,ty+9,31,23,
+                        dark ? MixColor(light,ink,.44f) : ink);
+            }
+            line(dateText,dateDashboardFormat_.Get(),32,dy,196,23,WithAlpha(ink,.83f));
         }
-        line(dateText,dateDashboardFormat_.Get(),32,dy,196,23,WithAlpha(ink,.83f));
         target_->SetTransform(original);
 
         if (camActive || micActive || micMuted) {
@@ -32826,10 +39216,20 @@ class Renderer {
                     paint->SetColor(WithAlpha(base,.95f));
                     target_->FillRoundedRectangle(D2D1::RoundedRect({bx,143,bx+bw,167},12,12),paint);
                     dot(bx+12,155,3.5f,dotColor);
+                    if (!camActive && badgeInteractive) {
+                        const float dx = bx + 12;
+                        g_frameMicDots.Add(dx * scene._11 + 155 * scene._21 + scene._31,
+                                           dx * scene._12 + 155 * scene._22 + scene._32, scene._11, false);
+                    }
                     line(label,fmt,bx+21,155,bw-30,18,ink);
                     target_->SetTransform(original);
                 }
             }
+        }
+
+        if (settings.islandDrop && settings.phoneBattery && state.phone.battery >= 0 &&
+            NowSeconds() - state.phone.at < 6 * 3600.0) {
+            DrawPhoneChip(state, rect, scale);
         }
 
         textBrush_->SetOpacity(0.96f);
@@ -32884,7 +39284,6 @@ class Renderer {
         // clipped smaller as the pill shrank and then vanished outright the
         // instant width crossed the threshold — a pop, not a fade. Blending
         // both views by opacity (with an eased curve) makes it a dissolve.
-        (void)width;
         auto SmoothFade = [](float t) {
             t = Clamp(t, 0.0f, 1.0f);
             return t * t * (3.0f - 2.0f * t);
@@ -33017,7 +39416,8 @@ class Renderer {
             // Expanded Mode. Order must match ActiveTabCount()/FileTrayTabIndex().
             std::vector<int> activeTabs;
             activeTabs.push_back(3); // Time (shown first when the island expands/on hover)
-            activeTabs.push_back(0); // Calendar
+            if (settings.calendarTab) activeTabs.push_back(0); // Calendar
+            if (PhonePageOn(settings)) activeTabs.push_back(11);     // Phone
             if (settings.weather) activeTabs.push_back(1);
             if (AirQualityTabOn(settings)) activeTabs.push_back(7);  // Air quality
             if (settings.transfers) activeTabs.push_back(8);         // Transfers
@@ -33041,14 +39441,20 @@ class Renderer {
                                                      fullCx + fullW * 0.5f, rect.top + fullH);
 
             DrawTabTransition(1, tabIdx, activeTabs, fullRect, now, [&](int activeTabId) {
-                if (activeTabId == 3) DrawTimeDashboard(state, fullRect, settings, now, scale, local);
-                else if (activeTabId == 0) DrawCalendarDashboard(state, fullRect, settings, now, scale, local);
+                if (activeTabId == 3) {
+                    // fullRect covers the final layout even while the live mask
+                    // clips the badge. Ignore taps until the clock is fully shown.
+                    const bool badgeInteractive = !tabAnimating_ &&
+                        dashHeight >= fullH - 0.5f && width >= fullW - 0.5f;
+                    DrawTimeDashboard(state, fullRect, settings, now, scale, local, badgeInteractive);
+                } else if (activeTabId == 0) DrawCalendarDashboard(state, fullRect, settings, now, scale, local);
                 else if (activeTabId == 1) DrawWeatherDashboard(state, fullRect, settings, now, scale, hasWeather, wIcon, wText);
                 else if (activeTabId == 2) DrawHardwareMonitorDashboard(state, fullRect, settings, scale);
-                else if (activeTabId == 4) DrawFileTrayDashboard(state, fullRect, settings, scale);
+                else if (activeTabId == 4) DrawFileTrayDashboard(state, fullRect, settings, scale, now);
                 else if (activeTabId == 9) DrawClipboardDashboard(state, fullRect, scale);
                 else if (activeTabId == 6) DrawBluetoothDashboard(state, fullRect, settings, scale);
                 else if (activeTabId == 10) DrawSoundDashboard(state, fullRect, now);
+                else if (activeTabId == 11) DrawPhonePage(state, fullRect, settings, now);
                 else if (activeTabId == 7) DrawAirQualityDashboard(state, fullRect, settings, now, scale);
                 else if (activeTabId == 8) DrawTransfersDashboard(state, fullRect, settings, now, scale);
             });
@@ -33330,6 +39736,7 @@ class Renderer {
             case 9: return Loc(L"Clipboard");
             case 6: return Loc(L"Bluetooth");
             case 10: return Loc(L"Sound");
+            case 11: return Loc(L"Phone");
             default: return L"";
         }
     }
@@ -33581,7 +39988,8 @@ class Renderer {
             const bool lyricsFirst = settings.lyricsPinnedFirst && settings.lyrics;
             if (lyricsFirst) activeTabs.push_back(5);  // Lyrics (pinned first)
             activeTabs.push_back(0); // Media
-            activeTabs.push_back(1); // Calendar
+            if (settings.calendarTab) activeTabs.push_back(1); // Calendar
+            if (PhonePageOn(settings)) activeTabs.push_back(11);     // Phone
             if (settings.weather) activeTabs.push_back(2);
             if (AirQualityTabOn(settings)) activeTabs.push_back(7);  // Air quality
             if (settings.transfers) activeTabs.push_back(8);         // Transfers
@@ -33716,6 +40124,14 @@ class Renderer {
                     SpotifyLike::g_shownPub = true;
                 } else {
                     SpotifyLike::g_shownPub = false;
+                }
+                // "To phone" for a YouTube video in a browser: in the heart's place, which only Spotify uses.
+                const bool carry = Carry::Offered(state) && !SpotifyLike::g_shownPub.load();
+                Carry::g_shownPub = carry;
+                if (carry) {
+                    const D2D1_POINT_2F hc = LikeHeartCenter(rect.right - rect.left), pc = D2D1::Point2F(rect.left + hc.x, rect.top + hc.y);
+                    FillCircle(pc, Carry::kButtonR, material_.accent);
+                    UiGlyph(L"\xE8EA", pc, 13.0f, D2D1::ColorF(0x06212B));
                 }
 
                 // Source line, under the artist (or under the album when there is one). With lyrics on, the
@@ -33910,13 +40326,15 @@ class Renderer {
             } else if (activeTabId == 3) {
                 DrawHardwareMonitorDashboard(state, rect, settings, 1.0f);
             } else if (activeTabId == 4) {
-                DrawFileTrayDashboard(state, rect, settings, 1.0f);
+                DrawFileTrayDashboard(state, rect, settings, 1.0f, now);
             } else if (activeTabId == 9) {
                 DrawClipboardDashboard(state, rect, 1.0f);
             } else if (activeTabId == 6) {
                 DrawBluetoothDashboard(state, rect, settings, 1.0f);
             } else if (activeTabId == 10) {
                 DrawSoundDashboard(state, rect, now);
+            } else if (activeTabId == 11) {
+                DrawPhonePage(state, rect, settings, now);
             } else if (activeTabId == 7) {
                 DrawAirQualityDashboard(state, rect, settings, now, 1.0f);
             } else if (activeTabId == 8) {
@@ -35681,7 +42099,7 @@ class Renderer {
             if (c.isTitle) {
                 // Long title: scroll it in a loop, like the other marquees.
                 titleCycle = c.width + 38.0f;
-                x = area.left - std::fmod(static_cast<float>(now) * 30.0f, titleCycle);
+                x = area.left - static_cast<float>(std::fmod(now * 30.0, static_cast<double>(titleCycle)));
             } else if (showIdx >= 0) {
                 // Long lyric: start at the left edge and pan across as it is sung (the same
                 // word timing as the wipe, so the pan follows the singer).
@@ -36918,7 +43336,7 @@ class Renderer {
     // Same formula DrawMarqueeText uses for the title (speed 42), so the hand-off
     // back to the normal marquee at the end of the animation doesn't jump.
     static float TitleScrollOffset(const TitleScroll& sc, double now) {
-        return sc.scrolls ? std::fmod(static_cast<float>(now) * 42.0f, sc.cycle) : 0.0f;
+        return sc.scrolls ? static_cast<float>(std::fmod(now * 42.0, static_cast<double>(sc.cycle))) : 0.0f;
     }
 
     // allLayouts = false keeps only the glyphs visible right now (the outgoing
@@ -37318,7 +43736,7 @@ class Renderer {
             // The chorus being sung breathes in the album's colour.
             if (static_cast<int>(i) == playing && sec.part == MusicSense::Part::Chorus) {
                 const float in = Clamp(static_cast<float>(pos - sec.startMs) / 330.0f, 0.0f, 1.0f);
-                const float glow = 0.5f + 0.5f * std::sin(static_cast<float>(now) * 2.0f * 3.14159265f * 0.9f);
+                const float glow = 0.5f + 0.5f * static_cast<float>(std::sin(now * 2.0 * 3.14159265 * 0.9));
                 FillRound(D2D1::RectF(x0 - 3.0f, y - half - 4.0f, x1 + 3.0f, y + half + 4.0f), half + 4.0f,
                           WithAlpha(hero, (0.16f + 0.14f * glow) * in));
             }
@@ -38745,11 +45163,15 @@ class Renderer {
     void DrawClipboard(const SharedState& state, D2D1_RECT_F rect) {
         if (rect.bottom - rect.top < 40.0f || rect.right - rect.left < 100.0f) return;
         const double now = NowSeconds();
-        const float ttl = ClipLayout::kTtl;
+        const bool canSend = state.clipboard.canSend && g_dropReady.load() && rect.right - rect.left > 240.0f;
+        const float ttl = state.clipboard.canSend ? ClipLayout::kTtlWithSend : ClipLayout::kTtl;
         const float remaining = Clamp(static_cast<float>(state.clipboard.expiresAt - now), 0.0f, ttl);
         const float progress = remaining / ttl;
+        g_clipHit.rect = rect;
+        g_clipHit.scale = CurrentSettings()->sizeScale;
+        g_clipHit.stamp = canSend ? GetTickCount64() : 0;
         const float textRight =
-            rect.right - 14.0f;
+            canSend ? rect.right - ClipLayout::kPadR - ClipLayout::kBtnW - 10.0f : rect.right - 14.0f;
 
         const float cy = (rect.top + rect.bottom) * 0.5f;
         const float badgeSz = (rect.bottom - rect.top) - 16.0f;
@@ -38810,6 +45232,20 @@ class Renderer {
         DrawMarqueeText(state.clipboard.text.empty() ? std::wstring(Loc(L"Copied")) : state.clipboard.text,
                         textRect, textFormat_.Get(), textBrush_.Get(), now, 34.0f, marqueeClipboardCache_);
 
+        if (canSend) {
+            const float left = rect.right - ClipLayout::kPadR - ClipLayout::kBtnW;
+            const D2D1_RECT_F b = D2D1::RectF(left, cy - ClipLayout::kBtnH * 0.5f, left + ClipLayout::kBtnW,
+                                              cy + ClipLayout::kBtnH * 0.5f);
+            if (ID2D1SolidColorBrush* fill = AcquireBrush(WithAlpha(material_.accent, 0.24f))) {
+                target_->FillRoundedRectangle(D2D1::RoundedRect(b, 10.0f, 10.0f), fill);
+            }
+            const wchar_t* label = Loc(L"To phone");
+            if (boldTextFormat_) {
+                textBrush_->SetOpacity(0.96f);
+                target_->DrawTextW(label, static_cast<UINT32>(wcslen(label)), boldTextFormat_.Get(), b,
+                                   textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+            }
+        }
 
         DrawCountdownProgress(tx, textRight, rect.bottom - 6.0f, progress);
         mutedBrush_->SetOpacity(0.58f);
@@ -38952,14 +45388,18 @@ class Renderer {
             }
         }
 
-        // Apps: the three that played most recently.
+        // Apps, three at a time: the ones that played most recently first.
         std::vector<const SoundAppRow*> rows;
         for (const SoundAppRow& a : snd.apps) rows.push_back(&a);
         std::stable_sort(rows.begin(), rows.end(), [](const SoundAppRow* a, const SoundAppRow* b) {
             if (a->music != b->music) return a->music;
             return a->lastAudible > b->lastAudible;
         });
+        const int soundApps = static_cast<int>(rows.size());
+        g_soundFirst = std::clamp(g_soundFirst, 0, std::max(0, soundApps - 3));
+        rows.erase(rows.begin(), rows.begin() + g_soundFirst);
         if (rows.size() > 3) rows.resize(3);
+        DrawListBar(ListId::Sound, soundApps, 3, g_soundFirst, rect.left + 20, rect.left + W - 19.5f, rect.top + 74, rect.top + 162, now);
         if (rows.empty()) {
             UiText(Loc(L"No app is playing sound"), rect.left + W * 0.5f, rect.top + 116, 12.0f, DWRITE_FONT_WEIGHT_NORMAL, grey, 300.0f,
                    DWRITE_TEXT_ALIGNMENT_CENTER);
@@ -39265,7 +45705,8 @@ class Renderer {
         const int sourceCount = std::min<int>(8, static_cast<int>(state.mediaSources.size()));
         const float sourcesH = 56.0f * ((1 + sourceCount + 2) / 3 - 1);
         const float trayH = settings.fileTrayModule ? 0.0f : -90.0f;
-        const float contentH = 1112.0f + 32.0f + problemH + sourcesH + trayH;
+        const float weatherH = settings.weather ? 56.0f : 0.0f;
+        const float contentH = 1174.0f + 32.0f + 144.0f + problemH + sourcesH + trayH + weatherH;
         g_quickMaxScroll = contentH - kBottom;
         g_quickScrollTarget = Clamp(g_quickScrollTarget, 0.0f, g_quickMaxScroll);
         if (std::fabs(g_quickScrollTarget - g_quickScroll) > 0.3f) {
@@ -39538,12 +45979,15 @@ class Renderer {
         }
 
         // ── File Tray: the files themselves, and what you can do with all of them ──
+        const bool paired = g_dropReady.load();
         if (settings.fileTrayModule) {
             header(Loc(L"File Tray"), 856);
             if (seen(872, 924)) {
                 card(c1, 872, W - 22, 924);
                 const auto& items = state.fileTrayItems;
                 const int n = static_cast<int>(items.size()), shown = std::min(3, n);
+                bool anyFile = false;
+                for (const FileTrayItem& item : items) anyFile = anyFile || !item.isText;
                 for (int k = 0; k < shown; ++k) {  // the newest, as cards coloured by kind
                     D2D1_COLOR_F col;
                     const wchar_t* glyph = QuickFileLook(items[static_cast<size_t>(n - shown + k)], &col);
@@ -39554,9 +45998,10 @@ class Renderer {
                 }
                 const float labelX = shown ? 50.0f + shown * 24.0f : 34.0f;
                 text(n == 0 ? std::wstring(Loc(L"Empty")) : std::to_wstring(n) + (n == 1 ? L" file" : L" files"), labelX, 898, 11.5f, n ? fg : sec,
-                     225.0f - labelX);
+                     164.0f - labelX);
                 struct Act { const wchar_t* glyph; const wchar_t* name; float x, w; bool on; QuickHitKind kind; int value; };
-                const Act acts[] = {{L"\xE77F", Loc(L"Paste"), 231, 60, true, QuickHitKind::Command, 42},
+                const Act acts[] = {{L"\xE8EA", Loc(L"Send"), 168, 58, anyFile && paired, QuickHitKind::TraySend, 0},
+                                    {L"\xE77F", Loc(L"Paste"), 231, 60, true, QuickHitKind::Command, 42},
                                     {L"\xE74D", Loc(L"Clear"), 296, 58, n > 0, QuickHitKind::Command, 41}};
                 for (const Act& k : acts) {
                     const float dim = k.on ? 1.0f : 0.45f;
@@ -39572,14 +46017,14 @@ class Renderer {
         // ── The rest of the right-click menu ──
         header(Loc(L"More"), 946);
         if (seen(962, 1066)) {
-            tile(L"\xE90E", Loc(L"Strip mode"), settings.stripMode ? kOn : kOff, c1, 962, tw, 48, QuickEase(40, settings.stripMode ? 1.0f : 0.0f, now));
+            tile(L"\xE90E", Loc(L"Strip mode"), settings.stripMode ? kOn : kOff, c1, 962, tw, 48, QuickEase(43, settings.stripMode ? 1.0f : 0.0f, now));
             hit(c1, 962, c1 + tw, 1010, QuickHitKind::Command, static_cast<int>(kShapeMenuIdBase) + 3);
             wchar_t cycles[32] = {};
             swprintf_s(cycles, L"%d × %d/%d", settings.pomodoroCycles, settings.pomodoroWorkMinutes, settings.pomodoroBreakMinutes);
             tile(L"\xE916", Loc(L"Pomodoro"), settings.timerEnabled ? cycles : kOff, c2, 962, tw, 48, 0.0f, settings.timerEnabled ? 1.0f : 0.45f);
             if (settings.timerEnabled) hit(c2, 962, c2 + tw, 1010, QuickHitKind::Command, 35);
             const bool reacts = g_clockMotion.load();
-            tile(L"\xE805", Loc(L"React to clock"), reacts ? kOn : kOff, c3, 962, tw, 48, QuickEase(41, reacts ? 1.0f : 0.0f, now));
+            tile(L"\xE805", Loc(L"React to clock"), reacts ? kOn : kOff, c3, 962, tw, 48, QuickEase(44, reacts ? 1.0f : 0.0f, now));
             hit(c3, 962, c3 + tw, 1010, QuickHitKind::Command, static_cast<int>(kClockMotionCommand));
             const int character = Clamp(g_clockCharacter.load(), 0, kClockCharacterCount - 1);  // a click goes on to the next one
             tile(L"\xE76E", Loc(L"Clock character"), kClockCharacters[character], c1, 1018, 2 * tw + 8.0f, 48, 0.0f);
@@ -39587,7 +46032,72 @@ class Renderer {
             tile(L"\xE700", Loc(L"Classic menu"), L"", c3, 1018, tw, 48, 0.0f);
             hit(c3, 1018, c3 + tw, 1066, QuickHitKind::ClassicMenu, 0);
         }
-        lower -= 62.0f;
+        lower += 144.0f;
+
+        // ── The phone, and what you can do with it ──
+        header(Loc(L"Phone"), 946);
+        if (state.drop.active && now < state.drop.expiresAt) {  // what Island Drop says (its pill can't show over the page)
+            text(state.drop.title, W - 24, 946, 10.5f, state.drop.mode == DropMode::Error ? amber : sec, 230, false, kTrailing);
+        }
+        if (seen(946, 1140)) {
+            if (now - g_quickSlowAt > 1.0 || now < g_quickSlowAt) {
+                g_quickSlowAt = now;
+                quickFolder_ = IslandDropSaveFolderLabel();
+                while (quickFolder_.size() > 3 && quickFolder_.back() == L'\\') quickFolder_.pop_back();
+                const size_t slash = quickFolder_.find_last_of(L'\\');
+                if (slash != std::wstring::npos && slash + 1 < quickFolder_.size()) quickFolder_ = quickFolder_.substr(slash + 1);
+                quickAskWhere_ = IslandDropAskWhere();
+                quickUnsent_ = settings.clipboardTab ? ClipUnsentToday() : 0;
+            }
+            const bool ringing = paired && state.phone.ringing;
+            if (ringing) g_layoutDirty = true;
+            const float shake = ringing ? 1.6f * static_cast<float>(std::sin(now * 42.0)) * (std::fmod(now, 1.0) < 0.6 ? 1.0f : 0.0f) : 0.0f;
+            const float x = 34.0f + shake, cx = x + 28.0f;
+            for (int k = 0; k < 2 && ringing; ++k) {
+                const float q = static_cast<float>(std::fmod(now * 0.9 + k * 0.5, 1.0));
+                outline(Rc(x - 9 * q, 964 - 9 * q, x + 56 + 9 * q, 1070 + 9 * q), 11 + 9 * q, fade(accent, 0.8f * (1 - q)), 1.5f);
+            }
+            const float tint = ringing ? 0.45f : paired ? 0.22f : 0.0f;
+            const D2D1_COLOR_F screen = D2D1::ColorF(0.082f + (accent.r - 0.082f) * tint, 0.075f + (accent.g - 0.075f) * tint, 0.11f + (accent.b - 0.11f) * tint, a);
+            FillRound(Rc(x, 964, x + 56, 1070), 11.0f, D2D1::ColorF(0.353f, 0.353f, 0.384f, a));
+            FillRound(Rc(x + 2.5f, 966.5f, x + 53.5f, 1067.5f), 9.0f, screen);
+            FillCircle(P(cx, 973), 2.0f, D2D1::ColorF(0, 0, 0, a));
+            UiGlyph(ringing ? L"\xEA8F" : paired ? L"\xE73E" : L"\xE710", P(cx, 1008), 15.0f, ringing || !paired ? white : green);
+            text(ringing ? Loc(L"Ringing") : paired ? Loc(L"Connected") : Loc(L"No phone"), cx, 1030, 10.0f, white, 54, true, kCenter);
+            if (paired) text(state.phone.name, cx, 1054, 8.5f, fade(white, 0.64f), 50, false, kCenter);
+
+            const float px = 106.0f, pw = (W - 22.0f - px - 8.0f) / 2.0f, p2 = px + pw + 8.0f;
+            const float dim = paired ? 1.0f : 0.45f;
+            tile(L"\xEA8F", ringing ? Loc(L"Stop ringing") : Loc(L"Ring phone"), L"", px, 962, pw, 51, QuickEase(40, ringing ? 1.0f : 0.0f, now), dim);
+            tile(L"\xED14", paired ? Loc(L"Show the code") : Loc(L"Connect phone"), L"", p2, 962, pw, 51, 0.0f);
+            tile(L"\xE8C8", Loc(L"Send latest copy"), settings.sendClipVk ? HotkeyLabel(settings.sendClipModifiers, settings.sendClipVk) : std::wstring(),
+                 px, 1021, pw, 51, 0.0f, dim);
+            const bool today = paired && quickUnsent_ > 0;
+            tile(L"\xE81C", Loc(L"Today's copies"), quickUnsent_ > 0 ? std::to_wstring(quickUnsent_) + L" new" : std::wstring(Loc(L"none new")), p2, 1021, pw,
+                 51, 0.0f, today ? 1.0f : 0.45f);
+            hit(p2, 962, p2 + pw, 1013, QuickHitKind::CommandClose, 70);
+            if (paired) {
+                hit(px, 962, px + pw, 1013, QuickHitKind::Command, ringing ? 78 : 77);
+                hit(px, 1021, px + pw, 1072, QuickHitKind::Command, 75);
+            }
+            if (today) hit(p2, 1021, p2 + pw, 1072, QuickHitKind::Command, 79);
+            tile(L"\xE8B7", Loc(L"Save folder"), quickFolder_, c1, 1080, tw, 48, 0.0f);
+            hit(c1, 1080, c1 + tw, 1128, QuickHitKind::Command, 73);
+            tile(L"\xE9CE", Loc(L"Ask each time"), quickAskWhere_ ? kOn : kOff, c2, 1080, tw, 48, QuickEase(41, quickAskWhere_ ? 1.0f : 0.0f, now));
+            hit(c2, 1080, c2 + tw, 1128, QuickHitKind::Command, 74);
+            const bool sure = paired && now - g_quickUnpairAt < 3.0;
+            tile(L"\xE8BB", sure ? Loc(L"Click to disconnect") : Loc(L"Disconnect"), sure ? Loc(L"Sure?") : L"", c3, 1080, tw, 48, QuickEase(42, sure ? 1.0f : 0.0f, now),
+                 dim);
+            if (paired) hit(c3, 1080, c3 + tw, 1128, QuickHitKind::Unpair, 0);
+        }
+
+        if (settings.weather) {
+            const std::wstring& city = state.weather.city;
+            tile(L"\xE81D", Loc(L"Weather place"), city.empty() ? std::wstring() : city + (state.weather.guess ? std::wstring(L" · ") + Loc(L"a guess") : L""),
+                 c1, 1136, W - 44, 48, 0.0f);
+            hit(c1, 1136, W - 22, 1184, QuickHitKind::CommandClose, static_cast<int>(kWeatherPlaceMenuId));
+            lower += weatherH;
+        }
 
         // ── How the island is doing ──
         if (seen(1139, 1165)) {
@@ -41225,6 +47735,8 @@ class Renderer {
     ComPtr<IDWriteTextFormat> clockFormat_;
     ComPtr<IDWriteTextFormat> iconFormat_;
     ComPtr<IDWriteTextFormat> micOffFormat_;  // the collapsed island's red muted-mic glyph
+    ComPtr<IDWriteTextFormat> chipIconFormat_;  // the phone battery chip's glyphs
+    ComPtr<ID2D1StrokeStyle> btRoundCap_;        // round ends for the buds' battery rings and EQ curve
     ComPtr<IDWriteTextFormat> mediaPlayIconFormat_;
     ComPtr<IDWriteTextFormat> mediaNavIconFormat_;
     bool usingFluentIcons_ = true;
@@ -41282,8 +47794,26 @@ class Renderer {
     ComPtr<ID2D1Bitmap> fileTrayIconBitmap_;
     ComPtr<ID2D1Bitmap> clipThumbBitmap_;
     uint64_t clipThumbGeneration_ = 0;
-    ComPtr<ID2D1Bitmap> dropIconBitmap_;
-    uint64_t dropIconGeneration_ = 0;
+    // Island Drop's screens
+    std::unordered_map<const BitmapPixels*, DropBitmap> dropBitmaps_;
+    std::unordered_map<uint64_t, DropEased> dropEase_;
+    std::unordered_map<std::wstring, std::wstring> dropFit_;
+    PixelsRef dropScene_[2];
+    uint64_t dropFrame_ = 1, dropTargetFrame_ = 0, dropPageFrame_ = 0;  // frames, and when each was last in one
+    uint64_t dropOwner_ = 0, dropTopKey_ = 0;
+    double dropOwnerSince_ = 0.0, dropOwnerAt_ = -100.0, dropLast_ = 0.0, dropTargetAt_ = -100.0, dropPushAt_ = -100.0, dropScrollAt_ = 0.0;
+    float dropShown_ = 0.0f, dropScroll_ = 0.0f;
+    float dropFromW_ = 0.0f;          // the island's width when the drop came
+    Held held_;
+    DropSnapshot heldDrop_;           // the photo card on screen, for its way out
+    DropSnapshot scanLast_;           // the scan pill as it was last drawn
+    bool alone_ = true;
+    IslandKind lastKind_ = IslandKind::Idle;
+    float lean_ = 0.0f, leanX_ = 0.0f, leanY_ = 0.0f;
+    float dropGuestShown_ = 0.0f;
+    uint64_t recvOwner_ = 0;          // what the pill said before it became the card
+    std::wstring recvTitle_, recvSub_, recvEnd_;
+    int recvTiles_ = 1;
     uint64_t fileTrayIconGeneration_ = 0;
     ComPtr<ID2D1Bitmap> songIdCoverBitmap_;
     uint64_t songIdCoverGeneration_ = 0;
@@ -41402,6 +47932,7 @@ class Renderer {
     // Liquid island.
     RadialGradientSlot dropletGlossSlot_;
     LinearGradientSlot dropletBodyGrad_;
+    LinearGradientSlot leanGrad_;
     double dropletBorn_ = -1.0, dropletDoneAt_ = -1.0, mergeAt_ = -1.0;
     float dropletProgress_ = -1.0f;
     bool dropletUpload_ = false, dropletShown_ = false, liquidBodyOk_ = false;
@@ -41410,6 +47941,8 @@ class Renderer {
     ComPtr<ID2D1StrokeStyle> liquidRoundStroke_;
     double edgePowerPolledAt_ = -10.0;
     bool edgeAcKnown_ = false, edgeAcOnline_ = false;
+    std::wstring edgeReceivedKey_;
+    double edgeCometAt_ = -1.0;
     double       lastAccentTime_ = -1.0;  // -1 = not yet set (will snap on first frame)
     float        mediaBtnPress_[5] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};  // prev, play, next, shuffle, repeat
     double       lastMediaBtnTime_ = -1.0;
@@ -41555,6 +48088,9 @@ class Renderer {
     LinearGradientSlot quickFade_;
     double quickScrollAt_ = 0.0;
     std::vector<std::pair<ComPtr<ID2D1Bitmap>, uint64_t>> quickSourceIcons_;
+    std::wstring quickFolder_;
+    bool quickAskWhere_ = false;
+    int quickUnsent_ = 0;
     LinearGradientSlot trackGrad_;
     RadialGradientSlot bloomGrad_, clockHaze_, clockHalo_, clockFur_;
     ComPtr<ID2D1PathGeometry> clockPaths_[9];
@@ -41637,8 +48173,20 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
             activity.height = 68.0f + 32.0f * static_cast<float>(std::min<size_t>(5, state.away.rows.size()));
             break;
         case IslandKind::Drop:
-            activity.width = DropButtonCount(state.drop) == 3 ? DropLayout::kWidth3 : DropLayout::kWidth;
-            activity.height = DropLayout::kHeight;
+            activity.width = DropShapeSize(state.drop).width;
+            activity.height = DropShapeSize(state.drop).height;
+            break;
+        case IslandKind::DropPair:
+            if (DropGuestUp(state, NowSeconds())) {
+                activity.width = DropLayout::kGuestWidth;
+                activity.height = DropLayout::kGuestHeight;
+            } else if (state.dropPair.step >= 3 && NowSeconds() >= state.dropPair.stepAt + DropLayout::kPairDoneSeconds) {
+                activity.width = DropLayout::kPairPillWidth;
+                activity.height = DropLayout::kPairPillHeight;
+            } else {
+                activity.width = DropLayout::kPairWidth;
+                activity.height = DropLayout::kPairHeight;
+            }
             break;
         case IslandKind::Lookup:
             // Width is fixed; the real height is measured per result by
@@ -41668,7 +48216,7 @@ Activity ActivityForKind(IslandKind kind, const Settings& settings, const Shared
                 // width here was the whole bug behind windhawk-mods#5086: dead
                 // air around a short "9:41", and clipping on "10:41:32 PM" once
                 // Text size reached 140.
-                activity.width = settings.weather ? 170.0f : 96.0f;
+                activity.width = settings.weather && settings.weatherInPill ? 170.0f : 96.0f;
                 activity.height = IdleStripLayout::kHeight;
             }
             break;
@@ -41692,6 +48240,9 @@ std::vector<IslandKind> ChooseActivities(const SharedState& state, const Setting
 
     if (settings.quickLookup && state.lookup.active && now < state.lookup.expiresAt) {
         activities.push_back(IslandKind::Lookup);
+    }
+    if (DropGuestUp(state, now) || (state.dropPair.active && now < state.dropPair.expiresAt)) {
+        activities.push_back(IslandKind::DropPair);
     }
     if (state.drop.active && now < state.drop.expiresAt) {
         activities.push_back(IslandKind::Drop);
@@ -42400,6 +48951,7 @@ std::wstring Unescape(const std::string& value) {
 // it while holding g_stateMutex. With persistence off, or an empty tray, the
 // saved file is removed instead.
 void SaveFileTray() {
+    IslandDrop::KickTray();
     bool persist = true;
     {
         std::lock_guard lock(g_settingsMutex);
@@ -42623,7 +49175,6 @@ void AddPathsToFileTrayCore(const std::vector<std::wstring>& paths) {
         return;
     }
 
-    g_fileTrayScroll.store(0, std::memory_order_relaxed);  // show the newest file
 
     std::lock_guard lock(g_stateMutex);
     for (auto& item : added) {
@@ -42740,7 +49291,6 @@ void AddTextToFileTray(const std::wstring& rawText) {
     item.text = std::move(text);
     item.name = preview.empty() ? std::wstring(L"Text") : preview;
 
-    g_fileTrayScroll.store(0, std::memory_order_relaxed);  // show the newest snippet
 
     std::lock_guard lock(g_stateMutex);
     auto& items = g_state.fileTrayItems;
@@ -42886,7 +49436,134 @@ bool ExtractDropText(IDataObject* data, std::wstring* out) {
 
 // Receives drags while they are still hovering, which is what lets the island
 // expand onto the File Tray *before* the drop.
-namespace LocalTransfer {
+// ── Island Drop: mod glue ────────────────────────────────────────────────────
+// Four threads:
+//   link thread      finds the phone on the same Wi-Fi and holds the connection to it
+//   fetch thread     gets what the phone offers there
+//   transfer thread  setup, the send queue, and everything that goes through a relay
+//   socket thread    holds the WebSocket to the relay, if one is set up; a push only wakes the transfer thread
+// The protocols themselves live in namespace IslandDropCore (top of the file).
+namespace IslandDrop {
+bool DropCopyToClipboard(const std::wstring& text);  // defined with the sending code
+bool SendSignal(const std::string& kind, const std::string& fields = std::string());  // with the socket code
+
+using namespace IslandDropCore;
+
+constexpr double kSafetySyncSeconds = 15.0 * 60.0;  // the socket is a hint; re-check now and then
+constexpr double kPingSeconds = 60.0;
+constexpr double kPongTimeoutSeconds = 150.0;
+constexpr double kTakeBackSeconds = 5.0;      // how long a sent file can be taken back
+constexpr double kPairCardSeconds = 600.0;  // long enough to download and install the app
+
+struct Pairing {
+    std::string pairId;
+    std::string secret;
+    std::wstring url;  // relay URL the pair was registered on, or empty: same Wi-Fi only
+};
+
+// Everything the other threads need, published by the transfer thread.
+struct Session {
+    bool paired = false;  // false with a pairId: its code is on screen, nobody scanned it yet
+    bool relay = false;
+    Endpoint ep;
+    std::string pairId;
+    std::string secret;
+};
+
+std::mutex g_mutex;                    // guards the fields below
+bool g_pairRequested = false;
+struct SentLast { uint64_t key = 0, owner = 0; std::string id; bool relay = false, asked = false; };   // its row, and the pill that offers it
+SentLast g_sentLast;                   // the file that can be taken back
+bool g_unpairRequested = false;
+bool g_unpairedByPhone = false;
+bool g_resumed = false;
+Session g_session;
+std::optional<Pairing> g_pending;      // the code on screen
+double g_pendingSince = 0.0;
+LanPeer g_peer;                        // where the phone answered
+std::atomic<uint64_t> g_sessionGen{0}; // the relay's side changed
+std::atomic<uint64_t> g_linkGen{0};    // the phone changed
+std::atomic<bool> g_linkUp{false};     // the phone is connected on this Wi-Fi
+LanChannel g_link;
+
+std::atomic<double> g_lastPong{0.0};
+WebSocketClient g_socket;
+RelayClient g_client;                  // used by the transfer thread only (Cancel() is thread-safe)
+
+// ── pairing store (DPAPI, per user) ──────────────────────────────────────────
+std::wstring StoreFile() {
+    wchar_t storage[MAX_PATH] = {};
+    if (!Wh_GetModStoragePath(storage, ARRAYSIZE(storage))) return std::wstring();
+    const std::wstring dir = std::wstring(storage) + L"\\islanddrop\\" + FileTrayStore::GetCurrentUserSid();
+    SHCreateDirectoryExW(nullptr, dir.c_str(), nullptr);
+    return dir + L"\\pair.bin";
+}
+
+bool LoadPairing(Pairing* out) {
+    const std::wstring file = StoreFile();
+    if (file.empty()) return false;
+    HANDLE h = CreateFileW(file.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    std::string blob(4096, '\0');
+    DWORD got = 0;
+    const BOOL read = ReadFile(h, blob.data(), DWORD(blob.size()), &got, nullptr);
+    CloseHandle(h);
+    if (!read || got == 0) return false;
+    DATA_BLOB in = {got, reinterpret_cast<BYTE*>(blob.data())};
+    DATA_BLOB plain = {};
+    if (!CryptUnprotectData(&in, nullptr, nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &plain)) {
+        return false;
+    }
+    std::string text(reinterpret_cast<const char*>(plain.pbData), plain.cbData);
+    SecureZeroMemory(plain.pbData, plain.cbData);
+    LocalFree(plain.pbData);
+
+    std::vector<std::string> lines;
+    size_t start = 0;
+    while (start <= text.size()) {
+        const size_t nl = text.find('\n', start);
+        lines.push_back(text.substr(start, (nl == std::string::npos ? text.size() : nl) - start));
+        if (nl == std::string::npos) break;
+        start = nl + 1;
+    }
+    SecureZeroMemory(text.data(), text.size());
+    if (lines.size() < 4 || lines[0] != "IDP1") return false;
+    out->url = FromUtf8(lines[1]);
+    out->pairId = lines[2];
+    out->secret = lines[3];
+    return out->pairId.size() == 22 && out->secret.size() == 43;
+}
+
+bool SavePairing(const Pairing& p) {
+    const std::wstring file = StoreFile();
+    if (file.empty()) return false;
+    std::string text = "IDP1\n" + ToUtf8(p.url) + "\n" + p.pairId + "\n" + p.secret + "\n";
+    DATA_BLOB in = {DWORD(text.size()), reinterpret_cast<BYTE*>(text.data())};
+    DATA_BLOB out = {};
+    const BOOL ok = CryptProtectData(&in, L"Island Drop pairing", nullptr, nullptr, nullptr,
+                                     CRYPTPROTECT_UI_FORBIDDEN, &out);
+    SecureZeroMemory(text.data(), text.size());
+    if (!ok) return false;
+    const std::string data(reinterpret_cast<const char*>(out.pbData), out.cbData);
+    LocalFree(out.pbData);
+    return LyricsCache::WriteFileAtomic(file, data);
+}
+
+void DeletePairing() {
+    const std::wstring file = StoreFile();
+    if (!file.empty()) DeleteFileW(file.c_str());
+}
+
+// ── UI helpers ───────────────────────────────────────────────────────────────
+std::wstring FormatSize(uint64_t bytes) {
+    wchar_t buf[32];
+    if (bytes < 1024) swprintf_s(buf, L"%llu B", static_cast<unsigned long long>(bytes));
+    else if (bytes < 1024ull * 1024) swprintf_s(buf, L"%.0f KB", bytes / 1024.0);
+    else if (bytes < 1024ull * 1024 * 1024) swprintf_s(buf, L"%.1f MB", bytes / 1048576.0);
+    else swprintf_s(buf, L"%.2f GB", bytes / 1073741824.0);
+    return buf;
+}
+
 PixelsRef IconForPath(const std::wstring& path) {
     PixelsRef icon;
     SHFILEINFOW info = {};
@@ -42899,29 +49576,3698 @@ PixelsRef IconForPath(const std::wstring& path) {
     return icon;
 }
 
-// Display the result of a local transfer or clipboard operation.
+// Shows / updates the Island Drop pill. `nudge` bounces the island (first show of a result).
 void SetPill(DropMode mode, const std::wstring& title, const std::wstring& subtitle, double seconds,
-             const std::wstring& path = std::wstring(),
-             const std::wstring& link = std::wstring(), PixelsRef icon = PixelsRef()) {
+             float progress = 0.0f, const std::wstring& path = std::wstring(),
+             const std::wstring& link = std::wstring(), PixelsRef icon = PixelsRef(), bool nudge = true) {
     {
         std::lock_guard lock(g_stateMutex);
         DropSnapshot& d = g_state.drop;
+        d = DropSnapshot{};
         d.active = true;
+        d.since = NowSeconds();
         d.mode = mode;
         d.title = title;
         d.subtitle = subtitle;
+        d.progress = progress;
         d.path = path;
         d.link = link;
         d.icon = icon;
+        if (!path.empty()) d.paths = {path};
         d.expiresAt = NowSeconds() + seconds;
-        d.risky = false;
-        d.openArmed = false;
+    }
+    g_layoutDirty = true;
+    if (nudge) TriggerNudge();
+}
+
+void ClosePairCard() {
+    std::lock_guard lock(g_stateMutex);
+    g_state.dropPair.active = false;
+}
+
+bool Stopping() {
+    return g_stopEvent && WaitForSingleObject(g_stopEvent, 0) == WAIT_OBJECT_0;
+}
+
+// Short-lived clients (pairing / re-registering) are announced here so Shutdown() can cancel their
+// blocking calls too: the unload only waits 3 s for this thread before the mod's code goes away.
+std::mutex g_auxMutex;
+RelayClient* g_auxClient = nullptr;
+
+class AuxClientScope {
+   public:
+    explicit AuxClientScope(RelayClient* c) {
+        {
+            std::lock_guard lock(g_auxMutex);
+            g_auxClient = c;
+        }
+        if (Stopping()) c->http().Cancel();  // Shutdown() may have looked before we registered
+    }
+    ~AuxClientScope() {
+        std::lock_guard lock(g_auxMutex);
+        g_auxClient = nullptr;
+    }
+    AuxClientScope(const AuxClientScope&) = delete;
+    AuxClientScope& operator=(const AuxClientScope&) = delete;
+};
+
+// ── files ────────────────────────────────────────────────────────────────────
+// A folder chosen from the right-click menu (Island Drop > Choose save folder…). It wins over the
+// setting, and is ignored while it is unavailable (a removed USB drive), so files are never lost.
+std::wstring PickedFolder() {
+    wchar_t buf[MAX_PATH * 2] = {};
+    Wh_GetStringValue(L"IslandDropFolder", buf, ARRAYSIZE(buf));
+    std::wstring folder = buf;
+    const DWORD attrs = folder.empty() ? INVALID_FILE_ATTRIBUTES : GetFileAttributesW(folder.c_str());
+    if (attrs == INVALID_FILE_ATTRIBUTES || !(attrs & FILE_ATTRIBUTE_DIRECTORY)) return std::wstring();
+    return folder;
+}
+
+// Ask where to save each file: the right-click toggle (-1 = not touched) wins over the setting.
+bool AskWhereToSave(const Settings& s) {
+    const int local = Wh_GetIntValue(L"IslandDropAskWhere", -1);
+    return local >= 0 ? local != 0 : s.islandDropAskWhere;
+}
+
+std::wstring AskSavePath(const std::wstring& folder, const std::wstring& name);  // below, with the dialogs
+
+std::wstring SaveFolder(const Settings& s) {
+    std::wstring folder = PickedFolder();
+    if (folder.empty() && !s.islandDropSaveFolder.empty()) {
+        wchar_t expanded[MAX_PATH * 2] = {};
+        if (ExpandEnvironmentStringsW(s.islandDropSaveFolder.c_str(), expanded, ARRAYSIZE(expanded))) {
+            folder = expanded;
+        }
+    }
+    if (folder.empty()) {
+        // FOLDERID_Downloads, spelled out so no extra import library is needed.
+        static const GUID kDownloads = {0x374DE290, 0x123F, 0x4565, {0x91, 0x64, 0x39, 0xC4, 0x92, 0x5E, 0x46, 0x7B}};
+        PWSTR known = nullptr;
+        if (SUCCEEDED(SHGetKnownFolderPath(kDownloads, 0, nullptr, &known)) && known) {
+            folder = std::wstring(known) + L"\\Island";
+        }
+        CoTaskMemFree(known);
+    }
+    while (!folder.empty() && (folder.back() == L'\\' || folder.back() == L'/')) folder.pop_back();
+    return folder;
+}
+
+// Turns a name chosen by the other device into a safe file name.
+std::wstring SanitizeName(std::wstring name) {
+    const size_t slash = name.find_last_of(L"\\/");
+    if (slash != std::wstring::npos) name = name.substr(slash + 1);
+    for (wchar_t& c : name) {
+        // Control and reserved characters, plus bidi overrides/isolates and marks that can make
+        // "photo‮gpj.exe" display as "photoexe.jpg".
+        if (c < 0x20 || c == 0x7F || wcschr(L"<>:\"/\\|?*", c) || c == 0x061C || c == 0x200E || c == 0x200F ||
+            (c >= 0x202A && c <= 0x202E) || (c >= 0x2066 && c <= 0x2069)) {
+            c = L'_';
+        }
+    }
+    while (!name.empty() && (name.back() == L'.' || name.back() == L' ')) name.pop_back();
+    while (!name.empty() && name.front() == L' ') name.erase(name.begin());
+    if (name.empty() || name == L"." || name == L"..") name = L"file";
+
+    // DOS device names, also with an extension or trailing spaces before it ("NUL .txt").
+    std::wstring stem = name.substr(0, name.find(L'.'));
+    while (!stem.empty() && stem.back() == L' ') stem.pop_back();
+    for (wchar_t& c : stem) c = towupper(c);
+    static const wchar_t* kReserved[] = {L"CON", L"PRN", L"AUX", L"NUL", L"CONIN$", L"CONOUT$", L"CLOCK$",
+                                         L"COM0", L"COM1", L"COM2", L"COM3", L"COM4", L"COM5", L"COM6", L"COM7",
+                                         L"COM8", L"COM9", L"COM¹", L"COM²", L"COM³",
+                                         L"LPT0", L"LPT1", L"LPT2", L"LPT3", L"LPT4", L"LPT5", L"LPT6", L"LPT7",
+                                         L"LPT8", L"LPT9", L"LPT¹", L"LPT²", L"LPT³"};
+    for (const wchar_t* r : kReserved) {
+        if (stem == r) {
+            name = L"_" + name;
+            break;
+        }
+    }
+
+    constexpr size_t kMax = 160;
+    if (name.size() > kMax) {
+        const size_t dot = name.find_last_of(L'.');
+        const std::wstring ext = (dot != std::wstring::npos && name.size() - dot <= 16) ? name.substr(dot) : L"";
+        name = name.substr(0, kMax - ext.size()) + ext;
+        while (!name.empty() && (name.back() == L'.' || name.back() == L' ')) name.pop_back();
+        if (name.empty()) name = L"file";
+    }
+
+    // Types Explorer parses just by showing the folder (icons / targets can point at a remote
+    // share and leak the user's NTLM hash), and which this mod itself reads for the result icon:
+    // keep the content but make it inert text.
+    std::wstring lower = name;
+    for (wchar_t& c : lower) c = towlower(c);
+    const size_t dot = lower.find_last_of(L'.');
+    const std::wstring ext = dot == std::wstring::npos ? std::wstring() : lower.substr(dot);
+    static const wchar_t* kInert[] = {L".lnk", L".url", L".scf", L".pif", L".library-ms", L".searchconnector-ms",
+                                      L".website", L".appref-ms"};
+    bool inert = lower == L"desktop.ini";
+    for (const wchar_t* e : kInert) inert = inert || ext == e;
+    if (inert) name += L".txt";
+    return name;
+}
+
+std::wstring UniquePath(const std::wstring& folder, std::wstring name) {
+    // Windows' 260-character limit, with room for " (1234)": a long name loses its end, never its extension.
+    const size_t room = folder.size() < 220 ? 250 - folder.size() : 30;
+    if (name.size() > room) {
+        const size_t d = name.find_last_of(L'.');
+        const std::wstring end = d != std::wstring::npos && name.size() - d <= 16 ? name.substr(d) : std::wstring();
+        name = name.substr(0, room - end.size());
+        while (!name.empty() && (name.back() == L' ' || name.back() == L'.' || IS_HIGH_SURROGATE(name.back()))) name.pop_back();
+        if (name.empty()) name = L"file";
+        name += end;
+    }
+    std::wstring path = folder + L"\\" + name;
+    if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) return path;
+    const size_t dot = name.find_last_of(L'.');
+    const std::wstring stem = (dot == std::wstring::npos || dot == 0) ? name : name.substr(0, dot);
+    const std::wstring ext = (dot == std::wstring::npos || dot == 0) ? L"" : name.substr(dot);
+    for (int i = 1; i < 10000; ++i) {
+        path = folder + L"\\" + stem + L" (" + std::to_wstring(i) + L")" + ext;
+        if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) return path;
+    }
+    return folder + L"\\" + stem + L" (" + std::to_wstring(GetTickCount64()) + L")" + ext;
+}
+
+// Mark-of-the-Web: received files came from outside this PC, so SmartScreen, Office Protected View
+// and script hosts treat them like a browser download. Best effort (FAT/exFAT have no streams).
+void MarkFromInternet(const std::wstring& path) {
+    const std::wstring stream = path + L":Zone.Identifier";
+    HANDLE h = CreateFileW(stream.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return;
+    static const char kZone[] = "[ZoneTransfer]\r\nZoneId=3\r\n";
+    DWORD written = 0;
+    WriteFile(h, kZone, DWORD(sizeof(kZone) - 1), &written, nullptr);
+    CloseHandle(h);
+}
+
+std::string MimeForName(const std::wstring& name) {
+    const size_t dot = name.find_last_of(L'.');
+    if (dot == std::wstring::npos) return "application/octet-stream";
+    std::wstring ext = name.substr(dot + 1);
+    for (wchar_t& c : ext) c = towlower(c);
+    static const std::pair<const wchar_t*, const char*> kTypes[] = {
+        {L"jpg", "image/jpeg"}, {L"jpeg", "image/jpeg"}, {L"png", "image/png"}, {L"gif", "image/gif"},
+        {L"webp", "image/webp"}, {L"heic", "image/heic"}, {L"bmp", "image/bmp"}, {L"svg", "image/svg+xml"},
+        {L"mp4", "video/mp4"}, {L"mov", "video/quicktime"}, {L"mkv", "video/x-matroska"}, {L"webm", "video/webm"},
+        {L"mp3", "audio/mpeg"}, {L"m4a", "audio/mp4"}, {L"wav", "audio/wav"}, {L"flac", "audio/flac"},
+        {L"pdf", "application/pdf"}, {L"txt", "text/plain"}, {L"md", "text/markdown"}, {L"csv", "text/csv"},
+        {L"zip", "application/zip"}, {L"apk", "application/vnd.android.package-archive"},
+        {L"docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+        {L"xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},
+        {L"pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"},
+    };
+    for (const auto& t : kTypes) {
+        if (ext == t.first) return t.second;
+    }
+    return "application/octet-stream";
+}
+
+bool IsHttpLink(const std::wstring& text) {
+    if (text.find_first_of(L" \t\r\n") != std::wstring::npos) return false;
+    return _wcsnicmp(text.c_str(), L"https://", 8) == 0 || _wcsnicmp(text.c_str(), L"http://", 7) == 0;
+}
+
+// Stricter, for links opened without a click (Modules.IslandDropOpenLinks): a web link with a host, at most
+// 2,048 characters of the URL alphabet (RFC 3986). No quotes, spaces, carets or non-ASCII that could
+// change how the browser's command line reads it.
+bool IsSafeAutoOpenLink(const std::wstring& text) {
+    if (!IsHttpLink(text) || text.size() > 2048) return false;
+    const size_t start = text.find(L"://") + 3;
+    if (start >= text.size() || text[start] == L'/' || text[start] == L'@') return false;
+    static const wchar_t kAllowed[] = L"-._~:/?#[]@!$&'()*+,;=%";
+    for (const wchar_t c : text) {
+        const bool alnum = (c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z') || (c >= L'0' && c <= L'9');
+        if (!alnum && !wcschr(kAllowed, c)) return false;
+    }
+    return true;
+}
+
+// ShellExecute wants a single-threaded apartment, so the island's window thread opens it (WM_APP_OPEN_LINK);
+// no extra thread that could outlive the mod. False if the window is gone.
+bool OpenLinkInBrowser(const std::wstring& url) {
+    HWND hwnd = ::g_hwnd;
+    if (!hwnd) return false;
+    auto* copy = new std::wstring(url);
+    if (PostMessageW(hwnd, WM_APP_OPEN_LINK, 0, reinterpret_cast<LPARAM>(copy))) return true;
+    delete copy;
+    return false;
+}
+
+// ── pictures (defined with the clipboard code) ───────────────────────────────
+PixelsRef PictureOfFile(const std::wstring& path, UINT longSide);     // only formats named by their extension
+PixelsRef PictureOfOwnFile(const std::wstring& path, UINT longSide);  // videos too, for files that are already the user's
+PixelsRef PictureFromBytes(const std::vector<uint8_t>& image);
+std::vector<PixelsRef> ScanPictures(const std::wstring& pdf, UINT longSide);   // the first pages of the app's own PDFs
+void ReadPhoto(uint64_t owner, const std::wstring& path);                      // the text and the QR code in it
+std::vector<uint8_t> SmallPng(const BitmapPixels& from, UINT longSide);
+
+// Clipboard images are written here as PNGs just long enough to send them. Per-user temp folder (not the
+// mod's storage, which can be readable by every account on the PC).
+std::wstring OutboxDir() {
+    wchar_t temp[MAX_PATH + 1] = {};
+    const DWORD n = GetTempPathW(ARRAYSIZE(temp), temp);
+    if (n == 0 || n > MAX_PATH) return std::wstring();
+    std::wstring dir(temp, n);
+    if (!dir.empty() && dir.back() != L'\\') dir += L'\\';
+    return dir + L"IslandDrop\\outbox";
+}
+
+// True only for a file directly inside OutboxDir(): those are the only files Island Drop ever deletes.
+bool InOutbox(const std::wstring& path) {
+    const std::wstring dir = OutboxDir();
+    if (dir.empty() || path.size() <= dir.size() + 1 || path[dir.size()] != L'\\') return false;
+    if (path.find(L"..") != std::wstring::npos || path.find_first_of(L"\\/", dir.size() + 1) != std::wstring::npos) {
+        return false;
+    }
+    return CompareStringOrdinal(path.c_str(), int(dir.size()), dir.c_str(), int(dir.size()), TRUE) == CSTR_EQUAL;
+}
+
+// ── session ──────────────────────────────────────────────────────────────────
+Session CurrentSession() {
+    std::lock_guard lock(g_mutex);
+    return g_session;
+}
+
+std::wstring PhoneName() {
+    std::lock_guard lock(g_stateMutex);
+    return g_state.phone.name.empty() ? std::wstring(L"your phone") : g_state.phone.name;
+}
+
+// Re-reads settings + the stored pairing (or the one whose code is on screen). Each way to the phone starts over only
+// when something about that way changed: the moment a new phone is confirmed must not cut its own connection.
+void RefreshSession(const Settings& s, PairKeys* keys, bool* changed) {
+    Session next;
+    Pairing p;
+    if (s.islandDrop) {
+        next.paired = LoadPairing(&p);
+        if (!next.paired) {
+            std::lock_guard lock(g_mutex);
+            if (g_pending) p = *g_pending;
+        }
+        next.pairId = p.pairId;
+        next.secret = p.secret;
+        next.relay = !p.pairId.empty() && !p.url.empty() && p.url == s.islandDropWorkerUrl && ParseEndpoint(p.url, &next.ep);
+    }
+
+    bool relayDiffers, linkDiffers;
+    {
+        std::lock_guard lock(g_mutex);
+        linkDiffers = next.pairId != g_session.pairId || next.secret != g_session.secret;
+        relayDiffers = linkDiffers || next.relay != g_session.relay ||
+                       (next.relay && EndpointString(next.ep) != EndpointString(g_session.ep));
+        g_session = next;
+    }
+    g_dropReady = next.paired;
+    *changed = relayDiffers;
+    if (relayDiffers) {
+        if (next.pairId.empty() || !DeriveKeys(next.pairId, next.secret, keys) || (next.relay && !g_client.Open(next.ep, keys))) {
+            keys->Clear();
+        }
+        ++g_sessionGen;
+        g_socket.Abort();
+        if (g_dropSocketEvent) SetEvent(g_dropSocketEvent);
+    }
+    if (linkDiffers) {
+        ++g_linkGen;
+        g_link.Abort();
+        if (g_dropLinkEvent) SetEvent(g_dropLinkEvent);
+    }
+}
+
+// ── connecting a phone ───────────────────────────────────────────────────────
+constexpr char kAppLink[] = "https://github.com/youraverageguy-123/island-drop/releases/latest/download/Island.apk";
+
+bool QrFor(const std::string& text, DropPairSnapshot::Code* out) {
+    QrCode qr;
+    if (!EncodeQr(text, &qr)) return false;
+    out->size = qr.size;
+    out->modules = std::make_shared<const std::vector<uint8_t>>(std::move(qr.modules));
+    return true;
+}
+
+bool PairCardUp() {
+    std::lock_guard lock(g_stateMutex);
+    return g_state.dropPair.active && g_state.dropPair.step < 3 && NowSeconds() < g_state.dropPair.expiresAt;
+}
+
+// The two steps: get the app (skipped when a phone was connected before), then the code that connects it.
+void ShowPairCard(const Pairing& p, int step) {
+    // The code holds the secret: it goes from this screen to the phone's camera and nowhere else.
+    const std::string link = (p.url.empty() ? std::string("island://p#") : ToUtf8(p.url) + "/p#") + p.pairId + "." + p.secret;
+    DropPairSnapshot c;
+    if (!QrFor(kAppLink, &c.app) || !QrFor(link, &c.pair)) {
+        SetPill(DropMode::Error, L"Couldn't draw the code", L"The relay URL is too long", 6.0);
+        return;
+    }
+    const double now = NowSeconds();
+    c.active = true;
+    c.step = step;
+    c.shownAt = c.stepAt = now;
+    c.expiresAt = now + kPairCardSeconds;
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.dropPair = std::move(c);
+        g_state.drop.active = false;
     }
     g_layoutDirty = true;
     TriggerNudge();
+    if (g_dropLinkEvent) SetEvent(g_dropLinkEvent);  // search now, not at the next round
 }
-}  // namespace LocalTransfer
 
+void DoPairing(const Settings& s, PairKeys* keys) {
+    if (!s.islandDrop) {
+        SetPill(DropMode::Info, L"Island Drop is off", L"Turn it on in the mod's settings first", 6.0);
+        return;
+    }
+    Pairing p;
+    const bool stored = LoadPairing(&p);
+    if (!stored) {
+        std::lock_guard lock(g_mutex);
+        if (g_pending) p = *g_pending;
+    }
+    if (p.pairId.empty() && !NewPairing(&p.pairId, &p.secret)) return;
+
+    // A relay is optional. With one set up, the same code connects the phone through it too. If it can't be reached the
+    // phone still connects on this Wi-Fi.
+    Endpoint ep;
+    if (!s.islandDropWorkerUrl.empty() && p.url != s.islandDropWorkerUrl && ParseEndpoint(s.islandDropWorkerUrl, &ep)) {
+        for (int attempt = 0; attempt < 2; ++attempt) {
+            PairKeys k;
+            RelayClient c;
+            AuxClientScope cancellable(&c);
+            if (!DeriveKeys(p.pairId, p.secret, &k) || !c.Open(ep, &k)) break;
+            const DWORD st = c.Register();
+            if (st == 200) p.url = s.islandDropWorkerUrl;
+            // 409: that pair id was registered with another key (e.g. the relay was reset). Start fresh, unless a
+            // phone already knows this one.
+            if (st != 409 || stored || !NewPairing(&p.pairId, &p.secret)) break;
+        }
+        if (p.url.empty()) Wh_Log(L"Island Drop: the relay didn't answer; connecting on the same Wi-Fi only.");
+    }
+    if (stored) {
+        SavePairing(p);
+    } else {
+        std::lock_guard lock(g_mutex);
+        g_pending = p;
+        g_pendingSince = NowSeconds();
+    }
+    bool changed = false;
+    RefreshSession(s, keys, &changed);
+    ShowPairCard(p, stored ? 2 : 1);
+}
+
+// Any thread: the phone that scanned the code is here. The pairing is saved only now, so a code nobody scanned
+// leaves nothing behind.
+void PhoneConfirmed(const std::wstring& name) {
+    std::optional<Pairing> p;
+    {
+        std::lock_guard lock(g_mutex);
+        p = std::exchange(g_pending, std::nullopt);
+    }
+    if (p) {
+        if (!SavePairing(*p)) {
+            SetPill(DropMode::Error, L"Couldn't save the connection", L"The mod's storage folder isn't writable", 6.0);
+            return;
+        }
+        g_dropReady = true;
+        IslandDropWake();
+    }
+    bool card = false;
+    const double now = NowSeconds();
+    {
+        std::lock_guard lock(g_stateMutex);
+        if (!name.empty()) g_state.phone.name = name;
+        DropPairSnapshot& c = g_state.dropPair;
+        if (c.active && c.step < 3 && now < c.expiresAt) {
+            card = true;
+            c.step = 3;
+            c.stepAt = now + 0.6;  // "Found …" first
+            c.phone = name.empty() ? std::wstring(L"Your phone") : name;
+            c.expiresAt = c.stepAt + DropLayout::kPairDoneSeconds + DropLayout::kPairPillSeconds;
+        }
+    }
+    if (!card && p) SetPill(DropMode::Info, (name.empty() ? std::wstring(L"Your phone") : name) + L" connected", L"Drop a file on the island to send it", 6.0);
+    g_layoutDirty = true;
+    if (card) TriggerNudge();
+}
+
+void ForgetWaiting();  // with the list of sends
+void SeenClear();
+
+void DoUnpair(const Settings& s, PairKeys* keys, bool byPhone) {
+    const Session sess = CurrentSession();
+    const std::wstring name = PhoneName();
+    if (!byPhone && g_linkUp) SendSignal("unpair");
+    if (sess.relay) g_client.Unpair();
+    DeletePairing();
+    {
+        std::lock_guard lock(g_mutex);
+        g_pending.reset();
+    }
+    SeenClear();
+    ForgetWaiting();
+    ClosePairCard();
+    bool changed = false;
+    RefreshSession(s, keys, &changed);
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.phone = PhoneSnapshot{};
+    }
+    SetPill(DropMode::Info, byPhone ? name + L" disconnected" : L"Phone disconnected", L"Connect it again any time from the Phone page", 4.0);
+}
+
+// ── messages already saved ───────────────────────────────────────────────────
+// By the relay's nonce prefix or the Wi-Fi id, both 8 random bytes: a retry is never saved twice. Next to pair.bin.
+std::mutex g_seenMutex;
+ReplayList g_seen;
+bool g_seenLoaded = false;
+
+ReplayList& SeenLocked() {
+    if (!g_seenLoaded) {
+        g_seenLoaded = true;
+        const std::wstring file = StoreFile();
+        g_seen.Load(file.empty() ? file : file.substr(0, file.find_last_of(L'\\')) + L"\\seen.txt");
+    }
+    return g_seen;
+}
+bool SeenHas(const uint8_t id[8]) {
+    std::lock_guard lock(g_seenMutex);
+    return SeenLocked().Contains(id);
+}
+void SeenAdd(const uint8_t id[8], int64_t t) {
+    std::lock_guard lock(g_seenMutex);
+    SeenLocked().Add(id, t);
+}
+void SeenClear() {
+    std::lock_guard lock(g_seenMutex);
+    SeenLocked().Clear();
+}
+
+// ── the list: what was sent and received, and what still waits ───────────────
+// Newest first, for the Phone page. The rows marked Waiting are also the send queue, so they survive a restart.
+// rows.bin next to pair.bin, encrypted with the user's Windows key (DPAPI).
+std::mutex g_rowsMutex;  // taken before g_stateMutex, never after it
+std::vector<DropRow> g_rows;
+uint64_t g_nextRowKey = 1ull << 20;      // the newer the bigger: that is the list's order (saved rows get smaller ones)
+std::unordered_map<uint64_t, double> g_retryAt;  // rows whose last try broke off
+std::atomic<uint64_t> g_cancelKey{0};            // the row being sent that the user stopped
+constexpr size_t kMaxRows = 60;
+constexpr size_t kMaxKeptText = 200 * 1000;
+
+std::wstring RowsFile() {
+    const std::wstring file = StoreFile();
+    return file.empty() ? file : file.substr(0, file.find_last_of(L'\\')) + L"\\rows.bin";
+}
+
+std::wstring FirstLine(const std::wstring& text, size_t max) {
+    const size_t a = text.find_first_not_of(L" \t\r\n");
+    std::wstring t = a == std::wstring::npos ? std::wstring() : text.substr(a, max + 1);
+    if (t.size() > max) t = t.substr(0, max) + L"…";
+    for (wchar_t& c : t) {
+        if (c == L'\r' || c == L'\n' || c == L'\t') c = L' ';
+    }
+    while (!t.empty() && t.back() == L' ') t.pop_back();
+    return t;
+}
+
+std::string RowLine(const DropRow& r) {
+    return std::string("{\"down\":") + (r.down ? "1" : "0") + ",\"text\":" + (r.text ? "1" : "0") + (r.open ? ",\"open\":1" : "") + ",\"state\":" + std::to_string(int(r.state)) +
+           ",\"id\":" + JsonQuote(r.id) + ",\"title\":" + JsonQuote(ToUtf8(r.title)) + ",\"path\":" + JsonQuote(ToUtf8(r.path)) +
+           ",\"why\":" + JsonQuote(ToUtf8(r.why)) + ",\"body\":" + JsonQuote(r.body ? ToUtf8(*r.body) : std::string()) +
+           ",\"size\":" + std::to_string(r.size) + ",\"stamp\":\"" + std::to_string(r.stamp) + "\",\"at\":" + std::to_string(r.at) +
+           ",\"thumb\":\"" + B64u(r.thumbPng) + "\"}\n";
+}
+
+// g_rowsMutex held.
+void SaveRowsLocked() {
+    const std::wstring file = RowsFile();
+    if (file.empty()) return;
+    std::string plain = "IDL1\n";
+    for (const DropRow& r : g_rows) plain += RowLine(r);
+    DATA_BLOB in = {DWORD(plain.size()), reinterpret_cast<BYTE*>(plain.data())};
+    DATA_BLOB out = {};
+    const BOOL ok = CryptProtectData(&in, L"Island Drop list", nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out);
+    SecureZeroMemory(plain.data(), plain.size());
+    if (!ok) return;
+    const std::string data(reinterpret_cast<const char*>(out.pbData), out.cbData);
+    LocalFree(out.pbData);
+    LyricsCache::WriteFileAtomic(file, data);
+}
+
+// g_rowsMutex held: hands the renderer the new list.
+void PublishRowsLocked() {
+    auto copy = std::make_shared<const std::vector<DropRow>>(g_rows);
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.dropRows = std::move(copy);
+    }
+    g_layoutDirty = true;
+}
+
+// g_rowsMutex held. Old finished rows go first; nothing that waits is ever dropped.
+void TrimRowsLocked() {
+    for (size_t i = g_rows.size(); i-- > 0 && g_rows.size() > kMaxRows;) {
+        if (g_rows[i].state != DropRowState::Waiting && g_rows[i].state != DropRowState::Moving) g_rows.erase(g_rows.begin() + ptrdiff_t(i));
+    }
+}
+
+// Files dropped together get in together: the first one is sent at once, and says how many come after it.
+uint64_t AddRows(std::vector<DropRow> rows) {
+    std::lock_guard lock(g_rowsMutex);
+    uint64_t key = 0;
+    for (DropRow& r : rows) {
+        r.key = key = g_nextRowKey++;
+        if (!r.at) r.at = UnixMs();
+        g_rows.insert(g_rows.begin(), std::move(r));
+    }
+    TrimRowsLocked();
+    PublishRowsLocked();
+    SaveRowsLocked();
+    return key;
+}
+uint64_t AddRow(DropRow r) {
+    std::vector<DropRow> one;
+    one.push_back(std::move(r));
+    return AddRows(std::move(one));
+}
+
+void ChangeRow(uint64_t key, const std::function<void(DropRow&)>& change, bool save = true) {
+    std::lock_guard lock(g_rowsMutex);
+    for (DropRow& r : g_rows) {
+        if (r.key != key) continue;
+        change(r);
+        if (r.state != DropRowState::Waiting && r.state != DropRowState::Moving) {
+            g_retryAt.erase(key);
+            if (r.body && r.body->size() > kMaxKeptText) r.body.reset();
+        }
+        PublishRowsLocked();
+        if (save) SaveRowsLocked();
+        return;
+    }
+}
+
+bool FindRow(uint64_t key, DropRow* out) {
+    std::lock_guard lock(g_rowsMutex);
+    for (const DropRow& r : g_rows) {
+        if (r.key == key) {
+            *out = r;
+            return true;
+        }
+    }
+    return false;
+}
+
+void LoadRows() {
+    const std::wstring file = RowsFile();
+    HANDLE h = file.empty() ? INVALID_HANDLE_VALUE
+                            : CreateFileW(file.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return;
+    LARGE_INTEGER size = {};
+    std::string data;
+    if (GetFileSizeEx(h, &size) && size.QuadPart > 0 && size.QuadPart <= 128ll * 1024 * 1024) {
+        data.resize(size_t(size.QuadPart));
+        DWORD got = 0;
+        if (!ReadFile(h, data.data(), DWORD(data.size()), &got, nullptr) || got != data.size()) data.clear();
+    }
+    CloseHandle(h);
+    DATA_BLOB in = {DWORD(data.size()), reinterpret_cast<BYTE*>(data.data())};
+    DATA_BLOB out = {};
+    if (data.empty() || !CryptUnprotectData(&in, nullptr, nullptr, nullptr, nullptr, CRYPTPROTECT_UI_FORBIDDEN, &out)) return;
+    std::string text(reinterpret_cast<const char*>(out.pbData), out.cbData);
+    SecureZeroMemory(out.pbData, out.cbData);
+    LocalFree(out.pbData);
+    if (text.compare(0, 5, "IDL1\n") != 0) return;
+
+    std::vector<DropRow> rows;
+    for (size_t pos = 5; pos < text.size();) {
+        size_t nl = text.find('\n', pos);
+        if (nl == std::string::npos) nl = text.size();
+        Json j;
+        const bool ok = ParseJson(std::string_view(text).substr(pos, nl - pos), &j);
+        pos = nl + 1;
+        const int state = int(j.Num("state", -1));
+        if (!ok || state < 0 || state > int(DropRowState::Cancelled)) continue;
+        DropRow r;
+        r.down = j.Num("down", 0) != 0;
+        r.text = j.Num("text", 0) != 0;
+        r.open = r.text && j.Num("open", 0) != 0;
+        r.state = DropRowState(state);
+        if (r.state == DropRowState::Moving) r.state = DropRowState::Waiting;  // cut off by a restart: goes on from there
+        r.id = j.Str("id");
+        r.title = FromUtf8(j.Str("title"));
+        r.path = FromUtf8(j.Str("path"));
+        r.why = FromUtf8(j.Str("why"));
+        const std::string body = j.Str("body");
+        if (r.text && !body.empty()) r.body = std::make_shared<const std::wstring>(FromUtf8(body));
+        r.size = uint64_t(std::max(0.0, j.Num("size", 0)));
+        r.stamp = strtoll(j.Str("stamp").c_str(), nullptr, 10);
+        r.at = int64_t(j.Num("at", 0));
+        const std::string thumb = j.Str("thumb");
+        if (!thumb.empty() && UnB64u(thumb, &r.thumbPng)) r.thumb = PictureFromBytes(r.thumbPng);
+        rows.push_back(std::move(r));
+    }
+    SecureZeroMemory(text.data(), text.size());
+    std::lock_guard lock(g_rowsMutex);
+    for (size_t i = 0; i < rows.size(); ++i) rows[i].key = uint64_t(rows.size() - i);
+    g_rows.insert(g_rows.end(), std::make_move_iterator(rows.begin()), std::make_move_iterator(rows.end()));
+    PublishRowsLocked();
+}
+
+// Off the list (key 0: all of it), but never what is on its way. Files stay where they are.
+std::vector<DropRow> TakeRows(uint64_t key) {
+    std::lock_guard lock(g_rowsMutex);
+    std::vector<DropRow> out;
+    for (size_t i = 0; i < g_rows.size();) {
+        DropRow& r = g_rows[i];
+        if ((key && r.key != key) || r.state == DropRowState::Waiting || r.state == DropRowState::Moving) {
+            ++i;
+            continue;
+        }
+        out.push_back(std::move(r));
+        g_rows.erase(g_rows.begin() + ptrdiff_t(i));
+    }
+    if (out.empty()) return out;
+    PublishRowsLocked();
+    SaveRowsLocked();
+    return out;
+}
+void PutRows(std::vector<DropRow> rows) {
+    std::lock_guard lock(g_rowsMutex);
+    ListCore::PutBack(&g_rows, std::move(rows), [](const DropRow& a, const DropRow& b) { return a.key > b.key; });
+    TrimRowsLocked();
+    PublishRowsLocked();
+    SaveRowsLocked();
+}
+
+// Unpaired: what still waits was meant for that phone.
+void ForgetWaiting() {
+    std::lock_guard lock(g_rowsMutex);
+    for (DropRow& r : g_rows) {
+        if (r.state != DropRowState::Waiting) continue;
+        r.state = DropRowState::Cancelled;
+        if (InOutbox(r.path)) DeleteFileW(r.path.c_str());
+    }
+    g_retryAt.clear();
+    PublishRowsLocked();
+    SaveRowsLocked();
+}
+
+// ── transfers on the pill ────────────────────────────────────────────────────
+std::atomic<uint64_t> g_nextOwner{1};
+
+// A transfer draws the pill again and again while it runs. A message, or the other direction's transfer, keeps it until
+// it's done; `take` (a start or a result) always shows.
+void ShowTransfer(DropSnapshot d, double seconds, bool take) {
+    const double now = NowSeconds();
+    {
+        std::lock_guard lock(g_stateMutex);
+        DropSnapshot& cur = g_state.drop;
+        const bool up = cur.active && now < cur.expiresAt;
+        const bool mine = up && cur.owner == d.owner;
+        if (!take && !mine && up) return;
+        d.active = true;
+        d.since = mine && cur.mode == d.mode ? cur.since : now;
+        d.expiresAt = now + seconds;
+        cur = std::move(d);
+    }
+    g_layoutDirty = true;
+    if (take) TriggerNudge();
+}
+
+// "12 of 164 MB · 41 MB/s · 4 s left"
+class Rate {
+   public:
+    std::wstring Line(uint64_t done, uint64_t total) {
+        const double now = NowSeconds();
+        if (at_ < 0) {
+            at_ = start_ = now;
+            from_ = first_ = done;
+        } else if (now - at_ >= 0.5) {
+            const double v = double(done - std::min(done, from_)) / (now - at_);
+            perSecond_ = perSecond_ <= 0 ? v : perSecond_ * 0.6 + v * 0.4;
+            at_ = now;
+            from_ = done;
+        }
+        std::wstring line = SizeOf(done, total);
+        if (perSecond_ > 1) {
+            const double left = double(total - std::min(done, total)) / perSecond_;
+            line += L" · " + FormatSpeed(perSecond_);
+            if (left < 3600) {
+                line += left < 60 ? L" · " + std::to_wstring(std::max(1, int(std::ceil(left)))) + L" s left"
+                                  : L" · " + std::to_wstring(int(left / 60 + 0.5)) + L" min left";
+            }
+        }
+        return line;
+    }
+    double Seconds() const { return start_ < 0 ? 0.0 : NowSeconds() - start_; }
+
+   private:
+    static std::wstring SizeOf(uint64_t done, uint64_t total) {  // both in the total's unit
+        const double unit = total >= 1073741824ull ? 1073741824.0 : total >= 1048576 ? 1048576.0 : 1024.0;
+        wchar_t buf[64];
+        swprintf_s(buf, unit > 1e9 ? L"%.1f of %.1f GB" : unit > 1e6 ? L"%.0f of %.0f MB" : L"%.0f of %.0f KB", double(done) / unit,
+                   std::max(1.0, double(total) / unit));
+        return buf;
+    }
+    static std::wstring FormatSpeed(double v) {
+        wchar_t buf[32];
+        if (v >= 10 * 1048576.0) swprintf_s(buf, L"%.0f MB/s", v / 1048576.0);
+        else if (v >= 1048576.0) swprintf_s(buf, L"%.1f MB/s", v / 1048576.0);
+        else swprintf_s(buf, L"%.0f KB/s", v / 1024.0);
+        return buf;
+    }
+    double at_ = -1, start_ = -1, perSecond_ = 0;
+    uint64_t from_ = 0, first_ = 0;
+};
+
+std::wstring InSeconds(double s) {
+    if (s < 1.5) return L"1 s";
+    if (s < 90) return std::to_wstring(int(s + 0.5)) + L" s";
+    return std::to_wstring(int(s / 60 + 0.5)) + L" min";
+}
+
+// ── receiving ────────────────────────────────────────────────────────────────
+std::set<std::string> g_saved;              // saved locally, server delete still pending
+
+// Failed downloads back off: after 3 failures a message waits 10 minutes before the next try.
+struct FailureInfo {
+    int count = 0;
+    double last = 0.0;
+};
+std::unordered_map<std::string, FailureInfo> g_failures;
+
+void NoteFailure(const std::string& id) {
+    FailureInfo& f = g_failures[id];
+    ++f.count;
+    f.last = NowSeconds();
+}
+
+bool CoolingDown(const std::string& id) {
+    const auto it = g_failures.find(id);
+    if (it == g_failures.end() || it->second.count < 3) return false;
+    if (NowSeconds() - it->second.last > 600.0) {
+        it->second.count = 0;
+        return false;
+    }
+    return true;
+}
+
+bool IsPicture(const std::wstring& path) { return ClipCore::IsPastableImage(path); }
+
+// The scan the phone was asked for (under g_mutex). Its file is known by the name the phone said it would have.
+struct ScanNow {
+    std::string id;
+    uint64_t owner = 0;
+    int pages = 0;
+    std::wstring name;
+    double at = 0.0;
+};
+ScanNow g_scan;
+
+void ShowScan(uint64_t owner, DropSnapshot::Scan scan, int pages, double seconds, bool take) {
+    DropSnapshot d;
+    d.owner = owner;
+    d.mode = DropMode::Receiving;
+    d.scan = scan;
+    d.pages = pages;
+    d.title = PhoneName();
+    d.backAt = NowSeconds();
+    ShowTransfer(std::move(d), seconds, take);
+}
+
+bool IsScan(const std::wstring& name, uint64_t* owner, int* pages) {
+    std::lock_guard lock(g_mutex);
+    if (g_scan.name.empty() || name != g_scan.name || NowSeconds() - g_scan.at > 600.0) return false;
+    *owner = g_scan.owner, *pages = g_scan.pages;
+    return true;
+}
+
+// What the phone says about it: "open", "tap" (it waits for a tap there), "away" (its camera was closed without a page),
+// "pages", "making", "cancelled".
+void OnScanState(const Json& j) {
+    using Scan = DropSnapshot::Scan;
+    const std::string state = j.Str("state");
+    const double count = j.Num("pages", 0);
+    const int pages = count >= 0 && count <= 100 ? int(count) : 0;
+    ScanNow s;
+    {
+        std::lock_guard lock(g_mutex);
+        if (g_scan.id.empty() || j.Str("id") != g_scan.id) return;
+        g_scan.pages = pages;
+        g_scan.at = NowSeconds();
+        if (state == "making" && pages) g_scan.name = SanitizeName(FromUtf8(j.Str("name")));
+        s = g_scan;
+        if (state == "cancelled") g_scan = ScanNow{};
+    }
+    if (state == "open") {
+        ShowScan(s.owner, Scan::Open, 0, 180.0, false);
+    } else if (state == "tap") {
+        ShowScan(s.owner, Scan::Tap, 0, 120.0, false);
+    } else if (state == "away") {
+        // Nobody is scanning now, as far as the phone can tell. A page that still comes brings the pill back.
+        std::lock_guard lock(g_stateMutex);
+        DropSnapshot& d = g_state.drop;
+        if (d.active && d.owner == s.owner && d.mode == DropMode::Receiving && (d.scan == Scan::Asked || d.scan == Scan::Tap || d.scan == Scan::Open))
+            d.expiresAt = std::min(d.expiresAt, NowSeconds() + 0.2);
+    } else if (state == "pages" && pages) {
+        ShowScan(s.owner, Scan::Pages, pages, 180.0, true);
+    } else if (state == "making" && pages) {
+        ShowScan(s.owner, Scan::Making, pages, 60.0, true);
+    } else if (state == "cancelled") {
+        bool up = false;
+        {
+            std::lock_guard lock(g_stateMutex);
+            up = g_state.drop.active && g_state.drop.owner == s.owner;
+        }
+        if (up) SetPill(DropMode::Info, L"Scan cancelled", L"On " + PhoneName(), 2.5);
+    }
+}
+
+// "Cancel" on its pill. The phone's camera stays open (no app can close another), but its pictures are its own again.
+void CancelScan(uint64_t owner) {
+    std::string id;
+    {
+        std::lock_guard lock(g_mutex);
+        if (g_scan.id.empty() || g_scan.owner != owner || !g_scan.name.empty()) return;   // its file is on the way already
+        id = g_scan.id;
+        g_scan = ScanNow{};
+    }
+    SetPill(DropMode::Info, L"Scan cancelled", L"On " + PhoneName(), 1.6);
+    SendSignal("scan-stop", "\"id\":\"" + id + "\"");
+}
+
+void StartScan() {
+    uint8_t raw[16];
+    if (!RandomBytes(raw, sizeof(raw))) return;
+    ScanNow s;
+    s.id = B64u(Bytes(raw, raw + sizeof(raw)));
+    s.owner = g_nextOwner++;
+    s.at = NowSeconds();
+    {
+        std::lock_guard lock(g_mutex);
+        g_scan = s;
+    }
+    if (SendSignal("scan", "\"id\":\"" + s.id + "\"")) ShowScan(s.owner, DropSnapshot::Scan::Asked, 0, DropLayout::kScanAnswerSeconds + 3.0, true);
+    else SetPill(DropMode::Error, L"Your phone isn't here right now", L"It can scan once it's on this Wi-Fi again", 5.0);
+}
+
+// What arrives right after each other is shown together ("2 of 3", then one card). One per receiving thread.
+struct Arrivals {
+    uint64_t owner = 0;
+    std::vector<std::wstring> paths;     // saved
+    std::vector<PixelsRef> pictures;     // of the first ones, saved or on their way
+    std::vector<std::wstring> pictured;  // whose pictures those are
+    uint64_t bytes = 0;
+    Rate rate;
+
+    void Begin() { *this = Arrivals{}, owner = g_nextOwner++; }
+
+    // names/thumbs: what comes after this one. fraction: of this one.
+    void Moving(const std::wstring& name, const PixelsRef& thumb, uint64_t done, uint64_t size, const std::vector<std::pair<std::wstring, PixelsRef>>& next,
+                bool take, const std::wstring& note = std::wstring()) {
+        DropSnapshot d;
+        d.owner = owner;
+        d.mode = DropMode::Receiving;
+        d.nth = int(paths.size()) + 1;
+        d.count = d.nth + int(next.size());
+        const float part = size ? float(double(done) / double(size)) : 1.0f;
+        d.progress = (float(paths.size()) + part) / float(d.count);
+        bool allPictures = IsPicture(name);
+        for (const auto& p : paths) allPictures = allPictures && IsPicture(p);
+        for (const auto& n : next) allPictures = allPictures && IsPicture(n.first);
+        d.photos = pictures;
+        if (thumb) d.photos.push_back(thumb);
+        for (const auto& n : next) if (n.second) d.photos.push_back(n.second);
+        if (d.photos.size() > 3) d.photos.resize(3);
+        if (int pages = 0; d.count == 1 && IsScan(name, &owner, &pages)) {   // goes on in the scan's own pill
+            d.owner = owner;
+            d.scan = DropSnapshot::Scan::Making;
+            d.pages = pages;
+            d.title = PhoneName();
+        } else if (d.count > 1) {
+            d.title = std::to_wstring(d.count) + (allPictures ? L" photos" : L" files");
+            d.subtitle = note.empty() ? L"From " + PhoneName() : note;
+        } else {
+            d.title = name;
+            d.subtitle = !note.empty() ? note : size > 1048576 ? rate.Line(done, size) : L"From " + PhoneName();
+        }
+        ShowTransfer(std::move(d), 30.0, take);
+    }
+
+    void Saved(const std::wstring& path, uint64_t size, const PixelsRef& picture) {
+        paths.push_back(path);
+        bytes += size;
+        if (picture && pictures.size() < 4) {
+            pictures.push_back(picture);
+            pictured.push_back(path);
+        }
+    }
+
+    // Everything is here.
+    void Show(const Settings& s, bool copied) {
+        if (paths.empty()) return;
+        DropSnapshot d;
+        d.owner = owner;
+        d.mode = DropMode::Received;
+        d.progress = 1.0f;
+        d.count = int(paths.size());
+        d.paths = paths;
+        d.path = paths.back();
+        const size_t slash = d.path.find_last_of(L'\\');
+        d.where = FolderLabel(d.path.substr(0, slash));
+        bool allPictures = true;
+        for (const std::wstring& p : paths) allPictures = allPictures && IsPicture(p);
+        d.photos = pictures;
+        d.photoPaths = pictured;
+        if (d.photos.size() > 3) d.photos.resize(3);
+        d.card = allPictures && !d.photos.empty();
+        bool scan = false;
+        int pages = 0;
+        if (d.count == 1) {
+            std::lock_guard lock(g_mutex);
+            scan = !g_scan.name.empty() && g_scan.owner == owner;   // Moving() found out
+            pages = g_scan.pages;
+            if (scan) g_scan = ScanNow{};
+        }
+        if (scan && pages > 1) d.photos = ScanPictures(d.path, 320), d.photoPaths = {d.path}, d.card = !d.photos.empty();
+        if (scan && d.card) d.scan = DropSnapshot::Scan::Here, d.pages = pages;
+        else if (d.card && d.count == 1) d.read = DropSnapshot::Read::Looking;
+        if (d.count > 1) d.title = std::to_wstring(d.count) + (allPictures ? L" photos" : L" files") + L" from " + PhoneName();
+        else if (d.scan != DropSnapshot::Scan::No) d.title = pages > 1 ? L"Scan, " + std::to_wstring(pages) + L" pages" : std::wstring(L"Scan, 1 page");
+        else if (d.card) d.title = L"Photo from " + PhoneName();
+        else d.title = d.path.substr(slash + 1);
+        d.subtitle = d.scan == DropSnapshot::Scan::No ? L"From " + PhoneName() + L" · " + FormatSize(bytes)
+                                                      : (pages > 1 ? L"PDF · from " : L"From ") + PhoneName();
+        d.copied = copied;
+        if (!d.card) d.icon = IconForPath(d.path);
+        const bool look = d.read == DropSnapshot::Read::Looking, card = d.card;
+        const std::wstring path = d.path;
+        ShowTransfer(std::move(d), card ? 6.0 : 5.0, true);   // the pointer on it holds it for longer
+        if (look) ReadPhoto(owner, path);
+        (void)s;
+    }
+
+   private:
+    // "In Downloads, Island"
+    static std::wstring FolderLabel(const std::wstring& folder) {
+        const size_t a = folder.find_last_of(L'\\');
+        const std::wstring last = folder.substr(a == std::wstring::npos ? 0 : a + 1);
+        if (a == std::wstring::npos || a < 3) return L"In " + last;
+        const size_t b = folder.find_last_of(L'\\', a - 1);
+        const std::wstring parent = folder.substr(b == std::wstring::npos ? 0 : b + 1, a - (b == std::wstring::npos ? 0 : b + 1));
+        return parent.empty() || parent.back() == L':' ? L"In " + last : L"In " + parent + L", " + last;
+    }
+};
+
+void SavedText(const Settings& s, const std::string& utf8) {
+    std::wstring w = FromUtf8(utf8);
+    AddTextToFileTray(w);
+    SaveFileTray();
+    const bool copied = DropCopyToClipboard(w);
+    DropRow row;
+    row.down = row.text = true;
+    row.state = DropRowState::Done;
+    row.title = FirstLine(w, 80);
+    row.size = utf8.size();
+    if (w.size() <= kMaxKeptText) row.body = std::make_shared<const std::wstring>(w);
+    AddRow(std::move(row));
+    const size_t a = w.find_first_not_of(L" \t\r\n");
+    w = a == std::wstring::npos ? std::wstring() : w.substr(a, w.find_last_not_of(L" \t\r\n") - a + 1);
+    const bool link = IsHttpLink(w);
+    const std::wstring title = FirstLine(w, 80);
+    if (link && s.islandDropOpenLinks && IsSafeAutoOpenLink(w) && OpenLinkInBrowser(w)) {
+        SetPill(DropMode::Received, title, L"Opened link from phone", 5.0, 1.0f);
+        return;
+    }
+    SetPill(DropMode::Received, title.empty() ? L"Text" : title,
+            copied ? (link ? L"Link from phone · copied, paste anywhere" : L"Text from phone · copied, paste anywhere")
+                   : (link ? L"Link from phone · added to the File Tray" : L"Text from phone · added to the File Tray"),
+            8.0, 1.0f, std::wstring(), link ? w : std::wstring());
+}
+
+// Files that never arrived whole, untouched for a week: nobody is going to send the rest.
+void SweepPartials(const std::wstring& dir) {
+    static std::atomic<double> last{-1e9};
+    if (NowSeconds() - last.load() < 3600.0) return;
+    last = NowSeconds();
+    const DWORD attrs = GetFileAttributesW(dir.c_str());
+    if (attrs == INVALID_FILE_ATTRIBUTES || (attrs & FILE_ATTRIBUTE_REPARSE_POINT)) return;
+    FILETIME ft;
+    GetSystemTimeAsFileTime(&ft);
+    const uint64_t now = uint64_t(ft.dwHighDateTime) << 32 | ft.dwLowDateTime;
+    WIN32_FIND_DATAW fd;
+    HANDLE find = FindFirstFileW((dir + L"\\*.part").c_str(), &fd);
+    if (find == INVALID_HANDLE_VALUE) return;
+    do {
+        const uint64_t wrote = uint64_t(fd.ftLastWriteTime.dwHighDateTime) << 32 | fd.ftLastWriteTime.dwLowDateTime;
+        if (!(fd.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) && now > wrote &&
+            now - wrote > 7ull * 24 * 3600 * 10000000) {
+            DeleteFileW((dir + L"\\" + fd.cFileName).c_str());
+        }
+    } while (FindNextFileW(find, &fd));
+    FindClose(find);
+}
+
+// The save folder, ready to write to: "" or why not (a pill says so).
+bool ReadyFolder(const Settings& s, const std::wstring& name, uint64_t need, std::wstring* folder, std::wstring* partialDir, bool* full) {
+    *full = false;
+    *folder = SaveFolder(s);
+    if (folder->empty() || (SHCreateDirectoryExW(nullptr, folder->c_str(), nullptr) != ERROR_SUCCESS &&
+                            GetLastError() != ERROR_ALREADY_EXISTS &&
+                            GetFileAttributesW(folder->c_str()) == INVALID_FILE_ATTRIBUTES)) {
+        SetPill(DropMode::Error, L"Couldn't create the save folder", *folder, 6.0);
+        return false;
+    }
+    *partialDir = *folder + L"\\.island-partial";
+    CreateDirectoryW(partialDir->c_str(), nullptr);
+    SetFileAttributesW(partialDir->c_str(), FILE_ATTRIBUTE_HIDDEN);
+    SweepPartials(*partialDir);
+    ULARGE_INTEGER freeBytes = {};
+    if (GetDiskFreeSpaceExW(folder->c_str(), &freeBytes, nullptr, nullptr) && freeBytes.QuadPart < need + 256ull * 1024 * 1024) {
+        *full = true;
+        SetPill(DropMode::Error, name, L"Not enough disk space · needs " + FormatSize(need), 8.0);
+        return false;
+    }
+    return true;
+}
+
+bool TrayCame(const std::wstring& name, uint64_t size, const std::wstring& path);   // with the shared tray
+// Moves a finished download to its place and tells the rest of the mod. "" if it couldn't be moved.
+std::wstring KeepFile(const Settings& s, const std::wstring& partial, const std::wstring& folder, const std::wstring& name, uint64_t size,
+                      Arrivals* arrivals, bool* copied) {
+    // "Ask where to save": a Save dialog with the name filled in. Cancelled = keep it in the save folder.
+    std::wstring finalPath;
+    if (AskWhereToSave(s)) {
+        SetPill(DropMode::Received, name, L"Choose where to save it", 30.0, 1.0f);
+        finalPath = AskSavePath(folder, name);
+    }
+    MarkFromInternet(partial);  // before it gets its name, so it's never there unmarked
+    // The dialog already asked before overwriting. If that place can't be written, the save folder still can.
+    bool moved = !finalPath.empty() && MoveFileExW(partial.c_str(), finalPath.c_str(), MOVEFILE_COPY_ALLOWED | MOVEFILE_REPLACE_EXISTING);
+    for (int i = 0; i < 5 && !moved; ++i) {  // again if something else just took the name
+        finalPath = UniquePath(folder, name);
+        moved = MoveFileExW(partial.c_str(), finalPath.c_str(), MOVEFILE_COPY_ALLOWED);
+        if (!moved && GetLastError() != ERROR_ALREADY_EXISTS && GetLastError() != ERROR_FILE_EXISTS) break;
+    }
+    if (!moved) {
+        DeleteFileW(partial.c_str());
+        SetPill(DropMode::Error, name, L"Couldn't move it into the save folder", 6.0);
+        return std::wstring();
+    }
+    MarkFromInternet(finalPath);
+    // Something from the shared tray goes back onto it, whatever the setting says.
+    if (TrayCame(name, size, finalPath) || s.islandDropAddToTray) AddPathsToFileTray({finalPath});
+    const size_t slash = finalPath.find_last_of(L'\\');
+    // A received image goes onto the clipboard too (the window thread owns the clipboard).
+    if (s.islandDropCopyImages && IsPicture(finalPath)) {
+        if (HWND hwnd = ::g_hwnd) {
+            auto* copy = new std::wstring(finalPath);
+            *copied = PostMessageW(hwnd, WM_APP_COPY_FILE, 0, reinterpret_cast<LPARAM>(copy)) != 0;
+            if (!*copied) delete copy;
+        }
+    }
+    if (::g_lockedAt.load() >= 0.0) {
+        std::lock_guard lock(g_stateMutex);
+        if (::g_awayFiles.size() < 50) ::g_awayFiles.push_back({finalPath.substr(slash + 1), finalPath});
+    }
+    const PixelsRef picture = IsPicture(finalPath) ? PictureOfFile(finalPath, 320) : PixelsRef();
+    DropRow row;
+    row.down = true;
+    row.state = DropRowState::Done;
+    row.title = finalPath.substr(slash + 1);
+    row.path = finalPath;
+    row.size = size;
+    if (picture) {
+        row.thumbPng = SmallPng(*picture, 96);
+        row.thumb = PictureFromBytes(row.thumbPng);
+    }
+    AddRow(std::move(row));
+    arrivals->Saved(finalPath, size, picture);
+    return finalPath;
+}
+
+// ── the phone takes back a file it sent (PROTOCOL.md "Taking a file back") ───
+// Only files that came under that id in the last two minutes, and only while nobody used them here: opened, copied or
+// shown through the island (UsedHere), open in another program right now, changed, renamed or moved. They go to the
+// Recycle Bin, because a program may have opened one and closed it again without the island knowing.
+constexpr double kReturnSeconds = 120.0;
+struct Returnable {
+    std::string id;
+    std::wstring path;
+    uint64_t size = 0, wrote = 0;
+    double at = 0.0;
+    bool used = false;
+};
+std::mutex g_returnMutex;                 // never held while another lock is taken
+std::vector<Returnable> g_returnable;
+std::deque<std::string> g_returnAsked;
+bool g_returnRunning = false;
+
+void CanReturn(const std::string& id, const std::wstring& path) {
+    WIN32_FILE_ATTRIBUTE_DATA a = {};
+    if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &a)) return;
+    {
+        std::lock_guard lock(g_returnMutex);
+        const double now = NowSeconds();
+        std::erase_if(g_returnable, [&](const Returnable& r) { return now - r.at > kReturnSeconds * 5 || r.id == id; });
+        g_returnable.push_back({id, path, uint64_t(a.nFileSizeHigh) << 32 | a.nFileSizeLow,
+                                uint64_t(a.ftLastWriteTime.dwHighDateTime) << 32 | a.ftLastWriteTime.dwLowDateTime, now, false});
+    }
+    SendSignal("returnable", "\"id\":" + JsonQuote(id) + ",\"seconds\":" + std::to_string(int(kReturnSeconds)));
+}
+
+void UsedHere(const std::wstring& path) {
+    std::lock_guard lock(g_returnMutex);
+    for (Returnable& r : g_returnable) {
+        if (_wcsicmp(r.path.c_str(), path.c_str()) == 0) r.used = true;
+    }
+}
+
+// Exactly the file that came, and no program has it open.
+bool Untouched(const Returnable& r) {
+    for (int i = 0; i < 8; ++i) {     // a virus scanner or Explorer's preview lets go of it in a moment
+        if (i && WaitForSingleObject(g_stopEvent, 150) == WAIT_OBJECT_0) return false;
+        const HANDLE f = CreateFileW(r.path.c_str(), GENERIC_READ | DELETE, 0, nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+        if (f == INVALID_HANDLE_VALUE) {
+            if (GetLastError() == ERROR_SHARING_VIOLATION) continue;
+            return false;
+        }
+        BY_HANDLE_FILE_INFORMATION is = {};
+        const bool ok = GetFileInformationByHandle(f, &is) && !(is.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) &&
+                        (uint64_t(is.nFileSizeHigh) << 32 | is.nFileSizeLow) == r.size &&
+                        (uint64_t(is.ftLastWriteTime.dwHighDateTime) << 32 | is.ftLastWriteTime.dwLowDateTime) == r.wrote;
+        CloseHandle(f);
+        return ok;
+    }
+    return false;
+}
+
+bool IntoRecycleBin(const std::wstring& path) {
+    std::wstring from = path;
+    from.push_back(L'\0');            // the list ends with an empty name
+    SHFILEOPSTRUCTW op = {};
+    op.wFunc = FO_DELETE;
+    op.pFrom = from.c_str();
+    op.fFlags = FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI;
+    return SHFileOperationW(&op) == 0 && !op.fAnyOperationsAborted && GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES;
+}
+
+// A picture that was copied by itself when it came: pasting it would bring back what was taken away.
+void OffClipboard(const std::wstring& path) {
+    if (!IsClipboardFormatAvailable(CF_HDROP) || !OpenClipboard(nullptr)) return;
+    wchar_t name[1024] = {};
+    if (const HDROP drop = static_cast<HDROP>(GetClipboardData(CF_HDROP))) {
+        if (DragQueryFileW(drop, 0xFFFFFFFF, nullptr, 0) == 1) DragQueryFileW(drop, 0, name, ARRAYSIZE(name));
+    }
+    if (_wcsicmp(name, path.c_str()) == 0) EmptyClipboard();
+    CloseClipboard();
+}
+
+// It is gone: every place that still shows it lets go of it.
+void ForgetReturned(const std::wstring& path) {
+    const auto same = [&](const std::wstring& p) { return _wcsicmp(p.c_str(), path.c_str()) == 0; };
+    std::vector<uint64_t> rows;
+    {
+        std::lock_guard lock(g_rowsMutex);
+        for (const DropRow& r : g_rows) {
+            if (r.down && !r.text && r.state == DropRowState::Done && same(r.path)) rows.push_back(r.key);
+        }
+    }
+    for (const uint64_t key : rows) {
+        ChangeRow(key, [](DropRow& r) {
+            r.state = DropRowState::Cancelled, r.why = L"Taken back on the phone";
+            r.path.clear(), r.thumb = PixelsRef(), r.thumbPng.clear();
+        });
+    }
+    bool tray = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        tray = std::erase_if(g_state.fileTrayItems, [&](const FileTrayItem& i) { return !i.isText && same(i.path); }) != 0;
+        for (TrayGuest& p : g_state.trayGuests) {
+            if (same(p.path)) p.path.clear();
+        }
+        std::erase_if(::g_awayFiles, [&](const auto& f) { return same(f.second); });
+    }
+    if (tray) SaveFileTray();
+    OffClipboard(path);
+    SetPill(DropMode::Info, path.substr(path.find_last_of(L'\\') + 1), L"Taken back on " + PhoneName(), 3.0);
+}
+
+const char* GiveBack(const std::string& id) {
+    Returnable r;
+    {
+        std::lock_guard lock(g_returnMutex);
+        const auto it = std::find_if(g_returnable.begin(), g_returnable.end(), [&](const Returnable& e) { return e.id == id; });
+        if (it == g_returnable.end()) return "unknown";
+        r = *it;
+    }
+    // A little longer than the phone was told, for the way here.
+    if (r.used || NowSeconds() - r.at > kReturnSeconds + 10.0 || !Untouched(r) || !IntoRecycleBin(r.path)) return "used";
+    {
+        std::lock_guard lock(g_returnMutex);
+        std::erase_if(g_returnable, [&](const Returnable& e) { return e.id == id; });
+    }
+    ForgetReturned(r.path);
+    return "taken";
+}
+
+DWORD WINAPI ReturnThreadProc(LPVOID) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+    for (;;) {
+        std::string id;
+        {
+            std::lock_guard lock(g_returnMutex);
+            if (g_returnAsked.empty() || Stopping()) {
+                g_returnRunning = false;
+                break;
+            }
+            id = std::move(g_returnAsked.front());
+            g_returnAsked.pop_front();
+        }
+        const char* how = GiveBack(id);
+        SendSignal("took-back", "\"id\":" + JsonQuote(id) + ",\"how\":\"" + how + "\"");
+    }
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// Link or socket thread: the Recycle Bin can take a moment, so that happens on a thread of its own.
+void OnTakeBack(const Json& j) {
+    const std::string id = j.Str("id");
+    if (id.empty() || id.size() > 64) return;
+    std::lock_guard lock(g_returnMutex);
+    if (g_returnAsked.size() >= 50 || Stopping()) return;
+    g_returnAsked.push_back(id);
+    if (g_returnRunning) return;
+    if (g_dropReturnThread) {
+        WaitForSingleObject(g_dropReturnThread, INFINITE);   // it has left its loop: only returning remains
+        CloseHandle(g_dropReturnThread);
+    }
+    g_dropReturnThread = CreateThread(nullptr, 0, ReturnThreadProc, nullptr, 0, nullptr);
+    g_returnRunning = g_dropReturnThread != nullptr;
+    if (!g_returnRunning) g_returnAsked.clear();
+}
+
+void ReceiveOne(const Settings& s, const PairKeys& keys, const InboxItem& item, Arrivals* arrivals, int more, bool* copied) {
+    if (!IsSafeId(item.id)) return;  // relay-chosen: used in URLs and in the partial file's name
+    if (g_saved.count(item.id)) {
+        if (g_client.Delete(item.id)) g_saved.erase(item.id);
+        return;
+    }
+    if (CoolingDown(item.id)) return;
+
+    Meta meta;
+    if (!DecryptMeta(keys, item.meta, "pc", &meta)) {
+        Wh_Log(L"Island Drop: a message could not be decrypted; deleting it.");
+        g_client.Delete(item.id);
+        SetPill(DropMode::Error, L"Couldn't read something from the phone", L"It was encrypted with another key", 6.0);
+        return;
+    }
+    // Stale or already received (the relay re-serving an old message): drop it silently. A message
+    // only counts as received once it is saved, so a partial download still resumes.
+    if (meta.stale || SeenHas(meta.noncePrefix)) {
+        Wh_Log(L"Island Drop: dropping a %s message.", meta.stale ? L"stale" : L"replayed");
+        SeenAdd(meta.noncePrefix, meta.t);
+        if (g_client.Delete(item.id)) g_failures.erase(item.id);
+        return;
+    }
+
+    const std::wstring displayName = SanitizeName(FromUtf8(meta.name));
+
+    if (meta.kind == "text") {
+        std::string text;
+        const DWORD st = g_client.Download(item, meta, [&](const uint8_t* p, size_t n) {
+            if (text.size() + n > 1024 * 1024) return false;
+            text.append(reinterpret_cast<const char*>(p), n);
+            return true;
+        }, nullptr);
+        if (st != 200) {
+            if (st == 1) g_client.Delete(item.id);
+            NoteFailure(item.id);
+            return;
+        }
+        SeenAdd(meta.noncePrefix, meta.t);
+        g_client.Delete(item.id);
+        SendSignal("received", "\"id\":" + JsonQuote(item.id));  // the phone's list says "Delivered"
+        SavedText(s, text);
+        return;
+    }
+
+    std::wstring folder, partialDir;
+    bool full = false;
+    // Big files stream through the relay, so there must be room for the whole thing up front.
+    if (!ReadyFolder(s, displayName, meta.size, &folder, &partialDir, &full)) {
+        NoteFailure(item.id);
+        return;
+    }
+    // Named after the id *and* the message's authenticated nonce prefix, so a resume can only ever
+    // continue the same message (a relay reusing an id for another message gets a fresh file).
+    const std::wstring partial = partialDir + L"\\" + FromUtf8(item.id) + L"-" +
+                                 FromUtf8(Hex(meta.noncePrefix, sizeof(meta.noncePrefix))) + L".part";
+
+    // Parts are deleted from the relay once confirmed, so an interrupted download resumes from the
+    // partial file instead of starting over.
+    HANDLE f = CreateFileW(partial.c_str(), GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (f == INVALID_HANDLE_VALUE) {
+        SetPill(DropMode::Error, L"Couldn't write to the save folder", folder, 6.0);
+        NoteFailure(item.id);
+        return;
+    }
+    const uint64_t parts = BlockCount(meta.size);
+    LARGE_INTEGER have = {};
+    GetFileSizeEx(f, &have);
+    const uint64_t doneParts = std::min<uint64_t>(uint64_t(have.QuadPart) / kChunk, parts - 1);
+    LARGE_INTEGER keep;
+    keep.QuadPart = LONGLONG(doneParts * kChunk);
+    SetFilePointerEx(f, keep, nullptr, FILE_BEGIN);
+    SetEndOfFile(f);
+
+    const std::vector<std::pair<std::wstring, PixelsRef>> next(size_t(std::max(0, more)), {displayName, PixelsRef()});
+    const auto show = [&](uint64_t bytes, bool take, const std::wstring& note = std::wstring()) {
+        arrivals->Moving(displayName, PixelsRef(), std::min(bytes, meta.size), meta.size, next, take, note);
+    };
+    uint64_t at = doneParts * kChunk;
+    show(at, arrivals->paths.empty());
+    double lastUi = 0.0;
+    const DWORD st = g_client.Download(item, meta, [&](const uint8_t* p, size_t n) {
+        DWORD written = 0;
+        at += n;
+        return WriteFile(f, p, DWORD(n), &written, nullptr) && written == n;
+    }, [&](uint64_t done, uint64_t total) {
+        const double now = NowSeconds();
+        if (now - lastUi < 0.08 && done != total) return;
+        lastUi = now;
+        show(at, false);
+    }, [&](bool waiting) {
+        // Called again every ~25 s while waiting, which also keeps the pill from expiring.
+        if (waiting) show(at, false, L"Waiting for the phone");
+    }, doneParts + 1);
+    CloseHandle(f);
+
+    if (st != 200) {
+        if (st == 1) {
+            DeleteFileW(partial.c_str());
+            Wh_Log(L"Island Drop: a file failed authentication; deleting it.");
+            g_client.Delete(item.id);
+            SetPill(DropMode::Error, displayName, L"Failed its integrity check and was discarded", 6.0);
+        } else if (st == 2 || st == 3) {
+            DeleteFileW(partial.c_str());
+            g_client.Delete(item.id);
+            SetPill(DropMode::Error, displayName,
+                    st == 2 ? L"The phone stopped sending" : L"Cancelled on the phone", 6.0);
+        } else if (st != 401 && !Stopping()) {
+            NoteFailure(item.id);  // keep the partial file: the next try resumes
+            SetPill(DropMode::Error, displayName, L"Connection lost · goes on by itself", 6.0, 0.0f,
+                    std::wstring(), std::wstring(), PixelsRef(), false);
+        }
+        return;
+    }
+    const std::wstring kept = KeepFile(s, partial, folder, displayName, meta.size, arrivals, copied);
+    if (kept.empty()) {
+        NoteFailure(item.id);
+        return;
+    }
+    SeenAdd(meta.noncePrefix, meta.t);
+    g_saved.insert(item.id);
+    if (g_client.Delete(item.id)) g_saved.erase(item.id);
+    g_failures.erase(item.id);
+    SendSignal("received", "\"id\":" + JsonQuote(item.id));  // the phone's list says "Delivered"
+    CanReturn(item.id, kept);
+}
+
+DWORD SyncInbox(const Settings& s, const PairKeys& keys) {
+    std::vector<InboxItem> items;
+    const DWORD st = g_client.Inbox("pc", &items);
+    if (st != 200) return st;
+    Arrivals arrivals;
+    arrivals.Begin();
+    bool copied = false;
+    for (size_t i = 0; i < items.size() && !Stopping(); ++i) ReceiveOne(s, keys, items[i], &arrivals, int(items.size() - 1 - i), &copied);
+    if (!Stopping()) arrivals.Show(s, copied);
+    return 200;
+}
+
+// ── receiving on the same Wi-Fi (fetch thread) ───────────────────────────────
+std::mutex g_offersMutex;
+struct Offer {
+    LanMessage m;
+    PixelsRef picture;
+};
+std::deque<Offer> g_offers;        // what the phone wants to send, oldest first
+std::string g_fetching;            // the one on its way now
+LanChannel g_fetchChannel;
+
+void Offered(LanMessage m) {
+    bool show = false;
+    {
+        std::lock_guard lock(g_offersMutex);
+        if (m.id == g_fetching || g_offers.size() >= 20000) return;
+        for (const Offer& o : g_offers) if (o.m.id == m.id) return;
+        show = g_offers.size() < 100;  // only the first few are ever drawn
+    }
+    const PixelsRef picture = show ? PictureFromBytes(m.thumb) : PixelsRef();
+    m.thumb = Bytes();
+    {
+        std::lock_guard lock(g_offersMutex);
+        g_offers.push_back({std::move(m), picture});
+    }
+    if (g_dropFetchEvent) SetEvent(g_dropFetchEvent);
+}
+
+void Withdrawn(const std::string& id) {
+    std::lock_guard lock(g_offersMutex);
+    std::erase_if(g_offers, [&](const Offer& o) { return o.m.id == id; });
+}
+
+bool TakeOffer(Offer* out) {
+    std::lock_guard lock(g_offersMutex);
+    g_fetching.clear();
+    if (g_offers.empty()) return false;
+    *out = std::move(g_offers.front());
+    g_offers.pop_front();
+    g_fetching = out->m.id;
+    return true;
+}
+
+LanPeer CurrentPeer() {
+    std::lock_guard lock(g_mutex);
+    return g_peer;
+}
+
+void FetchOne(const Settings& s, const PairKeys& keys, const Offer& offer, Arrivals* arrivals, bool* copied) {
+    const LanMessage& m = offer.m;
+    Bytes id;
+    if (!UnB64u(m.id, &id) || id.size() != 8) return;
+    const std::string idField = "\"id\":" + JsonQuote(m.id);
+    if (SeenHas(id.data())) {
+        SendSignal("received", idField);
+        return;
+    }
+    const auto refuse = [&](const char* why) { SendSignal("refuse", idField + ",\"why\":\"" + why + "\""); };
+    const LanChannel::Wait alive = [] { return !Stopping() && g_linkUp.load(); };
+    const std::wstring name = SanitizeName(FromUtf8(m.name));
+
+    if (m.text) {
+        if (m.size > 1024 * 1024) return refuse("failed");
+        std::string text;
+        const std::string err = LanFetch(g_fetchChannel, CurrentPeer(), keys.lanKey, m, 0, [&](const uint8_t* p, size_t n) {
+            text.append(reinterpret_cast<const char*>(p), n);
+            return true;
+        }, nullptr, alive);
+        if (err.empty()) {
+            SeenAdd(id.data(), m.t);
+            g_fetchChannel.SendJson("{\"kind\":\"saved\"}", alive);
+            g_fetchChannel.Close();
+            SavedText(s, text);
+        } else if (err == "size") {
+            refuse("failed");
+        }
+        g_fetchChannel.Close();
+        return;
+    }
+
+    std::wstring folder, partialDir;
+    bool full = false;
+    if (!ReadyFolder(s, name, m.size, &folder, &partialDir, &full)) return refuse(full ? "full" : "failed");
+    const std::wstring partial = partialDir + L"\\w-" + FromUtf8(m.id) + L"-" + std::to_wstring(m.size) + L".part";
+    HANDLE f = CreateFileW(partial.c_str(), GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (f == INVALID_HANDLE_VALUE) {
+        SetPill(DropMode::Error, L"Couldn't write to the save folder", folder, 6.0);
+        return refuse("failed");
+    }
+    LARGE_INTEGER have = {};
+    GetFileSizeEx(f, &have);
+    if (uint64_t(have.QuadPart) > m.size) have.QuadPart = 0;
+    SetFilePointerEx(f, have, nullptr, FILE_BEGIN);
+    SetEndOfFile(f);
+
+    const auto show = [&](uint64_t done, bool take) {
+        std::vector<std::pair<std::wstring, PixelsRef>> next;
+        {
+            std::lock_guard lock(g_offersMutex);
+            for (const Offer& o : g_offers) if (!o.m.text) next.push_back({FromUtf8(o.m.name), o.picture});
+        }
+        arrivals->Moving(name, offer.picture, done, m.size, next, take);
+    };
+    show(uint64_t(have.QuadPart), arrivals->paths.empty());
+    double lastUi = NowSeconds();
+    const std::string err = LanFetch(g_fetchChannel, CurrentPeer(), keys.lanKey, m, uint64_t(have.QuadPart), [&](const uint8_t* p, size_t n) {
+        DWORD written = 0;
+        return WriteFile(f, p, DWORD(n), &written, nullptr) && written == n;
+    }, [&](uint64_t done) {
+        const double now = NowSeconds();
+        if (now - lastUi < 0.08) return;
+        lastUi = now;
+        show(done, false);
+    }, alive);
+    CloseHandle(f);
+
+    if (!err.empty()) {
+        if (err == "network") {  // the partial file stays; the phone offers it again when it's back
+            if (!Stopping()) SetPill(DropMode::Error, name, L"Connection lost · goes on by itself", 5.0, 0.0f, std::wstring(), std::wstring(), PixelsRef(), false);
+        } else {
+            DeleteFileW(partial.c_str());
+            if (err == "size" || err == "write") refuse("failed");
+            SetPill(DropMode::Error, name, err == "write" ? L"Couldn't write it to the save folder" : err == "size" ? L"It changed while sending" : L"Cancelled on the phone", 6.0);
+        }
+        g_fetchChannel.Close();
+        return;
+    }
+    const std::wstring kept = KeepFile(s, partial, folder, name, m.size, arrivals, copied);
+    if (kept.empty()) {
+        refuse("failed");
+    } else {
+        SeenAdd(id.data(), m.t);
+        g_fetchChannel.SendJson("{\"kind\":\"saved\"}", alive);
+        CanReturn(m.id, kept);
+    }
+    g_fetchChannel.Close();
+}
+
+DWORD WINAPI FetchThreadProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    WSADATA w;
+    WSAStartup(MAKEWORD(2, 2), &w);
+    HANDLE waits[2] = {g_stopEvent, g_dropFetchEvent};
+    while (WaitForMultipleObjects(2, waits, FALSE, INFINITE) != WAIT_OBJECT_0) {
+        Arrivals arrivals;
+        arrivals.Begin();
+        bool copied = false;
+        for (;;) {
+            Offer offer;
+            if (!TakeOffer(&offer)) {
+                // The next one of the same batch may be a moment away.
+                if (arrivals.paths.empty() || WaitForMultipleObjects(2, waits, FALSE, 350) != WAIT_OBJECT_0 + 1) break;
+                continue;
+            }
+            const Session sess = CurrentSession();
+            PairKeys keys;
+            if (Stopping() || !g_linkUp || !DeriveKeys(sess.pairId, sess.secret, &keys)) break;
+            FetchOne(GetSettingsCopy(), keys, offer, &arrivals, &copied);
+        }
+        if (!Stopping()) arrivals.Show(GetSettingsCopy(), copied);
+    }
+    WSACleanup();
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// ── sending ──────────────────────────────────────────────────────────────────
+LanChannel g_sendChannel;
+
+void EndRow(uint64_t key, DropRowState state, const std::wstring& why) {
+    DropRow r;
+    if (FindRow(key, &r) && InOutbox(r.path)) DeleteFileW(r.path.c_str());  // a clipboard picture's temporary PNG
+    ChangeRow(key, [&](DropRow& row) {
+        row.state = state;
+        row.why = why;
+        row.progress = state == DropRowState::Done ? 1.0f : 0.0f;
+        if (state == DropRowState::Done) row.at = UnixMs();
+    });
+}
+
+// The files that wait behind this one, and their size together.
+void FilesAfter(uint64_t key, uint32_t* count, uint64_t* bytes) {
+    std::vector<std::wstring> paths;
+    {
+        std::lock_guard lock(g_rowsMutex);
+        for (const DropRow& r : g_rows) {
+            if (!r.down && !r.text && r.key != key && r.state == DropRowState::Waiting) paths.push_back(r.path);
+        }
+    }
+    for (const std::wstring& p : paths) {
+        WIN32_FILE_ATTRIBUTE_DATA a = {};
+        if (!GetFileAttributesExW(p.c_str(), GetFileExInfoStandard, &a) || (a.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) continue;   // it won't go
+        ++*count;
+        *bytes += uint64_t(a.nFileSizeHigh) << 32 | a.nFileSizeLow;
+    }
+}
+
+// One try: straight to the phone when it's on this Wi-Fi, else through the relay if there is one.
+void SendRow(const PairKeys& keys, uint64_t key) {
+    DropRow r;
+    if (!FindRow(key, &r) || r.state != DropRowState::Waiting) return;
+    const bool wifi = g_linkUp.load();
+    if (!wifi && !CurrentSession().relay) return;   // the phone left since this row was picked, and there is no other way: it waits
+    const uint64_t owner = g_nextOwner++;
+    const std::wstring phone = PhoneName();
+
+    const auto fail = [&](const std::wstring& why) {
+        EndRow(key, DropRowState::Failed, why);
+        DropSnapshot d;
+        d.owner = owner;
+        d.mode = DropMode::Error;
+        d.title = r.title;
+        d.subtitle = why;
+        d.icon = r.text ? PixelsRef() : IconForPath(r.path);
+        ShowTransfer(std::move(d), 6.0, true);
+    };
+
+    std::string utf8;
+    HANDLE f = INVALID_HANDLE_VALUE;
+    if (r.text) {
+        utf8 = r.body ? ToUtf8(*r.body) : std::string();
+        r.size = utf8.size();
+        if (r.id.empty()) r.id = NewLanId();
+    } else {
+        const DWORD attrs = GetFileAttributesW(r.path.c_str());
+        if (attrs == INVALID_FILE_ATTRIBUTES) return fail(L"That file no longer exists");
+        if (attrs & FILE_ATTRIBUTE_DIRECTORY) return fail(L"Folders can't be sent yet · zip it first");
+        f = CreateFileW(r.path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+        if (f == INVALID_HANDLE_VALUE) return fail(L"Couldn't open the file");
+        LARGE_INTEGER size = {};
+        FILETIME wrote = {};
+        GetFileSizeEx(f, &size);
+        GetFileTime(f, nullptr, nullptr, &wrote);
+        const int64_t stamp = int64_t(uint64_t(wrote.dwHighDateTime) << 32 | wrote.dwLowDateTime);
+        // Edited since the last try: the part the phone already has no longer fits, so it's a new message.
+        if (r.id.empty() || r.size != uint64_t(size.QuadPart) || r.stamp != stamp) r.id = NewLanId();
+        r.size = uint64_t(size.QuadPart);
+        r.stamp = stamp;
+    }
+    if (r.id.empty()) {
+        if (f != INVALID_HANDLE_VALUE) CloseHandle(f);
+        return;
+    }
+    PixelsRef picture;
+    if (!r.text) {
+        picture = PictureOfOwnFile(r.path, 160);
+        if (picture && r.thumbPng.empty()) {
+            r.thumbPng = SmallPng(*picture, 96);
+            r.thumb = PictureFromBytes(r.thumbPng);
+        }
+    }
+    ChangeRow(key, [&](DropRow& row) {
+        row.state = DropRowState::Moving;
+        row.id = r.id;
+        row.size = r.size;
+        row.stamp = r.stamp;
+        row.thumbPng = r.thumbPng;
+        row.thumb = r.thumb;
+        row.progress = 0.0f;
+    });
+
+    DropSnapshot d;
+    d.owner = owner;
+    d.mode = DropMode::Sending;
+    d.title = r.title;
+    d.video = !r.text && MimeForName(r.title).rfind("video/", 0) == 0;
+    if (picture) d.photos.push_back(picture);
+    else if (!r.text) d.icon = IconForPath(r.path);
+    Rate rate;
+    double lastUi = 0.0, lastRow = NowSeconds();
+    const auto show = [&](uint64_t done, bool take, const std::wstring& note = std::wstring()) {
+        const double now = NowSeconds();
+        const std::wstring line = rate.Line(done, r.size);
+        if (!take && note.empty() && now - lastUi < 0.08) return;
+        lastUi = now;
+        d.progress = r.size ? float(double(done) / double(r.size)) : 1.0f;
+        d.subtitle = !note.empty() ? note : r.size > 64 * 1024 ? line : L"To " + phone;
+        ShowTransfer(d, 30.0, take);
+        if (now - lastRow > 0.25) {
+            lastRow = now;
+            ChangeRow(key, [&](DropRow& row) { row.progress = d.progress; }, false);
+        }
+    };
+    show(0, true);
+
+    const auto read = [&](uint64_t off, uint8_t* buf, size_t len) {
+        if (r.text) {
+            if (off > utf8.size() || len > utf8.size() - off) return false;
+            memcpy(buf, utf8.data() + off, len);
+            return true;
+        }
+        LARGE_INTEGER li;
+        li.QuadPart = LONGLONG(off);
+        if (!SetFilePointerEx(f, li, nullptr, FILE_BEGIN)) return false;
+        for (size_t done = 0; done < len;) {
+            DWORD got = 0;
+            if (!ReadFile(f, buf + done, DWORD(len - done), &got, nullptr) || got == 0) return false;
+            done += got;
+        }
+        return true;
+    };
+    const auto stopped = [&] { return g_cancelKey.load() == key; };
+    const std::string utfName = r.text ? std::string("Text from PC.txt") : ToUtf8(r.path.substr(r.path.find_last_of(L"\\/") + 1));
+    // "Open it there" is only meant for now: a link that waited for the phone arrives as a text, and doesn't pop open.
+    const bool opens = r.open && UnixMs() - r.at < 120 * 1000;
+    const std::string mime = opens ? std::string("text/uri-list") : r.text ? std::string("text/plain") : MimeForName(r.title);
+    std::string err;
+    if (wifi) {
+        LanMessage m;
+        m.id = r.id;
+        m.text = r.text;
+        m.name = utfName;
+        m.size = r.size;
+        m.mime = mime;
+        m.t = UnixMs();
+        m.thumb = r.thumbPng;
+        if (!r.text) FilesAfter(key, &m.after, &m.rest);
+        err = LanSend(g_sendChannel, CurrentPeer(), keys.lanKey, m, read, [&](uint64_t done) { show(done, false); },
+                      [] { return !Stopping() && g_linkUp.load(); }, stopped);
+        g_sendChannel.Close();
+    } else {
+        Meta meta;
+        meta.kind = r.text ? "text" : "file";
+        meta.name = utfName;
+        meta.mime = mime;
+        meta.size = r.size;
+        err = g_client.Send("phone", meta, read, [&](uint64_t done, uint64_t total) { show(total ? uint64_t(double(done) / double(total) * double(r.size)) : r.size, false); },
+                            [&] { return Stopping() || stopped(); }, [&](bool waiting) {
+            if (waiting) show(0, false, L"Waiting for your phone to catch up");
+        });
+        if (err == "upload failed") err = "network";
+    }
+    if (f != INVALID_HANDLE_VALUE) CloseHandle(f);
+    if (stopped()) g_cancelKey = 0;
+
+    if (err == "network" || Stopping()) {
+        // Not a failure: it goes on by itself, from where it got to.
+        ChangeRow(key, [&](DropRow& row) { row.state = DropRowState::Waiting; });
+        {
+            std::lock_guard lock(g_rowsMutex);
+            g_retryAt[key] = NowSeconds() + (wifi ? 3.0 : 30.0);
+        }
+        d.mode = DropMode::Info;
+        d.subtitle = L"Sends by itself when " + phone + L" is back";
+        if (!Stopping()) ShowTransfer(std::move(d), 4.0, true);
+        return;
+    }
+    if (err == "cancelled" || err == "declined" || err == "cancelled by the receiver") {
+        EndRow(key, DropRowState::Cancelled, err == "cancelled" ? L"Cancelled" : L"Declined on the phone");
+        d.mode = DropMode::Info;
+        d.subtitle = err == "cancelled" ? L"Cancelled" : L"Declined on " + phone;
+        return ShowTransfer(std::move(d), 4.0, true);
+    }
+    if (!err.empty()) {
+        return fail(err == "full"        ? L"Not enough space on " + phone
+                    : err == "read"      ? L"Couldn't read the file"
+                    : err == "too large" ? L"Too big for your relay"
+                    : err == "unpaired"  ? L"Your relay doesn't know this phone any more"
+                    : wifi               ? phone + L" couldn't save it"
+                                         : L"Couldn't send: " + FromUtf8(err));
+    }
+    EndRow(key, DropRowState::Done, std::wstring());
+    d.mode = DropMode::Sent;
+    d.progress = 1.0f;
+    d.subtitle = opens ? L"Open on " + phone
+                 : r.text ? (wifi ? L"On " + phone + L" · ready to paste there" : L"Sent · ready to paste on " + phone)
+                 : wifi ? L"On " + phone + L" · " + FormatSize(r.size) + L" in " + InSeconds(rate.Seconds())
+                        : L"Sent through your relay · " + FormatSize(r.size);
+    if (!r.text) {
+        std::lock_guard lock(g_stateMutex);
+        if (g_state.phone.givesBack) {
+            d.back = DropSnapshot::Back::Offered;
+            d.viaRelay = !wifi;
+            if (wifi) d.subtitle = L"On " + phone;
+        }
+    }
+    if (d.back == DropSnapshot::Back::Offered) {
+        std::lock_guard lock(g_mutex);
+        g_sentLast = {key, owner, wifi ? r.id : g_client.LastId(), !wifi, false};
+    }
+    ShowTransfer(std::move(d), r.text ? 4.0 : kTakeBackSeconds, true);
+}
+
+// ── taking a sent file back (PROTOCOL.md "Taking a file back") ────────────────
+// Its pill (`owner`, not the row's key) says how it went. The phone decides: only it knows whether the file was opened already.
+void ShowBack(uint64_t owner, DropSnapshot::Back back, double seconds) {
+    {
+        std::lock_guard lock(g_stateMutex);
+        DropSnapshot& d = g_state.drop;
+        if (!d.active || d.owner != owner || d.mode != DropMode::Sent) return;
+        d.back = back;
+        d.backAt = NowSeconds();
+        d.expiresAt = d.backAt + seconds;
+    }
+    g_layoutDirty = true;
+    if (HWND hwnd = ::g_hwnd) PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+}
+
+void AskBack(uint64_t owner) {
+    SentLast s;
+    {
+        std::lock_guard lock(g_mutex);
+        if (g_sentLast.owner != owner || g_sentLast.id.empty()) return;
+        g_sentLast.asked = true;
+        s = g_sentLast;
+    }
+    ShowBack(owner, DropSnapshot::Back::Asked, kBackAnswerSeconds + 2.5);
+    if (s.relay) return IslandDropWake();   // off the relay first (transfer thread), then the phone is asked
+    SendSignal("take-back", "\"id\":\"" + s.id + "\"");
+}
+
+// Transfer thread.
+void TakeOffRelay() {
+    SentLast s;
+    {
+        std::lock_guard lock(g_mutex);
+        s = g_sentLast;
+        if (!s.asked || !s.relay || s.id.empty()) return;
+        g_sentLast.asked = false;
+    }
+    g_client.Delete(s.id);
+    SendSignal("take-back", "\"id\":\"" + s.id + "\"");
+}
+
+// The phone's answer: "taken", "used" (opened or copied there), or "unknown" (it never had it).
+void OnTookBack(const Json& j) {
+    SentLast s;
+    {
+        std::lock_guard lock(g_mutex);
+        s = g_sentLast;
+        if (s.id.empty() || j.Str("id") != s.id) return;
+    }
+    const std::string how = j.Str("how");
+    if (how == "taken" || (how == "unknown" && s.relay)) {
+        ChangeRow(s.key, [](DropRow& row) { row.state = DropRowState::Cancelled, row.why = L"Taken back"; });
+        ShowBack(s.owner, DropSnapshot::Back::Taken, 2.5);
+    } else {
+        ShowBack(s.owner, DropSnapshot::Back::Used, 3.5);
+    }
+}
+
+// The next row that can go now: texts before files, then the oldest. 0 = none; *again = when to look next.
+uint64_t NextRow(bool canSend, double* again) {
+    const double now = NowSeconds();
+    uint64_t best = 0;
+    bool bestText = false;
+    std::lock_guard lock(g_rowsMutex);
+    for (size_t i = g_rows.size(); i-- > 0;) {
+        const DropRow& r = g_rows[i];
+        if (r.down || r.state != DropRowState::Waiting || !canSend) continue;
+        const auto it = g_retryAt.find(r.key);
+        if (it != g_retryAt.end() && it->second > now) {
+            *again = std::min(*again, it->second);
+            continue;
+        }
+        if (!best || (r.text && !bestText)) best = r.key, bestText = r.text;
+    }
+    return best;
+}
+
+// Any thread. False (with a pill) if nothing could be added.
+// `openAs`: the texts are one web link to open on the phone, shown here under this name.
+bool Enqueue(std::vector<std::wstring> texts, const std::vector<std::wstring>& paths, const std::wstring& openAs = {}) {
+    if (!g_dropReady.load()) {
+        for (const std::wstring& p : paths) if (InOutbox(p)) DeleteFileW(p.c_str());
+        SetPill(DropMode::Info, L"Connect your phone first", L"Scroll the island to its Phone page › Set up", 5.0);
+        return false;
+    }
+    std::wstring title;
+    std::vector<DropRow> rows;
+    const auto add = [&](DropRow r) {
+        title = r.title;
+        rows.push_back(std::move(r));
+    };
+    for (std::wstring& t : texts) {
+        DropRow r;
+        r.text = true;
+        r.title = openAs.empty() ? FirstLine(t, 80) : FirstLine(openAs, 80);
+        r.open = !openAs.empty();
+        r.body = std::make_shared<const std::wstring>(std::move(t));
+        add(std::move(r));
+    }
+    for (const std::wstring& p : paths) {
+        DropRow r;
+        r.path = p;
+        r.title = InOutbox(p) ? std::wstring(L"Copied picture.png") : p.substr(p.find_last_of(L"\\/") + 1);
+        add(std::move(r));
+    }
+    const size_t n = rows.size();
+    if (n) AddRows(std::move(rows));
+    if (n && !g_linkUp && !CurrentSession().relay) {
+        SetPill(DropMode::Info, n == 1 ? title : std::to_wstring(n) + L" items", L"Sends by itself when " + PhoneName() + L" is back", 4.0);
+    }
+    IslandDropWake();
+    return n > 0;
+}
+
+void CancelRow(uint64_t key) {
+    DropRow r;
+    if (!FindRow(key, &r)) return;
+    if (r.state == DropRowState::Moving) {
+        g_cancelKey = key;
+        return;
+    }
+    if (r.state != DropRowState::Waiting) return;
+    if (InOutbox(r.path)) DeleteFileW(r.path.c_str());
+    std::lock_guard lock(g_rowsMutex);
+    std::erase_if(g_rows, [&](const DropRow& row) { return row.key == key && row.state == DropRowState::Waiting; });
+    PublishRowsLocked();
+    SaveRowsLocked();
+}
+
+// Leftovers from a crash: every picture no waiting row needs.
+void SweepOutbox() {
+    const std::wstring dir = OutboxDir();
+    if (dir.empty()) return;
+    // Never follow a junction or symlink planted in place of the folder (or its parent).
+    for (const std::wstring& d : {dir, dir.substr(0, dir.find_last_of(L'\\'))}) {
+        const DWORD attrs = GetFileAttributesW(d.c_str());
+        if (attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_REPARSE_POINT)) return;
+    }
+    WIN32_FIND_DATAW fd;
+    HANDLE find = FindFirstFileW((dir + L"\\*.png").c_str(), &fd);
+    if (find == INVALID_HANDLE_VALUE) return;
+    do {
+        const std::wstring f = dir + L"\\" + fd.cFileName;
+        const bool waiting = [&] {
+            std::lock_guard lock(g_rowsMutex);
+            return std::any_of(g_rows.begin(), g_rows.end(), [&](const DropRow& r) {
+                return r.state == DropRowState::Waiting && _wcsicmp(r.path.c_str(), f.c_str()) == 0;
+            });
+        }();
+        if (!waiting && !(fd.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT))) DeleteFileW(f.c_str());
+    } while (FindNextFileW(find, &fd));
+    FindClose(find);
+}
+
+// Text from the phone onto the PC's clipboard (ready to paste). The Clipboard module ignores this change.
+bool DropCopyToClipboard(const std::wstring& text) {
+    HWND hwnd = ::g_hwnd;
+    if (!hwnd || text.empty()) return false;
+    bool open = false;
+    for (int i = 0; i < 10 && !(open = OpenClipboard(hwnd)); i++) Sleep(20);   // another app may hold it
+    if (!open) return false;
+    bool ok = false;
+    const size_t bytes = (text.size() + 1) * sizeof(wchar_t);
+    if (HGLOBAL mem = GlobalAlloc(GMEM_MOVEABLE, bytes)) {
+        if (void* dst = GlobalLock(mem)) {
+            memcpy(dst, text.c_str(), bytes);
+            GlobalUnlock(mem);
+            g_ignoreClipboardUntil.store(NowSeconds() + 1.5);
+            if (EmptyClipboard() && SetClipboardData(CF_UNICODETEXT, mem)) {
+                ok = true;
+                // Recognises this change later however late WM_CLIPBOARDUPDATE is handled (the time window above
+                // is only a fallback), so text from the phone is never previewed or synced back.
+                g_ownClipboardSeq.store(GetClipboardSequenceNumber());
+            }
+        }
+        if (!ok) GlobalFree(mem);
+    }
+    CloseClipboard();
+    return ok;
+}
+
+// ── signals: the phone's battery, ring my phone (PROTOCOL.md "Signals") ──────
+SignalSeen g_signalSeen;                 // socket thread only
+std::atomic<bool> g_ringPending{false};  // "ring" sent, no "ring-state" yet
+
+// Any thread. Tells the phone something, on the same Wi-Fi or over the relay's socket. False if neither is connected.
+bool SendSignal(const std::string& kind, const std::string& fields) {
+    const double start = NowSeconds();
+    if (g_linkUp && g_link.SendJson("{\"kind\":\"" + kind + "\"" + (fields.empty() ? std::string() : "," + fields) + "}",
+                                    [start] { return NowSeconds() - start < 1.5 && !Stopping(); })) {
+        return true;
+    }
+    if (!g_socket.Connected()) return false;
+    const Session sess = CurrentSession();
+    PairKeys keys;
+    if (!sess.relay || !DeriveKeys(sess.pairId, sess.secret, &keys)) return false;
+    const std::string data = EncryptSignal(keys, kind, fields, "phone");
+    if (data.empty() || data.size() > kMaxSignalChars) return false;  // the relay drops bigger ones
+    return g_socket.SendText("{\"type\":\"signal\",\"to\":\"phone\",\"data\":\"" + data + "\"}");
+}
+
+// A file going to or from the phone keeps its progress pill: battery news never replaces it.
+bool TransferPillUp() {
+    std::lock_guard lock(g_stateMutex);
+    const DropSnapshot& d = g_state.drop;
+    return d.active && NowSeconds() < d.expiresAt && (d.mode == DropMode::Receiving || d.mode == DropMode::Sending);
+}
+
+void OnPhoneStatus(const Json& j) {
+    const double b = j.Num("battery", -1);
+    if (!(b >= 0 && b <= 100)) return;
+    const int battery = int(b);
+    const Json* c = j.Get("charging");
+    const bool charging = c && c->type == Json::Type::Bool && c->b;
+    std::wstring name;
+    for (wchar_t ch : FromUtf8(j.Str("name"))) {
+        if (ch >= 0x20 && ch != 0x7F && name.size() < 40) name += ch;
+    }
+    if (name.empty()) name = L"Phone";
+
+    PhoneSnapshot prev;
+    {
+        std::lock_guard lock(g_stateMutex);
+        prev = g_state.phone;
+        g_state.phone.battery = battery;
+        g_state.phone.charging = charging;
+        g_state.phone.name = name;
+        const std::string can = " " + j.Str("can") + " ";
+        g_state.phone.givesBack = can.find(" take-back ") != std::string::npos;
+        g_state.phone.scans = can.find(" scan ") != std::string::npos;
+        g_state.phone.clicks = can.find(" click ") != std::string::npos;
+        g_state.phone.watches = can.find(" watch ") != std::string::npos;
+        g_state.phone.trays = can.find(" tray ") != std::string::npos;
+        g_state.phone.at = NowSeconds();
+    }
+    g_layoutDirty = true;
+    if (HWND hwnd = ::g_hwnd) PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+    KickTray();
+
+    // The first report since the mod started only sets the baseline.
+    if (!GetSettingsCopy().phoneBattery || prev.battery < 0 || TransferPillUp()) return;
+    const std::wstring line = name + L" · " + std::to_wstring(battery) + L"%";
+    if (charging && !prev.charging) {
+        SetPill(DropMode::Info, L"Phone charging", line, 4.0);
+    } else if (!charging && prev.charging) {
+        SetPill(DropMode::Info, L"Phone unplugged", line, 4.0);
+    } else if (charging && battery >= 100 && prev.battery < 100) {
+        SetPill(DropMode::Info, L"Phone fully charged", name, 5.0);
+    } else if (!charging && ((battery <= 10 && prev.battery > 10) || (battery <= 20 && prev.battery > 20))) {
+        SetPill(DropMode::Info, L"Phone battery low", line, 6.0);
+    }
+}
+
+void OnRingState(const Json& j) {
+    const Json* r = j.Get("ringing");
+    const bool ringing = r && r->type == Json::Type::Bool && r->b;
+    g_ringPending = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.phone.ringing = ringing;
+    }
+    if (ringing) {
+        SetPill(DropMode::Info, L"Ringing your phone…", L"Click here to stop it", 60.0);
+    } else {
+        SetPill(DropMode::Info, L"Your phone stopped ringing", std::wstring(), 3.0, 0.0f, std::wstring(),
+                std::wstring(), PixelsRef(), false);
+    }
+}
+
+// ── the phone's newest pictures (PROTOCOL.md "The newest photos") ───────────────────────
+std::mutex g_shelfMutex;
+std::deque<std::string> g_shelfWanted;   // ids to fetch
+std::string g_shelfCopy;                 // and this one goes onto the clipboard
+bool g_shelfBusy = false;                // its thread runs
+LanChannel g_shelfChannel;
+
+std::wstring ShelfDir() {
+    const std::wstring out = OutboxDir();    // ...\IslandDrop\outbox
+    const size_t slash = out.find_last_of(L'\\');
+    return slash == std::wstring::npos ? std::wstring() : out.substr(0, slash) + L"\\shelf";
+}
+
+// Pictures only, by name: what is dragged out can never be a program.
+bool IsShelfName(const std::wstring& name) {
+    const size_t dot = name.find_last_of(L'.');
+    if (dot == std::wstring::npos) return false;
+    const std::wstring ext = ToLowerCopy(name.substr(dot));
+    for (const wchar_t* ok : {L".jpg", L".jpeg", L".png", L".webp", L".gif", L".heic", L".heif", L".bmp", L".dng"}) if (ext == ok) return true;
+    return false;
+}
+
+// Fetched pictures older than a day go. Only <id>\<file> inside our own folder is ever touched.
+void SweepShelf() {
+    const std::wstring dir = ShelfDir();
+    if (dir.empty()) return;
+    FILETIME ft;
+    GetSystemTimeAsFileTime(&ft);
+    const uint64_t now = uint64_t(ft.dwHighDateTime) << 32 | ft.dwLowDateTime;
+    WIN32_FIND_DATAW d;
+    HANDLE h = FindFirstFileW((dir + L"\\*").c_str(), &d);
+    if (h == INVALID_HANDLE_VALUE) return;
+    do {
+        if (!(d.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || (d.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) || !IsLanId(ToUtf8(d.cFileName))) continue;
+        const uint64_t at = uint64_t(d.ftLastWriteTime.dwHighDateTime) << 32 | d.ftLastWriteTime.dwLowDateTime;
+        if (now < at || now - at < 24ull * 3600 * 10000000) continue;
+        const std::wstring one = dir + L"\\" + d.cFileName;
+        WIN32_FIND_DATAW f;
+        HANDLE g = FindFirstFileW((one + L"\\*").c_str(), &f);
+        if (g != INVALID_HANDLE_VALUE) {
+            do {
+                if (!(f.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) DeleteFileW((one + L"\\" + f.cFileName).c_str());
+            } while (FindNextFileW(g, &f));
+            FindClose(g);
+        }
+        RemoveDirectoryW(one.c_str());
+    } while (FindNextFileW(h, &d));
+    FindClose(h);
+}
+
+void ShelfCopied(const std::string& id, const std::wstring& path) {
+    if (HWND hwnd = ::g_hwnd) {
+        auto* copy = new std::wstring(path);
+        if (!PostMessageW(hwnd, WM_APP_COPY_FILE, 0, reinterpret_cast<LPARAM>(copy))) return delete copy;
+    }
+    const double now = NowSeconds();
+    std::lock_guard lock(g_stateMutex);
+    DropSnapshot& d = g_state.drop;
+    if (d.active && d.scan == DropSnapshot::Scan::Shot && d.words == FromUtf8(id)) d.copied = true, d.expiresAt = now + 1.4;
+    else g_state.shelfCopiedAt = now;
+    g_layoutDirty = true;
+}
+
+// One picture into the temporary folder. Its path, or nothing.
+std::wstring FetchShelf(const ShelfPhoto& p) {
+    const Session sess = CurrentSession();
+    PairKeys keys;
+    const std::wstring dir = ShelfDir();
+    if (dir.empty() || !IsShelfName(p.name) || !IsLanId(p.id) || !DeriveKeys(sess.pairId, sess.secret, &keys)) return {};
+    const std::wstring one = dir + L"\\" + FromUtf8(p.id), path = one + L"\\" + p.name, part = path + L".part";
+    CreateDirectoryW(dir.substr(0, dir.find_last_of(L'\\')).c_str(), nullptr);
+    CreateDirectoryW(dir.c_str(), nullptr);
+    CreateDirectoryW(one.c_str(), nullptr);
+    HANDLE f = CreateFileW(part.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (f == INVALID_HANDLE_VALUE) return {};
+    LanMessage m;
+    m.id = p.id;
+    m.size = p.size;
+    const double until = NowSeconds() + 60.0;
+    const LanChannel::Wait alive = [&] { return !Stopping() && g_linkUp.load() && NowSeconds() < until; };
+    const std::string err = LanFetch(g_shelfChannel, CurrentPeer(), keys.lanKey, m, 0, [&](const uint8_t* data, size_t n) {
+        DWORD written = 0;
+        return WriteFile(f, data, DWORD(n), &written, nullptr) && written == n;
+    }, nullptr, alive);
+    CloseHandle(f);
+    const bool ok = err.empty() && MoveFileExW(part.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING);
+    if (ok) {
+        MarkFromInternet(path);
+        g_shelfChannel.SendJson("{\"kind\":\"saved\"}", alive);
+    } else {
+        DeleteFileW(part.c_str());
+    }
+    g_shelfChannel.Close();
+    return ok ? path : std::wstring();
+}
+
+DWORD WINAPI ShelfThreadProc(void*) {
+    static std::once_flag swept;
+    std::call_once(swept, SweepShelf);
+    WSADATA w;
+    WSAStartup(MAKEWORD(2, 2), &w);
+    for (;;) {
+        std::string id;
+        {
+            std::lock_guard lock(g_shelfMutex);
+            if (g_shelfWanted.empty() || Stopping()) {
+                g_shelfBusy = false;   // under the lock: whoever asks next starts a new thread
+                break;
+            }
+            id = g_shelfWanted.front();
+        }
+        ShelfPhoto p;
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (const ShelfPhoto& q : g_state.shelf) if (q.id == id) p = q;
+        }
+        if (!p.id.empty() && p.path.empty()) {
+            p.path = FetchShelf(p);
+            std::lock_guard lock(g_stateMutex);
+            for (ShelfPhoto& q : g_state.shelf) if (q.id == id) q.path = p.path, q.gone = p.path.empty();
+            g_layoutDirty = true;
+        }
+        bool copy = false;
+        {
+            std::lock_guard lock(g_shelfMutex);
+            g_shelfWanted.pop_front();
+            copy = g_shelfCopy == id;
+            if (copy) g_shelfCopy.clear();
+        }
+        if (copy && !p.path.empty()) ShelfCopied(id, p.path);
+        else if (copy) SetPill(DropMode::Error, L"Couldn't get it from your phone", L"Is it still on this Wi-Fi?", 4.0);
+    }
+    WSACleanup();
+    return 0;
+}
+
+// Fetch one if it isn't here yet; copy: and put it onto the clipboard (window thread).
+void WantShelf(const std::string& id, bool copy) {
+    std::wstring path;
+    bool there = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        for (const ShelfPhoto& p : g_state.shelf) if (p.id == id) there = true, path = p.path;
+    }
+    if (!there) return;
+    if (!path.empty() && GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES) {
+        if (copy) ShelfCopied(id, path);
+        return;
+    }
+    {
+        std::lock_guard lock(g_stateMutex);
+        for (ShelfPhoto& p : g_state.shelf) if (p.id == id) p.path.clear();   // someone deleted it: fetch it again
+    }
+    {
+        std::lock_guard lock(g_shelfMutex);
+        if (copy) g_shelfCopy = id;
+        if (std::find(g_shelfWanted.begin(), g_shelfWanted.end(), id) == g_shelfWanted.end()) g_shelfWanted.push_back(id);
+        if (g_shelfBusy) return;
+        g_shelfBusy = true;
+    }
+    if (g_dropShelfThread) {
+        WaitForSingleObject(g_dropShelfThread, 2000);   // it has left its loop: only returning remains
+        CloseHandle(g_dropShelfThread);
+    }
+    g_dropShelfThread = CreateThread(nullptr, 0, ShelfThreadProc, nullptr, 0, nullptr);
+    if (!g_dropShelfThread) {
+        std::lock_guard lock(g_shelfMutex);
+        g_shelfBusy = false;
+        g_shelfWanted.clear();
+    }
+}
+
+// "shelf" {photos: [...], fresh}: the newest pictures, all of them each time. fresh: a screenshot taken this moment.
+void OnShelf(const Json& j) {
+    const Json* list = j.Get("photos");
+    if (!g_linkUp || !list || list->type != Json::Type::Array) return;
+    std::vector<ShelfPhoto> next;
+    for (const Json& one : list->arr) {
+        if (next.size() >= kShelfMax) break;
+        LanMessage m;
+        if (!ReadLanMessage(one, &m) || m.text || m.size == 0 || m.size > (512ull << 20)) continue;
+        ShelfPhoto p;
+        p.id = m.id;
+        p.name = SanitizeName(FromUtf8(m.name));
+        p.size = m.size;
+        const Json* shot = one.Get("shot");
+        p.shot = shot && shot->type == Json::Type::Bool && shot->b;
+        bool twice = false;
+        for (const ShelfPhoto& q : next) twice = twice || q.id == p.id;
+        if (twice || !IsShelfName(p.name)) continue;
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (const ShelfPhoto& q : g_state.shelf) if (q.id == p.id && q.size == p.size && q.name == p.name) p.path = q.path, p.picture = q.picture;
+        }
+        if (!p.picture) p.picture = PictureFromBytes(m.thumb);
+        if (p.picture) next.push_back(std::move(p));
+    }
+    const std::string fresh = j.Str("fresh");
+    ShelfPhoto peek;
+    for (const ShelfPhoto& p : next) if (p.shot && p.id == fresh) peek = p;
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.shelf = std::move(next);
+    }
+    g_layoutDirty = true;
+    if (peek.id.empty() || g_presenting || ::g_lockedAt.load() >= 0.0) return;
+    DropSnapshot d;
+    d.owner = g_nextOwner++;
+    d.mode = DropMode::Receiving;
+    d.scan = DropSnapshot::Scan::Shot;
+    d.title = PhoneName();
+    d.words = FromUtf8(peek.id);
+    d.icon = peek.picture;
+    d.backAt = NowSeconds();
+    ShowTransfer(std::move(d), 4.0, false);   // never over a transfer
+}
+
+void ClearShelf() {
+    std::lock_guard lock(g_stateMutex);
+    g_state.shelf.clear();
+    g_layoutDirty = true;
+}
+
+// ── one tray on both devices (PROTOCOL.md "The shared tray") ───────────────────────────
+constexpr size_t kTrayMax = 20;
+std::mutex g_trayMutex;                                       // everything below
+std::vector<std::pair<std::string, std::wstring>> g_trayIds;  // what the phone may ask for: name for it, path
+std::vector<std::pair<std::string, std::string>> g_traySay;   // to tell the phone: kind, fields
+std::string g_trayTold;                                       // the last list it got
+bool g_trayBusy = false, g_trayAgain = false, g_trayDirty = false;
+
+bool TellLink(const std::string& kind, const std::string& fields) {
+    const double start = NowSeconds();
+    return g_linkUp && g_link.SendJson("{\"kind\":\"" + kind + "\"," + fields + "}", [start] { return NowSeconds() - start < 3.0 && !Stopping(); });
+}
+
+// A small picture of each file, once. Never runs a video codec on something that came from outside.
+void LookAtTray() {
+    for (size_t n = 0; n < 200 && !Stopping(); ++n) {
+        std::wstring path;
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (FileTrayItem& i : g_state.fileTrayItems) {
+                if (i.looked) continue;
+                i.looked = true;
+                if (i.isText || i.isDirectory) continue;
+                path = i.path;
+                break;
+            }
+        }
+        if (path.empty()) return;
+        const bool foreign = GetFileAttributesW((path + L":Zone.Identifier").c_str()) != INVALID_FILE_ATTRIBUTES;
+        const PixelsRef pic = foreign ? PictureOfFile(path, 160) : PictureOfOwnFile(path, 160);
+        if (!pic) continue;
+        std::lock_guard lock(g_stateMutex);
+        for (FileTrayItem& i : g_state.fileTrayItems) if (i.path == path) i.picture = pic;
+        g_layoutDirty = true;
+    }
+}
+
+// The files on the tray, for the phone: random names, never where they are.
+std::string TrayList() {
+    std::vector<FileTrayItem> items;
+    {
+        std::lock_guard lock(g_stateMutex);
+        for (const FileTrayItem& i : g_state.fileTrayItems) if (!i.isText && !i.isDirectory) items.push_back(i);
+    }
+    if (items.size() > kTrayMax) items.erase(items.begin(), items.end() - std::ptrdiff_t(kTrayMax));
+    std::string out = "\"items\":[";
+    std::vector<std::pair<std::string, std::wstring>> ids;
+    for (const FileTrayItem& i : items) {
+        std::string id;
+        {
+            std::lock_guard lock(g_trayMutex);
+            for (const auto& [was, path] : g_trayIds) if (_wcsicmp(path.c_str(), i.path.c_str()) == 0) id = was;
+        }
+        if (id.empty()) {
+            uint8_t raw[8];
+            if (!RandomBytes(raw, sizeof(raw))) continue;
+            id = B64u(Bytes(raw, raw + sizeof(raw)));
+        }
+        const std::vector<uint8_t> small = i.picture ? SmallPng(*i.picture, 96) : std::vector<uint8_t>();
+        out += std::string(ids.empty() ? "" : ",") + "{\"id\":\"" + id + "\",\"type\":\"file\",\"name\":" + JsonQuote(ToUtf8(i.name)) + ",\"size\":" + std::to_string(i.sizeBytes) +
+               ",\"mime\":" + JsonQuote(MimeForName(i.name)) + ",\"t\":0";
+        if (!small.empty() && small.size() <= 32 * 1024) out += ",\"thumb\":\"" + B64u(Bytes(small.begin(), small.end())) + "\"";
+        out += "}";
+        ids.push_back({id, i.path});
+    }
+    std::lock_guard lock(g_trayMutex);
+    g_trayIds = std::move(ids);
+    return out + "]";
+}
+
+DWORD WINAPI TrayThreadProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    for (;;) {
+        std::vector<std::pair<std::string, std::string>> say;
+        bool again = false;
+        {
+            std::lock_guard lock(g_trayMutex);
+            if (Stopping() || (!g_trayDirty && !g_trayAgain && g_traySay.empty())) {
+                g_trayBusy = false;   // under the lock: whoever comes next starts a new thread
+                break;
+            }
+            say.swap(g_traySay);
+            again = g_trayAgain;
+            g_trayDirty = g_trayAgain = false;
+        }
+        for (const auto& [kind, fields] : say) TellLink(kind, fields);
+        bool can = false;
+        {
+            std::lock_guard lock(g_stateMutex);
+            can = g_state.phone.trays;
+        }
+        if (!can || !g_linkUp) {
+            std::lock_guard lock(g_trayMutex);
+            g_trayTold.clear();
+            continue;
+        }
+        const Settings s = GetSettingsCopy();
+        const bool on = s.fileTrayModule && s.islandDropSharedTray;
+        if (on) LookAtTray();
+        std::string list = on ? TrayList() : std::string("\"off\":true");
+        {
+            std::lock_guard lock(g_trayMutex);
+            if (!on) g_trayIds.clear();
+            if (list == g_trayTold && !again) continue;
+        }
+        const bool told = TellLink("tray", list);
+        std::lock_guard lock(g_trayMutex);
+        g_trayTold = told ? std::move(list) : std::string();
+    }
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+void StartTrayThreadLocked() {
+    if (g_trayBusy || Stopping()) return;
+    if (g_dropTrayThread) {
+        WaitForSingleObject(g_dropTrayThread, 2000);   // it has left its loop: only returning remains
+        CloseHandle(g_dropTrayThread);
+    }
+    g_trayBusy = true;
+    g_dropTrayThread = CreateThread(nullptr, 0, TrayThreadProc, nullptr, 0, nullptr);
+    if (!g_dropTrayThread) g_trayBusy = false;
+}
+
+// Any thread; must not hold g_stateMutex.
+void KickTray(bool again) {
+    if (!g_linkUp) return;
+    std::lock_guard lock(g_trayMutex);
+    g_trayDirty = true;
+    g_trayAgain = g_trayAgain || again;
+    StartTrayThreadLocked();
+}
+
+void SayTray(const std::string& kind, const std::string& id) {
+    std::lock_guard lock(g_trayMutex);
+    g_traySay.push_back({kind, "\"id\":\"" + id + "\""});
+    StartTrayThreadLocked();
+}
+
+void WantTray(const std::string& id) {
+    {
+        std::lock_guard lock(g_stateMutex);
+        bool there = false;
+        for (TrayGuest& p : g_state.trayGuests) {
+            if (p.id != id || !p.path.empty() || NowSeconds() - p.askedAt < kTrayWait) continue;
+            p.askedAt = NowSeconds();
+            there = true;
+        }
+        if (!there) return;
+        g_layoutDirty = true;
+    }
+    SayTray("tray-get", id);
+}
+
+void OffPhoneTray(std::vector<std::string> ids) {
+    for (const std::string& id : ids) SayTray("tray-drop", id);
+}
+
+// A file arrived: was it something asked for from the phone's side of the tray?
+bool TrayCame(const std::wstring& name, uint64_t size, const std::wstring& path) {
+    std::lock_guard lock(g_stateMutex);
+    for (TrayGuest& p : g_state.trayGuests) {
+        if (p.askedAt < 0.0 || !p.path.empty() || p.sizeBytes != size || p.name != name) continue;
+        p.path = path;
+        g_layoutDirty = true;
+        return true;
+    }
+    return false;
+}
+
+// "tray" {items}: what was added on the phone, all of it each time. "tray-get" / "tray-drop" {id}: one of ours is
+// wanted there, or was taken off the tray there.
+void OnTray(const std::string& kind, const Json& j) {
+    if (!g_linkUp) return;
+    const Settings s = GetSettingsCopy();
+    if (!s.fileTrayModule || !s.islandDropSharedTray) return;
+    if (kind != "tray") {
+        const std::string id = j.Str("id");
+        std::wstring path;
+        {
+            std::lock_guard lock(g_trayMutex);
+            for (const auto& [known, p] : g_trayIds) if (known == id) path = p;
+        }
+        bool still = false;
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (const FileTrayItem& i : g_state.fileTrayItems) still = still || (!i.isText && !path.empty() && i.path == path);
+        }
+        if (!still) return;
+        if (kind == "tray-drop") return RemoveFileTrayItemByPath(path);
+        if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) {
+            SetPill(DropMode::Error, L"That file isn't there any more", path.substr(path.find_last_of(L"\\/") + 1), 4.0);
+            return;
+        }
+        Enqueue({}, {path});
+        return;
+    }
+    const Json* list = j.Get("items");
+    if (!list || list->type != Json::Type::Array) return;
+    std::vector<TrayGuest> next;
+    for (const Json& one : list->arr) {
+        if (next.size() >= kTrayMax) break;
+        LanMessage m;
+        if (!ReadLanMessage(one, &m) || m.text) continue;
+        TrayGuest p;
+        p.id = m.id;
+        p.name = SanitizeName(FromUtf8(m.name));
+        p.sizeBytes = m.size;
+        p.addedAt = NowSeconds();
+        if (std::any_of(next.begin(), next.end(), [&](const TrayGuest& q) { return q.id == p.id; })) continue;
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (const TrayGuest& q : g_state.trayGuests) {
+                if (q.id == p.id && q.name == p.name && q.sizeBytes == p.sizeBytes) p.path = q.path, p.picture = q.picture, p.addedAt = q.addedAt, p.askedAt = q.askedAt;
+            }
+        }
+        if (!p.picture && !m.thumb.empty()) p.picture = PictureFromBytes(m.thumb);
+        next.push_back(std::move(p));
+    }
+    std::lock_guard lock(g_stateMutex);
+    std::erase_if(next, [](const TrayGuest& p) { return g_trayHidden.count(p.id) != 0; });   // taken off here a moment ago
+    g_state.trayGuests = std::move(next);
+    g_layoutDirty = true;
+}
+
+void ClearTray() {
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.trayGuests.clear();
+        g_state.phone.trays = false;   // its next status says so again
+        g_layoutDirty = true;
+    }
+    std::lock_guard lock(g_trayMutex);
+    g_trayTold.clear();
+    g_trayIds.clear();
+}
+
+// ── a YouTube video goes on on the phone ───────────────────────
+struct CarryNow {
+    std::string id;            // empty: nothing asked
+    uint64_t owner = 0;
+    std::wstring title, where, session;
+    PixelsRef picture;
+    bool paused = false;       // we paused it here
+};
+CarryNow g_carry;              // g_mutex
+HANDLE g_carryAnswer = nullptr;  // the phone said something
+
+void ShowCarry(const CarryNow& c, DropSnapshot::Scan scan, double seconds, bool take) {
+    DropSnapshot d;
+    d.owner = c.owner;
+    d.mode = DropMode::Receiving;
+    d.scan = scan;
+    d.title = PhoneName();
+    d.words = c.title;
+    d.where = c.where;
+    d.icon = c.picture;
+    d.backAt = NowSeconds();
+    ShowTransfer(std::move(d), seconds, take);
+}
+
+// Pause or play just that player. False if it is gone or doesn't listen.
+bool SetPlaying(const std::wstring& app, bool play) {
+    try {
+        using Manager = winrt::Windows::Media::Control::GlobalSystemMediaTransportControlsSessionManager;
+        const auto manager = Manager::RequestAsync().get();
+        if (!manager) return false;
+        for (auto const& s : manager.GetSessions()) {
+            if (s.SourceAppUserModelId() == app) return play ? s.TryPlayAsync().get() : s.TryPauseAsync().get();
+        }
+    } catch (...) {}
+    return false;
+}
+
+// The phone's answer: "open" (it plays there) or "tap" (a notification waits, the phone was locked).
+void OnWatching(const Json& j) {
+    CarryNow c;
+    {
+        std::lock_guard lock(g_mutex);
+        if (g_carry.id.empty() || j.Str("id") != g_carry.id) return;
+        const std::string state = j.Str("state");
+        if (state != "open" && state != "tap") return;
+        c = g_carry;
+        if (state == "tap") c.id.clear();
+        g_carry = CarryNow{};
+    }
+    if (g_carryAnswer) SetEvent(g_carryAnswer);
+    ShowCarry(c, c.id.empty() ? DropSnapshot::Scan::CarryTap : DropSnapshot::Scan::Carried, c.id.empty() ? 8.0 : 2.4, true);
+}
+
+struct CarryJob {
+    MediaSnapshot media;
+};
+DWORD WINAPI CarryThreadProc(void* p) {
+    const std::unique_ptr<CarryJob> job(static_cast<CarryJob*>(p));
+    const MediaSnapshot& m = job->media;
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    const std::string video = IsWindow(m.youTube) ? Carry::VideoId(Carry::AddressOf(m.youTube)) : std::string();
+    uint8_t raw[16];
+    if (video.empty()) {
+        SetPill(DropMode::Error, L"Couldn't find this video's address", L"It has to be the open tab in your browser", 5.0);
+    } else if (RandomBytes(raw, sizeof(raw))) {
+        CarryNow c;
+        c.id = B64u(Bytes(raw, raw + sizeof(raw)));
+        c.owner = g_nextOwner++;
+        c.title = m.title;
+        c.session = m.sourceAppUserModelId;
+        c.picture = m.art;
+        const int at = int(std::clamp(MediaPositionMs(m) / 1000.0, 0.0, 86399.0));
+        wchar_t time[32];
+        if (at >= 3600) swprintf_s(time, L"%d:%02d:%02d", at / 3600, at / 60 % 60, at % 60);
+        else swprintf_s(time, L"%d:%02d", at / 60, at % 60);
+        c.where = std::wstring(time) + L" \u00b7 " + m.sourceName;
+        c.paused = m.playing && SetPlaying(c.session, false);
+        if (g_carryAnswer) ResetEvent(g_carryAnswer);
+        {
+            std::lock_guard lock(g_mutex);
+            g_carry = c;
+        }
+        ShowCarry(c, DropSnapshot::Scan::Carry, 9.0, true);
+        bool answered = false;
+        if (SendSignal("watch", "\"id\":\"" + c.id + "\",\"video\":\"" + video + "\",\"at\":" + std::to_string(at)) && g_carryAnswer) {
+            const HANDLE waits[2] = {g_stopEvent, g_carryAnswer};
+            answered = WaitForMultipleObjects(2, waits, FALSE, 6000) != WAIT_TIMEOUT;
+        }
+        if (!answered) {
+            {
+                std::lock_guard lock(g_mutex);
+                if (g_carry.id == c.id) g_carry = CarryNow{}; else answered = true;
+            }
+            if (!answered) {
+                if (c.paused) SetPlaying(c.session, true);   // it goes on here instead
+                ShowCarry(c, DropSnapshot::Scan::CarryLost, 4.0, true);
+            }
+        }
+    }
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// From the clicker: "click" {do}, "laser" {on, x, y} (0 to 1 across the slide), "clicker" {state}.
+void OnClicker(const std::string& kind, const Json& j) {
+    HWND hwnd = ::g_hwnd;
+    if (!hwnd) return;
+    if (kind == "click") {
+        const std::string what = j.Str("do");
+        if (what == "next" || what == "back") PostMessageW(hwnd, WM_APP_CLICKER, what == "next" ? 1 : 2, 0);
+    } else if (kind == "laser") {
+        const Json* on = j.Get("on");
+        const double x = j.Num("x", -1), y = j.Num("y", -1);
+        if (!on || on->type != Json::Type::Bool || !on->b) PostMessageW(hwnd, WM_APP_CLICKER, 4, 0);
+        else if (x >= 0 && x <= 1 && y >= 0 && y <= 1) PostMessageW(hwnd, WM_APP_CLICKER, 3, MAKELPARAM(WORD(x * 65535), WORD(y * 65535)));
+    } else {
+        const std::string state = j.Str("state");
+        if (state == "open") ShowScan(g_nextOwner++, DropSnapshot::Scan::Clicker, 0, 2.2, true);
+        else if (state == "tap") ShowScan(g_nextOwner++, DropSnapshot::Scan::ClickerTap, 0, 5.0, true);
+    }
+}
+
+void OnSignal(const std::string& kind, const Json& j) {
+    if (kind == "status") OnPhoneStatus(j);
+    else if (kind == "ring-state") OnRingState(j);
+    else if (kind == "took-back") OnTookBack(j);
+    else if (kind == "take-back") OnTakeBack(j);
+    else if (kind == "scan-state") OnScanState(j);
+    else if (kind == "watching") OnWatching(j);
+    else if (kind == "shelf") OnShelf(j);
+    else if (kind == "tray" || kind == "tray-get" || kind == "tray-drop") OnTray(kind, j);
+    else if (kind == "click" || kind == "laser" || kind == "clicker") OnClicker(kind, j);
+}
+
+// Socket thread: one {"type":"signal"} frame from the relay.
+void HandleSignal(const PairKeys& keys, const std::string& data) {
+    Json j;
+    std::string kind, id;
+    if (DecryptSignal(keys, data, "pc", &j, &kind, &id) && g_signalSeen.Add(id)) OnSignal(kind, j);
+}
+
+// ── the phone on the same Wi-Fi (link thread) ────────────────────────────────
+void PublishLink() {
+    const Session sess = CurrentSession();
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.phone.link = g_linkUp ? 1 : sess.relay && g_socket.Connected() ? 2 : 0;
+    }
+    g_layoutDirty = true;
+}
+
+std::string PcName() {
+    wchar_t buf[256] = {};
+    DWORD n = ARRAYSIZE(buf);
+    if (!GetComputerNameExW(ComputerNameDnsHostname, buf, &n) || !buf[0]) return "Your PC";
+    return ToUtf8(buf);
+}
+
+std::wstring CleanName(const std::string& raw) {
+    std::wstring name;
+    for (wchar_t ch : FromUtf8(raw)) {
+        if (ch >= 0x20 && ch != 0x7F && name.size() < 40) name += ch;
+    }
+    return name;
+}
+
+// Holds the control connection until it ends. False if the phone never said hello.
+bool TalkToPhone(const PairKeys& keys, const LanPeer& peer, uint64_t gen) {
+    double heard = NowSeconds(), asked = heard;
+    const LanChannel::Wait alive = [&] {
+        const double now = NowSeconds();
+        if (Stopping() || g_linkGen.load() != gen || now - heard > 40.0) return false;
+        if (g_linkUp && now - asked >= 15.0) {
+            asked = now;
+            g_link.SendJson("{\"kind\":\"ping\"}", [now] { return NowSeconds() - now < 2.0; });
+        }
+        return true;
+    };
+    if (!g_link.Connect(peer, keys.lanKey, alive) || !g_link.SendJson("{\"kind\":\"control\"}", alive) ||
+        !g_link.SendJson("{\"kind\":\"hello\",\"name\":" + JsonQuote(PcName()) + "}", alive)) {
+        g_link.Close();
+        return false;
+    }
+    bool met = false;
+    Json j;
+    while (g_link.ReadJson(&j, alive)) {
+        heard = NowSeconds();
+        const std::string kind = j.Str("kind");
+        if (!met) {
+            if (kind != "hello") continue;
+            met = true;
+            {
+                std::lock_guard lock(g_mutex);
+                g_peer = peer;
+            }
+            g_linkUp = true;
+            Wh_SetIntValue(L"IslandDropLastIp", int(peer.ip));
+            PhoneConfirmed(CleanName(j.Str("name")));
+            {
+                std::lock_guard lock(g_rowsMutex);
+                g_retryAt.clear();
+            }
+            PublishLink();
+            IslandDropWake();  // what waited goes now
+            KickTray(true);
+        } else if (kind == "offer") {
+            LanMessage m;
+            if (ReadLanMessage(j, &m)) Offered(std::move(m));
+        } else if (kind == "withdraw") {
+            Withdrawn(j.Str("id"));
+        } else if (kind == "unpair") {
+            {
+                std::lock_guard lock(g_mutex);
+                g_unpairRequested = g_unpairedByPhone = true;
+            }
+            IslandDropWake();
+        } else if (kind != "pong") {
+            OnSignal(kind, j);
+        }
+    }
+    g_linkUp = false;
+    g_link.Close();
+    {
+        std::lock_guard lock(g_offersMutex);
+        g_offers.clear();  // offered again after the next connect
+    }
+    ClearShelf();
+    ClearTray();
+    PublishLink();
+    return met;
+}
+
+DWORD WINAPI LinkThreadProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);  // decodes the small pictures of offers
+    WSADATA w;
+    WSAStartup(MAKEWORD(2, 2), &w);
+    HANDLE waits[2] = {g_stopEvent, g_dropLinkEvent};
+    uint32_t lastIp = uint32_t(Wh_GetIntValue(L"IslandDropLastIp", 0));
+    std::vector<LanNet> nets;
+    uint64_t gen = ~0ull;
+    double since = NowSeconds();
+    int round = 0;
+    while (!Stopping()) {
+        const Session sess = CurrentSession();
+        const uint64_t g = g_linkGen.load();
+        PairKeys keys;
+        if (sess.pairId.empty() || !DeriveKeys(sess.pairId, sess.secret, &keys)) {
+            if (WaitForMultipleObjects(2, waits, FALSE, INFINITE) == WAIT_OBJECT_0) break;
+            since = NowSeconds(), round = 0;
+            continue;
+        }
+        std::vector<LanNet> now = LanNets();
+        if (g != gen || now != nets) {
+            gen = g;
+            nets = std::move(now);
+            since = NowSeconds();
+            round = 0;
+        }
+        // Often at first and while the code is on screen, rarely when the phone has been away for long. Now and then
+        // every address of a home network is asked, for routers that keep devices from hearing each other's broadcasts.
+        const bool setup = PairCardUp();
+        const double away = NowSeconds() - since;
+        const double every = setup ? 0.4 : away < 60 ? 2.0 : away < 600 ? 10.0 : 30.0;
+        const bool sweep = setup ? round % 3 == 1 : away < 60 ? round % 5 == 1 : round % 4 == 3;
+        LanPeer peer;
+        const auto stop = [&] { return Stopping() || g_linkGen.load() != g; };
+        if (!nets.empty() && LanFind(keys.lanKey, nets, lastIp, sweep, setup ? 600 : 1200, stop, &peer)) {
+            lastIp = peer.ip;
+            if (TalkToPhone(keys, peer, g)) {
+                since = NowSeconds();
+                round = 0;
+                continue;
+            }
+        }
+        ++round;
+        if (!sess.paired && !setup) {  // a code nobody scanned: forgotten after a while
+            std::lock_guard lock(g_mutex);
+            if (g_pending && NowSeconds() - g_pendingSince > kPairCardSeconds + 600.0) {
+                g_pending.reset();
+                IslandDropWake();
+            }
+        }
+        for (double left = every; left > 0; left -= 3.0) {
+            const DWORD r = WaitForMultipleObjects(2, waits, FALSE, DWORD(std::min(left, 3.0) * 1000.0));
+            if (r == WAIT_OBJECT_0 + 1) {
+                since = NowSeconds();
+                round = 0;
+            }
+            if (r != WAIT_TIMEOUT || LanNets() != nets) break;
+        }
+    }
+    WSACleanup();
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// ── threads ──────────────────────────────────────────────────────────────────
+// ── a friend without the app ─────────────────────────────────────────────────
+// Files dropped on "A friend" are offered to one browser on this network, once (PROTOCOL.md "A friend without the app").
+// The only port this program ever opens: just while the card with the code is up, only on this network's address, and
+// it answers nothing but the random address in the code. One thread; every connection is a small record, not a thread.
+namespace Guest {
+
+constexpr ULONGLONG kOpenMs = 10 * 60 * 1000;
+constexpr uint16_t kPort = 47826;
+constexpr size_t kMaxConns = 24, kMaxRequest = 8 * 1024, kMaxFiles = 20, kBlock = 256 * 1024;
+
+struct File {
+    std::wstring name;
+    std::string mime;
+    uint64_t size = 0, sent = 0;    // sent: how far, without a gap
+    HANDLE h = INVALID_HANDLE_VALUE;
+    bool done = false;
+};
+struct Conn {
+    SOCKET s = INVALID_SOCKET;
+    uint32_t ip = 0;
+    std::string in, out;
+    size_t outAt = 0;
+    int file = -1;
+    uint64_t at = 0, end = 0;       // what is left to send of it
+    bool closing = false;           // everything is out: waiting for the other side to say it has it
+    bool got = false;               // it did
+    ULONGLONG last = 0;
+};
+
+std::mutex g_guestMutex;
+std::vector<std::wstring> g_next;       // what to offer now
+std::atomic<bool> g_stopGuest{false};
+HANDLE g_wake = nullptr;
+
+std::string Html(const std::string& s) {
+    std::string out;
+    for (const char c : s) {
+        if (c == '&') out += "&amp;";
+        else if (c == '<') out += "&lt;";
+        else if (c == '>') out += "&gt;";
+        else if (c == '"') out += "&quot;";
+        else if (c == '\'') out += "&#39;";
+        else if (uint8_t(c) >= 0x20) out += c;
+    }
+    return out;
+}
+
+// Is a program that listens let through already? If not, Windows asks the first time.
+bool FirewallOpen(uint16_t port) {
+    wchar_t exe[MAX_PATH] = {};
+    ComPtr<INetFwMgr> mgr;
+    if (!GetModuleFileNameW(nullptr, exe, ARRAYSIZE(exe)) || FAILED(CoCreateInstance(__uuidof(NetFwMgr), nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&mgr)))) return true;
+    VARIANT allowed, restricted;
+    VariantInit(&allowed);
+    VariantInit(&restricted);
+    BSTR path = SysAllocString(exe);
+    const HRESULT hr = mgr->IsPortAllowed(path, NET_FW_IP_VERSION_V4, port, nullptr, NET_FW_IP_PROTOCOL_TCP, &allowed, &restricted);
+    SysFreeString(path);
+    const bool ok = FAILED(hr) || (allowed.vt == VT_BOOL && allowed.boolVal != VARIANT_FALSE);
+    VariantClear(&allowed);
+    VariantClear(&restricted);
+    return ok;
+}
+
+class Server {
+   public:
+    ~Server() { Close(); }
+
+    // Empty = it's up; otherwise why not.
+    std::wstring Open(const std::vector<std::wstring>& paths) {
+        for (const std::wstring& p : paths) {
+            const DWORD attr = GetFileAttributesW(p.c_str());
+            if (attr == INVALID_FILE_ATTRIBUTES || (attr & FILE_ATTRIBUTE_DIRECTORY) || files_.size() >= kMaxFiles) continue;
+            File f;
+            f.h = CreateFileW(p.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+            LARGE_INTEGER size;
+            if (f.h == INVALID_HANDLE_VALUE) continue;
+            if (!GetFileSizeEx(f.h, &size)) {
+                CloseHandle(f.h);
+                continue;
+            }
+            f.name = p.substr(p.find_last_of(L"\\/") + 1);
+            f.mime = MimeForName(f.name);
+            f.size = uint64_t(size.QuadPart);
+            total_ += f.size;
+            files_.push_back(std::move(f));
+            if (picture_.empty()) {
+                if (const PixelsRef pic = PictureOfOwnFile(p, 256)) picture_ = SmallPng(*pic, 256);
+            }
+        }
+        if (files_.empty()) return L"Only files can go to a friend, not folders";
+        // The network the phone is on, else the first one that leads somewhere.
+        ip_ = g_linkUp ? CurrentPeer().localIp : 0;
+        if (!ip_) {
+            const std::vector<LanNet> nets = LanNets();
+            if (nets.empty()) return L"Connect to the same Wi-Fi or hotspot first";
+            ip_ = nets[0].ip;
+        }
+        token_ = B64u(RandomBytes(16));
+        nonce_ = B64u(RandomBytes(12));
+        if (token_.size() < 20 || nonce_.empty()) return L"Windows gave no random numbers";
+        for (const uint16_t port : {kPort, uint16_t(0)}) {
+            listener_ = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+            if (listener_ == INVALID_SOCKET) break;
+            const BOOL own = TRUE;
+            setsockopt(listener_, SOL_SOCKET, SO_EXCLUSIVEADDRUSE, reinterpret_cast<const char*>(&own), sizeof(own));
+            sockaddr_in a = LanAddress(ip_, port);
+            int len = sizeof(a);
+            u_long async = 1;
+            if (bind(listener_, reinterpret_cast<sockaddr*>(&a), sizeof(a)) == 0 && ioctlsocket(listener_, FIONBIO, &async) == 0 &&
+                getsockname(listener_, reinterpret_cast<sockaddr*>(&a), &len) == 0) {
+                port_ = ntohs(a.sin_port);
+                break;
+            }
+            closesocket(listener_);
+            listener_ = INVALID_SOCKET;
+        }
+        if (listener_ == INVALID_SOCKET) return L"Windows didn't let it open";
+        until_ = GetTickCount64() + kOpenMs;
+        return std::wstring();
+    }
+    bool Listen() { return listen(listener_, 8) == 0; }
+
+    std::string Url() const {
+        return "http://" + std::to_string(ip_ >> 24) + "." + std::to_string(ip_ >> 16 & 255) + "." + std::to_string(ip_ >> 8 & 255) + "." +
+               std::to_string(ip_ & 255) + ":" + std::to_string(port_) + "/" + token_;
+    }
+    uint16_t Port() const { return port_; }
+    std::wstring Title() const { return files_.size() == 1 ? files_[0].name : std::to_wstring(files_.size()) + L" files"; }
+    bool Started() const { return who_ != 0; }
+    bool Seen() const { return seen_; }
+    bool AllDone() const {
+        return std::all_of(files_.begin(), files_.end(), [](const File& f) { return f.done; });
+    }
+    float Progress() const {
+        uint64_t sent = 0;
+        for (const File& f : files_) sent += f.sent;
+        return total_ ? float(double(sent) / double(total_)) : AllDone() ? 1.0f : 0.0f;
+    }
+    bool Expired() const { return GetTickCount64() > until_ && !Busy(); }   // a download under way may finish
+
+    // One round: waits up to `ms` for something to happen.
+    void Step(int ms) {
+        const ULONGLONG now = GetTickCount64();
+        std::vector<WSAPOLLFD> fds{{listener_, POLLRDNORM, 0}};
+        for (const Conn& c : conns_) fds.push_back({c.s, SHORT(POLLRDNORM | (Sending(c) ? POLLWRNORM : 0)), 0});
+        if (WSAPoll(fds.data(), ULONG(fds.size()), ms) == SOCKET_ERROR) return Sleep(50);
+        const size_t had = conns_.size();
+        for (size_t i = 0; i < had; ++i) {
+            Conn& c = conns_[i];
+            const SHORT got = fds[i + 1].revents;
+            bool keep = true;
+            if (got & (POLLERR | POLLNVAL)) keep = false;
+            if (keep && (got & (POLLRDNORM | POLLHUP))) keep = Read(c);
+            if (keep && Sending(c) && (got & POLLWRNORM)) keep = Write(c);
+            const ULONGLONG quiet = GetTickCount64() - std::min(GetTickCount64(), c.last);
+            if (keep && quiet > (Sending(c) ? 60'000u : 10'000u)) keep = false;   // slow or silent on purpose
+            if (!keep) {
+                if (c.got && c.file >= 0) Finish(c);
+                closesocket(c.s);
+                c.s = INVALID_SOCKET;
+            }
+        }
+        std::erase_if(conns_, [](const Conn& c) { return c.s == INVALID_SOCKET; });
+        if (fds[0].revents & POLLRDNORM) {
+            sockaddr_in from = {};
+            int len = sizeof(from);
+            const SOCKET s = accept(listener_, reinterpret_cast<sockaddr*>(&from), &len);
+            if (s == INVALID_SOCKET) return;
+            const uint32_t ip = ntohl(from.sin_addr.s_addr);
+            const size_t same = size_t(std::count_if(conns_.begin(), conns_.end(), [&](const Conn& c) { return c.ip == ip; }));
+            u_long async = 1;
+            if (conns_.size() >= kMaxConns || same >= 8 || ioctlsocket(s, FIONBIO, &async) != 0) {
+                closesocket(s);
+                return;
+            }
+            const int room = 1024 * 1024;
+            setsockopt(s, SOL_SOCKET, SO_SNDBUF, reinterpret_cast<const char*>(&room), sizeof(room));
+            Conn c;
+            c.s = s, c.ip = ip, c.last = now;
+            conns_.push_back(std::move(c));
+        }
+    }
+
+    void Close() {
+        for (Conn& c : conns_) closesocket(c.s);
+        conns_.clear();
+        if (listener_ != INVALID_SOCKET) closesocket(listener_);
+        listener_ = INVALID_SOCKET;
+        for (File& f : files_) if (f.h != INVALID_HANDLE_VALUE) CloseHandle(std::exchange(f.h, INVALID_HANDLE_VALUE));
+    }
+
+   private:
+    static bool Sending(const Conn& c) { return c.outAt < c.out.size() || (c.file >= 0 && c.at < c.end); }
+    bool Busy() const {
+        return std::any_of(conns_.begin(), conns_.end(), [](const Conn& c) { return c.file >= 0 && Sending(c); });
+    }
+    void Finish(const Conn& c) {
+        File& f = files_[size_t(c.file)];
+        if (f.sent >= f.size) f.done = true;
+    }
+
+    bool Read(Conn& c) {
+        char buf[2048];
+        const int n = recv(c.s, buf, sizeof(buf), 0);
+        if (n < 0) return WSAGetLastError() == WSAEWOULDBLOCK;
+        if (n == 0) {                            // closed properly; after everything was out, that means it arrived
+            c.got = c.closing;
+            return false;
+        }
+        if (!c.out.empty()) return true;        // one request each; more of it is ignored
+        c.in.append(buf, size_t(n));
+        const size_t end = c.in.find("\r\n\r\n");
+        if (end == std::string::npos) return c.in.size() <= kMaxRequest;
+        if (end > kMaxRequest) return false;
+        c.last = GetTickCount64();
+        Reply(c, c.in.substr(0, end + 2));
+        c.in.clear();
+        return true;
+    }
+
+    bool Write(Conn& c) {
+        for (int round = 0; round < 8; ++round) {
+            if (c.outAt >= c.out.size()) {
+                if (c.file < 0 || c.at >= c.end) break;
+                // The next block of the file.
+                File& f = files_[size_t(c.file)];
+                block_.resize(size_t(std::min<uint64_t>(kBlock, c.end - c.at)));
+                OVERLAPPED o = {};
+                o.Offset = DWORD(c.at), o.OffsetHigh = DWORD(c.at >> 32);
+                DWORD got = 0;
+                if (!ReadFile(f.h, block_.data(), DWORD(block_.size()), &got, &o) || got == 0) return false;
+                const int n = send(c.s, block_.data(), int(got), 0);
+                if (n < 0) return WSAGetLastError() == WSAEWOULDBLOCK;
+                if (c.at <= f.sent) f.sent = std::max(f.sent, c.at + uint64_t(n));
+                c.at += uint64_t(n);
+            } else {
+                const int n = send(c.s, c.out.data() + c.outAt, int(c.out.size() - c.outAt), 0);
+                if (n < 0) return WSAGetLastError() == WSAEWOULDBLOCK;
+                c.outAt += size_t(n);
+            }
+            c.last = GetTickCount64();
+        }
+        if (!Sending(c) && !c.closing) {
+            c.closing = true;
+            shutdown(c.s, SD_SEND);
+        }
+        return true;
+    }
+
+    // Everything but the file itself. No cookies, no scripts but ours, and nothing is kept or passed on.
+    void Answer(Conn& c, const char* status, const std::string& type, const std::string& body, const std::string& more = std::string(), bool head = false,
+                std::optional<uint64_t> length = std::nullopt) {
+        c.out = "HTTP/1.1 " + std::string(status) + "\r\nContent-Type: " + type + "\r\nContent-Length: " + std::to_string(length.value_or(body.size())) +
+                "\r\nConnection: close\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\n"
+                "X-Frame-Options: DENY\r\nCross-Origin-Resource-Policy: same-origin\r\n"
+                "Content-Security-Policy: default-src 'none'; img-src 'self'; connect-src 'self'; style-src 'nonce-" + nonce_ + "'; script-src 'nonce-" + nonce_ +
+                "'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\r\n" + more + "\r\n" + (head ? std::string() : body);
+        c.outAt = 0;
+    }
+    void Sorry(Conn& c, const char* status, const char* words) {
+        Answer(c, status, "text/html; charset=utf-8", PageHead() + "<p class=n>" + words + "</p></main>");
+    }
+
+    void Reply(Conn& c, const std::string& request) {
+        const bool head = request.rfind("HEAD ", 0) == 0;
+        const size_t from = head ? 5 : 4, to = request.find(' ', from);
+        if ((!head && request.rfind("GET ", 0) != 0) || to == std::string::npos || request.compare(to + 1, 7, "HTTP/1.") != 0) {
+            return Answer(c, "405 Method Not Allowed", "text/plain", "", "Allow: GET, HEAD\r\n");
+        }
+        const std::string path = request.substr(from, to - from);
+        const std::string want = "/" + token_;
+        // Compared in the same time whatever is wrong with it; without the address there is nothing here.
+        if (path.size() < want.size() || !SameBytes(reinterpret_cast<const uint8_t*>(path.data()), reinterpret_cast<const uint8_t*>(want.data()), want.size())) {
+            return Answer(c, "404 Not Found", "text/plain", "Not found");
+        }
+        const std::string rest = path.substr(want.size());
+        if (who_ && c.ip != who_) return Sorry(c, "410 Gone", "Someone has used this code already.");
+        if (rest.empty() || rest == "/") {
+            seen_ = true;
+            return Answer(c, "200 OK", "text/html; charset=utf-8", Page(), std::string(), head);
+        }
+        if (rest == "/i" && !picture_.empty()) {
+            return Answer(c, "200 OK", "image/png", std::string(picture_.begin(), picture_.end()), std::string(), head);
+        }
+        if (rest == "/s") {
+            std::string list;
+            for (const File& f : files_) list += (list.empty() ? "" : ",") + std::to_string(f.done ? 100 : f.size ? int(double(f.sent) * 99 / double(f.size)) : 0);
+            return Answer(c, "200 OK", "application/json", "[" + list + "]", std::string(), head);
+        }
+        // "/0", "/1", …
+        const bool number = rest.size() >= 2 && rest.size() <= 3 && std::all_of(rest.begin() + 1, rest.end(), [](char ch) { return ch >= '0' && ch <= '9'; });
+        const size_t n = number ? size_t(atoi(rest.c_str() + 1)) : files_.size();
+        if (rest[0] != '/' || n >= files_.size()) return Answer(c, "404 Not Found", "text/plain", "Not found");
+        File& f = files_[n];
+        if (f.done) return Sorry(c, "410 Gone", "This one has been downloaded already.");
+        uint64_t first = 0, last = f.size;   // one past the end
+        const bool part = Range(request, f.size, &first, &last);
+        std::string more = "Accept-Ranges: bytes\r\nContent-Disposition: attachment; filename*=UTF-8''" + Pct(ToUtf8(f.name)) + "\r\n";
+        if (part) more += "Content-Range: bytes " + std::to_string(first) + "-" + std::to_string(last - 1) + "/" + std::to_string(f.size) + "\r\n";
+        Answer(c, part ? "206 Partial Content" : "200 OK", f.mime, std::string(), more, true, last - first);
+        if (head) return;
+        who_ = c.ip;                          // from now on only this phone
+        c.file = int(n), c.at = first, c.end = last;
+    }
+
+    // "Range: bytes=5-", "bytes=5-9". Anything else: the whole file.
+    static bool Range(const std::string& request, uint64_t size, uint64_t* first, uint64_t* last) {
+        std::string low = request;
+        for (char& ch : low) ch = char(ch >= 'A' && ch <= 'Z' ? ch + 32 : ch);
+        const size_t at = low.find("\r\nrange: bytes=");
+        if (at == std::string::npos || !size) return false;
+        const char* p = low.c_str() + at + 15;
+        if (*p < '0' || *p > '9') return false;
+        char* e = nullptr;
+        const uint64_t a = _strtoui64(p, &e, 10);
+        if (*e != '-' || a >= size) return false;
+        uint64_t b = size - 1;
+        if (e[1] >= '0' && e[1] <= '9') {
+            b = std::min<uint64_t>(b, _strtoui64(e + 1, &e, 10));
+            if (b < a) return false;
+        } else {
+            ++e;
+        }
+        if (*e != '\r') return false;   // several ranges
+        *first = a, *last = b + 1;
+        return true;
+    }
+    static std::string Pct(const std::string& s) { return RelayClient::UrlEncode(s); }
+
+    std::string PageHead() const {
+        return "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>From a PC near you</title>"
+               "<style nonce=\"" + nonce_ + "\">"
+               "body{margin:0;background:#f6f7f9;color:#16181d;font:16px system-ui,sans-serif;text-align:center}"
+               "main{max-width:22rem;margin:0 auto;padding:12vh 24px 40px}"
+               "img{width:120px;height:120px;object-fit:cover;border-radius:22px;display:block;margin:0 auto 22px}"
+               "h1{font-size:19px;margin:0 0 6px;overflow-wrap:anywhere}p{margin:0;color:#6b7080;font-size:14px}.n{margin-top:18px}"
+               "a{position:relative;display:block;margin:22px 0 0;height:52px;line-height:52px;border-radius:26px;overflow:hidden;background:#0a84c6;color:#fff;"
+               "font-weight:600;text-decoration:none}a.on{background:#d3dce4}a b{position:absolute;inset:0 auto 0 0;width:0;background:#0a84c6;transition:width .4s}"
+               "a.ok b{background:#22a447}a span{position:relative}a.on.low span{color:#16181d}a:focus-visible{outline:3px solid #16181d;outline-offset:2px}"
+               "</style><main>";
+    }
+    std::string Page() const {
+        std::string h = PageHead();
+        if (!picture_.empty()) h += "<img alt=\"\" src=\"/" + token_ + "/i\">";
+        const std::string from = ", from a PC near you";
+        if (files_.size() > 1) h += "<h1>" + std::to_string(files_.size()) + " files</h1><p>" + Html(ToUtf8(FormatSize(total_))) + from + "</p>";
+        for (size_t i = 0; i < files_.size(); ++i) {
+            const File& f = files_[i];
+            const std::string name = Html(ToUtf8(f.name)), size = Html(ToUtf8(FormatSize(f.size)));
+            if (files_.size() == 1) h += "<h1>" + name + "</h1><p>" + size + from + "</p>";
+            else h += "<p class=n>" + name + " \xC2\xB7 " + size + "</p>";
+            h += "<a href=\"/" + token_ + "/" + std::to_string(i) + "\" download><b></b><span>Download</span></a>";
+        }
+        // The bar inside the button: how much of it has left the PC.
+        return h + "<p class=n>No app, no account</p></main><script nonce=\"" + nonce_ + "\">"
+                   "const a=[...document.querySelectorAll('a')];let t=0,bad=0;"
+                   "function show(p){a.forEach((e,i)=>{if(!e.dataset.go&&!p[i])return;const v=p[i]||0;e.className='on'+(v>54?'':' low')+(v>99?' ok':'');"
+                   "e.firstChild.style.width=v+'%';e.lastChild.textContent=v>99?'Saved':v+'%'})}"
+                   "async function look(){try{const p=await(await fetch('/" + token_ + "/s')).json();bad=0;show(p);if(p.every(v=>v>99)){clearInterval(t);t=0}}"
+                   "catch(e){if(++bad>8){clearInterval(t);t=0}}}"
+                   "a.forEach(e=>e.addEventListener('click',()=>{e.dataset.go=1;show([]);t=t||setInterval(look,500)}));"
+                   "</script>";
+    }
+
+    std::vector<File> files_;
+    std::vector<uint8_t> picture_;
+    std::vector<Conn> conns_;
+    std::string token_, nonce_;
+    std::vector<char> block_;
+    SOCKET listener_ = INVALID_SOCKET;
+    uint32_t ip_ = 0, who_ = 0;
+    uint16_t port_ = 0;
+    uint64_t total_ = 0;
+    ULONGLONG until_ = 0;
+    bool seen_ = false;
+};
+
+void Show(const std::function<void(DropGuestSnapshot&)>& change) {
+    {
+        std::lock_guard lock(g_stateMutex);
+        change(g_state.dropGuest);
+    }
+    g_layoutDirty = true;
+    if (HWND hwnd = ::g_hwnd) PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+}
+
+void Offer(const std::vector<std::wstring>& paths) {
+    Server server;
+    std::wstring why = server.Open(paths);
+    DropGuestSnapshot g;
+    if (why.empty() && !QrFor(server.Url(), &g.code)) why = L"Couldn't draw the code";
+    if (!why.empty()) return SetPill(DropMode::Info, L"Can't send to a friend now", why, 5.0);
+    const double now = NowSeconds();
+    g.active = true;
+    g.title = server.Title();
+    g.ask = !FirewallOpen(server.Port());
+    g.shownAt = g.stepAt = now;
+    g.expiresAt = now + kOpenMs / 1000.0 + 3600;     // this thread ends it
+    Show([&](DropGuestSnapshot& s) { s = g; });
+    TriggerNudge();
+    if (!server.Listen()) {
+        Show([](DropGuestSnapshot& s) { s.active = false; });
+        return SetPill(DropMode::Error, L"Can't send to a friend now", L"Windows didn't let it open", 5.0);
+    }
+    float shown = 0.0f;
+    ULONGLONG doneAt = 0;
+    while (!Stopping() && !g_stopGuest) {
+        server.Step(100);
+        {
+            std::lock_guard lock(g_guestMutex);
+            if (!g_next.empty()) break;              // something else to offer
+        }
+        if (server.AllDone()) {
+            if (!doneAt) {
+                doneAt = GetTickCount64();
+                Show([](DropGuestSnapshot& s) { s.step = 3, s.progress = 1.0f, s.stepAt = NowSeconds(), s.expiresAt = s.stepAt + 6.0; });
+            }
+            if (GetTickCount64() - doneAt > 6000) break;   // so the page can still say "Saved"
+            continue;
+        }
+        if (server.Expired()) {
+            Show([](DropGuestSnapshot& s) { s.active = false; });
+            return SetPill(DropMode::Info, L"The code has run out", L"Drop the file again for a new one", 4.0);
+        }
+        const float p = server.Progress();
+        if (server.Started() && (shown == 0.0f || p - shown > 0.005f)) {
+            Show([&](DropGuestSnapshot& s) {
+                if (s.step == 1) s.step = 2, s.stepAt = NowSeconds();
+                s.progress = p;
+            });
+            shown = std::max(p, 0.0001f);
+        }
+        if (server.Seen() && g.ask) {                // so Windows lets it through
+            g.ask = false;
+            Show([](DropGuestSnapshot& s) { s.ask = false; });
+        }
+    }
+    Show([](DropGuestSnapshot& s) { s.active = false; });
+}
+
+DWORD WINAPI ThreadProc(LPVOID) {
+    WSADATA w;
+    WSAStartup(MAKEWORD(2, 2), &w);
+    CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    HANDLE waits[] = {g_stopEvent, g_wake};
+    while (!Stopping()) {
+        std::vector<std::wstring> paths;
+        {
+            std::lock_guard lock(g_guestMutex);
+            paths.swap(g_next);
+        }
+        if (!paths.empty()) {
+            g_stopGuest = false;
+            Offer(paths);
+            continue;
+        }
+        if (WaitForMultipleObjects(2, waits, FALSE, INFINITE) != WAIT_OBJECT_0 + 1) break;
+    }
+    CoUninitialize();
+    WSACleanup();
+    return 0;
+}
+
+}  // namespace Guest
+
+// Any thread.
+void SendToFriend(std::vector<std::wstring> paths) {
+    {
+        std::lock_guard lock(Guest::g_guestMutex);
+        Guest::g_next = std::move(paths);
+    }
+    if (Guest::g_wake) SetEvent(Guest::g_wake);
+}
+void StopFriend() {
+    Guest::g_stopGuest = true;
+    std::lock_guard lock(g_stateMutex);
+    g_state.dropGuest.active = false;
+}
+
+DWORD WINAPI TransferThreadProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    WSADATA w;
+    WSAStartup(MAKEWORD(2, 2), &w);
+    LoadRows();
+    SweepOutbox();
+    PairKeys keys;
+    double nextSync = 0.0;
+    double nextPing = 0.0;
+    double nextSend = 0.0;
+    int syncBackoff = 0;
+
+    for (;;) {
+        const double now = NowSeconds();
+        double wait = std::min(std::min(nextSync, nextPing), nextSend) - now;
+        wait = Clamp(float(wait), 0.0f, float(kSafetySyncSeconds));
+        HANDLE waits[2] = {g_stopEvent, g_dropWakeEvent};
+        const DWORD r = WaitForMultipleObjects(2, waits, FALSE, DWORD(wait * 1000.0));
+        if (r == WAIT_OBJECT_0) break;
+        const bool woken = (r == WAIT_OBJECT_0 + 1);
+
+        const Settings s = GetSettingsCopy();
+        bool changed = false;
+        RefreshSession(s, &keys, &changed);
+
+        bool pair = false, unpair = false, byPhone = false, resumed = false;
+        {
+            std::lock_guard lock(g_mutex);
+            pair = std::exchange(g_pairRequested, false);
+            unpair = std::exchange(g_unpairRequested, false);
+            byPhone = std::exchange(g_unpairedByPhone, false);
+            resumed = std::exchange(g_resumed, false);
+        }
+        if (unpair) {
+            DoUnpair(s, &keys, byPhone);
+            continue;
+        }
+        if (pair) DoPairing(s, &keys);
+        if (resumed) {  // after sleep the old connections are usually dead
+            g_socket.Abort();
+            g_link.Abort();
+            if (g_dropLinkEvent) SetEvent(g_dropLinkEvent);
+        }
+        const Session sess = CurrentSession();
+
+        if (!sess.relay) {
+            nextSync = nextPing = NowSeconds() + kSafetySyncSeconds;
+        } else if (woken || changed || NowSeconds() >= nextSync) {
+            const DWORD st = SyncInbox(s, keys);
+            if (st == 401) {
+                // The relay forgot us (reset or unpaired elsewhere): register the same key again.
+                RelayClient c;
+                AuxClientScope cancellable(&c);
+                if (c.Open(sess.ep, &keys)) c.Register();
+            }
+            syncBackoff = st == 200 ? 0 : std::min(syncBackoff + 1, 6);
+            nextSync = NowSeconds() + (st == 200 ? kSafetySyncSeconds : double(5 << syncBackoff));
+        }
+
+        nextSend = NowSeconds() + kSafetySyncSeconds;
+        while (!Stopping() && g_dropReady) {
+            const uint64_t key = NextRow(g_linkUp || sess.relay, &nextSend);
+            if (!key) break;
+            SendRow(keys, key);
+            TakeOffRelay();
+        }
+        TakeOffRelay();
+
+        if (g_socket.Connected()) {
+            if (NowSeconds() - g_lastPong.load() > kPongTimeoutSeconds) {
+                g_socket.Abort();  // half-open connection: reconnect
+            } else if (NowSeconds() >= nextPing) {
+                g_socket.SendText("ping");
+            }
+        }
+        if (NowSeconds() >= nextPing) nextPing = NowSeconds() + kPingSeconds;
+    }
+
+    WSACleanup();
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+DWORD WINAPI SocketThreadProc(void*) {
+    DWORD backoff = 1000;
+    for (;;) {
+        const Session sess = CurrentSession();
+        const uint64_t gen = g_sessionGen.load();
+        if (!sess.relay) {
+            HANDLE waits[2] = {g_stopEvent, g_dropSocketEvent};
+            if (WaitForMultipleObjects(2, waits, FALSE, INFINITE) == WAIT_OBJECT_0) break;
+            continue;
+        }
+
+        PairKeys keys;
+        HttpClient http;
+        bool connected = false;
+        if (DeriveKeys(sess.pairId, sess.secret, &keys) && http.Open(sess.ep) &&
+            g_socket.Connect(http.session(), sess.ep, "/api/p/" + sess.pairId + "/ws?for=pc", keys.authToken)) {
+            if (g_sessionGen.load() != gen) {
+                g_socket.Abort();
+            } else {
+                connected = true;
+                backoff = 1000;
+                g_lastPong = NowSeconds();
+                PublishLink();
+                IslandDropWake();  // re-check the inbox after (re)connecting
+                SendSignal("status-request");  // the phone answers with its battery
+                std::string msg;
+                while (g_socket.ReceiveText(&msg)) {
+                    if (msg == "pong") {
+                        g_lastPong = NowSeconds();
+                        continue;
+                    }
+                    Json j;
+                    if (!ParseJson(msg, &j)) continue;
+                    const std::string type = j.Str("type");
+                    if (type == "new") {
+                        IslandDropWake();
+                    } else if (type == "paired") {
+                        PhoneConfirmed(std::wstring());
+                    } else if (type == "signal") {
+                        HandleSignal(keys, j.Str("data"));
+                    } else if (type == "signal-sent") {
+                        // Nobody on the phone side got the ring: say so now instead of after the timeout.
+                        if (j.Num("delivered", 1) == 0 && g_ringPending.exchange(false)) {
+                            SetPill(DropMode::Error, L"Your phone isn't connected",
+                                    L"Ringing needs the Island app running on the phone, online", 6.0);
+                        }
+                    }
+                }
+                g_socket.Abort();
+                PublishLink();
+            }
+        } else if (g_socket.LastStatus() == 401) {
+            IslandDropWake();  // transfer thread re-registers
+        }
+
+        if (Stopping()) break;
+        HANDLE waits[2] = {g_stopEvent, g_dropSocketEvent};
+        if (WaitForMultipleObjects(2, waits, FALSE, connected ? 500 : backoff) == WAIT_OBJECT_0) break;
+        if (!connected) backoff = std::min<DWORD>(backoff * 2, 60000);
+    }
+    return 0;
+}
+
+// ── save / folder dialogs ────────────────────────────────────────────────────
+// File dialogs need an STA thread; the transfer thread is MTA and the menu runs on the island's window
+// thread, which must keep pumping. So each dialog gets its own thread, closed on unload.
+const CLSID kClsidFileOpenDialog = {0xDC1C5A9C, 0xE88A, 0x4DDE, {0xA5, 0xA1, 0x60, 0xF8, 0x2A, 0x20, 0xAE, 0xF7}};
+const CLSID kClsidFileSaveDialog = {0xC0B4E2F3, 0xBA21, 0x4773, {0x8D, 0xBA, 0x33, 0x5E, 0xC9, 0x46, 0xEB, 0x8B}};
+
+std::mutex g_dialogMutex;
+HANDLE g_saveDialogThread = nullptr;     // the transfer thread waits on it
+HANDLE g_folderDialogThread = nullptr;   // started from the menu, not waited on
+std::atomic<bool> g_dialogsClosing{false};
+
+struct SaveDialogJob {
+    std::wstring folder;
+    std::wstring name;
+    std::wstring result;
+};
+
+DWORD WINAPI SaveDialogProc(void* param) {
+    auto* job = static_cast<SaveDialogJob*>(param);
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+    {
+        ComPtr<IFileSaveDialog> dlg;
+        if (!g_dialogsClosing &&
+            SUCCEEDED(CoCreateInstance(kClsidFileSaveDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) {
+            dlg->SetTitle(L"Save the file from your phone");
+            // The name box expands %VARIABLES% when Save is pressed ("%APPDATA%.exe" would land outside
+            // the folder shown), so the phone's name is offered without them.
+            std::replace(job->name.begin(), job->name.end(), L'%', L'_');
+            dlg->SetFileName(job->name.c_str());
+            const size_t dot = job->name.find_last_of(L'.');
+            if (dot != std::wstring::npos && dot + 1 < job->name.size()) dlg->SetDefaultExtension(job->name.c_str() + dot + 1);
+            ComPtr<IShellItem> start;
+            if (SUCCEEDED(SHCreateItemFromParsingName(job->folder.c_str(), nullptr, IID_PPV_ARGS(&start)))) {
+                dlg->SetFolder(start.Get());
+            }
+            DWORD opts = 0;
+            dlg->GetOptions(&opts);
+            dlg->SetOptions(opts | FOS_FORCEFILESYSTEM | FOS_OVERWRITEPROMPT | FOS_NOREADONLYRETURN | FOS_PATHMUSTEXIST);
+            ComPtr<IShellItem> item;
+            PWSTR path = nullptr;
+            if (dlg->Show(nullptr) == S_OK && SUCCEEDED(dlg->GetResult(&item)) &&
+                SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path)) && path) {
+                job->result = path;
+            }
+            CoTaskMemFree(path);
+        }
+    }
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// Asks where to save `name` (starting in `folder`). Empty = cancelled. Blocks the calling thread.
+std::wstring AskSavePath(const std::wstring& folder, const std::wstring& name) {
+    static std::mutex oneAtATime;  // two threads receive
+    std::lock_guard one(oneAtATime);
+    SaveDialogJob job{folder, name, std::wstring()};
+    HANDLE t = nullptr;
+    {
+        std::lock_guard lock(g_dialogMutex);
+        if (g_dialogsClosing) return std::wstring();
+        t = CreateThread(nullptr, 0, SaveDialogProc, &job, 0, nullptr);
+        g_saveDialogThread = t;
+    }
+    if (!t) return std::wstring();
+    WaitForSingleObject(t, INFINITE);
+    {
+        std::lock_guard lock(g_dialogMutex);
+        g_saveDialogThread = nullptr;
+    }
+    CloseHandle(t);
+    return job.result;
+}
+
+DWORD WINAPI FolderDialogProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+    {
+        ComPtr<IFileOpenDialog> dlg;
+        if (!g_dialogsClosing &&
+            SUCCEEDED(CoCreateInstance(kClsidFileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) {
+            dlg->SetTitle(L"Where should files from your phone go?");
+            dlg->SetOkButtonLabel(L"Save files here");
+            ComPtr<IShellItem> start;
+            const std::wstring current = SaveFolder(GetSettingsCopy());
+            if (!current.empty() && SUCCEEDED(SHCreateItemFromParsingName(current.c_str(), nullptr, IID_PPV_ARGS(&start)))) {
+                dlg->SetFolder(start.Get());
+            }
+            DWORD opts = 0;
+            dlg->GetOptions(&opts);
+            dlg->SetOptions(opts | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST);
+            ComPtr<IShellItem> item;
+            PWSTR path = nullptr;
+            if (dlg->Show(nullptr) == S_OK && SUCCEEDED(dlg->GetResult(&item)) &&
+                SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path)) && path) {
+                Wh_SetStringValue(L"IslandDropFolder", path);
+                SetPill(DropMode::Info, L"Files from your phone go to", path, 5.0);
+            }
+            CoTaskMemFree(path);
+        }
+    }
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// "Send a file": any number of them.
+DWORD WINAPI SendDialogProc(void*) {
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED | COINIT_DISABLE_OLE1DDE);
+    std::vector<std::wstring> paths;
+    {
+        ComPtr<IFileOpenDialog> dlg;
+        if (!g_dialogsClosing &&
+            SUCCEEDED(CoCreateInstance(kClsidFileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dlg)))) {
+            dlg->SetTitle((L"Send to " + PhoneName()).c_str());
+            dlg->SetOkButtonLabel(L"Send");
+            DWORD opts = 0;
+            dlg->GetOptions(&opts);
+            dlg->SetOptions(opts | FOS_ALLOWMULTISELECT | FOS_FORCEFILESYSTEM | FOS_FILEMUSTEXIST);
+            ComPtr<IShellItemArray> items;
+            DWORD n = 0;
+            if (dlg->Show(nullptr) == S_OK && SUCCEEDED(dlg->GetResults(&items)) && SUCCEEDED(items->GetCount(&n))) {
+                for (DWORD i = 0; i < n && i < 200; ++i) {
+                    ComPtr<IShellItem> item;
+                    PWSTR path = nullptr;
+                    if (SUCCEEDED(items->GetItemAt(i, &item)) && SUCCEEDED(item->GetDisplayName(SIGDN_FILESYSPATH, &path)) && path) {
+                        paths.push_back(path);
+                    }
+                    CoTaskMemFree(path);
+                }
+            }
+        }
+    }
+    if (!paths.empty()) Enqueue({}, paths);
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+void OpenDialog(LPTHREAD_START_ROUTINE proc) {
+    std::lock_guard lock(g_dialogMutex);
+    if (g_dialogsClosing) return;
+    if (g_folderDialogThread) {
+        if (WaitForSingleObject(g_folderDialogThread, 0) == WAIT_TIMEOUT) return;  // already open
+        CloseHandle(g_folderDialogThread);
+    }
+    g_folderDialogThread = CreateThread(nullptr, 0, proc, nullptr, 0, nullptr);
+}
+void ChooseFolder() { OpenDialog(FolderDialogProc); }
+void ChooseFilesToSend() { OpenDialog(SendDialogProc); }
+
+BOOL CALLBACK CloseThreadWindow(HWND hwnd, LPARAM) {
+    PostMessageW(hwnd, WM_CLOSE, 0, 0);
+    return TRUE;
+}
+
+// Closes any open save / folder dialog (as if cancelled) and waits for its thread.
+void CloseDialogs() {
+    g_dialogsClosing = true;
+    HANDLE threads[2] = {};
+    {
+        std::lock_guard lock(g_dialogMutex);
+        // AskSavePath closes its handle as soon as the dialog thread ends, which can be while we are
+        // still waiting on it here: wait on a copy of our own, so a closed (or reused) handle is never
+        // waited on, nor its thread's windows sent WM_CLOSE.
+        if (g_saveDialogThread &&
+            !DuplicateHandle(GetCurrentProcess(), g_saveDialogThread, GetCurrentProcess(), &threads[0], 0,
+                             FALSE, DUPLICATE_SAME_ACCESS)) {
+            threads[0] = nullptr;
+        }
+        threads[1] = g_folderDialogThread;
+        g_folderDialogThread = nullptr;
+    }
+    for (HANDLE t : threads) {
+        if (!t) continue;
+        const DWORD id = GetThreadId(t);
+        for (int i = 0; i < 50 && WaitForSingleObject(t, 100) == WAIT_TIMEOUT; ++i) {
+            EnumThreadWindows(id, CloseThreadWindow, 0);
+        }
+        CloseHandle(t);
+    }
+}
+
+void Shutdown() {
+    CloseDialogs();
+    g_link.Stop();
+    g_fetchChannel.Stop();
+    g_sendChannel.Stop();
+    g_socket.Stop();
+    g_client.http().Cancel();
+    std::lock_guard lock(g_auxMutex);
+    if (g_auxClient) g_auxClient->http().Cancel();
+}
+
+}  // namespace IslandDrop
+
+std::wstring IslandDropSaveFolderLabel() {
+    std::wstring folder = IslandDrop::SaveFolder(GetSettingsCopy());
+    if (folder.size() > 42) folder = L"…" + folder.substr(folder.size() - 41);
+    return folder;
+}
+
+bool IslandDropAskWhere() {
+    return IslandDrop::AskWhereToSave(GetSettingsCopy());
+}
+
+void IslandDropChooseFolder() {
+    IslandDrop::ChooseFolder();
+}
+
+void IslandDropToggleAskWhere() {
+    Wh_SetIntValue(L"IslandDropAskWhere", IslandDropAskWhere() ? 0 : 1);
+}
+
+void IslandDropWake() {
+    if (g_dropWakeEvent) SetEvent(g_dropWakeEvent);
+}
+
+// The user looks at the Phone page or sends something: a phone that has been away for long is searched for quickly
+// again, as in the first minute, instead of at the next slow round. At most every 20 seconds.
+void IslandDropSeek() {
+    static std::atomic<ULONGLONG> last{0};
+    if (IslandDrop::g_linkUp || !g_dropLinkEvent) return;
+    const ULONGLONG now = GetTickCount64();
+    ULONGLONG before = last.load();
+    if ((before && now - before < 20000) || !last.compare_exchange_strong(before, now)) return;
+    SetEvent(g_dropLinkEvent);
+}
 
 // ── Copy a local file to the clipboard ──────────────────────────────────────
 // The image is decoded on a worker thread (a big image must never stall the island); the window thread only puts
@@ -42939,12 +53285,11 @@ std::deque<std::pair<std::wstring, bool>> g_clipCopyQueue;
 HANDLE g_clipCopyThread = nullptr;       // the worker, while one runs (StopThreads waits for it)
 bool g_clipCopyRunning = false;
 
-// A received image as top-down 32-bit BGRA, at most 8192 px on the long side (scaled down beyond that).
+// A received image as top-down 32-bit BGRA, upright, at most maxDim px on the long side (scaled down beyond that).
 // Refused: files over 50 MB, images declaring over 100 megapixels, and content that isn't the extension's format.
-bool DecodeImageFileBgra(const std::wstring& path, uint32_t* width, uint32_t* height, std::vector<uint8_t>* bgra) {
+bool DecodeImageFileBgra(const std::wstring& path, uint32_t* width, uint32_t* height, std::vector<uint8_t>* bgra, UINT maxDim = 8192) {
     constexpr uint64_t kMaxFileBytes = 50ull * 1024 * 1024;
     constexpr uint64_t kMaxPixels = 100ull * 1000 * 1000;
-    constexpr UINT kMaxDim = 8192;
     static const GUID kWebp = {0xe094b0e2, 0x67f2, 0x45b3, {0xb0, 0xea, 0x11, 0x53, 0x37, 0xca, 0x7c, 0xf3}};
     WIN32_FILE_ATTRIBUTE_DATA fa = {};
     if (!GetFileAttributesExW(path.c_str(), GetFileExInfoStandard, &fa) ||
@@ -42973,8 +53318,8 @@ bool DecodeImageFileBgra(const std::wstring& path, uint32_t* width, uint32_t* he
     UINT w = 0, h = 0;
     if (FAILED(frame->GetSize(&w, &h)) || w == 0 || h == 0 || uint64_t(w) * h > kMaxPixels) return false;
     ComPtr<IWICBitmapSource> source = frame;
-    if (w > kMaxDim || h > kMaxDim) {
-        const double scale = double(kMaxDim) / double(std::max(w, h));
+    if (w > maxDim || h > maxDim) {
+        const double scale = double(maxDim) / double(std::max(w, h));
         const UINT sw = std::max<UINT>(1, UINT(w * scale)), sh = std::max<UINT>(1, UINT(h * scale));
         ComPtr<IWICBitmapScaler> scaler;
         if (FAILED(factory->CreateBitmapScaler(&scaler)) ||
@@ -42984,6 +53329,26 @@ bool DecodeImageFileBgra(const std::wstring& path, uint32_t* width, uint32_t* he
         source = scaler;
         w = sw;
         h = sh;
+    }
+    // A phone stores a photo the way its sensor sees it and only notes how it was held.
+    ComPtr<IWICMetadataQueryReader> meta;
+    ComPtr<IWICBitmap> held;
+    if (IsEqualGUID(*format, GUID_ContainerFormatJpeg) && SUCCEEDED(frame->GetMetadataQueryReader(&meta))) {
+        PROPVARIANT v;
+        PropVariantInit(&v);
+        WICBitmapTransformOptions turn = WICBitmapTransformRotate0;
+        if (SUCCEEDED(meta->GetMetadataByName(L"/app1/ifd/{ushort=274}", &v)) && v.vt == VT_UI2) {
+            turn = v.uiVal == 3 ? WICBitmapTransformRotate180 : v.uiVal == 6 ? WICBitmapTransformRotate90
+                   : v.uiVal == 8 ? WICBitmapTransformRotate270 : WICBitmapTransformRotate0;
+        }
+        PropVariantClear(&v);
+        ComPtr<IWICBitmapFlipRotator> rotator;
+        // Rotating asks for the pixels in an order a JPEG can't give: decode it once first.
+        if (turn != WICBitmapTransformRotate0 && SUCCEEDED(factory->CreateBitmapFromSource(source.Get(), WICBitmapCacheOnLoad, &held)) &&
+            SUCCEEDED(factory->CreateBitmapFlipRotator(&rotator)) && SUCCEEDED(rotator->Initialize(held.Get(), turn))) {
+            source = rotator;
+            if (turn != WICBitmapTransformRotate180) std::swap(w, h);
+        }
     }
     ComPtr<IWICFormatConverter> converter;
     if (FAILED(factory->CreateFormatConverter(&converter)) ||
@@ -43034,6 +53399,391 @@ bool EncodePngBytes(uint32_t width, uint32_t height, const std::vector<uint8_t>&
     return ok;
 }
 
+namespace IslandDrop {
+PixelsRef AsPicture(uint32_t w, uint32_t h, std::vector<uint8_t>&& bgra) {
+    BitmapPixels px;
+    px.width = w;
+    px.height = h;
+    px.bgra = std::move(bgra);
+    px.generation = ++g_artGenerationCounter;
+    return PixelsRef(std::move(px));
+}
+
+PixelsRef PictureOfFile(const std::wstring& path, UINT longSide) {
+    uint32_t w = 0, h = 0;
+    std::vector<uint8_t> bgra;
+    try {
+        if (!ClipCore::IsPastableImage(path) || !DecodeImageFileBgra(path, &w, &h, &bgra, longSide)) return PixelsRef();
+    } catch (const std::bad_alloc&) {
+        return PixelsRef();
+    }
+    return AsPicture(w, h, std::move(bgra));
+}
+
+// Videos get the picture File Explorer shows. Never asked for something that just arrived: that would run a video
+// codec on it before anyone chose to open it.
+PixelsRef PictureOfOwnFile(const std::wstring& path, UINT longSide) {
+    if (MimeForName(path).rfind("video/", 0) != 0) return PictureOfFile(path, longSide);
+    ComPtr<IShellItemImageFactory> shell;
+    HBITMAP bmp = nullptr;
+    if (FAILED(SHCreateItemFromParsingName(path.c_str(), nullptr, IID_PPV_ARGS(&shell))) ||
+        FAILED(shell->GetImage(SIZE{LONG(longSide), LONG(longSide)}, SIIGBF_THUMBNAILONLY, &bmp)) || !bmp) {
+        return PixelsRef();
+    }
+    BITMAP b = {};
+    PixelsRef out;
+    if (GetObjectW(bmp, sizeof(b), &b) && b.bmWidth > 0 && b.bmHeight > 0 && b.bmWidth <= 1024 && b.bmHeight <= 1024) {
+        BITMAPINFO info = {};
+        info.bmiHeader = {sizeof(BITMAPINFOHEADER), b.bmWidth, -b.bmHeight, 1, 32, BI_RGB, 0, 0, 0, 0, 0};
+        std::vector<uint8_t> bgra(size_t(b.bmWidth) * b.bmHeight * 4);
+        HDC dc = GetDC(nullptr);
+        const bool ok = GetDIBits(dc, bmp, 0, UINT(b.bmHeight), bgra.data(), &info, DIB_RGB_COLORS) == b.bmHeight;
+        ReleaseDC(nullptr, dc);
+        for (size_t i = 3; i < bgra.size(); i += 4) bgra[i] = 255;
+        if (ok) out = AsPicture(uint32_t(b.bmWidth), uint32_t(b.bmHeight), std::move(bgra));
+    }
+    DeleteObject(bmp);
+    return out;
+}
+
+// The small picture the phone sends along: JPEG or PNG by its first bytes, nothing else, at most 512 px.
+PixelsRef PictureFromBytes(const std::vector<uint8_t>& image) {
+    if (image.size() < 16 || image.size() > kLanMaxThumb) return PixelsRef();
+    const bool jpeg = image[0] == 0xFF && image[1] == 0xD8 && image[2] == 0xFF;
+    const bool png = memcmp(image.data(), "\x89PNG\r\n\x1a\n", 8) == 0;
+    if (!jpeg && !png) return PixelsRef();
+    ComPtr<IWICImagingFactory> factory;
+    ComPtr<IWICStream> stream;
+    ComPtr<IWICBitmapDecoder> decoder;
+    ComPtr<IWICBitmapFrameDecode> frame;
+    ComPtr<IWICFormatConverter> converter;
+    UINT w = 0, h = 0;
+    if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&factory))) ||
+        FAILED(factory->CreateStream(&stream)) ||
+        FAILED(stream->InitializeFromMemory(const_cast<BYTE*>(image.data()), DWORD(image.size()))) ||
+        FAILED(factory->CreateDecoder(jpeg ? GUID_ContainerFormatJpeg : GUID_ContainerFormatPng, nullptr, &decoder)) ||
+        FAILED(decoder->Initialize(stream.Get(), WICDecodeMetadataCacheOnDemand)) || FAILED(decoder->GetFrame(0, &frame)) ||
+        FAILED(frame->GetSize(&w, &h)) || w == 0 || h == 0 || w > 512 || h > 512 || FAILED(factory->CreateFormatConverter(&converter)) ||
+        FAILED(converter->Initialize(frame.Get(), GUID_WICPixelFormat32bppBGRA, WICBitmapDitherTypeNone, nullptr, 0.0, WICBitmapPaletteTypeCustom))) {
+        return PixelsRef();
+    }
+    std::vector<uint8_t> bgra(size_t(w) * h * 4);
+    if (FAILED(converter->CopyPixels(nullptr, w * 4, UINT(bgra.size()), bgra.data()))) return PixelsRef();
+    return AsPicture(w, h, std::move(bgra));
+}
+
+// A page of a scan: a JPEG of the phone's camera, made smaller.
+PixelsRef PictureOfPage(const std::vector<uint8_t>& jpeg, UINT longSide) {
+    if (jpeg.size() < 16 || jpeg[0] != 0xFF || jpeg[1] != 0xD8 || jpeg[2] != 0xFF) return PixelsRef();
+    ComPtr<IWICImagingFactory> factory;
+    ComPtr<IWICStream> stream;
+    ComPtr<IWICBitmapDecoder> decoder;
+    ComPtr<IWICBitmapFrameDecode> frame;
+    ComPtr<IWICBitmapScaler> scaler;
+    ComPtr<IWICFormatConverter> converter;
+    UINT w = 0, h = 0;
+    if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&factory))) ||
+        FAILED(factory->CreateStream(&stream)) || FAILED(stream->InitializeFromMemory(const_cast<BYTE*>(jpeg.data()), DWORD(jpeg.size()))) ||
+        FAILED(factory->CreateDecoder(GUID_ContainerFormatJpeg, nullptr, &decoder)) ||
+        FAILED(decoder->Initialize(stream.Get(), WICDecodeMetadataCacheOnDemand)) || FAILED(decoder->GetFrame(0, &frame)) ||
+        FAILED(frame->GetSize(&w, &h)) || w == 0 || h == 0 || w > 8192 || h > 8192) {
+        return PixelsRef();
+    }
+    const double k = std::min(1.0, double(longSide) / double(std::max(w, h)));
+    w = std::max<UINT>(1, UINT(w * k)), h = std::max<UINT>(1, UINT(h * k));
+    if (FAILED(factory->CreateBitmapScaler(&scaler)) || FAILED(scaler->Initialize(frame.Get(), w, h, WICBitmapInterpolationModeFant)) ||
+        FAILED(factory->CreateFormatConverter(&converter)) ||
+        FAILED(converter->Initialize(scaler.Get(), GUID_WICPixelFormat32bppBGRA, WICBitmapDitherTypeNone, nullptr, 0.0, WICBitmapPaletteTypeCustom))) {
+        return PixelsRef();
+    }
+    std::vector<uint8_t> bgra(size_t(w) * h * 4);
+    if (FAILED(converter->CopyPixels(nullptr, w * 4, UINT(bgra.size()), bgra.data()))) return PixelsRef();
+    return AsPicture(w, h, std::move(bgra));
+}
+
+// The app puts its photos into the PDF as they are, each after a line that says how long it is: no PDF reader needed.
+std::vector<PixelsRef> ScanPictures(const std::wstring& pdf, UINT longSide) {
+    std::vector<PixelsRef> out;
+    HANDLE f = CreateFileW(pdf.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_SEQUENTIAL_SCAN, nullptr);
+    if (f == INVALID_HANDLE_VALUE) return out;
+    static constexpr std::string_view kMark = "/Filter/DCTDecode/Length ";
+    try {
+        std::string text(16384, '\0');
+        LONGLONG at = 0;
+        while (out.size() < 3) {
+            LARGE_INTEGER to;
+            to.QuadPart = at;
+            DWORD got = 0;
+            if (!SetFilePointerEx(f, to, nullptr, FILE_BEGIN) || !ReadFile(f, text.data(), DWORD(text.size()), &got, nullptr)) break;
+            const std::string_view seen(text.data(), got);
+            const size_t mark = seen.find(kMark), start = mark == seen.npos ? seen.npos : seen.find(">>stream\n", mark);
+            if (start == seen.npos || start - mark > 64) break;
+            size_t size = 0;
+            for (size_t i = mark + kMark.size(); i < start && seen[i] >= '0' && seen[i] <= '9' && size < 100'000'000; ++i) size = size * 10 + size_t(seen[i] - '0');
+            if (size < 16 || size > 30'000'000) break;
+            std::vector<uint8_t> jpeg(size);
+            to.QuadPart = at + LONGLONG(start) + 9;
+            if (!SetFilePointerEx(f, to, nullptr, FILE_BEGIN) || !ReadFile(f, jpeg.data(), DWORD(size), &got, nullptr) || got != size) break;
+            PixelsRef page = PictureOfPage(jpeg, longSide);
+            if (!page) break;
+            out.push_back(std::move(page));
+            at = to.QuadPart + LONGLONG(size);
+        }
+    } catch (const std::bad_alloc&) {
+    }
+    CloseHandle(f);
+    return out;
+}
+
+// A picture as a PDF of one page next to it. The new file's path, or "".
+std::wstring SavePictureAsPdf(const std::wstring& path) {
+    uint32_t w = 0, h = 0;
+    std::vector<uint8_t> bgra;
+    try {
+        if (!DecodeImageFileBgra(path, &w, &h, &bgra, 4000) || !w || !h) return std::wstring();
+        // 24-bit, see-through parts white.
+        const size_t stride = (size_t(w) * 3 + 3) & ~size_t(3);
+        std::vector<uint8_t> bgr(stride * h);
+        for (uint32_t y = 0; y < h; ++y) {
+            const uint8_t* from = bgra.data() + size_t(y) * w * 4;
+            uint8_t* to = bgr.data() + stride * y;
+            for (uint32_t x = 0; x < w; ++x, from += 4, to += 3) {
+                for (int c = 0; c < 3; ++c) to[c] = uint8_t((from[c] * from[3] + 255 * (255 - from[3]) + 127) / 255);
+            }
+        }
+        bgra = std::vector<uint8_t>();
+        ComPtr<IWICImagingFactory> factory;
+        ComPtr<IStream> stream;
+        ComPtr<IWICBitmapEncoder> encoder;
+        ComPtr<IWICBitmapFrameEncode> frame;
+        ComPtr<IPropertyBag2> bag;
+        WICPixelFormatGUID format = GUID_WICPixelFormat24bppBGR;
+        PROPBAG2 name = {};
+        wchar_t quality[] = L"ImageQuality";
+        name.pstrName = quality;
+        VARIANT v = {};
+        v.vt = VT_R4;
+        v.fltVal = 0.9f;
+        HGLOBAL mem = nullptr;
+        STATSTG stat = {};
+        if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&factory))) ||
+            FAILED(CreateStreamOnHGlobal(nullptr, TRUE, &stream)) || FAILED(factory->CreateEncoder(GUID_ContainerFormatJpeg, nullptr, &encoder)) ||
+            FAILED(encoder->Initialize(stream.Get(), WICBitmapEncoderNoCache)) || FAILED(encoder->CreateNewFrame(&frame, &bag)) ||
+            FAILED(bag->Write(1, &name, &v)) || FAILED(frame->Initialize(bag.Get())) || FAILED(frame->SetSize(w, h)) ||
+            FAILED(frame->SetPixelFormat(&format)) || !IsEqualGUID(format, GUID_WICPixelFormat24bppBGR) ||
+            FAILED(frame->WritePixels(h, UINT(stride), UINT(bgr.size()), bgr.data())) || FAILED(frame->Commit()) || FAILED(encoder->Commit()) ||
+            FAILED(GetHGlobalFromStream(stream.Get(), &mem)) || FAILED(stream->Stat(&stat, STATFLAG_NONAME))) {
+            return std::wstring();
+        }
+        const char* bytes = static_cast<const char*>(GlobalLock(mem));
+        if (!bytes) return std::wstring();
+        const std::string jpeg(bytes, size_t(stat.cbSize.QuadPart));
+        GlobalUnlock(mem);
+        // As long as A4, whatever its shape: no white edges.
+        const auto number = [](double x) {
+            const long n = std::lround(x * 100);
+            return std::to_string(n / 100) + "." + std::to_string(n / 10 % 10) + std::to_string(n % 10);
+        };
+        const double k = 841.89 / double(std::max(w, h));
+        const std::string pw = number(w * k), ph = number(h * k), draw = "q " + pw + " 0 0 " + ph + " 0 0 cm /P Do Q";
+        std::string pdf = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+        size_t starts[5] = {};
+        const auto object = [&](int n, const std::string& body) {
+            starts[n - 1] = pdf.size();
+            pdf += std::to_string(n) + " 0 obj\n" + body;
+        };
+        object(1, "<</Type/Catalog/Pages 2 0 R>>\nendobj\n");
+        object(2, "<</Type/Pages/Count 1/Kids[3 0 R]>>\nendobj\n");
+        object(3, "<</Type/Page/Parent 2 0 R/MediaBox[0 0 " + pw + " " + ph + "]/Contents 4 0 R/Resources<</XObject<</P 5 0 R>>>>>>\nendobj\n");
+        object(4, "<</Length " + std::to_string(draw.size()) + ">>stream\n" + draw + "\nendstream\nendobj\n");
+        object(5, "<</Type/XObject/Subtype/Image/Width " + std::to_string(w) + "/Height " + std::to_string(h) +
+                      "/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length " + std::to_string(jpeg.size()) + ">>stream\n");
+        pdf += jpeg + "\nendstream\nendobj\n";
+        const size_t table = pdf.size();
+        pdf += "xref\n0 6\n0000000000 65535 f \n";
+        for (const size_t at : starts) {
+            const std::string n = std::to_string(at);
+            pdf += std::string(10 - std::min<size_t>(10, n.size()), '0') + n + " 00000 n \n";
+        }
+        pdf += "trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n" + std::to_string(table) + "\n%%EOF\n";
+
+        const size_t slash = path.find_last_of(L'\\'), dot = path.find_last_of(L'.');
+        if (slash == std::wstring::npos) return std::wstring();
+        const std::wstring stem = path.substr(slash + 1, dot == std::wstring::npos || dot < slash ? std::wstring::npos : dot - slash - 1);
+        std::wstring to;
+        HANDLE f = INVALID_HANDLE_VALUE;
+        for (int i = 0; i < 5 && f == INVALID_HANDLE_VALUE; ++i) {
+            to = UniquePath(path.substr(0, slash), stem + L".pdf");
+            f = CreateFileW(to.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+        }
+        if (f == INVALID_HANDLE_VALUE) return std::wstring();
+        DWORD wrote = 0;
+        const bool ok = WriteFile(f, pdf.data(), DWORD(pdf.size()), &wrote, nullptr) && wrote == pdf.size();
+        CloseHandle(f);
+        if (!ok) {
+            DeleteFileW(to.c_str());
+            return std::wstring();
+        }
+        MarkFromInternet(to);
+        return to;
+    } catch (const std::bad_alloc&) {
+        return std::wstring();
+    }
+}
+
+// Save PDF: on its own thread, one at a time (a large photo takes a moment).
+struct PdfJob {
+    uint64_t owner;
+    std::wstring path;
+};
+DWORD WINAPI PdfThreadProc(LPVOID param) {
+    const std::unique_ptr<PdfJob> job(static_cast<PdfJob*>(param));
+    const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    const std::wstring saved = SavePictureAsPdf(job->path);
+    {
+        std::lock_guard lock(g_stateMutex);
+        DropSnapshot& d = g_state.drop;
+        if (d.active && d.owner == job->owner) {
+            d.pdf = saved.empty() ? DropSnapshot::Pdf::Failed : DropSnapshot::Pdf::Saved;
+            if (!saved.empty()) d.paths = {saved};   // Folder shows the new file
+            d.expiresAt = NowSeconds() + 6.0;
+        }
+    }
+    g_layoutDirty = true;
+    if (HWND hwnd = ::g_hwnd) PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+    if (SUCCEEDED(co)) CoUninitialize();
+    return 0;
+}
+
+// Window thread.
+void SavePdf() {
+    if (g_dropPdfThread) {
+        if (WaitForSingleObject(g_dropPdfThread, 0) != WAIT_OBJECT_0) return;
+        CloseHandle(g_dropPdfThread);
+        g_dropPdfThread = nullptr;
+    }
+    std::unique_ptr<PdfJob> job;
+    {
+        std::lock_guard lock(g_stateMutex);
+        DropSnapshot& d = g_state.drop;
+        if (!d.active || !d.card || d.path.empty() || d.pdf == DropSnapshot::Pdf::Saving || d.pdf == DropSnapshot::Pdf::Saved) return;
+        job.reset(new PdfJob{d.owner, d.path});
+        d.pdf = DropSnapshot::Pdf::Saving;
+        d.expiresAt = NowSeconds() + 20.0;
+    }
+    UsedHere(job->path);
+    g_dropPdfThread = CreateThread(nullptr, 0, PdfThreadProc, job.get(), 0, nullptr);
+    if (g_dropPdfThread) job.release();
+}
+
+// The printed words in a picture, with Windows' own text recognition: nothing leaves the PC.
+std::wstring WordsIn(uint32_t w, uint32_t h, const std::vector<uint8_t>& bgra) {
+#if __has_include(<winrt/Windows.Media.Ocr.h>)
+    namespace img = winrt::Windows::Graphics::Imaging;
+    using winrt::Windows::Foundation::AsyncStatus;
+    try {
+        const auto engine = winrt::Windows::Media::Ocr::OcrEngine::TryCreateFromUserProfileLanguages();
+        if (!engine || std::max(w, h) > winrt::Windows::Media::Ocr::OcrEngine::MaxImageDimension()) return std::wstring();
+        winrt::Windows::Storage::Streams::DataWriter writer;
+        writer.WriteBytes(winrt::array_view<const uint8_t>(bgra.data(), bgra.data() + bgra.size()));
+        const auto bitmap = img::SoftwareBitmap::CreateCopyFromBuffer(writer.DetachBuffer(), img::BitmapPixelFormat::Bgra8, int32_t(w), int32_t(h), img::BitmapAlphaMode::Ignore);
+        const auto work = engine.RecognizeAsync(bitmap);
+        const double start = NowSeconds();
+        while (work.Status() == AsyncStatus::Started) {
+            if (Stopping() || NowSeconds() - start > DropLayout::kReadSeconds) {
+                work.Cancel();
+                return std::wstring();
+            }
+            Sleep(10);
+        }
+        if (work.Status() != AsyncStatus::Completed) return std::wstring();
+        std::wstring out;
+        size_t letters = 0;
+        for (const auto& line : work.GetResults().Lines()) {
+            const winrt::hstring text = line.Text();
+            if (!out.empty()) out += L"\r\n";
+            out.append(text.c_str(), text.size());
+            for (const wchar_t c : text) letters += iswalnum(c) != 0;
+        }
+        return letters >= 10 && out.size() < 200'000 ? out : std::wstring();   // fewer: specks that look like letters
+    } catch (...) {
+        return std::wstring();
+    }
+#else
+    return std::wstring();
+#endif
+}
+
+// What is in a photo: its words, and the web link of a QR code.
+void LookInto(const std::wstring& path, std::wstring* words, std::wstring* code) {
+    try {
+        uint32_t w = 0, h = 0;
+        std::vector<uint8_t> bgra;
+        if (!DecodeImageFileBgra(path, &w, &h, &bgra, 2000) || !w || !h) return;
+        *words = WordsIn(w, h, bgra);
+        // Codes are big in a photo: a smaller picture is enough, and quicker.
+        const uint32_t step = std::max(w, h) > 1400 ? 2 : 1, gw = w / step, gh = h / step;
+        std::vector<uint8_t> gray(size_t(gw) * gh);
+        for (uint32_t y = 0; y < gh; ++y) {
+            for (uint32_t x = 0; x < gw; ++x) {
+                uint32_t sum = 0;
+                for (uint32_t k = 0; k < step * step; ++k) {
+                    const uint8_t* p = &bgra[(size_t(y * step + k / step) * w + x * step + k % step) * 4];
+                    sum += p[0] * 29u + p[1] * 150u + p[2] * 77u;
+                }
+                gray[size_t(y) * gw + x] = uint8_t(sum / (256 * step * step));
+            }
+        }
+        std::string bytes;
+        if (!Stopping() && ReadQr(gray, int(gw), int(gh), &bytes) && bytes.size() <= 2048) {
+            const std::wstring link = FromUtf8(bytes);
+            if (IsSafeAutoOpenLink(link) && link.find(L'@') == std::wstring::npos) *code = link;
+        }
+    } catch (const std::bad_alloc&) {
+    }
+}
+
+// Receiving thread, once the photo's card is up.
+void ReadPhoto(uint64_t owner, const std::wstring& path) {
+    std::wstring words, code;
+    LookInto(path, &words, &code);
+    {
+        std::lock_guard lock(g_stateMutex);
+        DropSnapshot& d = g_state.drop;
+        if (!d.active || d.owner != owner || d.read != DropSnapshot::Read::Looking) return;
+        d.read = DropSnapshot::Read::Done;
+        const double now = NowSeconds();
+        if (now - d.since < DropLayout::kReadSeconds) d.words = std::move(words), d.code = std::move(code), d.readAt = now;
+        else d.readAt = d.since + DropLayout::kReadSeconds;   // too late: the other buttons are there already
+    }
+    g_layoutDirty = true;
+    if (HWND hwnd = ::g_hwnd) PostMessageW(hwnd, WM_APP_NEW_EVENT, 0, 0);
+}
+
+std::vector<uint8_t> SmallPng(const BitmapPixels& from, UINT longSide) {
+    std::vector<uint8_t> png;
+    if (!from.width || !from.height || from.bgra.size() < size_t(from.width) * from.height * 4) return png;
+    const double k = std::min(1.0, double(longSide) / double(std::max(from.width, from.height)));
+    const UINT w = std::max<UINT>(1, UINT(from.width * k)), h = std::max<UINT>(1, UINT(from.height * k));
+    std::vector<uint8_t> bgra(size_t(w) * h * 4);
+    for (UINT y = 0; y < h; ++y) {
+        const UINT y0 = y * from.height / h, y1 = std::max(y0 + 1, (y + 1) * from.height / h);
+        for (UINT x = 0; x < w; ++x) {
+            const UINT x0 = x * from.width / w, x1 = std::max(x0 + 1, (x + 1) * from.width / w);
+            uint32_t sum[4] = {}, n = 0;
+            for (UINT sy = y0; sy < y1; ++sy) {
+                for (UINT sx = x0; sx < x1; ++sx, ++n) {
+                    for (int c = 0; c < 4; ++c) sum[c] += from.bgra[(size_t(sy) * from.width + sx) * 4 + size_t(c)];
+                }
+            }
+            for (int c = 0; c < 4; ++c) bgra[(size_t(y) * w + x) * 4 + size_t(c)] = uint8_t(sum[c] / n);
+        }
+    }
+    if (!EncodePngBytes(w, h, bgra, &png) || png.size() > kLanMaxThumb) png.clear();
+    return png;
+}
+}  // namespace IslandDrop
+
 // Worker thread: builds each queued payload, hands it to the window thread, and ends when the queue is empty.
 DWORD WINAPI ClipCopyThreadProc(void*) {
     const HRESULT co = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
@@ -43076,7 +53826,7 @@ DWORD WINAPI ClipCopyThreadProc(void*) {
 bool CopyFileToClipboard(HWND, const std::wstring& path, bool quiet) {
     if (GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES) {
         const size_t slash = path.find_last_of(L"\\/");
-        LocalTransfer::SetPill(DropMode::Error, slash == std::wstring::npos ? path : path.substr(slash + 1),
+        IslandDrop::SetPill(DropMode::Error, slash == std::wstring::npos ? path : path.substr(slash + 1),
                             L"That file was moved or deleted", 5.0);
         return false;
     }
@@ -43158,9 +53908,9 @@ void ApplyClipboardPayload(HWND hwnd, const ClipPayload& p) {
         CloseClipboard();
     }
     if (!ok) {
-        LocalTransfer::SetPill(DropMode::Error, name, L"Couldn't copy it · the clipboard is busy, try again", 5.0);
+        IslandDrop::SetPill(DropMode::Error, name, L"Couldn't copy it · the clipboard is busy, try again", 5.0);
     } else if (!p.quiet) {
-        LocalTransfer::SetPill(DropMode::Info, name, p.dib.empty() ? L"Copied · paste it in a folder, chat or mail"
+        IslandDrop::SetPill(DropMode::Info, name, p.dib.empty() ? L"Copied · paste it in a folder, chat or mail"
                                                                 : L"Copied · paste anywhere", 4.0);
     }
 }
@@ -43205,6 +53955,10 @@ bool WritePngFile(const BitmapPixels& px, const std::wstring& path) {
     return ok;
 }
 
+// A copied image (Win+Shift+S, "Copy image" in a browser) as a PNG in the outbox, or "" if there is none.
+std::wstring SaveClipboardImagePng(HWND hwnd, bool* tooBig) {
+    return SaveClipboardImageIn(hwnd, IslandDrop::OutboxDir(), tooBig);
+}
 
 // A copied image as "Image <date> <time>.png" in `dir`, or "" if there is none.
 // The pixels come from the system's own CF_BITMAP conversion, so no clipboard header is parsed here.
@@ -43246,6 +54000,68 @@ std::wstring SaveClipboardImageIn(HWND hwnd, const std::wstring& dir, bool* tooB
     return path;
 }
 
+// ── Sending to the phone from the File Tray and the Clipboard tab ────────────
+// A file goes as itself; a folder as the files in it (and in its folders), each on its own, at most kMaxFiles in
+// all, never zipped. True if a folder had more than that.
+bool AppendSendableFiles(const std::wstring& path, std::vector<std::wstring>* out, int depth = 0) {
+    constexpr size_t kMaxFiles = 100;
+    const DWORD attrs = GetFileAttributesW(path.c_str());
+    if (attrs == INVALID_FILE_ATTRIBUTES || !(attrs & FILE_ATTRIBUTE_DIRECTORY)) {
+        if (out->size() >= kMaxFiles) return true;
+        out->push_back(path);  // a file that's gone is reported by the send itself
+        return false;
+    }
+    if (depth > 8 || (attrs & FILE_ATTRIBUTE_REPARSE_POINT)) return false;
+    bool more = false;
+    WIN32_FIND_DATAW fd = {};
+    HANDLE find = FindFirstFileExW((path + L"\\*").c_str(), FindExInfoBasic, &fd, FindExSearchNameMatch, nullptr,
+                                   FIND_FIRST_EX_LARGE_FETCH);
+    if (find == INVALID_HANDLE_VALUE) return false;
+    do {
+        if (wcscmp(fd.cFileName, L".") == 0 || wcscmp(fd.cFileName, L"..") == 0) continue;
+        if (fd.dwFileAttributes & (FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM)) continue;
+        more = AppendSendableFiles(path + L"\\" + fd.cFileName, out, depth + 1) || more;
+        if (more) break;
+    } while (FindNextFileW(find, &fd));
+    FindClose(find);
+    return more;
+}
+
+// Queues texts and files for the phone. False (with a pill saying why) when Island Drop can't send now.
+bool QueueForPhone(std::vector<std::wstring> texts, const std::vector<std::wstring>& paths) {
+    if (!GetSettingsCopy().islandDrop) {
+        IslandDrop::SetPill(DropMode::Info, L"Island Drop is off", L"Turn it on in the mod's settings first", 5.0);
+        return false;
+    }
+    texts.erase(std::remove_if(texts.begin(), texts.end(), [](const std::wstring& t) {
+        return t.find_first_not_of(L" \t\r\n") == std::wstring::npos || IslandDrop::ToUtf8(t).size() > 1024 * 1024;
+    }), texts.end());
+    if (texts.empty() && paths.empty()) {
+        IslandDrop::SetPill(DropMode::Info, L"Nothing to send", L"Over 1 MB of text? Save it as a file and send that", 4.0);
+        return false;
+    }
+    return IslandDrop::Enqueue(std::move(texts), paths);
+}
+
+// File Tray header: the picked items, or everything, each as its own file or text.
+void FileTraySendToPhone() {
+    std::vector<std::wstring> texts, paths, folders;
+    {
+        std::lock_guard lock(g_stateMutex);
+        bool anyPicked = false;
+        for (const FileTrayItem& item : g_state.fileTrayItems) anyPicked = anyPicked || item.selected;
+        for (const FileTrayItem& item : g_state.fileTrayItems) {
+            if (anyPicked && !item.selected) continue;
+            if (item.isText) texts.push_back(item.text);
+            else folders.push_back(item.path);
+        }
+    }
+    bool more = false;
+    for (const std::wstring& p : folders) more = AppendSendableFiles(p, &paths) || more;
+    if (QueueForPhone(std::move(texts), paths) && more) {
+        IslandDrop::SetPill(DropMode::Info, L"Sending the first 100 files", L"Zip a bigger folder to send all of it", 5.0);
+    }
+}
 
 // ── Clipboard tab (Modules.ClipboardTab) ─────────────────────────────────────
 // What was copied today, newest first: text, pictures and file lists. It lives in <storage>\Clipboard:
@@ -43435,7 +54251,7 @@ void ClipHistoryLoad() {
     std::vector<ClipRow> rows;
     std::vector<std::wstring> keep;
     for (ClipCore::ClipItem& item : items) {
-        if (item.at < today) continue;
+        if (item.at < today && !item.pinned) continue;
         ClipRow row;
         if (item.kind == ClipCore::ClipKind::Image) {
             if (item.paths.size() != 2 || !Owned(dir, item.paths[0]) || !Owned(dir, item.paths[1]) ||
@@ -43594,6 +54410,26 @@ void ClipHistoryCapture(HWND hwnd) {
     g_layoutDirty = true;
 }
 
+// Several files at once, as Explorer would copy them.
+bool CopyFilesToClipboard(HWND hwnd, const std::vector<std::wstring>& paths) {
+    const std::vector<uint8_t> blob = ClipCore::DropFilesBlob(paths);
+    if (blob.empty() || !OpenClipboardRetry(hwnd)) return false;
+    bool ok = false;
+    if (EmptyClipboard()) {
+        if (HGLOBAL mem = GlobalAlloc(GMEM_MOVEABLE, blob.size())) {
+            if (void* dst = GlobalLock(mem)) {
+                memcpy(dst, blob.data(), blob.size());
+                GlobalUnlock(mem);
+                ok = SetClipboardData(CF_HDROP, mem) != nullptr;
+            }
+            if (!ok) GlobalFree(mem);
+        }
+    }
+    CloseClipboard();
+    if (ok) g_ownClipboardSeq.store(GetClipboardSequenceNumber());  // our own change: no pill, no new entry, no sync
+    return ok;
+}
+
 // A click on a row: that entry goes back on the clipboard (the list keeps its order, so the row stays put).
 void ClipCopyBack(HWND hwnd, uint64_t id) {
     ClipCore::ClipItem item;
@@ -43614,22 +54450,11 @@ void ClipCopyBack(HWND hwnd, uint64_t id) {
         ok = true;
     } else if (item.kind == ClipCore::ClipKind::Image && !item.paths.empty()) {
         ok = CopyFileToClipboard(hwnd, item.paths[0], true);  // as a picture and as a PNG file (no pill: the row says it)
-    } else if (item.kind == ClipCore::ClipKind::Files && OpenClipboardRetry(hwnd)) {
-        const std::vector<uint8_t> blob = ClipCore::DropFilesBlob(item.paths);
-        if (!blob.empty() && EmptyClipboard()) {
-            if (HGLOBAL mem = GlobalAlloc(GMEM_MOVEABLE, blob.size())) {
-                if (void* dst = GlobalLock(mem)) {
-                    memcpy(dst, blob.data(), blob.size());
-                    GlobalUnlock(mem);
-                    ok = SetClipboardData(CF_HDROP, mem) != nullptr;
-                }
-                if (!ok) GlobalFree(mem);
-            }
-        }
-        CloseClipboard();
+    } else if (item.kind == ClipCore::ClipKind::Files) {
+        ok = CopyFilesToClipboard(hwnd, item.paths);
     }
     if (!ok) {
-        LocalTransfer::SetPill(DropMode::Error, L"Couldn't copy it", L"The clipboard is busy · try again", 4.0);
+        IslandDrop::SetPill(DropMode::Error, L"Couldn't copy it", L"The clipboard is busy · try again", 4.0);
         return;
     }
     // Avoid adding our own copy to history.
@@ -43639,49 +54464,780 @@ void ClipCopyBack(HWND hwnd, uint64_t id) {
     g_layoutDirty = true;
 }
 
-// The row's x, or the header bin with entries picked (empty `ids`: everything).
+// The row's x, or the header bin with entries picked (empty `ids`: everything but the pinned ones; or those, when
+// nothing else is left). They can come back for a few seconds: only then a copied picture's own files are deleted.
 void ClipRemove(const std::vector<uint64_t>& ids) {
     using namespace ClipHistory;
     ++g_historyRevision;
-    std::vector<std::wstring> orphans;
+    UndoTick(NowSeconds());   // what was taken before, if its time is over
+    std::vector<uint64_t> keys;
     {
         std::lock_guard lock(g_stateMutex);
-        for (size_t i = g_clipRows.size(); i-- > 0;) {
-            if (!ids.empty() && std::find(ids.begin(), ids.end(), g_clipRows[i].item.id) == ids.end()) continue;
-            for (const std::wstring& f : ClipCore::OwnedFiles(g_clipRows[i].item)) orphans.push_back(f);
+        const bool rest = std::any_of(g_clipRows.begin(), g_clipRows.end(), [](const ClipRow& r) { return !ClipCore::ClearKeeps(r.item); });
+        for (size_t i = 0; i < g_clipRows.size();) {
+            const ClipCore::ClipItem& item = g_clipRows[i].item;
+            if (ids.empty() ? rest && ClipCore::ClearKeeps(item) : std::find(ids.begin(), ids.end(), item.id) == ids.end()) {
+                ++i;
+                continue;
+            }
+            keys.push_back(item.id);
+            g_undo[kUndoClip].clips.push_back(std::move(g_clipRows[i]));
             g_clipRows.erase(g_clipRows.begin() + static_cast<std::ptrdiff_t>(i));
         }
         if (ids.empty()) g_state.clipSelected.clear();
         PublishLocked();
+        g_undo[kUndoClip].kept = int(std::count_if(g_clipRows.begin(), g_clipRows.end(), [](const ClipRow& r) { return r.item.pinned; }));
     }
-    DeleteOwned(orphans);
     Save();
-    g_clipHoverRow = -1;
-    g_clipHoverAction = -1;
+    ListTook(kUndoClip, keys, ids.empty());
+}
+void ClipRemovePinned() {
+    std::vector<uint64_t> ids;
+    {
+        std::lock_guard lock(g_stateMutex);
+        for (const ClipRow& r : g_clipRows) if (r.item.pinned) ids.push_back(r.item.id);
+    }
+    if (!ids.empty()) ClipRemove(ids);
+}
+// Pins an entry, or lets it go: it moves to its new place.
+void ClipPin(uint64_t id) {
+    using namespace ClipHistory;
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_clipPinFrom.clear();
+        for (size_t i = 0; i < g_clipRows.size(); ++i) {
+            g_clipPinFrom[g_clipRows[i].item.id] = int(i);
+            if (g_clipRows[i].item.id == id) g_clipRows[i].item.pinned = !g_clipRows[i].item.pinned;
+        }
+        std::stable_sort(g_clipRows.begin(), g_clipRows.end(), [](const ClipRow& a, const ClipRow& b) { return ClipCore::ClipBefore(a.item, b.item); });
+        PublishLocked();
+    }
+    Save();
+    g_clipPinId = id;
+    g_clipPinAt = NowSeconds();
     g_layoutDirty = true;
 }
 
-
-// The wheel over the Clipboard tab scrolls its list; at either end it moves on to the next tab (false).
-bool ClipScrollBy(HWND hwnd, int step) {
-    POINT pt = {};
-    GetCursorPos(&pt);
-    ScreenToClient(hwnd, &pt);
-    const MediaContentPoint cp = MediaContentFromClient(pt.x, pt.y);
-    if (!cp.valid) return false;
-    int total = 0;
-    {
-        std::lock_guard lock(g_stateMutex);
-        total = static_cast<int>(g_clipRows.size());
+// ── Undo, for all four lists ────────────────────────────────────────────────────────────
+// Something was taken off: it leaves the screen, and the strip counts it (its time starts anew).
+void ListTook(UndoPage page, const std::vector<uint64_t>& keys, bool clear) {
+    if (keys.empty()) return;
+    UndoBatch& u = g_undo[page];
+    const double now = NowSeconds();
+    if (!u.strip.Open(now)) u.flown.clear(), u.life.clear(), u.texts = false;
+    if (!TransferReducedMotion()) {
+        for (size_t i = 0; i < keys.size(); ++i) u.life[keys[i]] = {now + (clear ? ListCore::kStagger * double(std::min<size_t>(i, 8)) : 0.0), ListCore::kNever};
     }
-    const int maxFirst = std::max(0, total - ClipTabLayout::Capacity(cp.height));
-    const int first = std::clamp(g_clipFirst.load(), 0, maxFirst);
-    const int next = std::clamp(first + step, 0, maxFirst);
-    if (next == first) return false;
-    g_clipFirst = next;
-    return true;
+    u.strip.Took(int(keys.size()), clear, now);
+    g_layoutDirty = true;
+}
+// The same picture may be on the list again: its files stay.
+void ClipKeepUsed(std::vector<std::wstring>* files) {
+    std::lock_guard lock(g_stateMutex);
+    for (const ClipRow& r : g_clipRows) {
+        for (const std::wstring& f : ClipCore::OwnedFiles(r.item)) std::erase(*files, f);
+    }
+}
+// Forgets what was taken for good.
+void UndoForget(UndoPage page) {
+    UndoBatch& u = g_undo[page];
+    if (page == kUndoClip) {
+        std::vector<std::wstring> orphans;
+        for (const ClipRow& r : u.clips) {
+            for (const std::wstring& f : ClipCore::OwnedFiles(r.item)) orphans.push_back(f);
+        }
+        ClipKeepUsed(&orphans);
+        ClipHistory::DeleteOwned(orphans);
+    } else if (page == kUndoTray) {
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (const std::string& id : u.phoneIds) g_trayHidden.erase(id);
+        }
+        IslandDrop::OffPhoneTray(std::move(u.phoneIds));
+    } else if (page == kUndoPast) {
+        std::lock_guard lock(g_transferForgetMutex);
+        g_transferForget.insert(g_transferForget.end(), u.pasts.begin(), u.pasts.end());
+        g_transferForgetSoon.clear();
+    }
+    u.rows.clear(), u.files.clear(), u.guests.clear(), u.phoneIds.clear(), u.clips.clear(), u.pasts.clear(), u.what.clear();
+}
+void UndoTick(double now) {
+    for (int i = 0; i < kUndoPages; ++i) {
+        UndoBatch& u = g_undo[i];
+        std::erase_if(u.life, [&](const auto& l) { return l.second.Over(now); });
+        if (u.strip.count == 0) continue;
+        if (u.strip.end >= ListCore::kNever && now >= u.strip.last + ListCore::kUndoSeconds) {
+            UndoForget(UndoPage(i));
+            u.strip.end = now;
+            g_layoutDirty = true;
+        } else if (now > u.strip.end + 0.5) {
+            u.strip = {};
+        }
+    }
+}
+void UndoTake(UndoPage page) {
+    UndoBatch& u = g_undo[page];
+    const double now = NowSeconds();
+    if (!u.strip.Open(now)) return;
+    int n = 0;
+    const auto back = [&](uint64_t key) {
+        if (TransferReducedMotion()) return;
+        ListCore::Life& l = u.life[key];
+        l.gone = std::min(l.gone, now - 1.0);
+        l.back = now + (page == kUndoTray ? 0.05 : 0.03) * double(std::min(n++, 8));
+    };
+    if (page == kUndoPhone) {
+        for (const DropRow& r : u.rows) back(r.key);
+        IslandDrop::PutRows(std::exchange(u.rows, {}));
+    } else if (page == kUndoTray) {
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (FileTrayItem& i : u.files) back(TrayKey(i.addedAt)), i.selected = false;
+            for (const TrayGuest& p : u.guests) back(TrayKey(p.addedAt));
+            for (const std::string& id : u.phoneIds) g_trayHidden.erase(id);
+            // Dropped here again meanwhile, or sent by the phone again: once is enough.
+            std::erase_if(u.files, [](const FileTrayItem& i) {
+                return !i.isText && std::any_of(g_state.fileTrayItems.begin(), g_state.fileTrayItems.end(),
+                                                [&](const FileTrayItem& o) { return _wcsicmp(o.path.c_str(), i.path.c_str()) == 0; });
+            });
+            std::erase_if(u.guests, [](const TrayGuest& p) {
+                return !g_state.phone.trays || std::any_of(g_state.trayGuests.begin(), g_state.trayGuests.end(), [&](const TrayGuest& o) { return o.id == p.id; });
+            });
+            ListCore::PutBack(&g_state.fileTrayItems, std::exchange(u.files, {}), [](const FileTrayItem& a, const FileTrayItem& b) { return a.addedAt < b.addedAt; });
+            ListCore::PutBack(&g_state.trayGuests, std::exchange(u.guests, {}), [](const TrayGuest& a, const TrayGuest& b) { return a.addedAt < b.addedAt; });
+            const size_t cap = size_t(std::max(1, CurrentSettings()->fileTrayMaxItems));
+            if (g_state.fileTrayItems.size() > cap) g_state.fileTrayItems.erase(g_state.fileTrayItems.begin(), g_state.fileTrayItems.end() - std::ptrdiff_t(cap));
+        }
+        u.phoneIds.clear();
+        SaveFileTray();
+    } else if (page == kUndoClip) {
+        using namespace ClipHistory;
+        std::vector<std::wstring> orphans;
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (const ClipRow& r : u.clips) back(r.item.id);
+            std::erase_if(u.clips, [&](const ClipRow& r) {   // copied again meanwhile: that one stays
+                if (std::none_of(g_clipRows.begin(), g_clipRows.end(), [&](const ClipRow& o) { return ClipCore::SameContent(o.item, r.item); })) return false;
+                for (const std::wstring& f : ClipCore::OwnedFiles(r.item)) orphans.push_back(f);
+                return true;
+            });
+            ListCore::PutBack(&g_clipRows, std::exchange(u.clips, {}), [](const ClipRow& a, const ClipRow& b) { return ClipCore::ClipBefore(a.item, b.item); });
+            PublishLocked();
+        }
+        ClipKeepUsed(&orphans);
+        DeleteOwned(orphans);
+        Save();
+    } else if (page == kUndoPast) {
+        for (const uint64_t id : u.pasts) {
+            back(id);
+            std::erase(g_transferHidden, id);
+        }
+        u.pasts.clear();
+        std::lock_guard lock(g_transferForgetMutex);
+        g_transferForgetSoon.clear();
+    }
+    u.strip.end = now;
+    g_layoutDirty = true;
 }
 
+// The Phone page's x and "Clear list".
+void PhoneRowsRemove(uint64_t key) {
+    UndoTick(NowSeconds());   // what was taken before, if its time is over
+    std::vector<DropRow> taken = IslandDrop::TakeRows(key);
+    std::vector<uint64_t> keys;
+    for (DropRow& r : taken) keys.push_back(r.key), g_undo[kUndoPhone].rows.push_back(std::move(r));
+    ListTook(kUndoPhone, keys, key == 0);
+}
+// Off the File Tray. On a shared tray a file on both sides leaves both, and the phone is told once Undo's time is over:
+// what is only there couldn't be brought back from here.
+void TrayTakeOff(const std::function<bool(const FileTrayItem&)>& file, const std::function<bool(const TrayGuest&)>& guest, bool clear) {
+    UndoTick(NowSeconds());
+    UndoBatch& u = g_undo[kUndoTray];
+    std::vector<uint64_t> keys;
+    std::wstring name;
+    bool texts = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        std::vector<FileTrayItem> files;
+        auto& items = g_state.fileTrayItems;
+        for (size_t i = 0; i < items.size();) {
+            if (!file(items[i])) {
+                ++i;
+                continue;
+            }
+            keys.push_back(TrayKey(items[i].addedAt));
+            name = items[i].name;
+            texts = texts || items[i].isText;
+            files.push_back(std::move(items[i]));
+            items.erase(items.begin() + std::ptrdiff_t(i));
+        }
+        auto& guests = g_state.trayGuests;
+        for (size_t i = 0; i < guests.size();) {
+            const TrayGuest& p = guests[i];
+            const bool twin = std::any_of(files.begin(), files.end(), [&](const FileTrayItem& f) {
+                return (!p.path.empty() && _wcsicmp(p.path.c_str(), f.path.c_str()) == 0) || (p.sizeBytes == f.sizeBytes && _wcsicmp(p.name.c_str(), f.name.c_str()) == 0);
+            });
+            if (!twin && !guest(p)) {
+                ++i;
+                continue;
+            }
+            if (!twin) keys.push_back(TrayKey(p.addedAt)), name = p.name;
+            u.phoneIds.push_back(p.id);
+            g_trayHidden.insert(p.id);
+            u.guests.push_back(std::move(guests[i]));
+            guests.erase(guests.begin() + std::ptrdiff_t(i));
+        }
+        u.files.insert(u.files.end(), std::make_move_iterator(files.begin()), std::make_move_iterator(files.end()));
+    }
+    if (keys.empty()) return;
+    u.what = !u.strip.Open(NowSeconds()) && keys.size() == 1 ? name : std::wstring();
+    SaveFileTray();
+    ListTook(kUndoTray, keys, clear);
+    u.texts = u.texts || texts;
+    if (!clear || !g_trayShared.load(std::memory_order_relaxed) || TransferReducedMotion()) return;
+    // Into the bin, the nearest first: the newest are at the right end.
+    std::vector<double> at;
+    for (const uint64_t key : keys) at.push_back(std::bit_cast<double>(key));
+    std::sort(at.begin(), at.end(), std::greater<>());
+    const double now = NowSeconds();
+    for (size_t i = 0; i < at.size(); ++i) {
+        u.flown.insert(TrayKey(at[i]));
+        u.life[TrayKey(at[i])] = {now + 0.07 * double(std::min<size_t>(i, 8)), ListCore::kNever};
+    }
+}
+// Off the list of finished downloads.
+void TransferPastRemove(const std::vector<uint64_t>& keys, bool clear) {
+    UndoTick(NowSeconds());   // what was taken before, if its time is over
+    for (const TrafficCollect::Finish& f : g_transferHistory) {   // its check on the resting island goes too
+        if (std::find(keys.begin(), keys.end(), TransferPastKey(f)) == keys.end()) continue;
+        MarkTransferSeen(f.id);
+        if (g_transferHasDone && g_transferDone.id == f.id) g_transferDismissedId = f.id;
+    }
+    g_transferHidden.insert(g_transferHidden.end(), keys.begin(), keys.end());
+    g_undo[kUndoPast].pasts.insert(g_undo[kUndoPast].pasts.end(), keys.begin(), keys.end());
+    {
+        std::lock_guard lock(g_transferForgetMutex);
+        g_transferForgetSoon.insert(g_transferForgetSoon.end(), keys.begin(), keys.end());
+    }
+    ListTook(kUndoPast, keys, clear);
+}
+
+// Sends entries to the phone, the oldest first so they arrive in the order they were copied: text as text,
+// a picture as its PNG, files each as itself (a folder as the files in it).
+void ClipSendToPhone(const std::vector<uint64_t>& ids) {
+    std::vector<ClipCore::ClipItem> items;
+    {
+        std::lock_guard lock(g_stateMutex);
+        for (auto it = g_clipRows.rbegin(); it != g_clipRows.rend(); ++it) {
+            if (std::find(ids.begin(), ids.end(), it->item.id) != ids.end()) items.push_back(it->item);
+        }
+    }
+    if (items.empty()) return;
+    std::vector<std::wstring> texts, paths;
+    bool more = false;
+    for (const ClipCore::ClipItem& item : items) {
+        if (item.kind == ClipCore::ClipKind::Text) texts.push_back(item.text);
+        else if (item.kind == ClipCore::ClipKind::Image && !item.paths.empty()) paths.push_back(item.paths[0]);
+        else for (const std::wstring& p : item.paths) more = AppendSendableFiles(p, &paths) || more;
+    }
+    if (!QueueForPhone(std::move(texts), paths)) return;
+    if (more) IslandDrop::SetPill(DropMode::Info, L"Sending the first 100 files", L"Zip a bigger folder to send all of it", 5.0);
+    {
+        std::lock_guard lock(g_stateMutex);
+        for (ClipRow& r : g_clipRows) {
+            if (std::find(ids.begin(), ids.end(), r.item.id) != ids.end()) r.item.sent = true;
+        }
+        ClipHistory::PublishLocked();
+    }
+    ClipHistory::Save();
+    g_layoutDirty = true;
+}
+
+// How many of today's copies haven't been sent to the phone yet.
+int ClipUnsentToday() {
+    const int64_t today = ClipHistory::StartOfToday();
+    std::lock_guard lock(g_stateMutex);
+    return static_cast<int>(std::count_if(g_clipRows.begin(), g_clipRows.end(), [&](const ClipRow& r) {
+        return !r.item.sent && r.item.at >= today;
+    }));
+}
+
+// Right-click > Island Drop > Send today's copies: everything copied today that isn't on the phone yet.
+void ClipSendTodayToPhone() {
+    std::vector<uint64_t> ids;
+    const int64_t today = ClipHistory::StartOfToday();
+    {
+        std::lock_guard lock(g_stateMutex);
+        for (const ClipRow& r : g_clipRows) {
+            if (!r.item.sent && r.item.at >= today) ids.push_back(r.item.id);
+        }
+    }
+    if (ids.empty()) {
+        IslandDrop::SetPill(DropMode::Info, L"Nothing new to send", L"Everything copied today is already on your phone", 4.0);
+        return;
+    }
+    ClipSendToPhone(ids);
+}
+
+// Hotkey / menu / the clipboard pill's "To phone": files copied in File Explorer are sent as files, then
+// copied text, then a copied image (as a PNG).
+void IslandDropSendClipboard(HWND hwnd) {
+    if (!GetSettingsCopy().islandDrop) {
+        IslandDrop::SetPill(DropMode::Info, L"Island Drop is off", L"Turn it on in the mod's settings first", 5.0);
+        return;
+    }
+    std::vector<std::wstring> paths;
+    std::wstring text;
+    const bool open = OpenClipboardRetry(hwnd) || (Sleep(150), OpenClipboardRetry(hwnd));
+    if (!open) {
+        IslandDrop::SetPill(DropMode::Error, L"The clipboard is busy", L"Another app is holding it · try again", 4.0);
+        return;
+    }
+    {
+        if (HANDLE dropData = GetClipboardData(CF_HDROP)) {
+            HDROP drop = static_cast<HDROP>(dropData);
+            const UINT n = DragQueryFileW(drop, 0xFFFFFFFF, nullptr, 0);
+            for (UINT i = 0; i < n && i < 100; i++) {
+                const UINT len = DragQueryFileW(drop, i, nullptr, 0);
+                if (len == 0 || len > 32767) continue;
+                std::wstring path(len + 1, L'\0');
+                path.resize(DragQueryFileW(drop, i, path.data(), len + 1));
+                if (!path.empty()) paths.push_back(std::move(path));
+            }
+        } else if (HANDLE data = GetClipboardData(CF_UNICODETEXT)) {
+            if (auto* locked = static_cast<const wchar_t*>(GlobalLock(data))) {
+                text.assign(locked, wcsnlen(locked, GlobalSize(data) / sizeof(wchar_t)));
+                GlobalUnlock(data);
+            }
+        }
+        CloseClipboard();
+    }
+    if (!paths.empty()) {
+        IslandDropQueueSend(paths);
+        return;
+    }
+    if (text.find_first_not_of(L" \t\r\n") == std::wstring::npos) {
+        bool tooBig = false;
+        const std::wstring png = SaveClipboardImagePng(hwnd, &tooBig);
+        if (!png.empty()) {
+            IslandDropQueueSend({png});
+            return;
+        }
+        if (tooBig) {
+            IslandDrop::SetPill(DropMode::Error, L"That image is too big", L"Over 50 MB as a PNG · save it as a file and send that", 6.0);
+            return;
+        }
+        IslandDrop::SetPill(DropMode::Info, L"Nothing to send", L"Copy some text, an image or files first", 4.0);
+        return;
+    }
+    if (IslandDrop::ToUtf8(text).size() > 1024 * 1024) {
+        IslandDrop::SetPill(DropMode::Error, L"Too much text for the clipboard",
+                            L"Over 1 MB · save it as a file and drop that on the island", 6.0);
+        return;
+    }
+    IslandDrop::Enqueue({std::move(text)}, {});
+}
+
+// Window thread, 600 ms after the last copy (Modules.IslandDropClipboardSync): copied text goes to the
+// phone's clipboard as a "clipboard" signal. Never for files, images, text a password manager marked
+// private, text that just came from the phone, or anything over the size one signal can carry.
+void IslandDropSyncClipboard(HWND hwnd) {
+    constexpr size_t kMaxSyncBytes = IslandDrop::kClipboardQuotedMax;
+    // Sync shares the relay's 120 signals a minute per pair with battery and ring signals: at most 20 a minute,
+    // so an app rewriting the clipboard nonstop can't crowd out "Ring my phone". Over the budget the timer comes
+    // back when there's room again and sends whatever is on the clipboard then.
+    constexpr size_t kSyncPerMinute = 20;
+    static std::deque<ULONGLONG> sentAt;
+    static size_t lastHash = 0;
+    const Settings s = GetSettingsCopy();
+    if (!s.islandDrop || !s.islandDropClipboardSync || !g_dropReady.load()) return;
+    if (NowSeconds() < g_ignoreClipboardUntil.load() || GetClipboardSequenceNumber() == g_ownClipboardSeq.load()) return;
+    const ULONGLONG nowTick = GetTickCount64();
+    while (!sentAt.empty() && nowTick - sentAt.front() >= 60000) sentAt.pop_front();
+    if (sentAt.size() >= kSyncPerMinute) {
+        SetTimer(hwnd, kClipSyncTimerId, UINT(60000 - (nowTick - sentAt.front()) + 50), nullptr);
+        return;
+    }
+    std::wstring text;
+    if (!OpenClipboardRetry(hwnd)) return;
+    const bool skip = ClipboardMarkedPrivate() || IsClipboardFormatAvailable(CF_HDROP);
+    if (!skip) {
+        if (HANDLE data = GetClipboardData(CF_UNICODETEXT)) {
+            const SIZE_T chars = GlobalSize(data) / sizeof(wchar_t);
+            if (chars <= kMaxSyncBytes + 1) {  // a UTF-16 unit is at least one UTF-8 byte
+                if (auto* locked = static_cast<const wchar_t*>(GlobalLock(data))) {
+                    text.assign(locked, wcsnlen(locked, chars));
+                    GlobalUnlock(data);
+                }
+            }
+        }
+    }
+    CloseClipboard();
+    if (skip || text.find_first_not_of(L" \t\r\n") == std::wstring::npos) return;
+    const std::string utf8 = IslandDrop::ToUtf8(text);
+    if (utf8.size() > kMaxSyncBytes) return;
+    const std::string fields = IslandDrop::ClipboardSignalFields(utf8);
+    if (fields.empty()) return;  // too long once escaped: Ctrl+Alt+P sends it as a message
+    // Only a hash of the last text is kept, so a copied secret doesn't linger in this process.
+    const size_t hash = std::hash<std::string>{}(utf8);
+    if (hash == lastHash) return;
+    if (IslandDrop::SendSignal("clipboard", fields)) {
+        lastHash = hash;
+        sentAt.push_back(nowTick);
+    }
+}
+
+void IslandDropQueueSend(const std::vector<std::wstring>& paths) {
+    if (paths.empty()) return;
+    IslandDrop::Enqueue({}, paths);
+    IslandDropSeek();
+}
+
+void IslandDropSendFiles() {
+    if (g_dropReady.load()) IslandDrop::ChooseFilesToSend();
+}
+
+void IslandDropCancelRow(uint64_t key) { IslandDrop::CancelRow(key); }
+
+// Setup: "I have the app".
+void IslandDropHaveApp() {
+    {
+        std::lock_guard lock(g_stateMutex);
+        DropPairSnapshot& c = g_state.dropPair;
+        if (!c.active || c.step != 1) return;
+        c.step = 2;
+        c.stepAt = NowSeconds();
+        c.expiresAt = c.stepAt + IslandDrop::kPairCardSeconds;
+    }
+    g_layoutDirty = true;
+}
+
+void IslandDropRequestPairing() {
+    if (g_dropPageHidden.exchange(false)) Wh_SetIntValue(L"DropPageHidden", 0);
+    {
+        std::lock_guard lock(IslandDrop::g_mutex);
+        IslandDrop::g_pairRequested = true;
+    }
+    IslandDropWake();
+}
+
+void IslandDropRequestUnpair() {
+    {
+        std::lock_guard lock(IslandDrop::g_mutex);
+        IslandDrop::g_unpairRequested = true;
+    }
+    IslandDropWake();
+}
+
+void IslandDropDismissPairCard() {
+    IslandDrop::ClosePairCard();
+    g_layoutDirty = true;
+}
+
+// "To phone" in the player (window thread).
+void Carry::Start() {
+    if (g_dropCarryThread) {
+        if (WaitForSingleObject(g_dropCarryThread, 0) != WAIT_OBJECT_0) return;   // one at a time
+        CloseHandle(g_dropCarryThread);
+        g_dropCarryThread = nullptr;
+    }
+    if (!IslandDrop::g_carryAnswer) IslandDrop::g_carryAnswer = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+    auto job = std::make_unique<IslandDrop::CarryJob>();
+    {
+        std::lock_guard lock(g_stateMutex);
+        if (!Offered(g_state)) return;
+        job->media = g_state.media;
+    }
+    g_dropCarryThread = CreateThread(nullptr, 0, IslandDrop::CarryThreadProc, job.get(), 0, nullptr);
+    if (g_dropCarryThread) job.release();
+}
+
+// ── the phone as a slideshow's clicker (window thread) ───────────────────────
+// The phone can only do two things here, and only while a slideshow is on screen and in front: press Page Down or
+// Page Up, and move a red dot that nothing can be clicked with.
+namespace Clicker {
+
+HWND g_show = nullptr;          // the slideshow
+bool g_powerPoint = false;
+bool g_told = false;            // the phone knows
+double g_since = 0.0, g_triedAt = 0.0, g_clickAt = 0.0, g_dotSeen = 0.0;
+HWND g_dot = nullptr;
+int g_dotSize = 0;
+float g_x = 0, g_y = 0, g_toX = 0, g_toY = 0;
+
+bool FillsScreen(HWND w) {
+    RECT r;
+    MONITORINFO m{sizeof(m)};
+    return GetWindowRect(w, &r) && GetMonitorInfoW(MonitorFromWindow(w, MONITOR_DEFAULTTONEAREST), &m) && r.left <= m.rcMonitor.left &&
+           r.top <= m.rcMonitor.top && r.right >= m.rcMonitor.right && r.bottom >= m.rcMonitor.bottom;
+}
+bool IsGoogleSlides(HWND w) {
+    wchar_t title[512] = {};
+    return InternalGetWindowText(w, title, ARRAYSIZE(title)) > 0 && wcsstr(title, L"Google Slides") && !IsIconic(w) && FillsScreen(w);
+}
+HWND Slideshow(bool* powerPoint) {
+    *powerPoint = true;
+    for (HWND w = nullptr; (w = FindWindowExW(nullptr, w, L"screenClass", nullptr)) != nullptr;) {
+        if (IsWindowVisible(w) && !IsIconic(w)) return w;
+    }
+    *powerPoint = false;
+    if (g_show && !g_powerPoint && IsWindow(g_show) && IsGoogleSlides(g_show)) return g_show;
+    const HWND front = GetForegroundWindow();
+    return front && IsGoogleSlides(front) ? front : nullptr;
+}
+
+void HideDot(HWND hwnd) {
+    KillTimer(hwnd, kLaserTimerId);
+    if (g_dot) ShowWindow(g_dot, SW_HIDE);
+}
+void End(HWND hwnd) {
+    HideDot(hwnd);
+    if (g_dot) DestroyWindow(g_dot);
+    g_dot = nullptr;
+    g_dotSize = 0;
+}
+
+// Every 0.7 s: a slideshow began or ended, or the phone came back during one.
+void Look(HWND hwnd) {
+    bool able = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        able = g_state.phone.clicks && g_state.phone.link != 0;
+    }
+    const Settings s = GetSettingsCopy();
+    if (!s.islandDrop || !s.islandDropClicker) able = false;
+    const double now = NowSeconds();
+    bool powerPoint = false;
+    const HWND show = able || g_show ? Slideshow(&powerPoint) : nullptr;
+    if (show != g_show) {
+        const bool goesOn = show && g_show;    // the same talk in a new window
+        if (!show) {
+            End(hwnd);
+            if (g_told && able) IslandDrop::SendSignal("present", "\"on\":false");
+            g_told = false;
+        }
+        if (!goesOn) g_since = now, g_triedAt = 0.0;
+        g_show = show;
+        g_powerPoint = powerPoint;
+        g_presenting = show != nullptr;
+    }
+    if (!able) {
+        g_told = false;
+    } else if (g_show && !g_told && now - g_triedAt > 3.0) {
+        g_triedAt = now;
+        g_told = IslandDrop::SendSignal("present", "\"on\":true,\"seconds\":" + std::to_string(int(now - g_since)));
+    }
+}
+
+// A soft red light with a bright middle.
+bool MakeDot(int size) {
+    if (!g_dot) {
+        g_dot = CreateWindowExW(WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, L"STATIC", L"", WS_POPUP, 0, 0, 1, 1, nullptr, nullptr,
+                                GetModuleHandleW(nullptr), nullptr);
+        if (!g_dot) return false;
+    }
+    if (size == g_dotSize) return true;
+    BITMAPINFO info = {};
+    info.bmiHeader = {sizeof(BITMAPINFOHEADER), size, -size, 1, 32, BI_RGB, 0, 0, 0, 0, 0};
+    void* bits = nullptr;
+    HDC screen = GetDC(nullptr), dc = CreateCompatibleDC(screen);
+    HBITMAP bmp = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
+    bool ok = false;
+    if (bmp && bits) {
+        const float mid = float(size) * 0.5f, core = float(size) * 0.087f;
+        auto* p = static_cast<uint8_t*>(bits);
+        for (int y = 0; y < size; ++y) {
+            for (int x = 0; x < size; ++x, p += 4) {
+                const float r = std::hypot(float(x) + 0.5f - mid, float(y) + 0.5f - mid);
+                const float glow = std::pow(std::clamp(1.0f - r / mid, 0.0f, 1.0f), 2.2f) * 0.6f, dot = std::clamp(core - r + 0.5f, 0.0f, 1.0f);
+                const float hot = std::clamp(core * 0.4f - r + 0.5f, 0.0f, 1.0f), a = std::max(dot, glow), pale = 0.12f + 0.7f * hot;
+                p[0] = p[1] = uint8_t(255 * a * pale), p[2] = uint8_t(255 * a), p[3] = uint8_t(255 * a);
+            }
+        }
+        const HGDIOBJ was = SelectObject(dc, bmp);
+        POINT from = {};
+        SIZE sz{size, size};
+        BLENDFUNCTION blend{AC_SRC_OVER, 0, 255, AC_SRC_ALPHA};
+        ok = UpdateLayeredWindow(g_dot, screen, nullptr, &sz, dc, &from, 0, &blend, ULW_ALPHA) != 0;
+        SelectObject(dc, was);
+    }
+    if (bmp) DeleteObject(bmp);
+    DeleteDC(dc);
+    ReleaseDC(nullptr, screen);
+    if (ok) g_dotSize = size;
+    return ok;
+}
+
+// The phone's positions come about 40 times a second: the dot glides between them.
+void MoveDot(HWND hwnd) {
+    MONITORINFO m{sizeof(m)};
+    if (!g_show || !IsWindow(g_show) || NowSeconds() - g_dotSeen > 1.0 || !GetMonitorInfoW(MonitorFromWindow(g_show, MONITOR_DEFAULTTONEAREST), &m)) return HideDot(hwnd);
+    const RECT& r = m.rcMonitor;
+    if (!MakeDot(std::max(48, int((r.right - r.left) / 13)))) return HideDot(hwnd);
+    if (!IsWindowVisible(g_dot)) g_x = g_toX, g_y = g_toY;
+    g_x += (g_toX - g_x) * 0.45f, g_y += (g_toY - g_y) * 0.45f;
+    SetWindowPos(g_dot, HWND_TOPMOST, r.left + int(g_x * float(r.right - r.left)) - g_dotSize / 2, r.top + int(g_y * float(r.bottom - r.top)) - g_dotSize / 2, 0, 0,
+                 SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+}
+
+bool InFront() {
+    const HWND front = GetForegroundWindow();
+    if (!front || front == g_show) return front != nullptr;
+    // PowerPoint's Presenter View is a second window of the same program.
+    DWORD a = 0, b = 0;
+    GetWindowThreadProcessId(front, &a), GetWindowThreadProcessId(g_show, &b);
+    return g_powerPoint && a && a == b;
+}
+
+void Do(HWND hwnd, int what, LPARAM at) {
+    if (!g_show || !IsWindow(g_show) || !GetSettingsCopy().islandDropClicker) return;
+    const double now = NowSeconds();
+    if (what == 4) return HideDot(hwnd);
+    if (what == 3) {
+        g_toX = float(LOWORD(at)) / 65535.0f, g_toY = float(HIWORD(at)) / 65535.0f;
+        g_dotSeen = now;
+        MoveDot(hwnd);
+        SetTimer(hwnd, kLaserTimerId, 10, nullptr);
+        return;
+    }
+    if ((what != 1 && what != 2) || now - g_clickAt < 0.08) return;
+    g_clickAt = now;
+    if (!InFront()) {
+        IslandDrop::SendSignal("present", "\"on\":true,\"behind\":true");   // the keys would go to another program
+        return;
+    }
+    INPUT in[2] = {};
+    in[0].type = in[1].type = INPUT_KEYBOARD;
+    in[0].ki.wVk = in[1].ki.wVk = WORD(what == 1 ? VK_NEXT : VK_PRIOR);
+    in[0].ki.dwFlags = KEYEVENTF_EXTENDEDKEY, in[1].ki.dwFlags = KEYEVENTF_EXTENDEDKEY | KEYEVENTF_KEYUP;
+    SendInput(2, in, sizeof(INPUT));
+}
+
+}  // namespace Clicker
+
+// Right-click > Island Drop > Ring my phone. Window thread (it owns the no-answer timer).
+void IslandDropRingPhone(HWND hwnd) {
+    if (!g_dropReady.load()) {
+        IslandDrop::SetPill(DropMode::Info, L"Connect your phone first", L"Scroll the island to its Phone page › Set up", 5.0);
+        return;
+    }
+    IslandDrop::g_ringPending = true;
+    if (!IslandDrop::SendSignal("ring")) {
+        IslandDrop::g_ringPending = false;
+        IslandDrop::SetPill(DropMode::Error, L"Your phone isn't here right now", L"It can ring once it's on this Wi-Fi again", 5.0);
+        return;
+    }
+    IslandDrop::SetPill(DropMode::Sending, L"Ringing your phone…", L"Waiting for the phone", 8.0);
+    SetTimer(hwnd, kRingTimerId, 8000, nullptr);
+}
+
+// Continue on phone: Spotify lists the phone only while its app runs. "open-spotify" starts it in the background;
+// "open-spotify-app" opens it (or, where Android doesn't allow that, posts a "tap to open Spotify" notification).
+bool IslandDropOpenSpotify(bool showApp) {
+    return g_dropReady.load() && IslandDrop::SendSignal(showApp ? "open-spotify-app" : "open-spotify");
+}
+
+void IslandDropStopRing() {
+    IslandDrop::g_ringPending = false;
+    IslandDrop::SendSignal("ring-stop");
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.phone.ringing = false;  // the phone confirms with ring-state
+    }
+}
+
+// WM_TIMER: the phone never said it was ringing.
+void IslandDropRingTimedOut() {
+    if (IslandDrop::g_ringPending.exchange(false)) {
+        IslandDrop::SetPill(DropMode::Error, L"Your phone didn't answer",
+                            L"Open Island on the phone once, then try again", 6.0);
+    }
+}
+
+void IslandDropOnResume() {
+    {
+        std::lock_guard lock(IslandDrop::g_mutex);
+        IslandDrop::g_resumed = true;
+    }
+    IslandDropWake();
+}
+
+// A file held over the island with a phone connected: 2 = to the phone, 3 = to a friend, 1 = into the tray (the right
+// end; the tray only with the File Tray on). With g_dropTrayFirst the tray and the phone change places.
+// 0 without a phone: the island opens on the File Tray.
+int UpdateDropZone(POINTL pt) {
+    int zone = 0;
+    if (g_dropReady.load()) {
+        const bool tray = TrayModuleEnabled(), files = g_dragKind.load() == 0, stay = tray && g_dropTrayFirst.load();
+        zone = stay ? 1 : 2;
+        if ((tray || g_dragKind.load() != 2) && g_hwnd && g_pillClientRect.valid) {
+            const auto settings = CurrentSettings();
+            POINT p = {pt.x, pt.y};
+            ScreenToClient(g_hwnd, &p);
+            const float mid = (g_pillClientRect.left + g_pillClientRect.right) * 0.5f;
+            if (float(p.x) - mid > (DropLayout::kTargetSplit - DropLayout::kTargetWidth * 0.5f) * settings->sizeScale) {
+                zone = stay ? 2 : 1;
+                // Files: a friend, above the tray (or the phone) if that is on.
+                const float y = IsBottomPosition(settings->position) ? float(p.y) - g_pillClientRect.bottom + DropLayout::kTargetHeight * settings->sizeScale : float(p.y) - g_pillClientRect.top;
+                if (files && (!tray || y < 78.0f * settings->sizeScale)) zone = 3;
+            }
+        }
+    }
+    if (g_dropZoneHover.exchange(zone) != zone) g_layoutDirty = true;
+    return zone;
+}
+
+// Is something being dragged anywhere, by any app? Windows shows what is dragged in a window of its own.
+bool SomethingDragged() {
+    if (!((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) return false;
+    static double checkedAt = -1.0;
+    static bool dragged = false;
+    const double now = NowSeconds();
+    if (now - checkedAt > 0.05 || now < checkedAt) {
+        checkedAt = now;
+        dragged = false;
+        for (HWND w = nullptr; !dragged && (w = FindWindowExW(nullptr, w, L"SysDragImage", nullptr)) != nullptr;) dragged = IsWindowVisible(w) != FALSE;
+    }
+    return dragged;
+}
+
+// Text of a clipboard format from a drag, at most 1 MB. Never trusts that it ends with a zero.
+std::wstring DragText(IDataObject* data, CLIPFORMAT format) {
+    std::wstring out;
+    FORMATETC fmt = {format, nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL};
+    STGMEDIUM medium = {};
+    if (!data || data->GetData(&fmt, &medium) != S_OK) return out;
+    if (medium.tymed == TYMED_HGLOBAL && medium.hGlobal) {
+        if (const auto* text = static_cast<const wchar_t*>(GlobalLock(medium.hGlobal))) {
+            out.assign(text, wcsnlen(text, std::min<size_t>(GlobalSize(medium.hGlobal), 2 * 1024 * 1024) / sizeof(wchar_t)));
+            GlobalUnlock(medium.hGlobal);
+        }
+    }
+    ReleaseStgMedium(&medium);
+    return out;
+}
+
+// A web link dragged out of a browser, and its name there. False for anything but http(s).
+bool DragLink(IDataObject* data, std::wstring* url, std::wstring* title) {
+    static const CLIPFORMAT named = CLIPFORMAT(RegisterClipboardFormatW(L"text/x-moz-url"));   // address, new line, name
+    static const CLIPFORMAT plain = CLIPFORMAT(RegisterClipboardFormatW(L"UniformResourceLocatorW"));
+    std::wstring text = DragText(data, named);
+    title->clear();
+    if (text.empty()) text = DragText(data, plain);
+    if (const size_t nl = text.find(L'\n'); nl != std::wstring::npos) {
+        *title = IslandDrop::FirstLine(text.substr(nl + 1), 80);
+        text.resize(nl);
+    }
+    while (!text.empty() && iswspace(text.back())) text.pop_back();
+    if (!IslandDrop::IsSafeAutoOpenLink(text)) return false;
+    if (title->empty() || title->rfind(L"http", 0) == 0) {   // no name: the site's
+        const size_t start = text.find(L"://") + 3;
+        *title = text.substr(start, text.find_first_of(L"/?#", start) - start);
+        if (title->rfind(L"www.", 0) == 0) title->erase(0, 4);
+    }
+    *url = std::move(text);
+    return true;
+}
 
 class TrayDropTarget final : public IDropTarget {
    public:
@@ -43704,19 +55260,34 @@ class TrayDropTarget final : public IDropTarget {
 
     STDMETHODIMP DragEnter(IDataObject* data, DWORD, POINTL pt, DWORD* effect) override {
         accept_ = false;
-        if (!g_trayInternalDrag.load() && TrayModuleEnabled() && data) {
-            // Explorer files, links and text.
-            accept_ = TrayDataAcceptable(data);
+        g_dragKind = 0;
+        if (!g_trayInternalDrag.load() && (TrayModuleEnabled() || g_dropReady.load()) && data) {
+            FORMATETC fmt = {CF_HDROP, nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL};
+            accept_ = (data->QueryGetData(&fmt) == S_OK);
+            // Without a file in it: a link or a piece of text, for the phone.
+            if (!accept_ && g_dropReady.load()) {
+                std::wstring url, title;
+                const bool link = DragLink(data, &url, &title);
+                fmt.cfFormat = CF_UNICODETEXT;
+                accept_ = link || data->QueryGetData(&fmt) == S_OK;
+                g_dragKind = link ? 1 : accept_ ? 2 : 0;
+            } else if (!accept_ && TrayModuleEnabled()) {
+                accept_ = TrayDataAcceptable(data);   // links and text, for the tray
+            }
         }
 
         if (accept_) {
-            tab_ = FileTrayTabIndex(GetSettingsCopy());
+            const Settings settings = GetSettingsCopy();
+            const int open = NormalizedTabIndex(settings);
+            g_dropTrayFirst = settings.fileTrayModule && (open == FileTrayTabIndex(settings) || open == ClipboardTabIndex(settings));
+            tab_ = g_dropReady.load() ? -1 : FileTrayTabIndex(settings);
             if (tab_ >= 0) {
                 g_idleTab = tab_;
             }
             g_trayDragOver = true;
             g_clickExpanded = true;
             g_layoutDirty = true;
+            UpdateDropZone(pt);
             TriggerNudge();
         }
         if (effect) {
@@ -43730,6 +55301,7 @@ class TrayDropTarget final : public IDropTarget {
             g_idleTab = tab_;  // stay on the tray while the island expands
         }
         if (accept_) {
+            UpdateDropZone(pt);
         }
         if (effect) {
             *effect = accept_ ? PickTrayDropEffect(*effect) : DROPEFFECT_NONE;
@@ -43740,29 +55312,37 @@ class TrayDropTarget final : public IDropTarget {
     STDMETHODIMP DragLeave() override {
         accept_ = false;
         g_trayDragOver = false;
+        g_dropZoneHover = 0;
+        g_dragKind = 0;
         g_layoutDirty = true;
         return S_OK;
     }
 
     STDMETHODIMP Drop(IDataObject* data, DWORD, POINTL pt, DWORD* effect) override {
         std::vector<std::wstring> paths;
-        std::wstring text;
-        bool gotFiles = false;
-        bool gotText = false;
-
-        if (accept_ && data && effect && PickTrayDropEffect(*effect)) {
-            gotFiles = ExtractDropPaths(data, &paths);               // Explorer
-            if (!gotFiles) {
-                gotText = ExtractDropText(data, &text);              // links / text
-            }
-        }
+        const bool accepted = accept_;
+        if (const int kind = g_dragKind.load(); accept_ && kind != 0) return DropWords(data, kind, UpdateDropZone(pt), effect);
+        const bool ok = accept_ && ExtractDropPaths(data, &paths);
         accept_ = false;
+        const int zone = ok ? UpdateDropZone(pt) : 0;
+        g_dropZoneHover = 0;
 
-        if (gotFiles || gotText) {
-            if (gotFiles) {
-                AddPathsToFileTray(paths);
-            } else {
-                AddTextToFileTray(text);
+        std::wstring words;
+        const bool gotText = accepted && !ok && effect && PickTrayDropEffect(*effect) && ExtractDropText(data, &words);
+        if (ok && zone == 3) {
+            IslandDrop::SendToFriend(std::move(paths));
+            g_clickExpanded = false;
+            g_layoutDirty = true;
+            if (effect) *effect = PickTrayDropEffect(*effect);
+        } else if (ok && zone == 2) {
+            IslandDropQueueSend(paths);
+            g_clickExpanded = false;  // its pill takes over
+            g_layoutDirty = true;
+            if (effect) *effect = PickTrayDropEffect(*effect);
+        } else if (ok || gotText) {
+            if (ok) AddPathsToFileTray(paths);
+            else {
+                AddTextToFileTray(std::move(words));
                 SaveFileTray();
             }
             const int tab = FileTrayTabIndex(GetSettingsCopy());
@@ -43781,10 +55361,247 @@ class TrayDropTarget final : public IDropTarget {
     }
 
    private:
+    // A link (opened there, or sent as text) or a piece of text (sent, or kept in the tray).
+    HRESULT DropWords(IDataObject* data, int kind, int zone, DWORD* effect) {
+        accept_ = false;
+        g_trayDragOver = false;
+        g_dropZoneHover = 0;
+        g_dragKind = 0;
+        g_clickExpanded = false;
+        g_layoutDirty = true;
+        std::wstring text, title;
+        if (kind == 1) DragLink(data, &text, &title);
+        else text = DragText(data, CF_UNICODETEXT);
+        const bool ok = text.find_first_not_of(L" \t\r\n") != std::wstring::npos;
+        if (effect) *effect = ok ? PickTrayDropEffect(*effect) : DROPEFFECT_NONE;
+        if (!ok) return S_OK;
+        if (zone == 1 && (kind == 2 || (g_dropTrayFirst.load() && TrayModuleEnabled()))) {
+            AddTextToFileTray(std::move(text));
+            TriggerNudge();
+        } else if (IslandDrop::ToUtf8(text).size() > 1024 * 1024) {
+            IslandDrop::SetPill(DropMode::Error, L"Too much text to send", L"Over 1 MB \u00b7 save it as a file and drop that here", 6.0);
+        } else {
+            IslandDrop::Enqueue({std::move(text)}, {}, kind == 1 && zone == 2 ? title : std::wstring());
+        }
+        return S_OK;
+    }
+
     std::atomic<LONG> refs_{1};
     bool accept_ = false;
     int tab_ = -1;
 };
+
+// Explorer with all of them selected (they share a folder).
+void ShowFilesInFolder(const std::vector<std::wstring>& paths) {
+    if (paths.size() == 1) return ShowTransferFile(paths[0]);
+    std::vector<PIDLIST_ABSOLUTE> all;
+    for (const std::wstring& p : paths) {
+        if (PIDLIST_ABSOLUTE pidl = ILCreateFromPathW(p.c_str())) all.push_back(pidl);
+    }
+    if (!all.empty()) {
+        std::vector<PCUITEMID_CHILD> items;
+        for (PIDLIST_ABSOLUTE pidl : all) items.push_back(ILFindLastID(pidl));
+        if (PIDLIST_ABSOLUTE folder = ILCloneFull(all[0])) {
+            ILRemoveLastID(folder);
+            SHOpenFolderAndSelectItems(folder, UINT(items.size()), items.data(), 0);
+            ILFree(folder);
+        }
+    }
+    for (PIDLIST_ABSOLUTE pidl : all) ILFree(pidl);
+}
+
+// A click on one of Island Drop's buttons (window thread).
+void DropClicked(HWND hwnd, const DropSpot& spot) {
+    const auto copied = [&] {
+        g_dropCopied = spot;
+        g_dropCopiedAt = NowSeconds();
+    };
+    g_layoutDirty = true;
+    switch (spot.kind) {
+        case DropSpotKind::SetUp: return IslandDropRequestPairing();
+        case DropSpotKind::HaveApp: return IslandDropHaveApp();
+        case DropSpotKind::Close: return IslandDropDismissPairCard();
+        case DropSpotKind::NotNow:  // the page goes; Connect phone in the menu brings it back
+            g_dropPageHidden = true;
+            Wh_SetIntValue(L"DropPageHidden", 1);
+            g_idleTab = 0;
+            return;
+        case DropSpotKind::SendFile: return IslandDropSendFiles();
+        case DropSpotKind::SendClipboard: return IslandDropSendClipboard(hwnd);
+        case DropSpotKind::Ring: {
+            bool ringing = false;
+            {
+                std::lock_guard lock(g_stateMutex);
+                ringing = g_state.phone.ringing;
+            }
+            return ringing ? IslandDropStopRing() : IslandDropRingPhone(hwnd);
+        }
+        case DropSpotKind::RowCancel: return IslandDropCancelRow(spot.key);
+        case DropSpotKind::RowRemove: return PhoneRowsRemove(spot.key);
+        case DropSpotKind::RowsClear: return PhoneRowsRemove(0);
+        case DropSpotKind::ListUndo: return UndoTake(UndoPage(spot.key));
+        case DropSpotKind::ListExtra: return ClipRemovePinned();
+        case DropSpotKind::GuestStop: return IslandDrop::StopFriend();
+        case DropSpotKind::Disconnect: {   // connecting again needs the phone in hand, so it asks once
+            const bool sure = NowSeconds() - g_dropUnpairAt < 3.0;
+            g_dropUnpairAt = sure ? -100.0 : NowSeconds();
+            if (sure) IslandDropRequestUnpair();
+            return;
+        }
+        case DropSpotKind::SavePdf: return IslandDrop::SavePdf();
+        case DropSpotKind::TrayPaste: return PasteIntoFileTray(hwnd);
+        case DropSpotKind::TraySend: return FileTraySendToPhone();
+        case DropSpotKind::TrayClear: {
+            bool picked = false;
+            {
+                std::lock_guard lock(g_stateMutex);
+                for (const FileTrayItem& i : g_state.fileTrayItems) picked = picked || i.selected;
+            }
+            return TrayTakeOff([&](const FileTrayItem& i) { return !picked || i.selected; }, [&](const TrayGuest&) { return !picked; }, !picked);
+        }
+        case DropSpotKind::TrayRemove: {
+            double at = -1.0;
+            {
+                std::lock_guard lock(g_stateMutex);
+                const size_t i = size_t(spot.key & (kTrayGuest - 1));
+                if (spot.key >= kTrayGuest) at = i < g_state.trayGuests.size() ? g_state.trayGuests[i].addedAt : -1.0;
+                else at = i < g_state.fileTrayItems.size() ? g_state.fileTrayItems[i].addedAt : -1.0;
+            }
+            const bool theirs = spot.key >= kTrayGuest;
+            return TrayTakeOff([&](const FileTrayItem& i) { return !theirs && i.addedAt == at; }, [&](const TrayGuest& p) { return theirs && p.addedAt == at; }, false);
+        }
+        case DropSpotKind::TrayTile: {
+            std::string want;
+            std::wstring open, copy;
+            {
+                std::lock_guard lock(g_stateMutex);
+                auto& items = g_state.fileTrayItems;
+                if (spot.key >= kTrayGuest) {
+                    if (spot.key - kTrayGuest < g_state.trayGuests.size()) want = g_state.trayGuests[size_t(spot.key - kTrayGuest)].id;
+                } else if (spot.key < items.size()) {
+                    FileTrayItem& i = items[size_t(spot.key)];
+                    if (GetKeyState(VK_CONTROL) & 0x8000) {
+                        i.selected = !i.selected;
+                    } else {
+                        for (FileTrayItem& other : items) other.selected = false;
+                        (i.isText ? copy : open) = i.isText ? i.text : i.path;
+                    }
+                }
+            }
+            if (!want.empty()) IslandDrop::WantTray(want);
+            else if (!copy.empty()) CopyTextToClipboard(hwnd, copy);
+            else if (!open.empty()) {
+                IslandDrop::UsedHere(open);
+                SHELLEXECUTEINFOW sei = {sizeof(sei)};
+                sei.fMask = SEE_MASK_FLAG_NO_UI;
+                sei.lpFile = open.c_str();
+                sei.nShow = SW_SHOWNORMAL;
+                ShellExecuteExW(&sei);
+            }
+            return;
+        }
+        case DropSpotKind::Shelf:
+        case DropSpotKind::ShotCopy: {
+            std::string id;
+            {
+                std::lock_guard lock(g_stateMutex);
+                if (spot.kind == DropSpotKind::Shelf) id = spot.key < g_state.shelf.size() ? g_state.shelf[size_t(spot.key)].id : std::string();
+                else if (g_state.drop.owner == spot.key && !g_state.drop.copied) id = IslandDrop::ToUtf8(g_state.drop.words);
+                if (spot.kind == DropSpotKind::ShotCopy && !id.empty()) g_state.drop.expiresAt = std::max(g_state.drop.expiresAt, NowSeconds() + 6.0);
+            }
+            if (!id.empty()) IslandDrop::WantShelf(id, true);
+            return;
+        }
+        case DropSpotKind::Scan:
+            g_clickExpanded = false;  // its pill takes over
+            return IslandDrop::StartScan();
+        case DropSpotKind::TakeBack: return IslandDrop::AskBack(spot.key);
+        case DropSpotKind::ScanCancel: return IslandDrop::CancelScan(spot.key);
+        case DropSpotKind::RowCopy:
+        case DropSpotKind::RowFolder: {
+            DropRow row;
+            {
+                std::lock_guard lock(g_stateMutex);
+                if (!g_state.dropRows) return;
+                for (const DropRow& r : *g_state.dropRows) {
+                    if (r.key == spot.key) row = r;
+                }
+            }
+            if (spot.kind == DropSpotKind::RowFolder) return ShowTransferFile(row.path);
+            if (row.text && row.body) {
+                CopyTextToClipboard(hwnd, *row.body);
+                g_ownClipboardSeq.store(GetClipboardSequenceNumber());  // our own change: no pill over the page
+                copied();
+            } else if (!row.path.empty() && CopyFileToClipboard(hwnd, row.path, true)) {
+                IslandDrop::UsedHere(row.path);
+                copied();
+            }
+            return;
+        }
+        default: break;
+    }
+
+    // What arrived: the photo card, or the pill.
+    DropSnapshot d;
+    {
+        std::lock_guard lock(g_stateMutex);
+        if (!g_state.drop.active) return;
+        d = g_state.drop;
+    }
+    for (const std::wstring& p : d.paths) IslandDrop::UsedHere(p);
+    const bool several = d.paths.size() > 1;
+    if (spot.kind == DropSpotKind::CopyWords) {
+        if (d.words.empty()) return;
+        CopyTextToClipboard(hwnd, d.words);
+        g_ownClipboardSeq.store(GetClipboardSequenceNumber());
+        copied();
+        std::lock_guard lock(g_stateMutex);
+        g_state.drop.copied = false;   // the picture isn't there any more
+        g_state.drop.expiresAt = std::max(g_state.drop.expiresAt, NowSeconds() + 5.0);
+        return;
+    }
+    if (spot.kind == DropSpotKind::CopyAll) {
+        if (!several) {
+            if (CopyFileToClipboard(hwnd, d.path, d.card) && d.card) copied();  // the pill: a "Copied" pill replaces it when done
+        } else if (!CopyFilesToClipboard(hwnd, d.paths)) {
+            IslandDrop::SetPill(DropMode::Error, L"Couldn't copy them", L"The clipboard is busy \u00b7 try again", 4.0);
+        } else if (d.card) {
+            copied();
+        } else {
+            IslandDrop::SetPill(DropMode::Info, L"Copied " + std::to_wstring(d.paths.size()) + L" files", L"Ready to paste", 3.0);
+        }
+        return;
+    }
+    if (spot.kind == DropSpotKind::Folder || (spot.kind == DropSpotKind::Open && several && !d.card)) {
+        ShowFilesInFolder(d.paths);
+    } else if (spot.kind == DropSpotKind::OpenCode) {
+        if (!d.code.empty()) ShellExecuteW(nullptr, L"open", d.code.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    } else if (spot.kind == DropSpotKind::Open && d.path.empty()) {
+        ShellExecuteW(nullptr, L"open", d.link.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    } else {
+        std::wstring path = d.path;
+        if (d.card && spot.key < d.photoPaths.size()) path = d.photoPaths[size_t(spot.key)];  // Open: the first one
+        if ((d.risky || RunsCodeWhenOpened(path)) && !d.openArmed) {
+            // A program: say so and wait for a second, deliberate click.
+            std::lock_guard lock(g_stateMutex);
+            g_state.drop.openArmed = true;
+            g_state.drop.subtitle = L"It's a program \u00b7 click Open again to run it";
+            g_state.drop.expiresAt = NowSeconds() + 8.0;
+            return;
+        }
+        SHELLEXECUTEINFOW sei{sizeof(sei)};
+        sei.fMask = SEE_MASK_NOASYNC;
+        sei.lpVerb = L"open";
+        sei.lpFile = path.c_str();
+        sei.nShow = SW_SHOWNORMAL;
+        ShellExecuteExW(&sei);   // SmartScreen and the Mark of the Web still apply
+    }
+    {
+        std::lock_guard lock(g_stateMutex);
+        g_state.drop.active = false;
+    }
+    g_clickExpanded = false;
+}
 
 class TrayDropSource final : public IDropSource {
    public:
@@ -43860,6 +55677,7 @@ void StartFileTrayDrag(const std::wstring& path) {
     } else {
         DoDragDrop(dataObject.Get(), source.Get(), kOkEffects, &effect);
     }
+    if (effect != DROPEFFECT_NONE) IslandDrop::UsedHere(path);
     g_trayInternalDrag = false;
 
     g_hoveredFileTrayRow = -1;
@@ -43931,6 +55749,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             RegisterShellHookWindow(hwnd);
             g_toastShowHook = SetWinEventHook(EVENT_OBJECT_SHOW, EVENT_OBJECT_SHOW,
                 nullptr, ToastWindowShown, 0, 0, WINEVENT_OUTOFCONTEXT | WINEVENT_SKIPOWNPROCESS);
+            SetTimer(hwnd, kClickerTimerId, 700, nullptr);
             // File Tray (#33). An OLE drop target (instead of DragAcceptFiles) so the
             // island can react while a drag is still hovering. The module being off is
             // handled inside TrayDropTarget::DragEnter.
@@ -43958,6 +55777,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             return 0;
 
         case WM_DESTROY:
+            Clicker::End(hwnd);
             ReleaseKeepAwake();
             if (HMODULE wts = GetModuleHandleW(L"wtsapi32.dll")) {
                 using Unregister_t = BOOL(WINAPI*)(HWND);
@@ -43988,6 +55808,23 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             return 0;
         }
 
+        case WM_APP_COPY_FILE: {
+            std::unique_ptr<std::wstring> path(reinterpret_cast<std::wstring*>(lParam));
+            if (path) CopyFileToClipboard(hwnd, *path, true);
+            return 0;
+        }
+
+        case WM_APP_CLICKER:
+            Clicker::Do(hwnd, int(wParam), lParam);
+            return 0;
+
+        case WM_APP_OPEN_LINK: {
+            std::unique_ptr<std::wstring> url(reinterpret_cast<std::wstring*>(lParam));
+            if (url && IslandDrop::IsSafeAutoOpenLink(*url)) {
+                ShellExecuteW(nullptr, L"open", url->c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+            }
+            return 0;
+        }
 
         case WM_APP_APPLY_BACKDROP:
             ApplyBackdropMaterial(hwnd);
@@ -44054,6 +55891,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     std::lock_guard lock(g_stateMutex);
                     g_state.weather.lastUpdated = 0.0;
                 }
+                IslandDropOnResume();
                 g_resumedAt = NowSeconds();
                 TriggerNudge();
             }
@@ -44065,6 +55903,10 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 GetClipboardSequenceNumber() != g_ownClipboardSeq.load()) {
                 if (settings.clipboard) CaptureClipboard(hwnd);
                 if (settings.clipboardTab) SetTimer(hwnd, kClipHistoryTimerId, 250, nullptr);
+                // Copies in quick succession (or an app writing several formats) settle first.
+                if (settings.islandDrop && settings.islandDropClipboardSync && g_dropReady.load()) {
+                    SetTimer(hwnd, kClipSyncTimerId, 600, nullptr);
+                }
             }
             return 0;
 
@@ -44136,14 +55978,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     POINT dp;
                     GetCursorPos(&dp);
                     ScreenToClient(hwnd, &dp);
-                    int dropButtons = 0;
-                    {
-                        std::lock_guard lock(g_stateMutex);
-                        if (g_state.drop.active && NowSeconds() < g_state.drop.expiresAt) {
-                            dropButtons = DropButtonCount(g_state.drop);
-                        }
+                    if (g_micDots.Hit(dp.x, dp.y).r > 0) {
+                        SetCursor(LoadCursorW(nullptr, IDC_HAND));
+                        return TRUE;
                     }
-                    if (DropButtonAt(dp.x, dp.y, dropButtons) >= 0) {
+                    if (DropClickable(DropSpotAt(dp.x, dp.y)) || ClipSendButtonAt(dp.x, dp.y)) {
                         SetCursor(LoadCursorW(nullptr, IDC_HAND));
                         return TRUE;
                     }
@@ -44241,7 +56080,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         if (h.row >= 0) {
                             if (row.kind == 0 && !row.aumid.empty()) OpenNotificationApp(row.aumid);
                             else if (row.kind == 1 && !row.path.empty()) ShowTransferFile(row.path);
-                            else if (row.kind == 3) {
+                            else if (row.kind == 2 && !row.path.empty()) {
+                                IslandDrop::UsedHere(row.path);
+                                if (row.action == Loc(L"Open")) ShellExecuteW(nullptr, L"open", row.path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+                                else ShowTransferFile(row.path);
+                            } else if (row.kind == 3) {
                                 bool paused = false;
                                 {
                                     std::lock_guard lock(g_stateMutex);
@@ -44260,6 +56103,66 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 // Quick settings takes every click on it.
                 if (g_quickOpen.load() && QuickClick(hwnd, xPos, yPos)) {
                     s_trayPressActive = false;
+                    return 0;
+                }
+
+                // Claim the press before media, swipe or click-to-expand handling.
+                g_pressedMicDot = g_micDots.Hit(xPos, yPos);
+                if (g_pressedMicDot.r > 0) {
+                    s_touchStartTime = 0;
+                    s_trayPressActive = false;
+                    SetCapture(hwnd);
+                    return 0;
+                }
+
+                // The bar of the tab's list.
+                if (ListGrabAt(hwnd, xPos, yPos)) {
+                    s_trayPressActive = false;
+                    return 0;
+                }
+
+                // Island Drop's buttons act when let go; a photo that arrived can be dragged out instead.
+                if (const DropSpot spot = DropSpotAt(xPos, yPos); DropClickable(spot)) {
+                    g_dropPress = spot;
+                    s_trayPressActive = false;
+                    if (spot.kind == DropSpotKind::Photo) {
+                        std::lock_guard lock(g_stateMutex);
+                        if (spot.key < g_state.drop.photoPaths.size()) {
+                            s_trayPressActive = true;
+                            s_trayPressPt.x = xPos;
+                            s_trayPressPt.y = yPos;
+                            s_trayPressPath = g_state.drop.photoPaths[size_t(spot.key)];
+                        }
+                    }
+                    if (spot.kind == DropSpotKind::TrayTile) {
+                        std::lock_guard lock(g_stateMutex);
+                        g_trayDragId.clear();
+                        s_trayPressPath.clear();
+                        if (spot.key >= kTrayGuest) {
+                            if (spot.key - kTrayGuest < g_state.trayGuests.size()) g_trayDragId = g_state.trayGuests[size_t(spot.key - kTrayGuest)].id;
+                        } else if (spot.key < g_state.fileTrayItems.size()) {
+                            s_trayPressPath = g_state.fileTrayItems[size_t(spot.key)].path;
+                        }
+                        s_trayPressActive = !g_trayDragId.empty() || !s_trayPressPath.empty();
+                        s_trayPressPt.x = xPos;
+                        s_trayPressPt.y = yPos;
+                    }
+                    if (spot.kind == DropSpotKind::Shelf) {   // comes over from now on: it is here by the time the drag begins
+                        std::string id;
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            if (spot.key < g_state.shelf.size()) id = g_state.shelf[size_t(spot.key)].id;
+                        }
+                        if (!id.empty()) {
+                            g_shelfDragId = id;
+                            s_trayPressActive = true;
+                            s_trayPressPt.x = xPos;
+                            s_trayPressPt.y = yPos;
+                            s_trayPressPath.clear();
+                            IslandDrop::WantShelf(id, false);
+                        }
+                    }
+                    g_layoutDirty = true;
                     return 0;
                 }
 
@@ -44349,15 +56252,14 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     NormalizedTabIndex(settings) == FileTrayTabIndex(settings)) {
                     const MediaContentPoint tcp = MediaContentFromClient(xPos, yPos);
                     std::lock_guard lock(g_stateMutex);
-                    const int count = static_cast<int>(g_state.fileTrayItems.size());
+                    const int count = static_cast<int>(g_state.fileTrayItems.size()) - g_trayFirst;
                     const int row = FileTrayRowAtContentPoint(tcp, count);
                     if (row >= 0 && !FileTrayRemoveHitTest(tcp, row)) {
                         s_trayPressActive = true;
                         s_trayPressPt.x = xPos;
                         s_trayPressPt.y = yPos;
                         s_trayPressPath =
-                            g_state.fileTrayItems[static_cast<size_t>(
-                                count - 1 - (row + FileTrayScrollOffset(count)))].path;
+                            g_state.fileTrayItems[static_cast<size_t>(count - 1 - row)].path;
                     }
                 }
 
@@ -44419,6 +56321,16 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             tme.dwFlags = TME_LEAVE;
             tme.hwndTrack = hwnd;
             TrackMouseEvent(&tme);
+            {
+                const bool was = g_dropMouseIn && ListSectionAt(g_dropMouse.x, g_dropMouse.y);
+                if (DropHoverAt(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), true)) g_layoutDirty = true;
+                if (was != ListSectionAt(g_dropMouse.x, g_dropMouse.y)) g_layoutDirty = true;   // its bar lights up
+            }
+            if (g_listGrab >= 0.0f) {
+                float x = 0.0f, y = 0.0f;
+                if (ListPointFromClient(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), &x, &y)) ListScrollTo(g_list.RowAt(y, g_listGrab));
+                return 0;
+            }
 
             if (g_quickOpacityDrag) {
                 float qx = 0.0f, qy = 0.0f;
@@ -44541,14 +56453,16 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     trayCount = g_state.fileTrayItems.size();
                 }
                 const MediaContentPoint trayPt = MediaContentFromClient(xPos, yPos);
-                hoveredRow = FileTrayRowAtContentPoint(trayPt, static_cast<int>(trayCount));
+                hoveredRow = FileTrayRowAtContentPoint(trayPt, static_cast<int>(trayCount) - g_trayFirst);
                 const int pagerHit = FileTrayPagerHitTest(trayPt, static_cast<int>(trayCount));
                 if (trayCount > 0 && FileTrayClearHitTest(trayPt)) {
                     hoveredAction = -2;
                 } else if (FileTrayPasteHitTest(trayPt)) {
                     hoveredAction = -3;
                 } else if (pagerHit >= 0) {
-                    hoveredAction = pagerHit == 0 ? -4 : -5;
+                    hoveredAction = pagerHit == 0 ? -6 : -7;
+                } else if (trayCount > 0 && FileTraySendHitTest(trayPt)) {
+                    hoveredAction = -4;
                 } else if (hoveredRow >= 0 && FileTrayRemoveHitTest(trayPt, hoveredRow)) {
                     hoveredAction = hoveredRow;
                 }
@@ -44593,6 +56507,26 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                            abs(yPos - s_trayPressPt.y) >= GetSystemMetrics(SM_CYDRAG)) {
                     s_trayPressActive = false;
                     const std::wstring dragPath = s_trayPressPath;
+                    if (g_dropPress.kind == DropSpotKind::TrayTile) {
+                        g_dropPress = {};
+                        g_layoutDirty = true;
+                        if (!g_trayDragId.empty()) {   // it is on the phone: it comes over now, and the drag begins when it is here
+                            g_trayDragging = true;
+                            IslandDrop::WantTray(g_trayDragId);
+                            SetTimer(hwnd, kPhotoDragTimerId, 35, nullptr);
+                            return 0;
+                        }
+                    }
+                    if (g_dropPress.kind == DropSpotKind::Photo || g_dropPress.kind == DropSpotKind::Shelf) {
+                        g_shelfDragging = g_dropPress.kind == DropSpotKind::Shelf;
+                        // Windows runs the whole drag inside one call on this thread, so nothing is drawn until it ends:
+                        // show the photo as taken first, then begin.
+                        g_dropDragged = int(g_dropPress.key);
+                        g_dropPress = {};
+                        g_layoutDirty = true;
+                        SetTimer(hwnd, kPhotoDragTimerId, 35, nullptr);
+                        return 0;
+                    }
                     StartFileTrayDrag(dragPath);
                     return 0;
                 }
@@ -44601,6 +56535,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
 
         case WM_MOUSELEAVE:
+            if (DropHoverAt(0, 0, false) || g_list.id != ListId::None) g_layoutDirty = true;
             if (g_tabDotHover.exchange(-1) != -1) g_layoutDirty = true;
             if (g_hoveredSourceSlot.exchange(-1) != -1 || g_pressedSourceSlot.exchange(-1) != -1) {
                 g_layoutDirty = true;
@@ -44632,9 +56567,13 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             }
             return 0;
 
+        case WM_CANCELMODE:
+            g_pressedMicDot = {};
+            break;
         case WM_CAPTURECHANGED:
             if (reinterpret_cast<HWND>(lParam) != hwnd) {
                 g_soundDrag.active = false;  // its volume is already set
+                g_listGrab = -1.0f;
                 g_quickTape = {};  // as far as it got is stored
                 g_quickBarGrab = -1.0f;
                 if (g_quickOpacityDrag) {
@@ -44642,6 +56581,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     Wh_SetIntValue(L"PillOpacityOverride", g_pillOpacityOverride.load());
                     LoadSettings();
                 }
+                g_pressedMicDot = {};
                 if (g_scrubbing.exchange(false)) {
                     g_layoutDirty = true;
                 }
@@ -44656,9 +56596,38 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_LBUTTONUP:
             {
+                if (g_pressedMicDot.r > 0) {
+                    const auto pressed = g_pressedMicDot;
+                    g_pressedMicDot = {};
+                    const bool captured = GetCapture() == hwnd;
+                    if (captured) ReleaseCapture();
+                    // A small release tolerance allows normal hand movement. Never
+                    // fall through to expansion or media actions on a cancelled tap.
+                    if (captured && !g_lookupUi.open && !g_manuallyHidden.load() &&
+                        pressed.Contains(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), 3.f) &&
+                        g_micDots.Hit(pressed.x, pressed.y).r > 0) {
+                        ToggleMicMute();
+                    }
+                    return 0;
+                }
                 if (s_tabDotPressed) {
                     s_tabDotPressed = false;
                     s_touchStartTime = 0;
+                    return 0;
+                }
+                if (g_listGrab >= 0.0f) {
+                    g_listGrab = -1.0f;
+                    ReleaseCapture();
+                    s_touchStartTime = 0;
+                    g_layoutDirty = true;
+                    return 0;
+                }
+                if (g_dropPress.kind != DropSpotKind::None) {
+                    const DropSpot pressed = std::exchange(g_dropPress, DropSpot{});
+                    s_trayPressActive = false;
+                    s_touchStartTime = 0;
+                    g_layoutDirty = true;
+                    if (DropSpotAt(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)) == pressed) DropClicked(hwnd, pressed);
                     return 0;
                 }
                 if (g_quickOpacityDrag) {
@@ -44762,55 +56731,25 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     return 0;
                 }
 
-                // The mic dot on a single collapsed pill: a click mutes or unmutes the microphone.
-                if (kinds.size() <= 1 && g_micDotHit.r > 0.0f) {
-                    const float dx = static_cast<float>(xPos) - g_micDotHit.x;
-                    const float dy = static_cast<float>(yPos) - g_micDotHit.y;
-                    if (dx * dx + dy * dy <= g_micDotHit.r * g_micDotHit.r) {
-                        ToggleMicMute();
-                        return 0;
-                    }
+                // Island Drop: the setup card closes with its x (or by itself); any other pill goes with a click beside
+                // its buttons, unless something is on its way.
+                if (!kinds.empty() && kinds[0] == IslandKind::DropPair) {
+                    return 0;
                 }
 
                 if (!kinds.empty() && kinds[0] == IslandKind::Drop &&
                     !(kinds.size() > 1 && g_pillClientRect.valid &&
                       xPos > (g_pillClientRect.left + (g_pillClientRect.right - g_pillClientRect.left) * 0.5f))) {
-                    DropSnapshot drop;
                     {
                         std::lock_guard lock(g_stateMutex);
-                        drop = g_state.drop;
+                        if (g_state.drop.mode == DropMode::Receiving || g_state.drop.mode == DropMode::Sending) return 0;
                     }
-                    const int count = DropButtonCount(drop);
-                    const int button = DropButtonAt(xPos, yPos, count);
-                    if (count == 3 && button == 0) {
-                        CopyFileToClipboard(hwnd, drop.path, false);  // a "Copied" pill replaces this one when done
-                        return 0;
-                    } else if (count == 3 && button == 1) {
-                        if ((drop.risky || RunsCodeWhenOpened(drop.path)) && !drop.openArmed) {
-                            // A program: say so and wait for a second, deliberate click.
-                            {
-                                std::lock_guard lock(g_stateMutex);
-                                g_state.drop.openArmed = true;
-                                g_state.drop.subtitle = L"It's a program \u00B7 click Open again to run it";
-                                g_state.drop.expiresAt = NowSeconds() + 8.0;
-                            }
-                            g_layoutDirty = true;
-                            return 0;
-                        }
-                        SHELLEXECUTEINFOW sei{sizeof(sei)};
-                        sei.fMask = SEE_MASK_NOASYNC;
-                        sei.lpVerb = L"open";
-                        sei.lpFile = drop.path.c_str();
-                        sei.nShow = SW_SHOWNORMAL;
-                        ShellExecuteExW(&sei);   // SmartScreen and the Mark of the Web still apply
-                    } else if (count == 3 && button == 2) {
-                        if (PIDLIST_ABSOLUTE pidl = ILCreateFromPathW(drop.path.c_str())) {
-                            SHOpenFolderAndSelectItems(pidl, 0, nullptr, 0);
-                            ILFree(pidl);
-                        }
-                    } else if (count == 1 && button == 0) {
-                        ShellExecuteW(nullptr, L"open", drop.link.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+                    bool phoneRinging = false;
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        phoneRinging = g_state.phone.ringing;
                     }
+                    if (phoneRinging) IslandDropStopRing();  // "Ringing your phone… Click here to stop it"
                     {
                         std::lock_guard lock(g_stateMutex);
                         g_state.drop.active = false;
@@ -44820,6 +56759,19 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     return 0;
                 }
 
+                // The clipboard pill's "To phone" button.
+                if (!kinds.empty() && kinds[0] == IslandKind::Clipboard && ClipSendButtonAt(xPos, yPos)) {
+                    IslandDropSendClipboard(hwnd);
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        g_state.clipboard.active = false;
+                        g_state.clipboard.expiresAt = 0.0;
+                    }
+                    g_clickExpanded = false;
+                    g_layoutDirty = true;
+                    TriggerNudge();
+                    return 0;
+                }
 
                 // Continue on phone: "Bring back" plays it on this PC again.
                 if (!kinds.empty() && kinds[0] == IslandKind::Phone) {
@@ -44935,6 +56887,10 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         g_layoutDirty = true;
                         return 0;
                     }
+                    if (inRect(g_weatherCityHit)) {
+                        WeatherPlaceWindow::Open();
+                        return 0;
+                    }
                 }
 
                 // Transfers card: a deck card brings that transfer forward, "+N" opens the list (a row picks one, the
@@ -44976,10 +56932,17 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         }
                         picked = g_state.clipSelected;
                     }
-                    if (header == -2) {
+                    if (header == -4) {
+                        if (!picked.empty()) ClipSendToPhone(picked);
+                        else ClipSendTodayToPhone();
+                    } else if (header == -2) {
                         ClipRemove(picked);  // the picked ones, or (none picked) all of today's
+                    } else if (id != 0 && button == 1) {
+                        ClipSendToPhone({id});
                     } else if (id != 0 && button == 2) {
                         ClipRemove({id});
+                    } else if (id != 0 && button == 3) {
+                        ClipPin(id);
                     } else if (id != 0 && !ctrl) {
                         ClipCopyBack(hwnd, id);
                     }
@@ -45017,30 +56980,27 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
                     std::wstring toOpen;
                     std::wstring toCopy;
-                    bool changed = false;
+                    bool send = false;
                     bool picking = false;
+                    int take = 0;        // 1: the one at takeAt, 2: the picked ones, 3: all
+                    double takeAt = 0.0;
                     {
                         std::lock_guard lock(g_stateMutex);
                         auto& items = g_state.fileTrayItems;
                         const int count = static_cast<int>(items.size());
                         const bool anyPicked = std::any_of(items.begin(), items.end(), [](const FileTrayItem& i) { return i.selected; });
                         if (count > 0 && FileTrayClearHitTest(cp)) {
-                            if (anyPicked) {
-                                items.erase(std::remove_if(items.begin(), items.end(), [](const FileTrayItem& i) { return i.selected; }),
-                                            items.end());
-                            } else {
-                                items.clear();
-                            }
-                            changed = true;
+                            take = anyPicked ? 2 : 3;
+                        } else if (count > 0 && FileTraySendHitTest(cp)) {
+                            send = true;
                         } else {
-                            const int row = FileTrayRowAtContentPoint(cp, count);
+                            const int row = FileTrayRowAtContentPoint(cp, count - g_trayFirst);
                             if (row >= 0) {
                                 // Rows render newest-first and may be scrolled, so map back from the end.
-                                const size_t index = static_cast<size_t>(
-                                    count - 1 - (row + FileTrayScrollOffset(count)));
+                                const size_t index = static_cast<size_t>(count - 1 - g_trayFirst - row);
                                 if (FileTrayRemoveHitTest(cp, row)) {
-                                    items.erase(items.begin() + static_cast<std::ptrdiff_t>(index));
-                                    changed = true;
+                                    take = 1;
+                                    takeAt = items[index].addedAt;
                                 } else if (wParam & MK_CONTROL) {
                                     items[index].selected = !items[index].selected;
                                     picking = true;
@@ -45056,14 +57016,16 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                             }
                         }
                     }
-                    if (picking) {
-                        g_layoutDirty = true;
+                    if (send) {
+                        FileTraySendToPhone();
                         return 0;
                     }
-                    if (changed) {
-                        SaveFileTray();
-                        g_hoveredFileTrayRow = -1;
-                        g_hoveredFileTrayAction = -1;
+                    if (take) {
+                        TrayTakeOff([&](const FileTrayItem& i) { return take == 3 || (take == 2 ? i.selected : i.addedAt == takeAt); },
+                                    [](const TrayGuest&) { return false; }, take == 3);
+                        return 0;
+                    }
+                    if (picking) {
                         g_layoutDirty = true;
                         return 0;
                     }
@@ -45118,6 +57080,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         return 0;
                     }
 
+                    if (Carry::HitTest(cp)) {
+                        Carry::Start();
+                        return 0;
+                    }
+
                     if (LikeHeartHitTest(cp)) {
                         SpotifyLike::OnHeartClicked();
                         g_layoutDirty = true;
@@ -45158,6 +57125,31 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         case WM_MBUTTONUP:
             ToggleEndpointMute();
             return 0;
+
+        case WM_LBUTTONDBLCLK: {
+            if (ListGrabAt(hwnd, GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam))) return 0;   // a second quick press on a list's bar
+            if (settings.clipboardTab && NormalizedTabIndex(settings) == ClipboardTabIndex(settings)) {
+                const MediaContentPoint dcp = MediaContentFromClient(GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam));
+                uint64_t id = 0;
+                bool onClipboard = false;
+                {
+                    std::lock_guard lock(g_stateMutex);
+                    const int total = static_cast<int>(g_clipRows.size());
+                    const int first = std::clamp(g_clipFirst.load(), 0, std::max(0, total - 1));
+                    const int row = ClipRowAt(dcp, total - first);
+                    onClipboard = ClipHeaderButtonAt(dcp) != 0 || row >= 0;
+                    if (row >= 0 && ClipRowButtonAt(dcp, row) == 0 && !(wParam & MK_CONTROL)) {
+                        id = g_clipRows[static_cast<size_t>(first + row)].item.id;
+                    }
+                }
+                if (id != 0) ClipSendToPhone({id});
+                if (onClipboard) return 0;  // a quick double press on the tab's buttons isn't a pin
+            }
+            const bool nextVal = !g_pinnedExpanded.load();
+            g_pinnedExpanded.store(nextVal);
+            Wh_SetIntValue(L"PinnedExpanded", nextVal ? 1 : 0);
+            return 0;
+        }
 
         case WM_MOUSEHWHEEL: {
             // A two-finger swipe sideways skips, on the pill and on every page of the open island: left for the next
@@ -45200,57 +57192,6 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             }
             if (!g_wheelGesture.Upright(NowSeconds(), delta)) return 0;  // a song swipe, not quite level
 
-            // File Tray: with the cursor over the list, the wheel scrolls it row by row.
-            // At the top / bottom edge the list swallows leftover inertia of the same
-            // gesture; a fresh gesture there falls through and switches tabs as usual.
-            // Over the header or the pagination dots the wheel always switches tabs.
-            if (g_fileTrayWheelOn.load(std::memory_order_relaxed) &&
-                settings.fileTrayModule &&
-                NormalizedTabIndex(settings) == FileTrayTabIndex(settings)) {
-                POINT wheelPt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
-                ScreenToClient(hwnd, &wheelPt);
-                const MediaContentPoint wheelCp = MediaContentFromClient(wheelPt.x, wheelPt.y);
-
-                int trayCount = 0;
-                {
-                    std::lock_guard lock(g_stateMutex);
-                    trayCount = static_cast<int>(g_state.fileTrayItems.size());
-                }
-
-                if (trayCount > FileTrayRestCapacity() && FileTrayListHitTest(wheelCp)) {
-                    static int s_trayWheelAccum = 0;
-                    static ULONGLONG s_trayGestureTick = 0;
-
-                    const int dir = delta > 0 ? -1 : 1;  // wheel up = toward the newest files
-                    const int offset = FileTrayScrollOffset(trayCount);
-                    const bool canScroll =
-                        dir < 0 ? offset > 0 : offset < FileTrayMaxScroll(trayCount);
-
-                    if (canScroll) {
-                        s_trayGestureTick = wheelNow;
-                        if (s_trayWheelAccum != 0 && ((delta > 0) != (s_trayWheelAccum > 0))) {
-                            s_trayWheelAccum = 0;
-                        }
-                        s_trayWheelAccum += delta;
-                        const int steps = abs(s_trayWheelAccum) / WHEEL_DELTA;
-                        if (steps > 0) {
-                            s_trayWheelAccum -=
-                                (s_trayWheelAccum > 0 ? 1 : -1) * steps * WHEEL_DELTA;
-                            FileTrayScrollBy(trayCount, dir * steps);
-                            g_hoveredFileTrayRow = FileTrayRowAtContentPoint(wheelCp, trayCount);
-                            g_hoveredFileTrayAction = -1;
-                            g_layoutDirty = true;
-                        }
-                        return 0;
-                    }
-                    if (wheelNow - s_trayGestureTick < 300) {
-                        s_trayGestureTick = wheelNow;  // inertia of the gesture that hit the edge
-                        return 0;
-                    }
-                    s_trayWheelAccum = 0;  // fresh gesture at the edge: fall through to tab switching
-                }
-            }
-
             // New gesture (pause, or direction change): forget the leftover.
             if (wheelNow - s_lastWheelEvent > 220 ||
                 (s_wheelAccum != 0 && ((delta > 0) != (s_wheelAccum > 0)))) {
@@ -45270,30 +57211,20 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 return 0;
             }
             s_lastWheelStep = wheelNow;
-            // The Transfers list page scrolls instead (its back arrow returns to the tabs).
-            if (g_transferHistoryPage && settings.transfers && !g_tabAnimating.load(std::memory_order_relaxed) &&
-                NowSeconds() - g_transfersTabSeenAt.load(std::memory_order_relaxed) < 0.3) {
-                g_transferHistoryFirst += s_wheelAccum > 0 ? -1 : 1;   // clamped when drawn
+            // Over a list's rows (ListSection) the list scrolls and the tab stays, at its ends too. Going through the tabs
+            // doesn't stop at one just because its rows come up under the mouse: that takes a pause, or moving it.
+            static ULONGLONG s_lastTabStep = 0;
+            static POINT s_tabStepAt = {};
+            POINT pt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+            ScreenToClient(hwnd, &pt);
+            const bool passing = wheelNow - s_lastTabStep < 500 && abs(pt.x - s_tabStepAt.x) < 4 && abs(pt.y - s_tabStepAt.y) < 4;
+            if (!passing && ListSectionAt(pt.x, pt.y)) {
+                ListScrollTo(g_list.first + (s_wheelAccum > 0 ? -1 : 1));
                 s_wheelAccum = 0;
-                g_layoutDirty = true;
                 return 0;
             }
-            if (g_transferListPage && settings.transfers && !g_tabAnimating.load(std::memory_order_relaxed) &&
-                NowSeconds() - g_transfersTabSeenAt.load(std::memory_order_relaxed) < 0.3) {
-                g_transferListFirst += s_wheelAccum > 0 ? -1 : 1;   // clamped when drawn
-                s_wheelAccum = 0;
-                g_layoutDirty = true;
-                return 0;
-            }
-            if (settings.clipboardTab && !g_tabAnimating.load(std::memory_order_relaxed) &&
-                NormalizedTabIndex(settings) == ClipboardTabIndex(settings) &&
-                ClipScrollBy(hwnd, s_wheelAccum > 0 ? -1 : 1)) {
-                s_wheelAccum = 0;
-                g_clipHoverRow = -1;   // the rows moved under the mouse
-                g_clipHoverAction = -1;
-                g_layoutDirty = true;
-                return 0;
-            }
+            s_lastTabStep = wheelNow;
+            s_tabStepAt = pt;
             StepIdleTab(s_wheelAccum > 0 ? -1 : 1);  // wheel up = previous tab
             s_wheelAccum = 0;
             return 0;
@@ -45301,15 +57232,31 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_RBUTTONUP: {
             POINT pt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
-            // Quick settings, or the classic menu with Shift held.
-            if (!(GetKeyState(VK_SHIFT) & 0x8000)) {
+            // A right-click on a File Tray row offers "Send to phone" for that file.
+            std::wstring trayPath;
+            if (settings.fileTrayModule && NormalizedTabIndex(settings) == FileTrayTabIndex(settings)) {
+                const MediaContentPoint tcp = MediaContentFromClient(pt.x, pt.y);
+                const DropSpot tile = DropSpotAt(pt.x, pt.y);
+                std::lock_guard lock(g_stateMutex);
+                if (tile.kind == DropSpotKind::TrayTile && tile.key < g_state.fileTrayItems.size() && !g_state.fileTrayItems[size_t(tile.key)].isText) {
+                    trayPath = g_state.fileTrayItems[size_t(tile.key)].path;
+                }
+                const int count = static_cast<int>(g_state.fileTrayItems.size()) - g_trayFirst;
+                const int row = FileTrayRowAtContentPoint(tcp, count);
+                if (row >= 0) {
+                    const FileTrayItem& item = g_state.fileTrayItems[static_cast<size_t>(count - 1 - row)];
+                    if (!item.isText) trayPath = item.path;
+                }
+            }
+            // Quick settings, unless the click was on a File Tray row (its own menu) or Shift was held (the classic menu).
+            if (trayPath.empty() && !(GetKeyState(VK_SHIFT) & 0x8000)) {
                 QuickOpen(!g_quickOpen.load());
                 TriggerNudge();
                 return 0;
             }
             QuickOpen(false);
             ClientToScreen(hwnd, &pt);
-            ShowContextMenu(hwnd, pt);
+            ShowContextMenu(hwnd, pt, trayPath);
             return 0;
         }
 
@@ -45322,6 +57269,67 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
         }
 
         case WM_TIMER:
+            if (wParam == kPhotoDragTimerId) {
+                KillTimer(hwnd, kPhotoDragTimerId);
+                if (g_trayDragging) {
+                    bool wait = false;
+                    s_trayPressPath.clear();
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        for (const TrayGuest& p : g_state.trayGuests) if (p.id == g_trayDragId) s_trayPressPath = p.path, wait = p.path.empty();
+                    }
+                    if (wait && (GetAsyncKeyState(GetSystemMetrics(SM_SWAPBUTTON) ? VK_RBUTTON : VK_LBUTTON) & 0x8000)) {
+                        SetTimer(hwnd, kPhotoDragTimerId, 60, nullptr);
+                        return 0;
+                    }
+                    g_trayDragging = false;
+                }
+                if (g_shelfDragging) {
+                    bool wait = false;
+                    s_trayPressPath.clear();
+                    {
+                        std::lock_guard lock(g_stateMutex);
+                        for (const ShelfPhoto& p : g_state.shelf) if (p.id == g_shelfDragId) s_trayPressPath = p.path, wait = p.path.empty() && !p.gone;
+                    }
+                    if (wait && (GetAsyncKeyState(GetSystemMetrics(SM_SWAPBUTTON) ? VK_RBUTTON : VK_LBUTTON) & 0x8000)) {
+                        SetTimer(hwnd, kPhotoDragTimerId, 35, nullptr);   // still on its way
+                        return 0;
+                    }
+                    g_shelfDragging = false;
+                }
+                if (!s_trayPressPath.empty() && (GetAsyncKeyState(GetSystemMetrics(SM_SWAPBUTTON) ? VK_RBUTTON : VK_LBUTTON) & 0x8000)) {
+                    const std::wstring dragPath = s_trayPressPath;
+                    StartFileTrayDrag(dragPath);
+                }
+                g_dropDragged = -1;
+                DropHoverAt(0, 0, false);
+                {
+                    // The card stays a moment, for the next photo.
+                    std::lock_guard lock(g_stateMutex);
+                    DropSnapshot& d = g_state.drop;
+                    if (d.active && d.card) d.expiresAt = std::max(d.expiresAt, NowSeconds() + 2.5);
+                }
+                g_layoutDirty = true;
+                return 0;
+            }
+            if (wParam == kClickerTimerId) {
+                Clicker::Look(hwnd);
+                return 0;
+            }
+            if (wParam == kLaserTimerId) {
+                Clicker::MoveDot(hwnd);
+                return 0;
+            }
+            if (wParam == kRingTimerId) {
+                KillTimer(hwnd, kRingTimerId);
+                IslandDropRingTimedOut();
+                return 0;
+            }
+            if (wParam == kClipSyncTimerId) {
+                KillTimer(hwnd, kClipSyncTimerId);
+                IslandDropSyncClipboard(hwnd);
+                return 0;
+            }
             if (wParam == kCodeClearTimerId) {
                 // A copied login code is cleared after a minute, unless something else was copied since.
                 KillTimer(hwnd, kCodeClearTimerId);
@@ -45348,6 +57356,10 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             }
             if (wParam == ID_SONGID_HOTKEY) {
                 StartSongRecognition(hwnd);
+                return 0;
+            }
+            if (wParam == ID_SEND_CLIP_HOTKEY) {
+                IslandDropSendClipboard(hwnd);
                 return 0;
             }
             if (wParam == ID_MIC_MUTE_HOTKEY) {
@@ -45766,7 +57778,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         const std::vector<IslandKind> kinds = ChooseActivities(snapshot, *frameSettings, now);
         g_lyricsTabAvailable.store(
-            frameSettings->lyrics && frameSettings->media && snapshot.media.available,
+            frameSettings->lyrics && std::find(kinds.begin(), kinds.end(), IslandKind::Media) != kinds.end(),
             std::memory_order_relaxed);
         Activity primary = ActivityForKind(kinds[0], *frameSettings, snapshot);
         std::optional<Activity> secondary;
@@ -45869,6 +57881,7 @@ DWORD WINAPI RenderThreadProc(void*) {
                                  primary.kind == IslandKind::Lookup ||
                                  primary.kind == IslandKind::SongId ||
                                  primary.kind == IslandKind::Drop ||
+                                 primary.kind == IslandKind::DropPair ||
                                  (recentTrackChange && !g_isFullscreen.load()));
 
         const bool unhideGraceActive = (now < g_hotkeyUnhideUntil.load());
@@ -45910,6 +57923,24 @@ DWORD WINAPI RenderThreadProc(void*) {
                           (hoverIntentOpen && hoverLastAt >= 0.0 && now - hoverLastAt < kHoverGrace);
         if (hoverIntentOpen && !hover) needsRender = true;  // keep the loop going through the grace
         bool isHoverExpanded = frameSettings->expandOnHover ? hoverIntentOpen : (hover && g_clickExpanded.load());
+        // The top/bottom edge is crossed before the cursor reaches the dot.
+        // Keep that narrow lane collapsed and allow a short approach from the side.
+        static double micHoverSince = -1.0;
+        if (!hover || !frameSettings->expandOnHover || pinned ||
+            g_trayDragOver.load() || g_micDots.count == 0 ||
+            heightSpring.value > 55.f * frameSettings->sizeScale) {
+            micHoverSince = -1.0;
+        } else {
+            if (micHoverSince < 0) micHoverSince = now;
+            POINT local = cursor;
+            // Only widen the dot's approach area briefly. Hovering elsewhere
+            // should expand immediately, even during a microphone session.
+            if ((g_pressedMicDot.r > 0 && g_pressedMicDot.collapsed) ||
+                (ScreenToClient(hwnd, &local) &&
+                 g_micDots.HoldsHover(local.x, local.y, now - micHoverSince < 0.12))) {
+                isHoverExpanded = false;
+            }
+        }
         if (currentlyHidden && !frameSettings->unhideOnHover) {
             isHoverExpanded = false;
         } else if (isHoverExpanded || hoverUnhides || pinned || isTransientAlert || unhideGraceActive) {
@@ -46008,10 +58039,14 @@ DWORD WINAPI RenderThreadProc(void*) {
         // free the string while EnsureTextFormats was still comparing it.
         const Settings& measureSettings = *frameSettings;
 
+        g_trayShared.store(TraySharedNow(measureSettings, snapshot), std::memory_order_relaxed);
         if (primary.kind == IslandKind::Idle) {
             if (!isFullscreen && (pinned || isHoverExpanded)) {
-                primary.width = MediaLayout::kExpandedWidth * frameSettings->sizeScale;
-                primary.height = MediaLayout::kExpandedHeight * frameSettings->sizeScale;
+                float w = MediaLayout::kExpandedWidth, h = MediaLayout::kExpandedHeight;
+                PhonePageSize(*frameSettings, false, &w, &h);
+                h = ListPageHeight(*frameSettings, false, h);
+                primary.width = w * frameSettings->sizeScale;
+                primary.height = h * frameSettings->sizeScale;
             } else if (primary.width > 0.0f) {
                 // Collapsed: size the strip to the text it will actually render
                 // (windhawk-mods#5086). ActivityForKind's 96/170px was wrong both
@@ -46023,6 +58058,7 @@ DWORD WINAPI RenderThreadProc(void*) {
                     measureSettings.sizeScale;
             }
         }
+        UndoTick(now);
         CheckKeepAwake(now);
         // Quick settings closes a second after the pointer leaves the island (it opened under the pointer).
         if (g_quickOpen.load()) {
@@ -46069,8 +58105,11 @@ DWORD WINAPI RenderThreadProc(void*) {
         }
         if (primary.kind == IslandKind::Media) {
             if (!isFullscreen && (isHoverExpanded || pinned || recentTrackChange)) {
-                primary.width = MediaLayout::kExpandedWidth * frameSettings->sizeScale;
-                primary.height = MediaExpandedHeight(*frameSettings) * frameSettings->sizeScale;
+                float w = MediaLayout::kExpandedWidth, h = MediaExpandedHeight(*frameSettings);
+                PhonePageSize(*frameSettings, true, &w, &h);
+                h = ListPageHeight(*frameSettings, true, h);
+                primary.width = w * frameSettings->sizeScale;
+                primary.height = h * frameSettings->sizeScale;
                 // (Immersive lyrics: the island keeps its normal 380px width, and grows taller.)
             } else {
                 // Optional clock section on the left of the collapsed pill.
@@ -46091,6 +58130,21 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         if (primary.kind == IslandKind::SongId) {
             secondary.reset();  // no split layout next to the recognition card
+        }
+        if (primary.kind == IslandKind::DropPair) {
+            secondary.reset();  // the pairing card stands alone
+        }
+        // Something that arrived stays while the pointer is on it.
+        if (primary.kind == IslandKind::Drop && hover && snapshot.drop.mode == DropMode::Received) {
+            std::lock_guard lock(g_stateMutex);
+            DropSnapshot& d = g_state.drop;
+            if (d.active && d.mode == DropMode::Received && now < d.expiresAt) d.expiresAt = std::max(d.expiresAt, now + 1.5);
+        }
+        // A file over the island: whatever it was showing makes room for where to let go.
+        if (DropTargetUp()) {
+            secondary.reset();
+            primary.width = DropLayout::kTargetWidth * frameSettings->sizeScale;
+            primary.height = DropLayout::kTargetHeight * frameSettings->sizeScale;
         }
         // A notification under the pointer stays, and grows a line: who, what, and what a click does.
         if (primary.kind == IslandKind::Notification && primary.width > 1.0f) {
@@ -46143,8 +58197,38 @@ DWORD WINAPI RenderThreadProc(void*) {
             targetHeight = std::max(primary.height, secondary->height);
         }
 
+        // Something is dragged past, close by: the island leans out a little to say it can be dropped here. It never
+        // opens by itself, and does nothing else, so an ordinary drag along the top of the screen isn't disturbed.
+        {
+            static float lean = 0.0f;
+            static double leanAt = 0.0;
+            const float gap = Clamp(float(now - leanAt), 0.0f, 0.05f);
+            leanAt = now;
+            float want = 0.0f;
+            const float s = std::max(0.1f, frameSettings->sizeScale), x = (float(cursor.x) - float(pillRect.left + pillRect.right) * 0.5f) / s,
+                        up = (float(cursor.y) - float(pillRect.top + pillRect.bottom) * 0.5f) / s;
+            if (targetWidth > 1.0f && !isHidden && !isFullscreen && !DropTargetUp() && !g_trayInternalDrag.load(std::memory_order_relaxed) &&
+                (g_dropReady.load(std::memory_order_relaxed) || TrayModuleEnabled()) && SomethingDragged()) {
+                // By how far it is from the island's nearest edge, so its sides reach out as its bottom does.
+                const float dx = std::max(0.0f, std::fabs(x) - float(pillRect.right - pillRect.left) * 0.5f / s), dy = std::max(0.0f, std::fabs(up) - float(pillRect.bottom - pillRect.top) * 0.5f / s);
+                want = SmoothStep01(Clamp(1.0f - (std::hypot(dx, dy) - 60.0f) / 150.0f, 0.0f, 1.0f));
+            }
+            if (lean > 0.0f || want > 0.0f) {
+                lean += (want - lean) * (1.0f - std::exp(-gap * 18.0f));
+                if (std::fabs(want - lean) < 0.004f) lean = want;
+                g_dropMovingUntil = std::max(g_dropMovingUntil, now + 0.12);
+                needsRender = true;
+                targetWidth += 26.0f * lean * s;
+                targetHeight += 5.0f * lean * s;
+            }
+            renderer->Lean(lean, x, up);
+        }
+
         widthSpring.target = targetWidth;
         heightSpring.target = targetHeight;
+
+        // A card whose time is up folds into the island before anything else shows.
+        renderer->Follow(primary.kind, !secondary.has_value(), heightSpring.value, targetHeight, now);
 
         if (justUnhidden || (unhideGraceActive && widthSpring.value < 0.5f && targetWidth > 1.0f)) {
             widthSpring.Reset(targetWidth);
@@ -46189,6 +58273,11 @@ DWORD WINAPI RenderThreadProc(void*) {
         } else if (targetHeight < heightSpring.value) {
             heightStiffness = 200.0f * styleStiffnessMult;
             heightDamping = 28.0f * styleDampingMult;
+        }
+
+        if (renderer->Closing(now)) {
+            if (targetWidth < widthSpring.value) widthStiffness = 230.0f * styleStiffnessMult, widthDamping = 24.0f * styleDampingMult;
+            if (targetHeight < heightSpring.value) heightStiffness = 230.0f * styleStiffnessMult, heightDamping = 24.0f * styleDampingMult;
         }
 
         // Windows animations off: a quick change of size with no bounce (critically damped, about 150 ms).
@@ -46373,11 +58462,11 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         const bool songIdAnimating = primary.kind == IslandKind::SongId;
         const bool continuousAnimation =
-            mediaAnimating || songIdAnimating || isTransientPill(primary.kind) ||
+            mediaAnimating || songIdAnimating || now < g_dropMovingUntil || isTransientPill(primary.kind) ||
             (secondary && isTransientPill(secondary->kind)) ||
             (countdownBarsOn && (hasCountdownBar(primary.kind) ||
                                  (secondary && hasCountdownBar(secondary->kind))));
-        if (continuousAnimation) {
+        if (continuousAnimation || (g_dropNextFrameAt > 0.0 && now >= g_dropNextFrameAt)) {
             needsRender = true;
         }
 
@@ -46404,7 +58493,8 @@ DWORD WINAPI RenderThreadProc(void*) {
                     skyInterval = 1.0 / 30.0;
                 } else if (expandedView && now - g_aqiTabSeenAt.load(std::memory_order_relaxed) < 0.5) {
                     skyInterval = 1.0 / 20.0;
-                } else if (!expandedView && primary.kind == IslandKind::Idle && frameSettings->weatherAnimation == 2 &&
+                } else if (!expandedView && primary.kind == IslandKind::Idle && frameSettings->weatherInPill &&
+                       frameSettings->weatherAnimation == 2 &&
                            snapshot.weather.hasData && now - snapshot.weather.lastUpdated < 3600.0) {
                     // Whether the collapsed icon moves changes slowly: worked out at most once every 10 s.
                     static double movesCheckedAt = -100.0;
@@ -46472,7 +58562,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         // Stop scheduling after the final neutral pose. A character selection
         // previews one reaction the next time its dashboard is visible.
         static double previewStart = -10.0, nextClockFrame = 0.0;
-        const bool showReaction = !stripActive && !isHidden && !isFullscreen &&
+        const bool showReaction = frameSettings->clockDesign && !stripActive && !isHidden && !isFullscreen &&
             primary.kind == IslandKind::Idle &&
             (pinned || isHoverExpanded) && NormalizedTabIndex(*frameSettings) == 0 &&
             g_clockMotion.load() && !g_skyPaused.load() && !TransferReducedMotion();
@@ -46629,8 +58719,9 @@ DWORD WINAPI RenderThreadProc(void*) {
             }
             // The hover swell: a little wider and taller (not with Windows animations off).
             const float swell = TransferReducedMotion() ? 0.0f : g_hoverSwell.load(std::memory_order_relaxed);
+            const float gulp = widthSpring.value > 1.0f ? renderer->HoldGulp(now) * frameSettings->sizeScale : 0.0f;
             renderer->Render(snapshot, renderSettings, primary, secondary,
-                            widthSpring.value * (1.0f + 0.035f * swell), heightSpring.value * (1.0f + 0.06f * swell),
+                            widthSpring.value * (1.0f + 0.035f * swell) + gulp, heightSpring.value * (1.0f + 0.06f * swell) - gulp * 0.25f,
                             nudgeSpring.value, frameSettings->expandOnHover ? isHoverExpanded : hover, pinned, now);
         }
 
@@ -47219,7 +59310,7 @@ void PrepareTransferArt(const TrafficCollect::Snapshot& s, TransferCovers* cover
             // A finished download's app may not be running: its icon from the program file (two a second at most).
             if (fileIcons >= 2 || !TrafficCollect::UsablePath(exe)) return;
             ++fileIcons;
-            if (GetFileAttributesW(exe.c_str()) != INVALID_FILE_ATTRIBUTES) art.pixels = LocalTransfer::IconForPath(exe);
+            if (GetFileAttributesW(exe.c_str()) != INVALID_FILE_ATTRIBUTES) art.pixels = IslandDrop::IconForPath(exe);
         }
         art.tint = tintOf(art.pixels);
         keep(key, std::move(art));
@@ -47231,13 +59322,13 @@ void PrepareTransferArt(const TrafficCollect::Snapshot& s, TransferCovers* cover
         icon(it.exePath, it.pid);
     }
     for (const TrafficCollect::TopApp& a : s.topApps) icon(a.exePath, a.pid);
-    // The Done card and the history rows on screen (the quiet card's two, or the page the user scrolled to).
+    // The Done card and the history rows on screen (the quiet card's shelf, or the page the user scrolled to).
     if (!s.recent.empty()) {
         cover(s.recent[0].coverPath);
         icon(s.recent[0].exePath, s.recent[0].pid);
     }
     const size_t first = size_t(std::max(0, g_transferArtFirst.load(std::memory_order_relaxed)));
-    for (size_t i = first; i < s.finished.size() && i < first + 4; ++i) {
+    for (size_t i = first; i < s.finished.size() && i < first + 9; ++i) {
         cover(s.finished[i].coverPath);
         icon(s.finished[i].exePath, 0);
     }
@@ -47279,6 +59370,10 @@ void HandleTransferFinishes(std::vector<TrafficCollect::Finish> finishes, const 
     if (pending.empty()) return;
     const ULONGLONG now = GetTickCount64();
     if (lastShown && now - lastShown < 15000) return;
+    {
+        std::lock_guard lock(g_stateMutex);
+        if (g_state.drop.active && (g_state.drop.mode == DropMode::Receiving || g_state.drop.mode == DropMode::Sending)) return;
+    }
     QUERY_USER_NOTIFICATION_STATE quns = QUNS_ACCEPTS_NOTIFICATIONS;
     if (SUCCEEDED(SHQueryUserNotificationState(&quns)) && quns != QUNS_ACCEPTS_NOTIFICATIONS && quns != QUNS_NOT_PRESENT &&
         quns != QUNS_APP) {
@@ -47295,13 +59390,13 @@ void HandleTransferFinishes(std::vector<TrafficCollect::Finish> finishes, const 
         std::wstring sub = pending.back().title;
         if (pending.size() > 1) sub += L" and " + std::to_wstring(pending.size() - 1) + (pending.size() == 2 ? L" more" : L" others");
         pending.clear();
-        LocalTransfer::SetPill(DropMode::Info, title, sub, 6.0);
+        IslandDrop::SetPill(DropMode::Info, title, sub, 6.0);
         return;
     }
     const TrafficCollect::Finish f = std::move(pending.front());
     pending.clear();
     if (f.game && f.steamAppId) {
-        LocalTransfer::SetPill(DropMode::Received, f.title, std::wstring(Loc(L"Ready to play")) + L" \u00B7 Steam", 10.0, std::wstring(),
+        IslandDrop::SetPill(DropMode::Received, f.title, std::wstring(Loc(L"Ready to play")) + L" \u00B7 Steam", 10.0, 0.0f, std::wstring(),
                             L"steam://rungameid/" + std::to_wstring(f.steamAppId), PixelsRef());
         return;
     }
@@ -47312,14 +59407,14 @@ void HandleTransferFinishes(std::vector<TrafficCollect::Finish> finishes, const 
     if (facts.ok && TrafficCollect::UsablePath(f.path)) {
         const bool risky = RunsCodeWhenOpened(f.path);
         const std::wstring title = risky ? TransferCore::SafeDisplay(TransferCore::LeafName(f.path)) : f.title;
-        LocalTransfer::SetPill(DropMode::Received, title, risky ? L"Program \u00B7 " + sub : sub, 8.0, f.path, std::wstring(),
-                            LocalTransfer::IconForPath(f.path));
+        IslandDrop::SetPill(DropMode::Received, title, risky ? L"Program \u00B7 " + sub : sub, 8.0, 0.0f, f.path, std::wstring(),
+                            IslandDrop::IconForPath(f.path));
         if (risky) {
             std::lock_guard lock(g_stateMutex);
             g_state.drop.risky = true;
         }
     } else {
-        LocalTransfer::SetPill(DropMode::Info, f.title, f.size > 0 || !f.source.empty() ? L"Finished" + sub.substr(10) : L"Finished", 6.0);
+        IslandDrop::SetPill(DropMode::Info, f.title, f.size > 0 || !f.source.empty() ? L"Finished" + sub.substr(10) : L"Finished", 6.0);
     }
 }
 
@@ -47366,7 +59461,14 @@ DWORD WINAPI TrafficThreadProc(void*) {
             options.storageFile = storageFile;
             options.keepHistory = settings.transferHistory;
             collector.Tick(options);
-            if (g_transferClearHistory.exchange(false)) collector.ClearHistory();
+            {
+                std::vector<uint64_t> gone;
+                {
+                    std::lock_guard lock(g_transferForgetMutex);
+                    gone.swap(g_transferForget);
+                }
+                collector.Forget(gone);
+            }
             if (settings.transferCoversOnline && !covers) covers = std::make_unique<TransferCovers>();
             else if (!settings.transferCoversOnline) covers.reset();
             TrafficCollect::Snapshot snapshot = collector.Get();
@@ -47380,6 +59482,13 @@ DWORD WINAPI TrafficThreadProc(void*) {
             if (WaitForSingleObject(g_stopEvent, spent >= 1000 ? 50 : DWORD(1000 - spent)) != WAIT_TIMEOUT) break;
         }
         covers.reset();
+        {
+            std::lock_guard lock(g_transferForgetMutex);   // Undo's time ends with the island
+            g_transferForget.insert(g_transferForget.end(), g_transferForgetSoon.begin(), g_transferForgetSoon.end());
+            collector.Forget(g_transferForget);
+            g_transferForget.clear();
+            g_transferForgetSoon.clear();
+        }
         collector.Shutdown();
     }
     winrt::uninit_apartment();
@@ -48139,6 +60248,46 @@ DWORD WINAPI SoundThreadProc(void*) {
     return 0;
 }
 
+// ── memory guard ─────────────────────────────────────────────────────────────
+// A bug in the island must never be able to fill this PC's memory. Normal use stays far below the first limit: staying
+// above it for half a minute ends the island (the rest of Windows doesn't notice). The second one is Windows' own and
+// holds even if this thread doesn't run any more.
+constexpr uint64_t kMemoryGuardBytes = 1024ull * 1024 * 1024;
+constexpr uint64_t kMemoryCapBytes = 2 * kMemoryGuardBytes;
+HANDLE g_memoryGuardThread = nullptr;
+
+// Asked every 5 s. A short peak (a huge picture) is fine.
+bool MemoryRanAway(uint64_t bytes, int* over) {
+    *over = bytes > kMemoryGuardBytes ? *over + 1 : 0;
+    return *over >= 6;
+}
+
+void CapMemory() {
+    static HANDLE job = nullptr;  // for as long as the process lives
+    if (job || !(job = CreateJobObjectW(nullptr, nullptr))) return;
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION limit = {};
+    // Breakaway: what the island opens (files, links) is not under its limit.
+    limit.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_PROCESS_MEMORY | JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK;
+    limit.ProcessMemoryLimit = SIZE_T(std::min<uint64_t>(kMemoryCapBytes, SIZE_MAX));
+    if (!SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limit, sizeof(limit)) ||
+        !AssignProcessToJobObject(job, GetCurrentProcess())) {
+        Wh_Log(L"Memory guard: Windows' own limit isn't available (%lu)", GetLastError());
+    }
+}
+
+DWORD WINAPI MemoryGuardThreadProc(void*) {
+    int over = 0;
+    while (WaitForSingleObject(g_stopEvent, 5000) == WAIT_TIMEOUT) {
+        PROCESS_MEMORY_COUNTERS_EX use = {};
+        if (!K32GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&use), sizeof(use))) continue;
+        if (!MemoryRanAway(use.PrivateUsage, &over)) continue;
+        Wh_Log(L"Memory guard: %llu MB in use, closing the island", static_cast<unsigned long long>(use.PrivateUsage >> 20));
+        Wh_SetIntValue(L"ClosedForMemory", 1);
+        TerminateProcess(GetCurrentProcess(), 0);
+    }
+    return 0;
+}
+
 bool StartThreads() {
     g_stopEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
     g_settingsChangedEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
@@ -48153,6 +60302,7 @@ bool StartThreads() {
         return false;
     }
 
+    g_memoryGuardThread = CreateThread(nullptr, 0, MemoryGuardThreadProc, nullptr, 0, nullptr);
     g_mediaThread = CreateThread(nullptr, 0, MediaThreadProc, nullptr, 0, nullptr);
     g_audioThread = CreateThread(nullptr, 0, AudioThreadProc, nullptr, 0, nullptr);
     g_weatherThread = CreateThread(nullptr, 0, WeatherThreadProc, nullptr, 0, nullptr);
@@ -48169,6 +60319,20 @@ bool StartThreads() {
     g_bluetoothThread = CreateThread(nullptr, 0, BluetoothThreadProc, nullptr, 0, nullptr);
     SpotifyLike::g_wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
     SpotifyLike::g_thread = CreateThread(nullptr, 0, SpotifyLike::ThreadProc, nullptr, 0, nullptr);
+    g_dropWakeEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    g_dropSocketEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    g_dropLinkEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    g_dropFetchEvent = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+    IslandDrop::g_dialogsClosing = false;  // a previous StopThreads closed the dialogs for good
+    for (IslandDrop::LanChannel* c : {&IslandDrop::g_link, &IslandDrop::g_fetchChannel, &IslandDrop::g_sendChannel}) c->Allow();
+    if (g_dropWakeEvent && g_dropSocketEvent && g_dropLinkEvent && g_dropFetchEvent) {
+        g_dropLinkThread = CreateThread(nullptr, 0, IslandDrop::LinkThreadProc, nullptr, 0, nullptr);
+        g_dropFetchThread = CreateThread(nullptr, 0, IslandDrop::FetchThreadProc, nullptr, 0, nullptr);
+        IslandDrop::Guest::g_wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+        if (IslandDrop::Guest::g_wake) g_dropGuestThread = CreateThread(nullptr, 0, IslandDrop::Guest::ThreadProc, nullptr, 0, nullptr);
+        g_dropTransferThread = CreateThread(nullptr, 0, IslandDrop::TransferThreadProc, nullptr, 0, nullptr);
+        g_dropSocketThread = CreateThread(nullptr, 0, IslandDrop::SocketThreadProc, nullptr, 0, nullptr);
+    }
     SubscribeDndNotification();
 
     return true;
@@ -48186,9 +60350,13 @@ void StopThreads() {
         SetEvent(g_stopEvent);
     }
     g_running = false;
+    IslandDrop::Shutdown();  // unblocks the WebSocket receive and any transfer in flight
     WaitClipCopyThread();    // a received image being prepared for the clipboard
 
-    HANDLE handles[] = {g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_trafficThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread,
+    WeatherPlaceWindow::Close();
+
+    HANDLE handles[] = {WeatherPlaceWindow::g_thread, g_memoryGuardThread, g_renderThread, g_mediaThread, g_audioThread, g_weatherThread, g_lyricsThread, g_trafficThread, g_notificationThread, g_keyboardThread, g_mouseThread, g_bluetoothThread,
+                        g_dropTransferThread, g_dropSocketThread, g_dropLinkThread, g_dropFetchThread, g_dropGuestThread, g_dropPdfThread, g_dropReturnThread, g_dropCarryThread, g_dropShelfThread, g_dropTrayThread,
                         g_soundThread, g_netThread, EdgeSlides::g_thread, SpotifyLike::g_thread};
     const ULONGLONG deadline = GetTickCount64() + 6000;  // one for all of them
     for (HANDLE handle : handles) {
@@ -48209,6 +60377,8 @@ void StopThreads() {
         h = nullptr;
     };
 
+    WeatherPlaceWindow::g_thread = nullptr;
+    g_memoryGuardThread = nullptr;
     g_renderThread = nullptr;
     g_mediaThread = nullptr;
     g_audioThread = nullptr;
@@ -48228,6 +60398,23 @@ void StopThreads() {
     g_bluetoothThread = nullptr;
     SpotifyLike::g_thread = nullptr;
     closeEvent(SpotifyLike::g_wake);
+    g_dropTransferThread = nullptr;
+    g_dropSocketThread = nullptr;
+    g_dropLinkThread = nullptr;
+    g_dropFetchThread = nullptr;
+    g_dropGuestThread = nullptr;
+    g_dropPdfThread = nullptr;
+    g_dropReturnThread = nullptr;
+    g_dropCarryThread = nullptr;
+    g_dropShelfThread = nullptr;
+    g_dropTrayThread = nullptr;
+    closeEvent(IslandDrop::Guest::g_wake);
+    g_dropReady = false;
+
+    closeEvent(g_dropWakeEvent);
+    closeEvent(g_dropSocketEvent);
+    closeEvent(g_dropLinkEvent);
+    closeEvent(g_dropFetchEvent);
     closeEvent(g_stopEvent);
     closeEvent(g_settingsChangedEvent);
     closeEvent(g_mediaRefreshEvent);
@@ -48239,12 +60426,17 @@ void StopThreads() {
 
 BOOL WhTool_ModInit() {
     LoadSettings();
+    CapMemory();
 
     if (!StartThreads()) {
         StopThreads();
         return FALSE;
     }
 
+    if (Wh_GetIntValue(L"ClosedForMemory", 0)) {
+        Wh_SetIntValue(L"ClosedForMemory", 0);
+        IslandDrop::SetPill(DropMode::Info, L"The island had to restart", L"It was using too much memory", 8.0);
+    }
     g_layoutDirty = true;
     Wh_Log(L"Dynamic Island for Windows initialized.");
     return TRUE;
@@ -48252,6 +60444,7 @@ BOOL WhTool_ModInit() {
 
 void WhTool_ModSettingsChanged() {
     LoadSettings();
+    IslandDrop::KickTray();   // the shared tray may have been switched on or off
 }
 
 void WhTool_ModUninit() {
