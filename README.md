@@ -2,23 +2,68 @@
 
 A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Island. It brings a sleek media widget, notifications, and system alerts to Windows without slowing down your PC.
 
+[Explore the interactive demo and installation guide](https://island-site-phi.vercel.app/)
+
 ---
 
-## 📸 See it in Action
+## Screenshots
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/desktop.png" alt="Dynamic Island running on the desktop" width="900" style="border-radius: 8px; margin: 10px;"/>
-</p>
+The mod rendered these previews with sample data. Scroll over the expanded island to switch tabs.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/Full-preview-v2.png" alt="Dynamic Island surfaces" width="760" style="border-radius: 8px; margin: 10px;"/>
-</p>
+| Media player | Transfers |
+| :---: | :---: |
+| ![Last Light playing with a sunset cover and playback controls](previews/dashboard-player.png) | ![Three downloads with speeds and progress](previews/dashboard-transfers.png) |
 
-### 🎵 Live Lyrics
+### Clock characters
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lyrics.png" alt="Live Lyrics on Dynamic Island" width="880" style="border-radius: 8px; margin: 10px;"/>
-</p>
+In **Settings → Modules & Features**, turn off **Illustrated clock** for a centered time and date. **Calendar tab**, **Weather module** and **Transfers** can each be disabled. To keep the expanded cards and simplify the pill, turn off **Weather on the collapsed island** or **Transfer rings on the collapsed island**.
+
+With **Illustrated clock** enabled under **Settings → Modules & Features**, right-click the island and choose **Clock character**. The gold inner dot shows the hour and the outer dot shows the minute. **React to clock** adds a short movement each minute and twelve rays on the hour. Your choice is saved across restarts.
+
+| Sky Cat | Aurora Planet |
+| :---: | :---: |
+| ![Sky Cat with a crescent under a starry sky](previews/idle-sky-cat.png) | ![Aurora Planet with lavender rings and two moons](previews/idle-aurora-planet.png) |
+
+| Astronaut | Black Hole |
+| :---: | :---: |
+| ![Astronaut with a gold visor in the morning sky](previews/idle-astronaut.png) | ![Black Hole with a luminous tilted disc](previews/idle-black-hole.png) |
+
+### Weather and air quality
+
+Select **Sky** on the weather card for daylight hours and the moon phase.
+
+| Weather | Sun and moon |
+| :---: | :---: |
+| ![Lisbon temperature and six upcoming forecasts](previews/dashboard-forecast.png) | ![Sunset countdown, moon phase and daylight hours](previews/dashboard-sky.png) |
+
+| Air quality | Calendar |
+| :---: | :---: |
+| ![Air quality index and particulate levels over 24 hours](previews/dashboard-air-quality.png) | ![December calendar with Wednesday the 16th highlighted](previews/dashboard-calendar.png) |
+
+### Files and devices
+
+| File Tray | Clipboard history |
+| :---: | :---: |
+| ![Three local items with paste and clear controls](previews/dashboard-file-tray.png) | ![Four recent clipboard entries with timestamps](previews/dashboard-clipboard.png) |
+
+| Hardware Monitor | Bluetooth |
+| :---: | :---: |
+| ![CPU, RAM, GPU, network and disk readings](previews/dashboard-hardware.png) | ![Headphones, mouse and keyboard with battery levels](previews/dashboard-bluetooth.png) |
+
+### Privacy indicators
+
+| Camera activity | Microphone activity |
+| :---: | :---: |
+| ![Green camera indicator for Teams](previews/dashboard-camera.png) | ![Orange microphone indicator for Voice Recorder](previews/dashboard-microphone.png) |
+
+<details>
+<summary>Desktop view, live lyrics, themes and backdrop demo</summary>
+
+![Dynamic Island on the Windows desktop](previews/desktop.png)
+
+![Synchronized lyrics](previews/lyrics.png)
+
+![Theme examples](previews/themes.png)
 
 ### 🪟 Real Blur & Acrylic Backdrop
 
@@ -30,48 +75,38 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
   </video>
 </p>
 
-### Dashboards
+![Microphone mute alert](previews/mic-mute.png)
 
-| Media Player | Calendar | Weather | Game Overlay | Idle View |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/media-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/calendar.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/weather-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/gamebar-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/idle-v2.png" width="200" /> |
-
-### Hardware Monitor
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/hardware-monitor.png" alt="Hardware Monitor" width="420" style="border-radius: 8px; margin: 10px;"/>
-</p>
-
-### Themes
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/themes.png" alt="Themes" width="760" style="border-radius: 8px; margin: 10px;"/>
-</p>
-
-### Privacy Indicators
-
-| Camera Detected | Microphone Detected |
-| :---: | :---: |
-| <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/camera-detected-v2.png" width="200" /> | <img src="https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/9fdd6610ff4e48928ecde99362a87f1d43afefbe/previews/mic-detected-v2.png" width="200" /> |
+</details>
 
 ---
 
 ## ✨ What it does
 
-**🚀 New Features (Added in Latest Update):**
+### Features
+
+[What’s new in version 1.5.1](CHANGELOG.md)
 
 - 🎤 **Live Lyrics:** Switch on "Show lyrics on collapsed island" from the right-click menu to see the current line pan across the pill as it is sung. The line hides while playback is paused, and optionally shows the track title when no synced lyrics are available.
+- 🎶 **Song Recognition (Shazam):** Use the right-click menu or your own shortcut to identify a song from system audio or the microphone. The island shows the title, artist and available cover art.
 - 📖 **Quick Lookup:** Once enabled under Modules, press `Ctrl+Alt+Q` to open a search box right on the island to instantly find definitions or summaries for words and clipboard text.
 - 🔀 **Cross-Source Media Switching:** Smoothly swap between active playback controls of multiple media apps simultaneously without opening the apps.
 - 💾 **Lyrics Cache:** Fast, local caching of lyrics retrieved from LRCLIB (sending title, artist, album, and duration to look up matching tracks) stored in the mod's storage folder with a tiny disk footprint.
 - 📺 **Full-Screen Autohide:** Smart autohide ensures the island stays completely out of your way during full-screen apps, videos, and gaming.
-- 🙈 **Instant Hide/Unhide:** Toggle the island visibility instantly with a customizable shortcut (Default: `Ctrl+Alt+D`). It consumes almost no CPU while hidden!
+- 🙈 **Instant Hide/Unhide:** Enable the hide/show shortcut to use Ctrl+Alt+D or choose your own combination. The Hide Island command becomes available when the shortcut is registered.
 - 🕒 **Expandable Hover Clock:** Hover over the island to instantly expand a sleek clock displaying the current time and date.
 - ⏱️ **Built-in Focus Timer:** Stay productive by launching a focus timer anytime simply by right-clicking the island.
 - 📶 **Bluetooth Integration:** Get rich notifications showing the connected device's name, battery level, and logo whenever a Bluetooth device connects or disconnects.
 - 🎵 **Smooth Media Controls:** Fully overhauled media controls directly from the island. No more lag or bugs—just fluid, instant playback control alongside live album art.
 - 🖼️ **Image Clipboard Thumbnails:** Instantly preview a thumbnail of any image you copy to your clipboard. It's highly optimized and adds zero load to your system.
 - 🔕 **Do Not Disturb Integration:** Respects Windows notification panel Do Not Disturb mode and displays a status alert when toggled.
+- **Microphone:** Click the microphone dot to toggle the default recording device. Windows retains this change after the island closes.
+- 🎧 **Bluetooth Devices Tab** lists connected devices from any brand and shows battery levels when Windows reports them.
+- **Transfers:** Track downloads, uploads and file copies where Windows exposes progress. Download history and Steam cover searches are optional.
+- **Clipboard Tab (opt-in):** Reuse text, pictures and files from today. See local storage details below.
+- **File Tray** keeps files within reach. Drag them onto the island or paste a screenshot to save it as a PNG.
+- 🌤️ **Living Sky & Air Quality:** The weather card draws a sky for the real conditions (sun, moon phase, clouds, rain, mist) with the next hours, and an Air Quality tab shows the India, US or EU index, each pollutant and the last 24 hours (Open-Meteo).
+- 🔋 **Bluetooth Low-Battery Alerts** appear when a device’s battery drops to 20% or 10%.
 
 **Core Features:**
 
@@ -82,11 +117,25 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 - 🔌 **USB Status:** Visual alerts whenever you plug in a USB drive.
 - 🎢 **360Hz+ Fluid Animations:** Ultra-smooth spring physics with support for high refresh rate monitors (up to 360Hz/500Hz+) with zero idle CPU drain.
 - 🖥️ **Windows 11 Style:** Swap to a modern Windows 11 Fluent style.
-- 📊 **Game Overlay:** Real-time FPS, CPU, GPU, and RAM stats built right in.
 - 📋 **Text & Notifications:** Instantly preview your text clipboard history or see your latest Windows notifications.
 - 🎨 **Themes & Fonts:** Eight curated themes — Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum, and a light Porcelain — switchable from the right-click Theme submenu, or customize your own palette and use custom font families.
 
 ---
+
+## Network access
+
+- **Weather** is on by default. At startup and on refresh, wttr.in receives your configured city or estimates your location from your IP address. Disable Weather to stop these requests.
+- **Air Quality** is off by default. When enabled, weather refreshes send coordinates rounded to 0.1° to air-quality-api.open-meteo.com up to twice an hour. Disable Air Quality to stop these requests.
+- **Song recognition** uses an unofficial Shazam API on request. It sends an audio fingerprint, a timestamp, fixed coordinates (45° N, 2° E) and a fixed Europe/Paris time zone to amp.shazam.com, then fetches artwork only from subdomains of mzstatic.com or shazam.com. Disable Song recognition to turn it off. The request identifies the client as an Android app.
+- **Online game covers** are optional. Steam receives game titles inferred from transfers, including torrents, via store.steampowered.com. Artwork comes from shared.akamai.steamstatic.com. Leave online cover searches off to avoid these requests.
+- **Lyrics** sends track title, artist, album and duration to lrclib.net when displaying lyrics. Disable lyrics views to stop lookups.
+- **Quick Lookup** sends submitted text to en.wiktionary.org, en.wikipedia.org or api.dictionaryapi.dev. Leave Quick Lookup off to disable it.
+
+## Local data and compatibility
+
+Windows encrypts the optional clipboard history list for your account. Pictures and thumbnails are unencrypted PNG files. Previous days' entries expire within 15 seconds of midnight while running or on next load.
+
+Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as Windhawk 2.0. In a 32-bit host such as Windhawk 1.7.3 on x64 Windows, Transfers can still use taskbar and file progress. It watches the local Downloads folder for partial files. Coverage varies by app. Transfers also reads local download metadata from supported game and torrent clients. It saves daily byte totals by application path even when finished download history is off. Disable Transfers to stop collection.
 
 ## ⚙️ Customization
 
@@ -94,16 +143,17 @@ Tweak the mod easily from the **Windhawk settings panel**:
 
 - **Position:** Place it Top Center, Top Left, Top Right, Bottom Center, Bottom Left, or Bottom Right, with optional separate vertical offsets for the collapsed and expanded states.
 - **Scale & Fonts:** Adjust the size scale, scale all island text independently from 70% to 160%, and specify any custom font family with automatic system fallbacks.
-- **Shortcuts:** Customize your keyboard shortcuts, including the instant hide/unhide toggle (Default: `Ctrl+Alt+D`).
+- **Shortcuts** are opt-in. Set a key for microphone mute or song recognition, enable the hide/show shortcut or turn on Quick Lookup in Modules. Existing saved shortcuts are preserved.
 - **Style:** Choose the classic iPhone Pill look, macOS Notch, or modern Windows 11 style.
 - **Themes & Colors:** Choose built-in presets (with matching borders), set custom palette colors, or let album art dynamically tint the island. Hex colors accept an alpha channel (`#RRGGBBAA`) for a translucent island with crisp text.
 - **Depth & Material:** Toggle the layered depth shading, the specular glass edge, and the soft drop shadow, and dial the album-art accent bloom from 0 to 200%.
 - **Backdrop Material:** Turn on real Windows blur or frosted acrylic behind the island, then set how much of it shows through. Requires Windows 10 1803 or newer (on older builds the island just stays opaque) and Windows' **Transparency effects** turned on, see the note below.
 - **Language:** Pick from 12 languages, or let the island follow your Windows display language.
 - **Clock & Date:** Choose 12- or 24-hour time, show seconds, promote the date above the time, and set a custom date pattern — CJK forms like `yyyy年MM月dd日` work as typed.
-- **File Tray:** Enable the shelf, then drag files onto the island to park them. Click a row to open it; right-click the island to clear it. Files are only referenced, never copied or moved.
+- **File Tray:** The shelf is on by default. Drag files onto the island to park them. Click a row to open it; right-click the island to clear it. Files are only referenced, never copied or moved.
 - **Media Exclusions:** Name apps or sites that should never make the island expand on a track change, so short-form video feeds stop popping it open.
-- **Game Overlay:** Choose which of FPS, CPU, GPU, RAM and disk to show, and switch to a compact strip that fits the taskbar.
+- **Windows notification banners** can be disabled under Modules to stop the island from reading Windows toasts. The island's own alerts have separate controls.
+- **Media clicks** bring an existing player window forward when one matches. A browser may keep its current tab. If no window matches, the island leaves the player closed.
 - **Refresh Rate & Animations:** Match your display's refresh rate (up to 360Hz/500Hz+), select physics styles (Smooth, Default, Bouncy, Snappy), and fine-tune animation speeds.
 - **Audio Spectrum & Progress Bar:** Choose the audio visualizer next to the album art (Classic Bars, Pulse Orb, Plasma Thread or Peak Matrix) and the look of the song progress bar (Slim, Wavy, Squiggle or Bar).
 - **Track-Change Animations:** Optionally animate the song title, artist, album, cover flip, playback controls and the collapsed pill's cover spin. Off by default, in **Animations & Performance**.
@@ -121,11 +171,11 @@ Tweak the mod easily from the **Windhawk settings panel**:
 > Also make sure **Battery saver** is off, because it disables these effects too. Then pick a material under **Mod Settings → Themes → Backdrop material**. The change applies live, no restart needed.
 
 > [!IMPORTANT]
-> **The right-click menu is per-session, not persistent configuration.**
+> **Which right-click settings are saved?**
 >
-> **Theme**, **shape style** (Pill / Notch / Windows 11) and **pin open** are re-applied from your Windhawk settings every time the mod restarts, so a reboot, a mod update, or disabling and re-enabling the mod will discard whatever you picked from the menu. Set anything you want to keep in the **Mod Settings** tab instead.
+> **Theme** and **shape style** (Pill / Notch / Windows 11) are re-applied from your Windhawk settings every time the mod restarts, so a reboot, a mod update, or disabling and re-enabling the mod will discard whatever you picked from the menu. Set anything you want to keep in the **Mod Settings** tab instead.
 >
-> Transparency and Expand-on-hover chosen from the menu do survive a restart, but the settings tab remains the reliable place to configure them.
+> Clock character, pin expanded, transparency and expand-on-hover are saved across restarts.
 
 ---
 
@@ -135,15 +185,16 @@ Found a bug? Have a cool feature idea? We want to hear from you! Please drop an 
 
 ---
 
-## 🙌 Shoutouts
+## Credits
 
-- **[Sarthak Singh (sarthakaksh)](https://github.com/sarthakaksh)**: Major feature overhaul including smoothing animations, lyrics for songs, quick lookup, Cross-Source Media Switching, the right-click focus timer, hover clock, robust media controls, zero-CPU instant hide shortcut, Bluetooth battery integration, image clipboard thumbnails, and full-screen autohide fixes.
+- **[Sarthak Singh (sarthakaksh)](https://github.com/sarthakaksh)**: Major feature overhaul including smoothing animations, strip mode, lyrics for songs, song recognition (Shazam),  quick lookup, Cross-Source Media Switching, the right-click focus timer, hover clock, robust media controls, zero-CPU instant hide shortcut, Bluetooth battery integration, image clipboard thumbnails, and full-screen autohide fixes.
 - **[ciizerr](https://github.com/ciizerr)**: Massive thanks for fixing UI alignments, smoothing out the dashboard sizing, and polishing the calendar and weather tabs.
 - **[ChrisSch-dev @GitHub](https://github.com/ChrisSch-dev)**: Added album title support, word wrapping for weather descriptions, sleep resume fixes, and various performance/movement stability improvements.
 - **[thevioletto @GitHub](https://github.com/thevioletto)**: Added custom font support, Windows Do Not Disturb integration and status alerts, improved album art color extraction, reorganized settings into logical categories, and fixed various UI, media, and theme edge cases.
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
 - **[3u2t @GitHub](https://github.com/3u2t)**: Fixed the low-volume waveform and spectrum response, made the volume flyout refresh immediately, moved Quick Lookup to Ctrl+Alt+Q, and kept collapsed lyrics compact when lyrics are missing or playback is paused.
+- **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
 
 ---
 

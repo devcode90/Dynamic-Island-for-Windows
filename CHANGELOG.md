@@ -4,6 +4,35 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [1.5.1] — 2026-12-20
+
+* Fixed memory growth while Weather, Air Quality or Transfers was open. The cards now reuse the ellipsis for each text format. Thanks to [youraverageguy-123](https://github.com/devcode90/Dynamic-Island-for-Windows/pull/241).
+* Fixed the microphone dot so it toggles the default Windows recording device even during partial redraws. Drag away before releasing to cancel. Hovering away from the dot expands the island immediately.
+* Made the clock’s microphone badge clickable only when the clock is fully visible and the tab has stopped moving. The **Clock character** menu requires **Illustrated clock**.
+* Kept long Weather and Air Quality descriptions wrapping independently of single-line labels.
+* Added switches for the illustrated clock, calendar tab and weather on the collapsed island. Turn off the illustration for a centered time and date. Existing Weather and Transfers settings are preserved.
+* Fixed a hidden lyrics tab shifting other dashboard controls when a media source was blocked.
+
+---
+
+## [1.5.0] — 2026-12-16
+
+* Redesigned the idle clock with separate hour and minute indicators. Right-click **Clock character** to choose Sky Cat, Aurora Planet, Astronaut or Black Hole and toggle clock reactions.
+* Added hourly forecasts, a sky view and an optional Air Quality tab with Indian, US and European indices. Air Quality is off by default.
+* Added strip mode, a **Hide in these apps** list and configurable Pomodoro cycles with short and long breaks.
+* Added Transfers for downloads, uploads and file copies. Per-app rates require Windows 11 24H2+ and a 64-bit Windhawk host. Taskbar and file progress depend on the app. Transfers saves daily byte totals by app path. Finished download history and online Steam cover searches are optional.
+* Enabled File Tray by default. Navigate with page buttons, the mouse wheel or both. Paste a screenshot to save it as a PNG.
+* Added optional clipboard history for text, images and files. Windows encrypts the list for your account. Images and thumbnails are unencrypted PNGs. Older entries expire shortly after midnight or on next load.
+* Added a Bluetooth devices tab with battery levels where available. Click the microphone dot to toggle the default recording device. Windows retains mute after exit.
+* Added on-demand song recognition using an unofficial Shazam API. See **Network access** in the mod description for the data each online feature sends.
+* Global shortcuts are opt-in. Enable hide/show or Quick Lookup, or assign a key to microphone mute or song recognition. Existing shortcut preferences are preserved.
+* Updated translations, moved clipboard image encoding and microphone checks off the UI thread, and fixed artwork and graphics recovery issues.
+* Improved Discord and WhatsApp notification timing and fixed unexpected Do Not Disturb alerts.
+* Improved media switching, artwork updates, seeking and audio detection on virtual devices.
+* Removed the Game Overlay. The Hardware Monitor tab remains available.
+
+---
+
 ## [1.4.0] — 2026-10-20
 
 ### ✨ New Features
