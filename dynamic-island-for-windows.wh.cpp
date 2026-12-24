@@ -203,6 +203,14 @@ We love community contributions! To ensure high-quality updates, please follow t
   - StripMode: false
     $name: Strip mode
     $description: Rests the island as a thin strip that uses almost no resources. Hover over it to open the island in the shape chosen above. Also available in the right-click menu under Shape style.
+  - StripStyle: current
+    $name: Strip style
+    $description: Shape of the resting strip. Only used when Strip mode is on.
+    $options:
+      - current: Strip (Default)
+      - line: Thin line
+      - notch: Small notch
+      - dot: Dot
   - StripSensitivity: medium
     $name: Strip mode hover sensitivity
     $description: How close the cursor has to get to the strip before the island opens. Minimum means the cursor must be exactly on the strip. Maximum opens it as soon as the cursor comes near. Medium is the default. Only used when Strip mode is on.
@@ -8468,6 +8476,12 @@ namespace StripModeLayout {
              : level == 3 ? 2.2f
                           : 4.0f;
     }
+    constexpr float Width(int style) {
+        return style == 1 ? 40.0f : style == 2 ? 48.0f : style == 3 ? 10.0f : kWidth;
+    }
+    constexpr float Height(int style) {
+        return style == 1 ? 3.0f : style == 2 ? 10.0f : style == 3 ? 10.0f : kHeight;
+    }
     constexpr float kContentFadeStart = 10.0f;  // content is invisible below this height
     constexpr float kContentFadeSpan = 22.0f;   // and fully visible above start + span
 }
@@ -8779,6 +8793,7 @@ struct Settings {
     bool w11Style = false;
     bool notchStyle = false;
     bool stripMode = false;  // thin resting strip, opens on hover (independent of the shape)
+    int stripStyle = 0;  // 0 strip, 1 thin line, 2 small notch, 3 dot
     int stripSensitivity = 2;  // 0 = Minimum, 1 = Low, 2 = Medium, 3 = High, 4 = Maximum
     // Color customization
     ThemePreset themePreset = ThemePreset::Obsidian;
@@ -12105,6 +12120,10 @@ void LoadSettings() {
         }
         next.stripMode = stripOverride >= 0 ? (stripOverride != 0) : (stripSetting != 0);
 
+        const std::wstring stripStyle = GetStringSettingCopy(L"Appearance.StripStyle");
+        next.stripStyle = EqualsNoCase(stripStyle, L"line") ? 1 : EqualsNoCase(stripStyle, L"notch") ? 2
+                        : EqualsNoCase(stripStyle, L"dot") ? 3 : 0;
+
         const std::wstring stripSens = GetStringSettingCopy(L"Appearance.StripSensitivity");
         if (EqualsNoCase(stripSens, L"minimum")) {
             next.stripSensitivity = 0;
@@ -12965,6 +12984,13 @@ inline bool UsesFixedStage(const Settings&) {
     return true;
 }
 
+float StripNotchLift(const Settings& settings, const StageLayout& stage, float height) {
+    if (!settings.stripMode || settings.stripStyle != 2 || IsBottomPosition(settings.position)) return 0.0f;
+    const float scale = std::max(0.05f, settings.sizeScale);
+    const float resting = 1.0f - Clamp((height / scale - StripModeLayout::Height(2)) / 20.0f, 0.0f, 1.0f);
+    const float gap = static_cast<float>(stage.origin.y - GetAnchorWorkRect().top) + stage.pillTop;
+    return Clamp(gap, 0.0f, std::max(0.0f, stage.pillTop)) * resting;
+}
 StageLayout ComputeStageLayout(const Settings& settings, float pillW, float pillH) {
     StageLayout s;
     const bool flushTop = settings.notchStyle || settings.borderMergedMode;
@@ -23309,7 +23335,7 @@ class Renderer {
         const int pixelHeight = stage.height;
 
         const bool flushTop = settings.notchStyle || settings.borderMergedMode;
-        const float top = stage.pillTop + (flushTop ? std::max(0.0f, nudge) : nudge);
+        const float top = stage.pillTop + (flushTop ? std::max(0.0f, nudge) : nudge) - StripNotchLift(settings, stage, height);
         const float left = stage.pillLeft;
 
         const BYTE alpha = static_cast<BYTE>(Clamp(settings.pillOpacity, 0.35f, 1.0f) * 255.0f);
@@ -24371,13 +24397,21 @@ class Renderer {
         SetPersistentBrush(raisedStrongBrush_, t.raisedStrong);
     }
 
-    void DrawPill(const SharedState& state, const Settings& settings, const Activity& activity,
+    void DrawPill(const SharedState& state, const Settings& baseSettings, const Activity& activity,
                   D2D1_RECT_F rect, float scale, double now) {
         const float cx = (rect.left + rect.right) * 0.5f;
         const float cy = (rect.top + rect.bottom) * 0.5f;
         const float w = (rect.right - rect.left) * scale;
         const float h = (rect.bottom - rect.top) * scale;
         rect = D2D1::RectF(cx - w * 0.5f, cy - h * 0.5f, cx + w * 0.5f, cy + h * 0.5f);
+
+        std::optional<Settings> stripShape;
+        if (baseSettings.stripMode && (baseSettings.stripStyle == 2 || baseSettings.stripStyle == 3) &&
+            h / std::max(0.05f, baseSettings.sizeScale) < StripModeLayout::Height(baseSettings.stripStyle) + 8.0f) {
+            stripShape = baseSettings;
+            stripShape->notchStyle = baseSettings.stripStyle == 2 && !IsBottomPosition(baseSettings.position);
+        }
+        const Settings& settings = stripShape ? *stripShape : baseSettings;
 
         float radius = settings.w11Style ? 8.0f * settings.sizeScale : (rect.bottom - rect.top) * 0.5f;
         if (settings.notchStyle) {
@@ -24735,8 +24769,24 @@ class Renderer {
         float r = std::min({radius, (rect.right - rect.left) * 0.5f, (rect.bottom - rect.top) * 0.5f});
         if (r < 0.0f) r = 0.0f;
 
-        sink->BeginFigure(D2D1::Point2F(rect.left, rect.top), D2D1_FIGURE_BEGIN_FILLED);
-        sink->AddLine(D2D1::Point2F(rect.right, rect.top));
+        // Small notch strip: concave shoulders that fade out as the island grows.
+        float notchFlare = 0.0f;
+        const auto current = CurrentSettings();
+        if (current->stripMode && current->stripStyle == 2) {
+            const float scale = std::max(0.05f, current->sizeScale);
+            const float height = rect.bottom - rect.top;
+            const float fade = 1.0f - Clamp((height / scale - StripModeLayout::Height(2)) / 8.0f, 0.0f, 1.0f);
+            notchFlare = std::max(0.0f, std::min(6.0f * scale, height - r)) * fade;
+        }
+
+        sink->BeginFigure(D2D1::Point2F(rect.left - notchFlare, rect.top), D2D1_FIGURE_BEGIN_FILLED);
+        sink->AddLine(D2D1::Point2F(rect.right + notchFlare, rect.top));
+        if (notchFlare > 0.0f) {
+            sink->AddArc(D2D1::ArcSegment(
+                D2D1::Point2F(rect.right, rect.top + notchFlare),
+                D2D1::SizeF(notchFlare, notchFlare), 0.0f,
+                D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+        }
         sink->AddLine(D2D1::Point2F(rect.right, rect.bottom - r));
         if (r > 0.0f) {
             sink->AddArc(D2D1::ArcSegment(
@@ -24750,6 +24800,13 @@ class Renderer {
                 D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
         } else {
             sink->AddLine(D2D1::Point2F(rect.left, rect.bottom));
+        }
+        if (notchFlare > 0.0f) {
+            sink->AddLine(D2D1::Point2F(rect.left, rect.top + notchFlare));
+            sink->AddArc(D2D1::ArcSegment(
+                D2D1::Point2F(rect.left - notchFlare, rect.top),
+                D2D1::SizeF(notchFlare, notchFlare), 0.0f,
+                D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
         }
         sink->EndFigure(D2D1_FIGURE_END_CLOSED);
         sink->Close();
@@ -37475,7 +37532,8 @@ DWORD WINAPI RenderThreadProc(void*) {
         const StageLayout hoverStage =
             ComputeStageLayout(*frameSettings, widthSpring.value, heightSpring.value);
         const float hoverTop = hoverStage.pillTop +
-            (flushTopNow ? std::max(0.0f, nudgeSpring.value) : nudgeSpring.value);
+            (flushTopNow ? std::max(0.0f, nudgeSpring.value) : nudgeSpring.value) -
+            StripNotchLift(*frameSettings, hoverStage, heightSpring.value);
         RECT pillRect = {
             hoverStage.origin.x + static_cast<int>(std::lround(hoverStage.pillLeft)),
             hoverStage.origin.y + static_cast<int>(std::lround(hoverTop)),
@@ -37489,7 +37547,7 @@ DWORD WINAPI RenderThreadProc(void*) {
             if (frameSettings->stripMode) {
                 // Padding follows the chosen sensitivity while the island is still strip-sized,
                 // and eases back to the Medium margin as it opens so it can't flicker shut mid-expand.
-                const float stripH = StripModeLayout::kHeight * frameSettings->sizeScale;
+                const float stripH = StripModeLayout::Height(frameSettings->stripStyle) * frameSettings->sizeScale;
                 const float openH = MediaLayout::kExpandedHeight * frameSettings->sizeScale;
                 const float openT = Clamp((heightSpring.value - stripH) / std::max(1.0f, openH - stripH), 0.0f, 1.0f);
                 const float padMul = StripModeLayout::HoverPadScale(frameSettings->stripSensitivity) * (1.0f - openT) + openT;
@@ -37719,8 +37777,8 @@ DWORD WINAPI RenderThreadProc(void*) {
         }
 
         if (stripActive && primary.width > 0.0f) {
-            primary.width = StripModeLayout::kWidth * frameSettings->sizeScale;
-            primary.height = StripModeLayout::kHeight * frameSettings->sizeScale;
+            primary.width = StripModeLayout::Width(frameSettings->stripStyle) * frameSettings->sizeScale;
+            primary.height = StripModeLayout::Height(frameSettings->stripStyle) * frameSettings->sizeScale;
             secondary.reset();
         }
 
