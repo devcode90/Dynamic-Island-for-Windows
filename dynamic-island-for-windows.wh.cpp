@@ -274,6 +274,27 @@ We love community contributions! To ensure high-quality updates, please follow t
   - UnhideOnHover: true
     $name: Unhide on hover
     $description: Allow the hidden island to reappear when you hover your mouse over it.
+  - IdleCompanionStyle: "off"
+    $name: Idle companion
+    $description: A small character that appears in the island when you are away.
+    $options:
+      - "off": Off (default)
+      - eyes: Neon eyes
+      - ghost: Ghost
+      - cat: Cat
+  - IdleCompanionSeconds: "60"
+    $name: Idle companion delay
+    $description: How long without mouse or keyboard input before the companion appears.
+    $options:
+      - "10": 10 seconds
+      - "30": 30 seconds
+      - "60": 1 minute (default)
+      - "120": 2 minutes
+      - "300": 5 minutes
+      - "600": 10 minutes
+  - IdleCompanionInStrip: false
+    $name: Idle companion in strip mode
+    $description: Let the companion appear even when Strip mode is on.
   - HiddenApps: [""]
     $name: Hide in these apps
     $description: >-
@@ -8486,6 +8507,518 @@ namespace StripModeLayout {
     constexpr float kContentFadeSpan = 22.0f;   // and fully visible above start + span
 }
 
+// Idle companion: state machine and vector art. Used by the render thread only.
+namespace IdleCompanion {
+constexpr float kWidth = 170.0f;
+constexpr float kHeight = 36.0f;
+constexpr double kHappySeconds = 3.0;
+constexpr double kLeaveSeconds = 1.4;
+constexpr double kWakeSeconds = 2.6;
+constexpr float kPi = 3.14159265f;
+
+enum class Phase { Off, Away, Happy, Leaving };
+struct State {
+    Phase phase = Phase::Off;
+    int style = 0;
+    double start = 0.0;
+    double awayFor = 0.0;  // lets the happy pose ease out of the exact search pose
+    DWORD inputTick = 0;
+    bool blocked = false;
+    D2D1_RECT_F pill{};
+};
+inline State g;
+
+inline DWORD LastInputTick() {
+    LASTINPUTINFO li{sizeof(li), 0};
+    return GetLastInputInfo(&li) ? li.dwTime : GetTickCount();
+}
+inline bool Due(int style, int seconds) {
+    return style && !g.blocked && g.phase == Phase::Off &&
+           GetTickCount() - LastInputTick() >= static_cast<DWORD>(seconds) * 1000u;
+}
+inline bool Visible() { return g.phase != Phase::Off; }
+
+inline bool Update(double now, int style, int seconds, bool allowed) {
+    g.blocked = !allowed;
+    if (!style || !allowed) {
+        g.phase = Phase::Off;
+        return false;
+    }
+    g.style = style;
+    switch (g.phase) {
+        case Phase::Off:
+            if (Due(style, seconds)) {
+                g.phase = Phase::Away;
+                g.start = now;
+                g.inputTick = LastInputTick();
+            }
+            break;
+        case Phase::Away:
+            if (LastInputTick() != g.inputTick) {
+                g.awayFor = now - g.start;
+                g.phase = Phase::Happy;
+                g.start = now;
+            }
+            break;
+        case Phase::Happy:
+            if (now - g.start >= kHappySeconds) {
+                g.phase = Phase::Leaving;
+                g.start = now;
+            }
+            break;
+        case Phase::Leaving:
+            if (now - g.start >= kLeaveSeconds) g.phase = Phase::Off;
+            break;
+    }
+    return Visible();
+}
+
+inline ID2D1RenderTarget* Target(ID2D1RenderTarget* p) { return p; }
+template <class T>
+inline ID2D1RenderTarget* Target(const Microsoft::WRL::ComPtr<T>& p) { return p.Get(); }
+
+inline float Unit(float v) { return v < 0.0f ? 0.0f : v > 1.0f ? 1.0f : v; }
+inline float Ease(double v) {
+    const float x = Unit(static_cast<float>(v));
+    return x * x * x * (x * (x * 6.0f - 15.0f) + 10.0f);
+}
+inline float Mix(float a, float b, float t) { return a + (b - a) * t; }
+inline float Wave(double v) { return static_cast<float>(std::sin(v)); }
+
+// Slow, deliberate glances: hold, then glide to the next spot. -1 left, 1 right.
+inline float Gaze(double t) {
+    if (t <= 0.0) return 0.0f;
+    static const float keys[] = {0.0f, -1.0f, -1.0f, 0.0f, 1.0f, 1.0f, 0.3f, -0.6f};
+    const double pos = t / 1.5;
+    const int i = static_cast<int>(pos) % 8;
+    return Mix(keys[i], keys[(i + 1) % 8], Ease((pos - std::floor(pos) - 0.55) / 0.45));
+}
+// 1 = open. A quick, occasional blink.
+inline float Blink(double t) {
+    const double m = std::fmod(t + 2.0, 5.3);
+    return m < 0.22 ? 1.0f - Wave(m / 0.22 * kPi) : 1.0f;
+}
+inline float WakeOpen(double t) { return 0.35f * Ease((t - 1.0) / 0.5) + 0.65f * Ease((t - 1.9) / 0.6); }
+
+struct Pen {
+    ID2D1RenderTarget* rt;
+    Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> brush;
+    Microsoft::WRL::ComPtr<ID2D1Factory> factory;
+    Microsoft::WRL::ComPtr<ID2D1StrokeStyle> round;
+    float alpha = 1.0f;
+    float mist = 0.0f;  // ghost dissolving, 0..1
+
+    explicit Pen(ID2D1RenderTarget* target) : rt(target) {
+        rt->CreateSolidColorBrush(D2D1::ColorF(0xFFFFFF), brush.GetAddressOf());
+        rt->GetFactory(factory.GetAddressOf());
+        factory->CreateStrokeStyle(
+            D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                        D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+            nullptr, 0, round.GetAddressOf());
+    }
+    void Color(UINT32 rgb, float a) { brush->SetColor(D2D1::ColorF(rgb, Unit(a * alpha))); }
+    void Oval(float x, float y, float rx, float ry, UINT32 c, float a = 1.0f) {
+        Color(c, a);
+        rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x, y), rx, ry), brush.Get());
+    }
+    void Line(float x1, float y1, float x2, float y2, float w, UINT32 c, float a = 1.0f) {
+        Color(c, a);
+        rt->DrawLine(D2D1::Point2F(x1, y1), D2D1::Point2F(x2, y2), brush.Get(), w, round.Get());
+    }
+    // One continuous stroke, so translucent curves have no beads at the joints.
+    void Curve(float x1, float y1, float cx, float cy, float x2, float y2, float w, UINT32 c, float a = 1.0f) {
+        Microsoft::WRL::ComPtr<ID2D1PathGeometry> path;
+        Microsoft::WRL::ComPtr<ID2D1GeometrySink> sink;
+        if (FAILED(factory->CreatePathGeometry(path.GetAddressOf())) || FAILED(path->Open(sink.GetAddressOf()))) return;
+        sink->BeginFigure(D2D1::Point2F(x1, y1), D2D1_FIGURE_BEGIN_HOLLOW);
+        sink->AddQuadraticBezier(D2D1::QuadraticBezierSegment(D2D1::Point2F(cx, cy), D2D1::Point2F(x2, y2)));
+        sink->EndFigure(D2D1_FIGURE_END_OPEN);
+        sink->Close();
+        Color(c, a);
+        rt->DrawGeometry(path.Get(), brush.Get(), w, round.Get());
+    }
+    void Shape(const D2D1_POINT_2F* pts, UINT32 n, UINT32 c, float a = 1.0f) {
+        Microsoft::WRL::ComPtr<ID2D1PathGeometry> path;
+        Microsoft::WRL::ComPtr<ID2D1GeometrySink> sink;
+        if (FAILED(factory->CreatePathGeometry(path.GetAddressOf())) || FAILED(path->Open(sink.GetAddressOf()))) return;
+        sink->BeginFigure(pts[0], D2D1_FIGURE_BEGIN_FILLED);
+        sink->AddLines(pts + 1, n - 1);
+        sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+        sink->Close();
+        Color(c, a);
+        rt->FillGeometry(path.Get(), brush.Get());
+    }
+};
+
+inline void Sleeping(Pen& p, float x, float y, double t, float fade) {
+    for (int i = 0; i < 3; ++i) {
+        const float f = static_cast<float>(std::fmod(t * 0.45 + i / 3.0, 1.0));
+        const float s = 1.4f + 1.8f * f, zx = x + 11.0f * f + Wave(f * 6.0f), zy = y - 12.0f * f;
+        const float a = Wave(f * kPi) * fade;
+        p.Line(zx - s, zy - s, zx + s, zy - s, 1.0f, 0xBFD8FF, a);
+        p.Line(zx + s, zy - s, zx - s, zy + s, 1.0f, 0xBFD8FF, a);
+        p.Line(zx - s, zy + s, zx + s, zy + s, 1.0f, 0xBFD8FF, a);
+    }
+}
+
+// A relaxed wave: the arm lifts, the forearm sways from the elbow and the
+// mitten follows a beat behind, then the arm lowers again. t = time since return.
+inline void WaveArm(Pen& p, float x, float y, double t, UINT32 c) {
+    const float up = Ease((t - 0.25) / 0.5) * (1.0f - Ease((t - 2.45) / 0.45));
+    if (up <= 0.01f) return;
+    const double beat = (t - 0.6) * 2.0 * kPi * 1.5;
+    const float arm = Mix(2.3f, 0.35f, up) + 0.32f * up * Wave(beat);
+    const float hand = arm + 0.28f * up * Wave(beat - 0.9);
+    const float saved = p.alpha;
+    p.alpha *= Unit(up * 3.0f);
+    const float wx = x + std::sin(arm) * 8.0f, wy = y - std::cos(arm) * 8.0f;
+    const float hx = wx + std::sin(hand) * 3.0f, hy = wy - std::cos(hand) * 3.0f;
+    p.Line(x, y, wx, wy, 3.8f, c);
+    p.Line(wx, wy, hx, hy, 6.4f, c);                                                   // mitten
+    p.Line(wx, wy, wx + std::sin(hand - 1.2f) * 4.0f, wy - std::cos(hand - 1.2f) * 4.0f, 2.4f, c);  // thumb
+    p.alpha = saved;
+}
+
+// Cyan-to-purple light that hugs the bottom edge of the pill.
+inline void BottomGlow(Pen& p, float strength) {
+    const D2D1_RECT_F r = g.pill;
+    const float radius = (r.bottom - r.top) * 0.5f;
+    Microsoft::WRL::ComPtr<ID2D1RoundedRectangleGeometry> shape;
+    Microsoft::WRL::ComPtr<ID2D1GradientStopCollection> stops;
+    Microsoft::WRL::ComPtr<ID2D1LinearGradientBrush> light;
+    const D2D1_GRADIENT_STOP colors[] = {{0.0f, D2D1::ColorF(0x19D3FF, 0.0f)}, {0.18f, D2D1::ColorF(0x19D3FF, 1.0f)},
+                                         {0.5f, D2D1::ColorF(0x3D7BFF, 0.9f)}, {0.82f, D2D1::ColorF(0x8E63FF, 1.0f)},
+                                         {1.0f, D2D1::ColorF(0x8E63FF, 0.0f)}};
+    if (FAILED(p.factory->CreateRoundedRectangleGeometry(D2D1::RoundedRect(r, radius, radius), shape.GetAddressOf())) ||
+        FAILED(p.rt->CreateGradientStopCollection(colors, 5, stops.GetAddressOf())) ||
+        FAILED(p.rt->CreateLinearGradientBrush(
+            D2D1::LinearGradientBrushProperties(D2D1::Point2F(r.left, r.bottom), D2D1::Point2F(r.right, r.bottom)),
+            stops.Get(), light.GetAddressOf())))
+        return;
+    for (int i = 0; i < 24; ++i) {  // thin slices give a smooth upward fade
+        const float fade = 1.0f - i / 24.0f;
+        light->SetOpacity(Unit(0.85f * fade * fade * fade * strength * p.alpha));
+        p.rt->PushAxisAlignedClip(D2D1::RectF(r.left, r.bottom - (i + 1) * 0.5f, r.right, r.bottom - i * 0.5f),
+                                  D2D1_ANTIALIAS_MODE_ALIASED);
+        p.rt->FillGeometry(shape.Get(), light.Get());
+        p.rt->PopAxisAlignedClip();
+    }
+}
+
+// A tiny open hand that rocks from the wrist. t = time since the user returned.
+inline void TinyHand(Pen& p, float x, float y, double t) {
+    const float up = Ease((t - 0.3) / 0.35) * (1.0f - Ease((t - 2.55) / 0.4));
+    if (up <= 0.01f) return;
+    const float tilt = 0.25f + 0.38f * up * Wave((t - 0.5) * 2.0 * kPi * 1.8);
+    const float saved = p.alpha;
+    p.alpha *= up;
+    const float wy = y + 4.0f + 3.0f * (1.0f - up);
+    const float px = x + std::sin(tilt) * 4.0f, py = wy - std::cos(tilt) * 4.0f;
+    p.Oval(px, py, 3.0f, 3.0f, 0xF4F6FF);
+    for (int i = 0; i < 4; ++i) {
+        const float a = tilt - 0.6f + i * 0.4f;
+        p.Line(px, py, px + std::sin(a) * 5.0f, py - std::cos(a) * 5.0f, 1.6f, 0xF4F6FF);
+    }
+    p.Line(px, py, px + std::sin(tilt - 1.6f) * 4.2f, py - std::cos(tilt - 1.6f) * 4.2f, 1.7f, 0xF4F6FF);
+    p.alpha = saved;
+}
+
+inline void NeonEyes(Pen& p, float cx, float cy, double t, bool happy) {
+    const UINT32 core = 0xEEF1FF, halo = 0x7C9CFF;
+    const double seen = happy ? g.awayFor : t;
+    const float back = happy ? Ease(t / 0.45) : 0.0f;
+    const float open = Mix(WakeOpen(seen) * (seen > kWakeSeconds ? Blink(seen) : 1.0f), 1.0f, back);
+    const float look = Gaze(seen - kWakeSeconds) * (1.0f - back);
+    const float smile = happy ? Ease((t - 0.15) / 0.35) : 0.0f;
+    const float bob = happy ? -1.0f * std::fabs(Wave(t * 4.2)) * (1.0f - Ease((t - 1.2) / 0.8)) : 0.3f * Wave(t * 1.8);
+    BottomGlow(p, 0.35f + 0.65f * open);
+    const float saved = p.alpha;
+    for (int side = -1; side <= 1; side += 2) {
+        const float x = cx + side * 11.0f + look * 8.0f, y = cy + 1.0f + bob;
+        p.alpha = saved * (1.0f - smile);
+        if (open < 0.05f) {
+            p.Curve(x - 5, y, x, y + 3, x + 5, y, 4.5f, halo, 0.2f);
+            p.Curve(x - 5, y, x, y + 3, x + 5, y, 2.0f, core, 0.85f);
+        } else if (smile < 0.99f) {
+            const float lid = 9.0f * open;
+            p.rt->PushAxisAlignedClip(D2D1::RectF(x - 10, y - lid, x + 10, y + lid), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            for (int i = 3; i >= 1; --i) p.Oval(x, y, 3.8f + i * 1.3f, 5.2f + i * 1.3f, halo, 0.11f);
+            p.Oval(x, y, 3.8f, 5.2f, core);
+            p.rt->PopAxisAlignedClip();
+        }
+        p.alpha = saved * smile;
+        p.Curve(x - 6, y + 3, x, y - 9, x + 6, y + 3, 8.0f, halo, 0.14f);
+        p.Curve(x - 6, y + 3, x, y - 9, x + 6, y + 3, 5.5f, halo, 0.3f);
+        p.Curve(x - 6, y + 3, x, y - 9, x + 6, y + 3, 3.6f, core);
+    }
+    p.alpha = saved;
+    if (happy) TinyHand(p, cx + 27.0f, cy + 1.0f, t);
+    else if (t < 2.3) Sleeping(p, cx + 24.0f, cy + 4.0f, t, 1.0f - Ease((t - 1.6) / 0.7));
+}
+
+inline void Ghost(Pen& p, float cx, float cy, double t, bool happy) {
+    const UINT32 white = 0xEEF3FF, ink = 0x2B2E48;
+    const double seen = happy ? g.awayFor : t;
+    const float back = happy ? Ease(t / 0.5) : 0.0f;
+    const float form = Mix(Ease((seen - 0.7) / 1.9), 1.0f, back) * (1.0f - Ease(p.mist * 1.6));
+    const float gone = Ease(p.mist);
+    for (int i = 0; i < 18; ++i) {
+        const float phase = static_cast<float>(i * 2.39996 + (happy ? g.awayFor + t : t) * 0.45);
+        const float spread = Mix(52.0f, 15.0f, form) * (0.4f + 0.6f * ((i * 7) % 18) / 18.0f);
+        const float a = Mix(0.07f, 0.015f, form) * (happy ? 1.0f : Ease(t / 0.8)) * (1.0f - Ease((p.mist - 0.45f) / 0.55f));
+        for (int k = 1; k <= 3; ++k)
+            p.Oval(cx + std::cos(phase) * spread * (1.0f + 1.8f * gone),
+                   cy + std::sin(phase * 1.3f) * spread * 0.25f - gone * (6.0f + (i % 5) * 3.0f),
+                   3.0f * k, 2.2f * k, white, a);
+    }
+    if (form <= 0.01f) return;
+    const float look = Gaze((seen - kWakeSeconds) * 0.75) * (1.0f - back);
+    const float x = cx + look * 14.0f;
+    const float y = cy + Wave((happy ? g.awayFor + t : t) * 2.0) * 1.3f;
+    const float saved = p.alpha;
+    p.alpha *= form;
+    D2D1_POINT_2F body[50];
+    for (int i = 0; i <= 24; ++i) {
+        const float a = kPi * (1.0f + i / 24.0f);
+        body[i] = D2D1::Point2F(x + std::cos(a) * 11.0f, y - 3.0f + std::sin(a) * 12.0f);
+    }
+    for (int i = 0; i <= 24; ++i) {
+        const float hx = x + 11.0f - 22.0f * i / 24.0f;
+        body[25 + i] = D2D1::Point2F(hx - look * 1.5f, y + 12.0f + Wave(i * 0.78 + (happy ? g.awayFor + t : t) * 3.0) * 1.8f);
+    }
+    p.Shape(body, 50, white, 0.95f);
+    const float ex = x + look * 3.0f, ey = y - 4.0f;
+    if (happy && t > 0.25) {
+        for (int s = -1; s <= 1; s += 2) {
+            p.Curve(ex + s * 4 - 2.5f, ey + 1, ex + s * 4, ey - 3.5f, ex + s * 4 + 2.5f, ey + 1, 1.6f, ink);
+            p.Oval(ex + s * 7, ey + 4, 2.2f, 1.4f, 0xFFA8C0, 0.8f * back);
+        }
+        p.Curve(ex - 2.5f, ey + 4, ex, ey + 8.5f, ex + 2.5f, ey + 4, 1.4f, ink);
+    } else {
+        for (int s = -1; s <= 1; s += 2) {
+            p.Oval(ex + s * 4, ey, 2.0f, 0.4f + 2.3f * Blink(seen), ink);
+            p.Curve(ex + s * 2, ey - 5.5f, ex + s * 5, ey - 5.5f, ex + s * 7, ey - 3.5f, 1.0f, ink);
+        }
+        p.Curve(ex - 2.5f, ey + 7.5f, ex, ey + 4.5f, ex + 2.5f, ey + 7.5f, 1.3f, ink);
+    }
+    p.Oval(x - 11, y + 3, 3.0f, 2.3f, white);
+    p.Oval(x + 11, y + 3, 3.0f, 2.3f, white, happy ? 1.0f - Ease((t - 0.25) / 0.2) + Ease((t - 2.7) / 0.2) : 1.0f);
+    if (happy) WaveArm(p, x + 10.0f, y + 3.0f, t, white);
+    p.alpha = saved;
+}
+
+inline void CatHead(Pen& p, float x, float y, float look, float open, float smile) {
+    const UINT32 fur = 0xFFFFFF, ink = 0x3A2A35, pink = 0xFFC4D4;
+    for (int s = -1; s <= 1; s += 2) {
+        p.Curve(x + s * 8.0f, y - 4, x + s * 9.5f, y - 13, x + s * 7.5f, y - 11.5f, 3.0f, fur);
+        const D2D1_POINT_2F ear[] = {{x + s * 10.0f, y - 2}, {x + s * 8.6f, y - 12}, {x + s * 7.0f, y - 12}, {x + s * 1.5f, y - 7}};
+        const D2D1_POINT_2F in[] = {{x + s * 8.4f, y - 5}, {x + s * 7.8f, y - 10}, {x + s * 3.8f, y - 7}};
+        p.Shape(ear, 4, fur);
+        p.Shape(in, 3, pink);
+    }
+    p.Oval(x, y, 11.0f, 9.2f, fur);
+    const float fx = x + look * 2.5f;
+    for (int s = -1; s <= 1; s += 2) {
+        const float ex = fx + s * 4.6f;
+        if (smile > 0.5f) p.Curve(ex - 2.4f, y + 0.5f, ex, y - 3.5f, ex + 2.4f, y + 0.5f, 1.4f, ink);
+        else if (open < 0.1f) p.Curve(ex - 2.3f, y - 0.5f, ex, y + 2, ex + 2.3f, y - 0.5f, 1.2f, ink);
+        else {
+            p.rt->PushAxisAlignedClip(D2D1::RectF(ex - 4, y - 3.6f * open, ex + 4, y + 3.6f * open), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            p.Oval(ex, y, 2.7f, 3.2f, ink);
+            p.Oval(ex - 0.8f + look * 0.5f, y - 1.2f, 1.0f, 1.1f, 0xFFFFFF);
+            p.Oval(ex + 0.9f + look * 0.5f, y + 1.3f, 0.5f, 0.5f, 0xFFFFFF);
+            p.rt->PopAxisAlignedClip();
+        }
+        p.Oval(fx + s * 7.4f, y + 3.4f, 2.2f, 1.3f, pink, 0.75f);
+        p.Line(fx + s * 8, y + 2.0f, fx + s * 14.5f, y + 1.0f, 0.5f, 0xD9D3E0, 0.8f);
+        p.Line(fx + s * 8, y + 4.0f, fx + s * 14.5f, y + 4.8f, 0.5f, 0xD9D3E0, 0.8f);
+    }
+    p.Oval(fx, y + 2.8f, 1.2f, 0.8f, 0xFF9DB5);
+    p.Curve(fx - 2.2f, y + 4.4f, fx - 1.1f, y + 6.2f, fx, y + 4.0f, 0.8f, ink);
+    p.Curve(fx, y + 4.0f, fx + 1.1f, y + 6.2f, fx + 2.2f, y + 4.4f, 0.8f, ink);
+}
+
+// A pose: body, head, four legs (hip then paw), tail curve and ball.
+// Coordinates are relative to the pill centre (x) and the floor (y).
+struct Pose {
+    float v[31];
+};
+enum { BX, BY, BRX, BRY, HX, HY, HA, LEG = 7, TAIL = 23, BALLX = 29, BALLY = 30 };
+
+inline Pose Blend(const Pose& a, const Pose& b, float t) {
+    Pose out;
+    for (int i = 0; i < 31; ++i) out.v[i] = Mix(a.v[i], b.v[i], t);
+    return out;
+}
+
+inline const Pose kCurl = {{4,-8,17,8, -11,-8,-12, -4,-5,-8,-2, -7,-4,-12,-2, 14,-5,9,-2, 12,-4,6,-2,
+                            18,-5,24,2,-4,-2, 27,-5}};
+inline const Pose kSit = {{-8,-8.5f,9.5f,9, -8,-19,0, -6,-10,-5,-2, -11,-10,-13,-2, -3,-5,0,-2, -13,-5,-17,-2,
+                           -15,-3,-34,-1,-28,-17, 26,-5}};
+inline const Pose kCrouch = {{-10,-6,13,6, 0,-11,7, -3,-6,4,-2, -5,-6,1,-2, -17,-5,-13,-1.5f, -19,-5,-17,-1.5f,
+                              -21,-7,-33,-7,-33,-18, 24,-5}};
+inline const Pose kPounce = {{6,-13,13,6, 17,-14,18, 14,-12,25,-8, 12,-11,22,-5, -3,-11,-10,-4, -5,-11,-13,-7,
+                              -6,-14,-17,-15,-21,-24, 29,-5}};
+inline const Pose kSide = {{4,-7,14,7, -11,-10,-30, -3,-8,4,-16, -2,-6,10,-9, 12,-8,17,-15, 13,-6,21,-6,
+                            17,-6,29,-3,31,-13, 13,-11}};
+inline const Pose kBack = {{2,-6,14,6, -15,-9,-48, -6,-8,-4,-17, -3,-7,0,-13, 9,-8,6,-18, 11,-7,7,-13,
+                            15,-4,29,0,30,-11, 1,-18}};
+
+// One 13 s routine: crouch, wiggle, pounce, roll over, juggle, get up, look around.
+inline Pose PlayPose(double s) {
+    struct Key { double at; const Pose* pose; };
+    static const Key keys[] = {{0.0, &kSit}, {0.9, &kCrouch}, {1.9, &kCrouch}, {2.4, &kPounce}, {3.0, &kSide},
+                               {3.8, &kBack}, {8.2, &kBack},   {9.0, &kSide},   {10.0, &kSit},  {13.0, &kSit}};
+    int i = 0;
+    while (i < 8 && s >= keys[i + 1].at) ++i;
+    Pose q = Blend(*keys[i].pose, *keys[i + 1].pose, Ease((s - keys[i].at) / (keys[i + 1].at - keys[i].at)));
+
+    // Rear-end wiggle before the pounce.
+    const float wiggle = Ease((s - 1.0) / 0.2) * (1.0f - Ease((s - 1.7) / 0.2));
+    q.v[BX] += 1.8f * wiggle * Wave(s * 22.0);
+    q.v[TAIL + 4] += 4.0f * wiggle * Wave(s * 16.0);
+
+    // On its back: front paws steer the ball while the hind legs bunny-kick.
+    const float j = Ease((s - 3.8) / 0.5) * (1.0f - Ease((s - 7.6) / 0.6));
+    const float roll = 5.0f * j * Wave((s - 3.8) * 5.2), hop = -2.0f * j * std::fabs(Wave((s - 3.8) * 10.4));
+    q.v[BALLX] += roll;
+    q.v[BALLY] += hop;
+    for (int leg = 0; leg < 4; ++leg) {
+        float* paw = &q.v[LEG + leg * 4 + 2];
+        const float kick = Wave(s * 13.0 + leg * 2.4);
+        paw[0] += j * (leg < 2 ? roll * 0.8f : 1.5f * kick);
+        paw[1] += j * (leg < 2 ? hop * 0.6f + 1.2f * kick : 2.8f * kick);
+    }
+    q.v[BY] += 0.7f * j * Wave(s * 5.2);  // body rocks
+    q.v[HA] += 7.0f * j * Wave(s * 2.6);
+    q.v[TAIL + 3] += 3.0f * j * Wave(s * 6.0);
+    q.v[TAIL + 4] += 5.0f * j * Wave(s * 6.0);
+    return q;
+}
+
+inline void Leg(Pen& p, const float* l, float x, float floor, UINT32 fur) {
+    const float ax = x + l[0], ay = floor + l[1], bx = x + l[2], by = floor + l[3];
+    const float kx = (ax + bx) * 0.5f - (by - ay) * 0.18f, ky = (ay + by) * 0.5f + (bx - ax) * 0.08f;
+    p.Curve(ax, ay, kx, ky, bx, by, 5.2f, 0xD8D2E2);
+    p.Curve(ax, ay, kx, ky, bx, by, 4.0f, fur);
+}
+inline void Paw(Pen& p, const float* l, float x, float floor) {
+    const float px = x + l[2], py = floor + l[3];
+    p.Oval(px, py, 3.2f, 2.6f, 0xD8D2E2);
+    p.Oval(px, py, 2.6f, 2.0f, 0xFFFFFF);
+    p.Oval(px, py + 0.4f, 1.1f, 0.8f, 0xFFC4D4);  // toe bean
+}
+
+inline void Cat(Pen& p, float cx, float cy, double t, bool happy) {
+    const UINT32 fur = 0xFFFFFF, shade = 0xE9E5F0, pink = 0xFFC4D4;
+    const float floor = cy + 16.0f;
+    const double seen = happy ? g.awayFor : t;
+    const float back = happy ? Ease(t / 0.6) : 0.0f;
+    const double since = seen - kWakeSeconds;
+    const double cycle = since > 0.0 ? std::fmod(since, 13.0) : -1.0;
+
+    Pose q = since > 0.0 ? PlayPose(cycle) : Blend(kCurl, kSit, Ease((seen - 1.6) / 1.0));
+    if (happy) q = Blend(q, kSit, back);
+    const float breathe = 0.4f * Wave((happy ? g.awayFor + t : t) * 2.4);
+    q.v[BRY] += breathe;
+    q.v[HY] -= breathe;
+    if (since > 0.0) q.v[TAIL + 4] += (1.0f - back) * 1.5f * Wave(seen * 1.7);
+
+    // Happy: raise one front paw and wave it, tail up and swaying.
+    const float up = happy ? Ease((t - 0.5) / 0.5) * (1.0f - Ease((t - 2.5) / 0.45)) : 0.0f;
+    float* wave = &q.v[LEG];
+    wave[2] = Mix(wave[2], 6.0f + 2.5f * Wave((t - 0.8) * 9.0), up);
+    wave[3] = Mix(wave[3], -16.0f, up);
+    if (happy) {
+        q.v[TAIL + 4] = Mix(q.v[TAIL + 4], -24.0f + 3.0f * Wave(t * 3.0), back);
+        q.v[TAIL + 3] += 3.0f * Wave(t * 4.0) * back;
+    }
+
+    // Glances while sitting; while playing, the head follows the ball.
+    const float glance = cycle >= 10.0 ? Gaze(cycle - 9.4) * Ease((13.0 - cycle) / 0.6) : 0.0f;
+    const float chase = cycle > 0.0 && cycle < 10.0 ? Unit((q.v[BALLX] - q.v[HX]) / 30.0f) : 0.0f;
+    const float look = (glance + chase) * (1.0f - back);
+
+    const float* v = q.v;
+    p.Oval(cx + v[BX], floor, v[BRX] + 4.0f, 1.8f, 0x000000, 0.25f);  // contact shadow
+    p.Curve(cx + v[TAIL], floor + v[TAIL + 1], cx + v[TAIL + 2], floor + v[TAIL + 3],
+            cx + v[TAIL + 4], floor + v[TAIL + 5], 4.2f, shade);
+    Leg(p, &v[LEG], cx, floor, shade);
+    Leg(p, &v[LEG + 8], cx, floor, shade);
+    p.Oval(cx + v[BX], floor + v[BY], v[BRX] + 0.7f, v[BRY] + 0.7f, 0xD8D2E2);
+    p.Oval(cx + v[BX], floor + v[BY], v[BRX], v[BRY], fur);
+    Leg(p, &v[LEG + 4], cx, floor, fur);
+    Leg(p, &v[LEG + 12], cx, floor, fur);
+    if (up > 0.01f) Leg(p, &v[LEG], cx, floor, fur);
+
+    const float bx = cx + v[BALLX], by = floor + v[BALLY];
+    if (seen > 1.6) {
+        p.Oval(bx, by, 4.6f, 4.6f, 0xC9A6FF);
+        const float spin = v[BALLX] / 3.0f;
+        for (int i = 0; i < 2; ++i) {
+            const float a = spin + i * 1.5708f, dx = std::cos(a) * 3.9f, dy = std::sin(a) * 3.9f;
+            p.Curve(bx - dx, by - dy, bx - dy * 0.6f, by + dx * 0.6f, bx + dx, by + dy, 0.9f, pink);
+        }
+    }
+    for (int leg = 0; leg < 4; ++leg) Paw(p, &v[LEG + leg * 4], cx, floor);  // paws wrap over the ball
+
+    const float hx = cx + v[HX], hy = floor + v[HY];
+    D2D1_MATRIX_3X2_F old;
+    p.rt->GetTransform(&old);
+    p.rt->SetTransform(D2D1::Matrix3x2F::Rotation(v[HA], D2D1::Point2F(hx, hy)) * old);
+    CatHead(p, hx, hy, look, Mix(WakeOpen(seen) * (seen > kWakeSeconds ? Blink(seen) : 1.0f), 1.0f, back),
+            happy ? Ease((t - 0.2) / 0.3) : 0.0f);
+    p.rt->SetTransform(old);
+    if (!happy && t < 2.3) Sleeping(p, cx + 12, cy - 2, t, 1.0f - Ease((t - 1.6) / 0.7));
+}
+
+inline void Draw(ID2D1RenderTarget* rt, const D2D1_RECT_F& rect, double now) {
+    if (!rt || !Visible()) return;
+    Pen p(rt);
+    if (!p.brush || !p.factory || !p.round) return;
+    const bool happy = g.phase == Phase::Happy || g.phase == Phase::Leaving;
+    double t = now - g.start;
+    const float cx = (rect.left + rect.right) * 0.5f;
+    const float cy = (rect.top + rect.bottom) * 0.5f;
+    const float ledge = cy + 16.0f;
+    g.pill = rect;
+    float dy = 0.0f, scale = 1.0f, edge = 0.0f;
+    if (g.phase == Phase::Leaving && g.style == 1) {
+        p.alpha = 1.0f - Ease(t / kLeaveSeconds);  // neon eyes simply fade
+        t += kHappySeconds;
+    } else if (g.phase == Phase::Leaving && g.style == 2) {
+        p.mist = Unit(static_cast<float>(t / kLeaveSeconds));  // ghost turns to mist
+        t += kHappySeconds;
+    } else if (g.phase == Phase::Leaving) {
+        // Crouch, hop up and back, then drop out of sight behind a ledge.
+        const double k = t / kLeaveSeconds;
+        if (k < 0.25) {
+            dy = 3.0f * Wave(k / 0.25 * kPi * 0.5);
+        } else {
+            const float u = Unit(static_cast<float>((k - 0.25) / 0.6));
+            dy = 3.0f - 36.0f * u + 76.0f * u * u;
+            scale = 1.0f - 0.3f * Ease(u);
+        }
+        edge = Ease(k / 0.2) * (1.0f - Ease((k - 0.8) / 0.2));
+        t += kHappySeconds;
+    }
+    rt->PushAxisAlignedClip(D2D1::RectF(rect.left + 8, rect.top, rect.right - 8,
+                                        g.phase == Phase::Leaving && g.style == 3 ? ledge : rect.bottom),
+                            D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+    D2D1_MATRIX_3X2_F old;
+    rt->GetTransform(&old);
+    rt->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale, D2D1::Point2F(cx, ledge)) *
+                     D2D1::Matrix3x2F::Translation(0.0f, dy) * old);
+    if (g.style == 1) NeonEyes(p, cx, cy, t, happy);
+    else if (g.style == 2) Ghost(p, cx, cy, t, happy);
+    else Cat(p, cx, cy, t, happy);
+    rt->SetTransform(old);
+    rt->PopAxisAlignedClip();
+    p.alpha = 1.0f;
+    if (edge > 0.0f) p.Line(cx - 38, ledge, cx + 38, ledge, 1.0f, 0xFFFFFF, 0.3f * edge);
+}
+}  // namespace IdleCompanion
+
 enum class IslandKind {
     Idle,
     Media,
@@ -8795,6 +9328,9 @@ struct Settings {
     bool stripMode = false;  // thin resting strip, opens on hover (independent of the shape)
     int stripStyle = 0;  // 0 strip, 1 thin line, 2 small notch, 3 dot
     int stripSensitivity = 2;  // 0 = Minimum, 1 = Low, 2 = Medium, 3 = High, 4 = Maximum
+    int idleCompanionStyle = 0;  // 0 off, 1 neon eyes, 2 ghost, 3 cat
+    int idleCompanionSeconds = 60;
+    bool idleCompanionInStrip = false;
     // Color customization
     ThemePreset themePreset = ThemePreset::Obsidian;
     D2D1_COLOR_F pillBgColor = D2D1::ColorF(0.031f, 0.031f, 0.039f, 1.0f); // #08080A
@@ -12064,6 +12600,14 @@ void LoadSettings() {
     const std::wstring hideSec = GetStringSettingWithFallback(L"Behavior.AutoHideIdleSeconds", L"Appearance.AutoHideIdleSeconds");
     next.autoHideIdleSeconds = hideSec.empty() ? 0 : _wtoi(hideSec.c_str());
     next.unhideOnHover = Wh_GetIntSetting(L"Behavior.UnhideOnHover") != 0;
+    {
+        const std::wstring style = GetStringSettingCopy(L"Behavior.IdleCompanionStyle");
+        next.idleCompanionStyle = EqualsNoCase(style, L"eyes") ? 1 : EqualsNoCase(style, L"ghost") ? 2
+                                  : EqualsNoCase(style, L"cat") ? 3 : 0;
+        const int secs = _wtoi(GetStringSettingCopy(L"Behavior.IdleCompanionSeconds").c_str());
+        next.idleCompanionSeconds = secs > 0 ? secs : 60;
+        next.idleCompanionInStrip = Wh_GetIntSetting(L"Behavior.IdleCompanionInStrip") != 0;
+    }
     next.alwaysOnTop = Wh_GetIntSetting(L"Behavior.AlwaysOnTop") != 0;
     const int localExpandOnHover = Wh_GetIntValue(L"ExpandOnHoverOverride", -1);
     next.expandOnHover = localExpandOnHover >= 0 ? (localExpandOnHover != 0) : (Wh_GetIntSetting(L"Behavior.ExpandOnHover") != 0);
@@ -24525,7 +25069,10 @@ class Renderer {
                 break;
             case IslandKind::Idle:
             default:
-                DrawIdleDashboard(state, unscaledRect, settings, now);
+                if (IdleCompanion::Visible())
+                    IdleCompanion::Draw(IdleCompanion::Target(target_), unscaledRect, now);
+                else
+                    DrawIdleDashboard(state, unscaledRect, settings, now);
                 break;
         }
 
@@ -37361,8 +37908,14 @@ DWORD WINAPI RenderThreadProc(void*) {
                 } else {
                 // Some foreground apps consume mouse hook events. Only poll while
                 // parked for idle with hover wake enabled, never over fullscreen apps.
+                if (IdleCompanion::Due(frameSettings->idleCompanionStyle, frameSettings->idleCompanionSeconds) &&
+                    !ShouldSuppressForForeground(hwnd)) {
+                    g_autoHiddenParked = false;
+                    continue;
+                }
                 const bool wakeOnHover = frameSettings->unhideOnHover;
-                if (MsgWaitForMultipleObjects(1, &g_stopEvent, FALSE, wakeOnHover ? 150 : INFINITE,
+                if (MsgWaitForMultipleObjects(1, &g_stopEvent, FALSE,
+                                              wakeOnHover ? 150 : (frameSettings->idleCompanionStyle ? 1000 : INFINITE),
                                               QS_ALLINPUT) == WAIT_TIMEOUT && wakeOnHover) {
                     POINT pt{};
                     RECT dock = GetIslandDockRect();
@@ -37695,9 +38248,26 @@ DWORD WINAPI RenderThreadProc(void*) {
         const bool camIndicatorActive = snapshot.system.cameraActive && frameSettings->privacyDots && frameSettings->privacyDotsCam;
         const bool privacyActive = micIndicatorActive || camIndicatorActive;
 
+        const bool companionKind = primary.kind == IslandKind::Idle ||
+                                   (primary.kind == IslandKind::Media && !snapshot.media.playing);
+        const bool companionAllowed = companionKind && !isTransientAlert && !pinned && !isFullscreen &&
+                                      !snapshot.system.micActive && !snapshot.system.cameraActive &&
+                                      !snapshot.timer.running && !snapshot.timer.justFinished &&
+                                      (!frameSettings->stripMode || frameSettings->idleCompanionInStrip);
+        const bool companionWasOn = IdleCompanion::Visible();
+        const bool companionOn = IdleCompanion::Update(now, frameSettings->idleCompanionStyle,
+                                                       frameSettings->idleCompanionSeconds, companionAllowed);
+        if (companionOn != companionWasOn) g_layoutDirty = true;
+        if (companionOn) {
+            primary.kind = IslandKind::Idle;
+            secondary.reset();
+            isHidden = false;
+            isHoverExpanded = false;
+        }
+
         // Strip mode: rest as a thin strip unless something needs the full island.
         const bool stripActive = frameSettings->stripMode && !hover && !pinned && !isTransientAlert &&
-                                 !privacyActive && !snapshot.timer.justFinished;
+                                 !privacyActive && !snapshot.timer.justFinished && !companionOn;
 
         // Sample GPU and network counters only while Hardware Monitor is visible.
         const int metricTabIdx = NormalizedTabIndex(*frameSettings);
@@ -37780,6 +38350,11 @@ DWORD WINAPI RenderThreadProc(void*) {
             primary.width = StripModeLayout::Width(frameSettings->stripStyle) * frameSettings->sizeScale;
             primary.height = StripModeLayout::Height(frameSettings->stripStyle) * frameSettings->sizeScale;
             secondary.reset();
+        }
+
+        if (companionOn) {
+            primary.width = IdleCompanion::kWidth * frameSettings->sizeScale;
+            primary.height = IdleCompanion::kHeight * frameSettings->sizeScale;
         }
 
         const bool fullscreenSuppressed =
@@ -38019,7 +38594,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         const bool songIdAnimating = primary.kind == IslandKind::SongId;
         const bool continuousAnimation =
-            mediaAnimating || songIdAnimating || isTransientPill(primary.kind) ||
+            companionOn || mediaAnimating || songIdAnimating || isTransientPill(primary.kind) ||
             (secondary && isTransientPill(secondary->kind)) ||
             (countdownBarsOn && (hasCountdownBar(primary.kind) ||
                                  (secondary && hasCountdownBar(secondary->kind))));
