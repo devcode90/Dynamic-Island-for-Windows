@@ -10778,7 +10778,7 @@ struct Ui {
     std::vector<Hit> hits;
     D2D1_RECT_F drag{};
     D2D1_MATRIX_3X2_F matrix{};
-    float dpiScale = 1, scroll = 0, maxScroll = 0, pan = 0, slot = 30;
+    float cx = 0, cy = 0, zoom = 1; float dpiScale = 1, scroll = 0, maxScroll = 0, pan = 0, slot = 30;
     int view = 0, range = 0, picked = 0;
     bool down = false, moved = false;
     D2D1_POINT_2F start{}, last{};
@@ -10786,17 +10786,16 @@ struct Ui {
 } g_ui;
 
 D2D1_POINT_2F ToContent(LPARAM lp) {
-    D2D1::Matrix3x2F m = *D2D1::Matrix3x2F::ReinterpretBaseType(&g_ui.matrix);
-    m.Invert();
-    return m.TransformPoint(D2D1::Point2F(GET_X_LPARAM(lp) / g_ui.dpiScale, GET_Y_LPARAM(lp) / g_ui.dpiScale));
+    return D2D1::Point2F((GET_X_LPARAM(lp) - g_ui.cx) / g_ui.zoom + g_ui.cx,
+                         (GET_Y_LPARAM(lp) - g_ui.cy) / g_ui.zoom + g_ui.cy);
 }
 bool Inside(D2D1_RECT_F r, D2D1_POINT_2F p) { return p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom; }
 
 bool Press(HWND hwnd, LPARAM lp) {
     std::lock_guard<std::mutex> lock(g_ui.mutex);
-    if (GetTickCount64() - g_ui.drawnAt > 300) return false;
+    if (!g_ui.drawnAt) return false;
     const D2D1_POINT_2F p = ToContent(lp);
-    bool claim = Inside(g_ui.drag, p);
+    Wh_Log(L"STDBG point %.0f,%.0f hits=%d dpi=%.2f", p.x, p.y, (int)g_ui.hits.size(), g_ui.dpiScale); for (const Hit& h : g_ui.hits) Wh_Log(L"STDBG button %d: %.0f,%.0f to %.0f,%.0f", h.action, h.r.left, h.r.top, h.r.right, h.r.bottom); bool claim = Inside(g_ui.drag, p);
     for (const Hit& h : g_ui.hits) claim = claim || Inside(h.r, p);
     if (!claim) return false;
     g_ui.down = true;
@@ -27452,7 +27451,7 @@ class Renderer {
 
     // Bluetooth tab: every connected device with the battery Windows reports, in the File Tray's row style.
     static std::wstring StDuration(double s) {
-        const int m = static_cast<int>(s / 60);
+        const int m = static_cast<int>(s / 60); if (s > 0 && m == 0) return L"<1m";
         wchar_t b[32];
         if (m >= 60) swprintf_s(b, L"%dh %02dm", m / 60, m % 60);
         else swprintf_s(b, L"%dm", m);
@@ -27480,10 +27479,9 @@ class Renderer {
         g_ui.hits.clear();
         g_ui.drag = D2D1::RectF();
         g_ui.drawnAt = GetTickCount64();
-        target_->GetTransform(&g_ui.matrix);
-        float dx = 96, dy = 96;
-        target_->GetDpi(&dx, &dy);
-        g_ui.dpiScale = dx / 96.0f;
+        g_ui.cx = (rect.left + rect.right) * 0.5f;
+        g_ui.cy = (rect.top + rect.bottom) * 0.5f;
+        g_ui.zoom = std::max(0.05f, static_cast<float>(settings.sizeScale));
 
         ComPtr<ID2D1SolidColorBrush> brush;
         if (FAILED(target_->CreateSolidColorBrush(material_.accent, &brush))) return;
@@ -27496,7 +27494,7 @@ class Renderer {
         double total = 0;
 
         auto button = [&](const std::wstring& label, D2D1_RECT_F r, int action, int arg, bool on) {
-            StText(small_, label, r, MID, on ? 1.0f : 0.55f);
+            DrawCard(r, 9.0f * s, on); StText(small_, label, r, MID, on ? 1.0f : 0.7f);
             g_ui.hits.push_back({r, action, arg});
         };
 
@@ -27539,7 +27537,10 @@ class Renderer {
             g_ui.slot = slot;
             brush->SetColor(material_.accent);
             for (int i = 0; i < count; ++i) {
-                const float x = L + i * slot, h = static_cast<float>(values[i] / peak) * (base - bodyTop);
+                const float x = L + i * slot, h = std::max(2.0f * s, static_cast<float>(values[i] / peak) * (base - bodyTop - 16 * s));
+                brush->SetOpacity(values[i] > 0 ? 1.0f : 0.25f);
+                if (g_ui.range == 0)
+                    StText(small_, StDuration(values[i]), D2D1::RectF(x - 4 * s, base - h - 16 * s, x + slot + 4 * s, base - h), MID, .7f);
                 target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x + slot * .18f, base - h, x + slot * .82f, base), 2 * s, 2 * s), brush.Get());
                 if (g_ui.range != 1 || i % 5 == 4)
                     StText(small_, labels[i], D2D1::RectF(x - slot, base + 2 * s, x + slot * 2, bottom + 4 * s), MID, .6f);
@@ -27605,15 +27606,15 @@ class Renderer {
                 ComPtr<ID2D1GeometrySink> sink;
                 if (FAILED(factory->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) break;
                 auto at = [&](float a) { return D2D1::Point2F(c.x + radius * cosf(a), c.y + radius * sinf(a)); };
-                sink->BeginFigure(at(angle), D2D1_FIGURE_BEGIN_HOLLOW);
-                for (int k = 1; k <= 24; ++k) sink->AddLine(at(angle + sweep * k / 24));
+                const float gap = sweep > 0.12f ? 0.07f : 0.0f; sink->BeginFigure(at(angle + gap / 2), D2D1_FIGURE_BEGIN_HOLLOW);
+                for (int k = 1; k <= 24; ++k) sink->AddLine(at(angle + gap / 2 + (sweep - gap) * k / 24));
                 sink->EndFigure(D2D1_FIGURE_END_OPEN);
                 sink->Close();
                 brush->SetColor(StColor(i));
                 target_->DrawGeometry(path.Get(), brush.Get(), 11 * s);
                 angle += sweep;
             }
-            list.left = c.x + radius + 24 * s;
+            StText(small_, StDuration(total), D2D1::RectF(c.x - radius, c.y - 9 * s, c.x + radius, c.y + 9 * s), MID, 1.0f); list.left = c.x + radius + 20 * s;
         } else if (style == 3) {
             float x = L;
             for (size_t i = 0; i < rows.size(); ++i) {
@@ -27631,18 +27632,18 @@ class Renderer {
         g_ui.scroll = Clamp(g_ui.scroll, 0.0f, g_ui.maxScroll);
         target_->PushAxisAlignedClip(list, D2D1_ANTIALIAS_MODE_ALIASED);
         for (size_t i = 0; i < rows.size(); ++i) {
-            const float y = list.top + i * rowH - g_ui.scroll;
+            const float y = list.top + i * rowH - g_ui.scroll; if (style != 1) DrawCard(D2D1::RectF(list.left, y, list.right, y + rowH - 2 * s), 6 * s);
             float x = list.left;
             brush->SetColor(style == 1 ? material_.accent : StColor(i));
             if (style != 1) {
-                target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x + 4 * s, y + 9 * s), 3.5f * s, 3.5f * s), brush.Get());
+                target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x + 10 * s, y + 9 * s), 3.5f * s, 3.5f * s), brush.Get()); x += 8 * s;
                 x += 14 * s;
             } else {
                 const float w = static_cast<float>(rows[i].second / std::max(rows[0].second, 1.0)) * (list.right - x);
-                target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x, y + 19 * s, x + w, y + 22 * s), 1.5f * s, 1.5f * s), brush.Get());
+                DrawAccentTrack(D2D1::RectF(x, y + 19 * s, list.right, y + 23 * s), w / (list.right - x), 2 * s);
             }
             StText(small_, rows[i].first, D2D1::RectF(x, y, list.right - 70 * s, y + 18 * s), LEAD, .92f);
-            StText(small_, StDuration(rows[i].second), D2D1::RectF(list.right - 68 * s, y, list.right, y + 18 * s), END, .75f);
+            StText(small_, StDuration(rows[i].second), D2D1::RectF(list.right - 74 * s, y, list.right - 8 * s, y + 18 * s), END, .75f);
         }
         target_->PopAxisAlignedClip();
     }
@@ -27877,7 +27878,7 @@ class Renderer {
                 label(names[i], temps[i], i == 3 ? 55.0f : 75.0f, i == 3 ? 70.0f : 90.0f, cx, titleY + 128.0f * u, true);
             }
             wchar_t io[96];
-            swprintf_s(io, L"DISK   R %.1f   W %.1f KB/s", s.diskReadKBs, s.diskWriteKBs);
+            swprintf_s(io, L"DISK   R %ls   W %ls", TransferCore::FormatSpeed(s.diskReadKBs * 1024.0, false, nullptr).c_str(), TransferCore::FormatSpeed(s.diskWriteKBs * 1024.0, false, nullptr).c_str());
             text(smallTextFormat_.Get(), D2D1::ColorF(1, 1, 1, 0.4f), io,
                  midX - width(smallTextFormat_.Get(), io) * 0.5f, titleY + 152.0f * u);
             return;
@@ -27926,15 +27927,15 @@ class Renderer {
                 spark(s.history[4], peak, blue, card);
                 spark(s.history[5], peak, orange, card);
                 wchar_t rd[24], wr[24];
-                swprintf_s(rd, L"%.1f", s.diskReadKBs);
-                swprintf_s(wr, L"%.1f", s.diskWriteKBs);
-                IDWriteTextFormat* f = textFormat_.Get();
+                swprintf_s(rd, L"%ls", TransferCore::FormatSpeed(s.diskReadKBs * 1024.0, false, nullptr).c_str());
+                swprintf_s(wr, L"%ls", TransferCore::FormatSpeed(s.diskWriteKBs * 1024.0, false, nullptr).c_str());
+                IDWriteTextFormat* f = smallTextFormat_.Get();
                 float px = rx - width(f, wr);
                 text(f, orange, wr, px, ly);
                 px -= width(f, L" / ");
                 text(f, grey, L" / ", px, ly);
                 text(f, blue, rd, px - width(f, rd), ly);
-                text(smallTextFormat_.Get(), grey, L"R/W KB/s", lx, ly);
+                text(smallTextFormat_.Get(), grey, L"R/W", lx, ly);
                 continue;
             }
 
@@ -37252,7 +37253,8 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             break;
 
         case WM_LBUTTONDOWN:
-            if (ScreenTime::Press(hwnd, lParam)) return 0;
+            Wh_Log(L"STDBG down %d,%d tab=%d screentime=%d", GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), NormalizedTabIndex(GetSettingsCopy()), TabPosition(GetSettingsCopy(), kIslandTabScreenTime, LyricsTabShowing()));
+            if (NormalizedTabIndex(GetSettingsCopy()) == TabPosition(GetSettingsCopy(), kIslandTabScreenTime, LyricsTabShowing()) && ScreenTime::Press(hwnd, lParam)) return 0;
             {
                 int xPos = GET_X_LPARAM(lParam);
                 int yPos = GET_Y_LPARAM(lParam);
@@ -37336,7 +37338,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             break;
 
         case WM_MOUSEMOVE: {
-            if (ScreenTime::Move(wParam, lParam)) return 0;
+            if (ScreenTime::Move(wParam, lParam)) { g_layoutDirty = true; return 0; }
             TRACKMOUSEEVENT tme = {};
             tme.cbSize = sizeof(TRACKMOUSEEVENT);
             tme.dwFlags = TME_LEAVE;
@@ -37529,7 +37531,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             return 0;
 
         case WM_LBUTTONUP:
-            if (ScreenTime::Release(lParam)) return 0;
+            if (ScreenTime::Release(lParam)) { g_layoutDirty = true; return 0; }
             {
                 if (g_pressedMicDot.r > 0) {
                     const auto pressed = g_pressedMicDot;
@@ -38665,7 +38667,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         const bool companionKind = primary.kind == IslandKind::Idle ||
                                    (primary.kind == IslandKind::Media && !snapshot.media.playing);
-        const bool companionAllowed = companionKind && !isTransientAlert && !pinned && !isFullscreen &&
+        const bool companionAllowed = companionKind && !hover && !isTransientAlert && !pinned && !isFullscreen &&
                                       !snapshot.system.micActive && !snapshot.system.cameraActive &&
                                       !snapshot.timer.running && !snapshot.timer.justFinished &&
                                       (!frameSettings->stripMode || frameSettings->idleCompanionInStrip);
