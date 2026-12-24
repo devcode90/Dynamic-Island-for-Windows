@@ -197,6 +197,9 @@ We love community contributions! To ensure high-quality updates, please follow t
   - TabOrder: "clock, calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, lyrics"
     $name: Tab order
     $description: "Type tab names in the order you want. All tabs: clock (or music, the same tab), calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, lyrics. Tabs that are turned off stay hidden. Unknown names are skipped, and tabs you leave out follow in the default order."
+  - RememberLastTab: false
+    $name: Remember last tab
+    $description: Reopen the island on the tab you last scrolled or swiped to, instead of the first tab. Forgotten when the mod restarts.
   - StripMode: false
     $name: Strip mode
     $description: Rests the island as a thin strip that uses almost no resources. Hover over it to open the island in the shape chosen above. Also available in the right-click menu under Shape style.
@@ -9625,6 +9628,8 @@ HWINEVENTHOOK g_toastShowHook = nullptr;
 HANDLE g_bluetoothThread = nullptr;
 std::atomic<bool> g_running = false;
 std::atomic<int> g_idleTab = 0;
+std::atomic<int> g_lastTab{-1};               // which tab was last chosen (IslandTab), -1 = none
+std::atomic<bool> g_rememberLastTab{false};   // Appearance.RememberLastTab
 // True while a media pill exists, i.e. while the Lyrics tab can be shown.
 // Set by the render loop; read by ActiveTabCount().
 std::atomic<bool> g_lyricsTabAvailable{false};
@@ -10399,6 +10404,11 @@ bool HandleTransfersClick(float x, float y) {
     return false;
 }
 
+int RestingTabIndex(const Settings& settings, bool mediaView, int fallback) {
+    if (!g_rememberLastTab.load()) return fallback;
+    const int position = TabPosition(settings, g_lastTab.load(), mediaView);
+    return position >= 0 ? position : fallback;
+}
 // Moves the dashboard one tab (+1 = next, -1 = previous). Clamped at both ends:
 // pushing past the first or last tab is ignored completely (no wrap, no bounce),
 // so a free-spinning wheel or touchpad inertia can never make the edge tabs twitch.
@@ -10410,6 +10420,8 @@ void StepIdleTab(int direction) {
         return;
     }
     g_idleTab = next;
+    const std::vector<int> tabs = OrderedTabs(settings, LyricsTabShowing());
+    if (next < static_cast<int>(tabs.size())) g_lastTab = tabs[next];
     g_layoutDirty = true;
 }
 
@@ -11974,6 +11986,7 @@ void LoadSettings() {
     next.weatherInPill = Wh_GetIntSetting(L"Modules.WeatherInPill") != 0;
     next.calendarTab = Wh_GetIntSetting(L"Modules.CalendarTab") != 0;
     next.tabOrder = ParseTabOrder(GetStringSettingCopy(L"Appearance.TabOrder"));
+    g_rememberLastTab = Wh_GetIntSetting(L"Appearance.RememberLastTab") != 0;
     next.clockDesign = Wh_GetIntSetting(L"Modules.ClockDesign") != 0;
     next.weatherCity = GetStringSettingWithFallback(L"Modules.WeatherCity", L"Weather.WeatherCity", L"CalendarWeather.WeatherCity");
     next.weatherFahrenheit = Wh_GetIntSetting(L"Modules.WeatherFahrenheit") != 0;
@@ -14582,7 +14595,7 @@ DWORD WINAPI MediaThreadProc(void*) {
             if (isDifferentTrack) {
                 next.titleChangedAt = NowSeconds();
                 trackJustChanged = true;
-                if (!g_pinnedExpanded.load()) g_idleTab = 0;
+                if (!g_pinnedExpanded.load() && !g_rememberLastTab.load()) g_idleTab = 0;
             }
 
             if (!next.sourceIcon &&
@@ -28378,7 +28391,7 @@ class Renderer {
         }
 
         if (expandedAlpha <= 0.01f && !g_trayDragOver.load(std::memory_order_relaxed)) {
-            g_idleTab = transferPillShown_ ? std::max(0, TransfersTabIndexIn(settings, false)) : 0;
+            g_idleTab = RestingTabIndex(settings, false, transferPillShown_ ? std::max(0, TransfersTabIndexIn(settings, false)) : 0);
             ResetTabTransition();
         }
 
@@ -29019,7 +29032,7 @@ class Renderer {
         if (collapsedAlpha > 0.01f && mask && layer && !g_trayDragOver.load(std::memory_order_relaxed)) {
             // A transfer ring beside the visualiser: expanding opens on Transfers, like the idle island does.
             const bool transferRing = settings.transfers && settings.transfersInPill && !state.traffic.items.empty();
-            g_idleTab = transferRing ? std::max(0, TransfersTabIndexIn(settings, true)) : 0;
+            g_idleTab = RestingTabIndex(settings, true, transferRing ? std::max(0, TransfersTabIndexIn(settings, true)) : 0);
             ResetTabTransition();
             target_->PushLayer(D2D1::LayerParameters(rect, mask.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), collapsedAlpha, nullptr, D2D1_LAYER_OPTIONS_NONE), layer);;
 
