@@ -7,7 +7,7 @@
 // @homepage        https://island-site-phi.vercel.app/
 // @github          https://github.com/devcode90
 // @include         windhawk.exe
-// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lcrypt32 -lws2_32 -liphlpapi -lversion -DWIN32_LEAN_AND_MEAN
+// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lcrypt32 -lws2_32 -liphlpapi -lversion -ladvapi32 -DWIN32_LEAN_AND_MEAN
 // @license         MIT
 // ==/WindhawkMod==
 
@@ -194,7 +194,7 @@ We love community contributions! To ensure high-quality updates, please follow t
       - default: Default (Apple Pill)
       - w11: Windows 11 (Rounded Box)
       - notch: macOS Notch (Top Edge Flush)
-  - TabOrder: "clock, calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, screen time, lyrics"
+  - TabOrder: "clock, calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, screen time, network, lyrics"
     $name: Tab order
     $description: "Type tab names in the order you want. All tabs: clock (or music, the same tab), calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, lyrics. Tabs that are turned off stay hidden. Unknown names are skipped, and tabs you leave out follow in the default order."
   - RememberLastTab: false
@@ -488,6 +488,15 @@ We love community contributions! To ensure high-quality updates, please follow t
   - ScreenTimeKeepDays: 365
     $name: Screen time history (days)
     $description: 7 to 730 days.
+  - NetworkStyle: tiles
+    $name: Network style
+    $options:
+    - tiles: App tiles
+    - spotlight: Spotlight
+    - split: Split bar
+  - NetworkTab: false
+    $name: Per-app network tab
+    $description: Needs your account in the Performance Log Users group, which lets any program you run control system traces. In an administrator PowerShell run Add-LocalGroupMember -SID S-1-5-32-559 -Member YourUserName, then sign out and back in. Undo with Remove-LocalGroupMember.
   - ScreenTimeTab: false
     $name: Screen time tab
     $description: Adds a tab showing how long you use each app.
@@ -804,6 +813,9 @@ We love community contributions! To ensure high-quality updates, please follow t
 
 #include <winsock2.h>
 #include <windows.h>
+#include <evntrace.h>
+#include <evntcons.h>
+#include <tlhelp32.h>
 #include <winioctl.h>
 #include <unknwn.h>
 #include <dwmapi.h>
@@ -9294,6 +9306,8 @@ struct Settings {
     bool bluetoothShowBattery = true;
     bool bluetoothTab = true;          // Modules.BluetoothTab: the Bluetooth devices tab
     bool screenTimeTab = false;
+    bool networkTab = false;
+    int networkStyle = 0;
     int screenTimeKeepDays = 365;
     int screenTimeStyle = 1;
     int screenTimeMaxApps = 8;
@@ -10611,7 +10625,7 @@ int PrimaryAndCalendarCount(const Settings& settings) {
 // Listed in default order.
 enum IslandTab {
     kIslandTabHome, kIslandTabCalendar, kIslandTabWeather, kIslandTabAir, kIslandTabTransfers,
-    kIslandTabHardware, kIslandTabFiles, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabLyrics, kIslandTabScreenTime,
+    kIslandTabHardware, kIslandTabFiles, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabLyrics, kIslandTabScreenTime, kIslandTabNetwork,
     kIslandTabCount
 };
 
@@ -10624,7 +10638,7 @@ std::vector<int> ParseTabOrder(const std::wstring& text) {
         {L"hardware", kIslandTabHardware}, {L"hardwaremonitor", kIslandTabHardware},
         {L"systemmonitor", kIslandTabHardware}, {L"files", kIslandTabFiles}, {L"file", kIslandTabFiles},
         {L"filetray", kIslandTabFiles}, {L"tray", kIslandTabFiles}, {L"clipboard", kIslandTabClipboard},
-        {L"bluetooth", kIslandTabBluetooth}, {L"screentime", kIslandTabScreenTime}, {L"lyrics", kIslandTabLyrics}};
+        {L"bluetooth", kIslandTabBluetooth}, {L"screentime", kIslandTabScreenTime}, {L"network", kIslandTabNetwork}, {L"lyrics", kIslandTabLyrics}};
     auto lookup = [](const std::wstring& name) -> int {
         for (const auto& entry : kNames) {
             if (name == entry.name) return entry.tab;
@@ -10831,6 +10845,7 @@ bool Release(LPARAM lp) {
             if (h.action == 2) g_ui.view = g_ui.view == 2 ? 1 : 0;
             if (h.action == 3) { g_ui.range = h.arg; g_ui.pan = 0; }
             if (h.action == 4) { g_ui.view = 2; g_ui.picked = h.arg; }
+            if (h.action == 5) { Wh_SetIntValue(L"NetStylePick", h.arg / 10); Wh_SetIntValue(L"NetStyleBase", h.arg % 10); }
             g_ui.scroll = 0;
             break;
         }
@@ -10840,6 +10855,187 @@ bool Release(LPARAM lp) {
     return true;
 }
 }  // namespace ScreenTime
+namespace NetStats {
+struct Row { std::wstring name; double down = 0, up = 0; ULONGLONG active = 0; std::shared_ptr<std::vector<uint32_t>> icon; };
+std::mutex g_mutex, g_control;
+std::unordered_map<DWORD, std::pair<uint64_t, uint64_t>> g_bytes;  // pid -> down, up
+std::vector<Row> g_rows;
+double g_totalDown = 0, g_totalUp = 0;
+std::atomic<ULONG> g_error{0};
+TRACEHANDLE g_session = 0, g_consumer = 0;
+std::thread g_thread;
+bool g_tried = false, g_closed = false;
+ULONGLONG g_last = 0;
+struct Props { EVENT_TRACE_PROPERTIES p; wchar_t name[64]; };
+const wchar_t* const kName = L"DynamicIslandNet";
+
+Props MakeProps() {
+    Props s{};
+    s.p.Wnode.BufferSize = sizeof(s);
+    s.p.Wnode.Flags = WNODE_FLAG_TRACED_GUID;
+    s.p.Wnode.ClientContext = 1;
+    s.p.LogFileMode = EVENT_TRACE_REAL_TIME_MODE;
+    s.p.FlushTimer = 1;
+    s.p.LoggerNameOffset = offsetof(Props, name);
+    return s;
+}
+
+std::unordered_map<std::wstring, std::shared_ptr<std::vector<uint32_t>>> g_icons;
+
+// 32x32 pixels of the program's icon, or null. Plain pixels survive a lost render target.
+std::shared_ptr<std::vector<uint32_t>> ReadIcon(DWORD pid) {
+    wchar_t path[MAX_PATH] = {};
+    DWORD size = ARRAYSIZE(path);
+    HANDLE p = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!p) return nullptr;
+    const BOOL ok = QueryFullProcessImageNameW(p, 0, path, &size);
+    CloseHandle(p);
+    HICON icon = nullptr;
+    if (!ok || ExtractIconExW(path, 0, &icon, nullptr, 1) == 0 || !icon) return nullptr;
+    BITMAPINFO bi{};
+    bi.bmiHeader = {sizeof(BITMAPINFOHEADER), 32, -32, 1, 32, BI_RGB};
+    void* bits = nullptr;
+    HDC dc = CreateCompatibleDC(nullptr);
+    HBITMAP bmp = CreateDIBSection(dc, &bi, DIB_RGB_COLORS, &bits, nullptr, 0);
+    std::shared_ptr<std::vector<uint32_t>> out;
+    if (bmp) {
+        HGDIOBJ old = SelectObject(dc, bmp);
+        DrawIconEx(dc, 0, 0, icon, 32, 32, 0, nullptr, DI_NORMAL);
+        GdiFlush();
+        const uint32_t* px = static_cast<const uint32_t*>(bits);
+        out = std::make_shared<std::vector<uint32_t>>(px, px + 1024);
+        bool alpha = false;
+        for (uint32_t v : *out) alpha = alpha || (v >> 24);
+        if (!alpha) for (uint32_t& v : *out) if (v) v |= 0xFF000000;
+        SelectObject(dc, old);
+        DeleteObject(bmp);
+    }
+    DeleteDC(dc);
+    DestroyIcon(icon);
+    return out;
+}
+void WINAPI OnEvent(PEVENT_RECORD e) {
+    const USHORT id = e->EventHeader.EventDescriptor.Id;
+    const bool up = id == 10 || id == 26 || id == 42 || id == 58;
+    const bool down = id == 11 || id == 27 || id == 43 || id == 59;
+    if ((!up && !down) || e->UserDataLength < 8) return;
+    const BYTE* raw = static_cast<const BYTE*>(e->UserData);
+    const bool v4 = id == 10 || id == 11 || id == 42 || id == 43;
+    static const BYTE loop6[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
+    if (v4 && e->UserDataLength >= 12 && raw[8] == 127) return;
+    if (!v4 && e->UserDataLength >= 24 && memcmp(raw + 8, loop6, 16) == 0) return;
+    DWORD data[2];  // PID, size
+    memcpy(data, raw, sizeof(data));
+    std::lock_guard<std::mutex> lock(g_mutex);
+    (up ? g_bytes[data[0]].second : g_bytes[data[0]].first) += data[1];
+}
+
+void Stop() {
+    if (g_session) {
+        Props s = MakeProps();
+        ControlTraceW(g_session, nullptr, &s.p, EVENT_TRACE_CONTROL_STOP);
+        g_session = 0;
+    }
+    if (g_thread.joinable()) g_thread.join();
+    if (g_consumer) { CloseTrace(g_consumer); g_consumer = 0; }
+    std::lock_guard<std::mutex> lock(g_mutex);
+    g_bytes.clear();
+    g_rows.clear();
+    g_totalDown = g_totalUp = 0;
+}
+
+void Start() {
+    g_tried = true;
+    Props old = MakeProps();  // clear a session left behind by a crash
+    ControlTraceW(0, kName, &old.p, EVENT_TRACE_CONTROL_STOP);
+    Props s = MakeProps();
+    ULONG error = StartTraceW(&g_session, kName, &s.p);
+    if (error) { g_session = 0; g_error = error; return; }
+    static const GUID kProvider = {0x7DD42A49, 0x5329, 0x4832, {0x8D, 0xFD, 0x43, 0xD9, 0x79, 0x15, 0x3A, 0x88}};
+    error = EnableTraceEx2(g_session, &kProvider, EVENT_CONTROL_CODE_ENABLE_PROVIDER, 5, 0, 0, 0, nullptr);
+    if (!error) {
+        EVENT_TRACE_LOGFILEW log{};
+        log.LoggerName = const_cast<LPWSTR>(kName);
+        log.ProcessTraceMode = PROCESS_TRACE_MODE_REAL_TIME | PROCESS_TRACE_MODE_EVENT_RECORD;
+        log.EventRecordCallback = OnEvent;
+        g_consumer = OpenTraceW(&log);
+        if (g_consumer == reinterpret_cast<TRACEHANDLE>(INVALID_HANDLE_VALUE)) {
+            error = GetLastError();
+            g_consumer = 0;
+        }
+    }
+    g_error = error;
+    if (error) { Stop(); return; }
+    g_thread = std::thread([] { ProcessTrace(&g_consumer, 1, nullptr, nullptr); });
+}
+
+void Shutdown() {
+    std::lock_guard<std::mutex> control(g_control);
+    g_closed = true;
+    Stop();
+}
+
+void Tick(bool on) {
+    std::lock_guard<std::mutex> control(g_control);
+    if (g_closed) return;
+    if (!on) {
+        if (g_tried) { Stop(); g_tried = false; g_error = 0; }
+        return;
+    }
+    if (!g_tried) { Start(); g_last = GetTickCount64(); return; }
+    const ULONGLONG now = GetTickCount64();
+    if (!g_session || now - g_last < 900) return;
+    const double seconds = (now - g_last) / 1000.0;
+    g_last = now;
+
+    std::unordered_map<DWORD, std::wstring> names;
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snap != INVALID_HANDLE_VALUE) {
+        PROCESSENTRY32W pe{};
+        pe.dwSize = sizeof(pe);
+        for (BOOL ok = Process32FirstW(snap, &pe); ok; ok = Process32NextW(snap, &pe)) {
+            std::wstring name = pe.szExeFile;
+            if (name.size() > 4 && _wcsicmp(name.c_str() + name.size() - 4, L".exe") == 0) name.resize(name.size() - 4);
+            names[pe.th32ProcessID] = name;
+        }
+        CloseHandle(snap);
+    }
+
+    std::lock_guard<std::mutex> lock(g_mutex);
+    for (Row& r : g_rows) r.down = r.up = 0;
+    g_totalDown = g_totalUp = 0;
+    std::unordered_map<std::wstring, std::pair<double, double>> apps;
+    for (const auto& item : g_bytes) {
+        const auto found = names.find(item.first);
+        const std::wstring name = item.first && found != names.end() ? found->second : L"System / other";
+        apps[name].first += item.second.first / seconds;
+        apps[name].second += item.second.second / seconds;
+        if (!g_icons.count(name)) g_icons[name] = ReadIcon(item.first);
+    }
+    g_bytes.clear();
+    for (const auto& app : apps) {
+        g_totalDown += app.second.first;
+        g_totalUp += app.second.second;
+        const bool busy = app.second.first >= 1024 || app.second.second >= 1024;
+        size_t i = 0;
+        while (i < g_rows.size() && g_rows[i].name != app.first) ++i;
+        if (i == g_rows.size()) {
+            if (!busy) continue;
+            g_rows.push_back({app.first});
+        }
+        g_rows[i].icon = g_icons[app.first];
+        g_rows[i].down = app.second.first;
+        g_rows[i].up = app.second.second;
+        if (busy) g_rows[i].active = now;
+    }
+    for (size_t i = g_rows.size(); i-- > 0;)
+        if (now - g_rows[i].active > 10000) g_rows.erase(g_rows.begin() + i);
+    std::sort(g_rows.begin(), g_rows.end(), [](const Row& a, const Row& b) {
+        return a.down != b.down ? a.down > b.down : a.up > b.up;
+    });
+    if (g_rows.size() > 10) g_rows.resize(10);
+}
+}  // namespace NetStats
 bool AirQualityTabOn(const Settings& settings) { return settings.weather && settings.airQuality; }
 
 std::vector<int> OrderedTabs(const Settings& settings, bool mediaView) {
@@ -10847,7 +11043,7 @@ std::vector<int> OrderedTabs(const Settings& settings, bool mediaView) {
         true, settings.calendarTab, settings.weather, AirQualityTabOn(settings), settings.transfers,
         settings.hardwareMonitorModule, settings.fileTrayModule, settings.clipboardTab, settings.bluetoothTab,
         mediaView && settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed),
-        settings.screenTimeTab};
+        settings.screenTimeTab, settings.networkTab};
     std::vector<int> tabs;
     auto add = [&](int tab) {
         if (on[tab] && std::find(tabs.begin(), tabs.end(), tab) == tabs.end()) tabs.push_back(tab);
@@ -10855,7 +11051,7 @@ std::vector<int> OrderedTabs(const Settings& settings, bool mediaView) {
     if (settings.lyricsPinnedFirst) add(kIslandTabLyrics);
     for (int tab : settings.tabOrder) add(tab);
     for (int tab : {kIslandTabHome, kIslandTabCalendar, kIslandTabWeather, kIslandTabAir, kIslandTabHardware,
-                    kIslandTabFiles, kIslandTabTransfers, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabScreenTime, kIslandTabLyrics}) add(tab);
+                    kIslandTabFiles, kIslandTabTransfers, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabScreenTime, kIslandTabNetwork, kIslandTabLyrics}) add(tab);
     return tabs;
 }
 
@@ -12615,6 +12811,11 @@ void LoadSettings() {
     next.bluetoothIndicator = Wh_GetIntSetting(L"Modules.BluetoothIndicator") != 0;
     next.bluetoothShowBattery = Wh_GetIntSetting(L"Modules.BluetoothShowBattery") != 0;
     next.bluetoothTab = Wh_GetIntSetting(L"Modules.BluetoothTab") != 0;
+    {
+        const std::wstring ns = GetStringSettingCopy(L"Modules.NetworkStyle");
+        next.networkStyle = EqualsNoCase(ns, L"spotlight") ? 1 : EqualsNoCase(ns, L"split") ? 2 : 0;
+    }
+    next.networkTab = Wh_GetIntSetting(L"Modules.NetworkTab") != 0;
     next.screenTimeTab = Wh_GetIntSetting(L"Modules.ScreenTimeTab") != 0;
     {
         const std::wstring st = GetStringSettingCopy(L"Modules.ScreenTimeStyle");
@@ -27647,6 +27848,159 @@ class Renderer {
         }
         target_->PopAxisAlignedClip();
     }
+    struct NetAnim { float y = 0, down = 0, up = 0, alpha = 0; };
+    std::unordered_map<std::wstring, NetAnim> netAnim_;
+    ULONGLONG netAnimAt_ = 0;
+
+    void NetText(IDWriteTextFormat* f, const std::wstring& text, D2D1_RECT_F r, DWRITE_TEXT_ALIGNMENT align, D2D1_COLOR_F color, float alpha) {
+        ComPtr<ID2D1SolidColorBrush> b;
+        if (!f || FAILED(target_->CreateSolidColorBrush(color, &b))) return;
+        b->SetOpacity(alpha);
+        const auto old = f->GetTextAlignment();
+        f->SetTextAlignment(align);
+        target_->DrawTextW(text.c_str(), static_cast<UINT32>(text.size()), f, r, b.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        f->SetTextAlignment(old);
+    }
+
+    void NetIcon(const NetStats::Row& row, D2D1_RECT_F r, float alpha, size_t index) {
+        ComPtr<ID2D1Bitmap> bmp;
+        if (row.icon && SUCCEEDED(target_->CreateBitmap(D2D1::SizeU(32, 32), row.icon->data(), 128,
+                D2D1::BitmapProperties(D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED)), &bmp))) {
+            target_->DrawBitmap(bmp.Get(), r, alpha);
+            return;
+        }
+        DrawCard(r, 6.0f, true);
+        NetText(smallTextFormat_.Get(), row.name.substr(0, 1), D2D1::RectF(r.left, r.top + 3, r.right, r.bottom),
+                DWRITE_TEXT_ALIGNMENT_CENTER, StColor(index), alpha);
+    }
+
+    void DrawNetworkDashboard(D2D1_RECT_F rect, const Settings& settings, float scale) {
+        const float s = scale, L = rect.left + 18 * s, R = rect.right - 30 * s;
+        const float top = rect.top + 16 * s, bottom = rect.bottom - 12 * s;
+        const auto LEAD = DWRITE_TEXT_ALIGNMENT_LEADING, MID = DWRITE_TEXT_ALIGNMENT_CENTER, END = DWRITE_TEXT_ALIGNMENT_TRAILING;
+        IDWriteTextFormat* f = smallTextFormat_.Get();
+        const D2D1_COLOR_F ink = material_.textPrimary, downC = material_.accent, upC = D2D1::ColorF(0x2FC79A);
+        auto speed = [](double v) { return TransferCore::FormatSpeed(v, false, nullptr); };
+
+        std::vector<NetStats::Row> rows;
+        double totalDown, totalUp;
+        {
+            std::lock_guard<std::mutex> lock(NetStats::g_mutex);
+            rows = NetStats::g_rows;
+            totalDown = NetStats::g_totalDown;
+            totalUp = NetStats::g_totalUp;
+        }
+
+        const int style = Wh_GetIntValue(L"NetStyleBase", -1) == settings.networkStyle
+            ? Wh_GetIntValue(L"NetStylePick", 0) : settings.networkStyle;
+        const wchar_t* const styleNames[] = {L"Tiles", L"Spotlight", L"Split"};
+
+        NetText(f, L"Network", D2D1::RectF(L, top, L + 62 * s, top + 20 * s), LEAD, ink, .95f);
+        const D2D1_RECT_F button = D2D1::RectF(L + 64 * s, top - 1 * s, L + 138 * s, top + 19 * s);
+        DrawCard(button, 9 * s, false);
+        NetText(f, std::wstring(styleNames[style % 3]) + L" \u203A", D2D1::RectF(button.left, top + 1 * s, button.right, button.bottom), MID, ink, .8f);
+        NetText(f, L"\u2193 " + speed(totalDown), D2D1::RectF(R - 170 * s, top, R - 84 * s, top + 20 * s), END, downC, 1);
+        NetText(f, L"\u2191 " + speed(totalUp), D2D1::RectF(R - 82 * s, top, R, top + 20 * s), END, upC, 1);
+
+        const float bodyTop = top + 28 * s;
+        D2D1_RECT_F list = D2D1::RectF(L, bodyTop, R, bottom);
+        const float split = L + (R - L) * .42f;
+        if (style == 1) list.left = split + 10 * s;
+        if (style == 2) list.top += 18 * s;
+        const float rowH = (style == 0 ? 33.0f : style == 1 ? 28.0f : 24.0f) * s;
+        const size_t first = style == 1 ? 1 : 0;
+        const size_t listed = rows.size() > first ? rows.size() - first : 0;
+
+        float scroll = 0;
+        {
+            std::lock_guard<std::mutex> lock(ScreenTime::g_ui.mutex);
+            auto& ui = ScreenTime::g_ui;
+            ui.hits.clear();
+            ui.hits.push_back({button, 5, ((style + 1) % 3) * 10 + settings.networkStyle});
+            ui.view = 0;
+            ui.drag = list;
+            ui.drawnAt = GetTickCount64();
+            ui.cx = (rect.left + rect.right) * 0.5f;
+            ui.cy = (rect.top + rect.bottom) * 0.5f;
+            ui.zoom = std::max(0.05f, static_cast<float>(settings.sizeScale));
+            ui.maxScroll = std::max(0.0f, listed * rowH - (list.bottom - list.top));
+            ui.scroll = scroll = Clamp(ui.scroll, 0.0f, ui.maxScroll);
+        }
+
+        const ULONG error = NetStats::g_error.load();
+        if (error || rows.empty()) {
+            const wchar_t* message = error == ERROR_ACCESS_DENIED ? L"Permission needed. See this tab's setting."
+                                   : error ? L"Could not start network tracking" : L"No network activity";
+            NetText(f, message, D2D1::RectF(L, bodyTop + 24 * s, R, bottom), MID, ink, .65f);
+            return;
+        }
+
+        const ULONGLONG now = GetTickCount64();
+        if (now - netAnimAt_ > 1000) netAnim_.clear();
+        const float k = 1.0f - std::exp(-10.0f * std::min(0.1f, (now - netAnimAt_) / 1000.0f));
+        netAnimAt_ = now;
+        double peak = 1024;
+        for (const auto& r : rows) peak = std::max(peak, std::max(r.down, r.up));
+        const double total = std::max(1.0, totalDown + totalUp);
+
+        if (style == 1) {  // Spotlight card for the top app
+            const auto& r = rows[0];
+            DrawCard(D2D1::RectF(L, bodyTop, split, bottom), 14 * s, false);
+            NetIcon(r, D2D1::RectF(L + 10 * s, bodyTop + 10 * s, L + 38 * s, bodyTop + 38 * s), 1, 0);
+            NetText(f, L"Top app", D2D1::RectF(L + 46 * s, bodyTop + 8 * s, split - 6 * s, bodyTop + 23 * s), LEAD, ink, .55f);
+            NetText(f, r.name, D2D1::RectF(L + 46 * s, bodyTop + 24 * s, split - 6 * s, bodyTop + 41 * s), LEAD, ink, 1);
+            NetText(boldTextFormat_.Get(), L"\u2193 " + speed(r.down), D2D1::RectF(L + 10 * s, bodyTop + 52 * s, split - 8 * s, bodyTop + 78 * s), LEAD, downC, 1);
+            NetText(f, L"\u2191 " + speed(r.up), D2D1::RectF(L + 10 * s, bodyTop + 80 * s, split - 8 * s, bodyTop + 98 * s), LEAD, upC, 1);
+        }
+        if (style == 2) {  // Split bar across the top
+            float x = L;
+            for (size_t i = 0; i < rows.size(); ++i) {
+                NetAnim& a = netAnim_[rows[i].name];
+                a.down += (static_cast<float>((rows[i].down + rows[i].up) / total) - a.down) * k;
+                const float w = Clamp(a.down, 0.0f, 1.0f) * (R - L);
+                ComPtr<ID2D1SolidColorBrush> b;
+                if (w > 3 && x < R && SUCCEEDED(target_->CreateSolidColorBrush(StColor(i), &b)))
+                    target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x, bodyTop, std::min(R, x + w - 2), bodyTop + 11 * s), 4 * s, 4 * s), b.Get());
+                x += w;
+            }
+        }
+
+        target_->PushAxisAlignedClip(list, D2D1_ANTIALIAS_MODE_ALIASED);
+        for (size_t i = first; i < rows.size(); ++i) {
+            const auto& r = rows[i];
+            const float goal = (i - first) * rowH;
+            NetAnim& a = netAnim_[r.name];
+            if (a.alpha == 0) a.y = goal;
+            const bool idle = r.down < 1024 && r.up < 1024;
+            a.y += (goal - a.y) * k;
+            a.alpha += ((idle ? 0.4f : 1.0f) - a.alpha) * std::max(k, 0.05f);
+            const float y = list.top + a.y - scroll, x = list.left;
+            DrawCard(D2D1::RectF(x, y, R, y + rowH - 3 * s), 9 * s, false);
+            if (style == 0) {
+                NetIcon(r, D2D1::RectF(x + 6 * s, y + 3 * s, x + 30 * s, y + 27 * s), a.alpha, i);
+                NetText(f, r.name, D2D1::RectF(x + 38 * s, y, R - 162 * s, y + 15 * s), LEAD, ink, a.alpha);
+                NetText(f, std::to_wstring(static_cast<int>((r.down + r.up) * 100 / total + .5)) + L"% of traffic",
+                        D2D1::RectF(x + 38 * s, y + 14 * s, R - 162 * s, y + 29 * s), LEAD, ink, a.alpha * .5f);
+                NetText(f, L"\u2193 " + speed(r.down), D2D1::RectF(R - 160 * s, y + 7 * s, R - 82 * s, y + 24 * s), END, downC, a.alpha);
+                NetText(f, L"\u2191 " + speed(r.up), D2D1::RectF(R - 80 * s, y + 7 * s, R - 8 * s, y + 24 * s), END, upC, a.alpha);
+            } else if (style == 1) {
+                a.up += (static_cast<float>(r.down / peak) - a.up) * k;
+                NetText(f, r.name, D2D1::RectF(x + 8 * s, y + 2 * s, R - 84 * s, y + 19 * s), LEAD, ink, a.alpha);
+                NetText(f, L"\u2193 " + speed(r.down), D2D1::RectF(R - 82 * s, y + 2 * s, R - 8 * s, y + 19 * s), END, downC, a.alpha);
+                DrawAccentTrack(D2D1::RectF(x + 8 * s, y + 19 * s, R - 8 * s, y + 22 * s), a.up, 1.5f * s);
+            } else {
+                ComPtr<ID2D1SolidColorBrush> dot;
+                if (SUCCEEDED(target_->CreateSolidColorBrush(StColor(i), &dot))) {
+                    dot->SetOpacity(a.alpha);
+                    target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x + 11 * s, y + 10.5f * s), 4 * s, 4 * s), dot.Get());
+                }
+                NetText(f, r.name, D2D1::RectF(x + 22 * s, y + 2 * s, R - 162 * s, y + 20 * s), LEAD, ink, a.alpha);
+                NetText(f, L"\u2193 " + speed(r.down), D2D1::RectF(R - 160 * s, y + 2 * s, R - 82 * s, y + 20 * s), END, downC, a.alpha);
+                NetText(f, L"\u2191 " + speed(r.up), D2D1::RectF(R - 80 * s, y + 2 * s, R - 8 * s, y + 20 * s), END, upC, a.alpha);
+            }
+        }
+        target_->PopAxisAlignedClip();
+    }
     void DrawBluetoothDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, float scale) {
         if (settings.bluetoothShowBattery) g_btTabSeenAt.store(NowSeconds(), std::memory_order_relaxed);
         const float padX = FileTrayLayout::kPadX * scale;
@@ -29363,7 +29717,7 @@ class Renderer {
 
             // Expanded Mode. Order must match ActiveTabCount()/FileTrayTabIndex().
             std::vector<int> activeTabs;
-            static constexpr int kIdleIds[] = {3, 0, 1, 7, 8, 2, 4, 9, 6, 5, 10};
+            static constexpr int kIdleIds[] = {3, 0, 1, 7, 8, 2, 4, 9, 6, 5, 10, 11};
             for (int tab : OrderedTabs(settings, false)) activeTabs.push_back(kIdleIds[tab]);
 
             int maxTabs = static_cast<int>(activeTabs.size());
@@ -29395,6 +29749,7 @@ class Renderer {
                 else if (activeTabId == 7) DrawAirQualityDashboard(state, fullRect, settings, now, scale);
                 else if (activeTabId == 8) DrawTransfersDashboard(state, fullRect, settings, now, scale);
                 else if (activeTabId == 10) DrawScreenTimeDashboard(state, fullRect, settings, scale);
+                else if (activeTabId == 11) DrawNetworkDashboard(fullRect, settings, scale);
             });
 
             DrawTabPagination(fullRect, maxTabs);
@@ -29763,7 +30118,7 @@ class Renderer {
             std::vector<int> activeTabs;
             // Lyrics goes first when pinned; otherwise it stays last. Must match MediaTabIndex().
             const bool lyricsFirst = settings.lyricsPinnedFirst && settings.lyrics;
-            static constexpr int kMediaIds[] = {0, 1, 2, 7, 8, 3, 4, 9, 6, 5, 10};
+            static constexpr int kMediaIds[] = {0, 1, 2, 7, 8, 3, 4, 9, 6, 5, 10, 11};
             for (int tab : OrderedTabs(settings, true)) activeTabs.push_back(kMediaIds[tab]);
 
             // Same settings object as the list above, so the index can't be
@@ -30021,6 +30376,8 @@ class Renderer {
                 DrawAirQualityDashboard(state, rect, settings, now, 1.0f);
             } else if (activeTabId == 8) {
                 DrawTransfersDashboard(state, rect, settings, now, 1.0f);
+            } else if (activeTabId == 11) {
+                DrawNetworkDashboard(rect, settings, 1.0f);
             } else if (activeTabId == 10) {
                 DrawScreenTimeDashboard(state, rect, settings, 1.0f);
             } else if (activeTabId == 5) {
@@ -36972,10 +37329,11 @@ void DashboardWorker(HWND hwnd) {
         next.tm_hour = next.tm_min = next.tm_sec = 0;
         next.tm_isdst = -1;
         const auto seconds = std::clamp<time_t>(mktime(&next) - now, 1, 15);
-        const DWORD timeout = CurrentSettings()->screenTimeTab ? 1000 : CurrentSettings()->clipboardTab ? DWORD(seconds * 1000) : 5000;
+        const DWORD timeout = (CurrentSettings()->screenTimeTab || CurrentSettings()->networkTab) ? 1000 : CurrentSettings()->clipboardTab ? DWORD(seconds * 1000) : 5000;
         const DWORD event = WaitForMultipleObjects(ARRAYSIZE(events), events, FALSE, timeout);
         if (event == WAIT_OBJECT_0 || event == WAIT_FAILED) break;
         try {
+            NetStats::Tick(CurrentSettings()->networkTab);
             if (CurrentSettings()->screenTimeTab) ScreenTime::Tick(CurrentSettings()->screenTimeKeepDays);
             if (CurrentSettings()->clipboardTab) PruneYesterday();
             if (event == WAIT_OBJECT_0 + 1) ClipHistoryCapture(hwnd);
@@ -37254,7 +37612,8 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
         case WM_LBUTTONDOWN:
             Wh_Log(L"STDBG down %d,%d tab=%d screentime=%d", GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), NormalizedTabIndex(GetSettingsCopy()), TabPosition(GetSettingsCopy(), kIslandTabScreenTime, LyricsTabShowing()));
-            if (NormalizedTabIndex(GetSettingsCopy()) == TabPosition(GetSettingsCopy(), kIslandTabScreenTime, LyricsTabShowing()) && ScreenTime::Press(hwnd, lParam)) return 0;
+            { const Settings st = GetSettingsCopy(); const int tab = NormalizedTabIndex(st);
+              if ((tab == TabPosition(st, kIslandTabScreenTime, LyricsTabShowing()) || tab == TabPosition(st, kIslandTabNetwork, LyricsTabShowing())) && ScreenTime::Press(hwnd, lParam)) return 0; }
             {
                 int xPos = GET_X_LPARAM(lParam);
                 int yPos = GET_Y_LPARAM(lParam);
@@ -40305,6 +40664,7 @@ void Wh_ModSettingsChanged() {
 }
 
 void Wh_ModUninit() {
+    NetStats::Shutdown();
     if (g_isToolModProcessLauncher) {
         return;
     }
