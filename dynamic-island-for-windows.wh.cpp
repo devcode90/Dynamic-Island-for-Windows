@@ -194,6 +194,9 @@ We love community contributions! To ensure high-quality updates, please follow t
       - default: Default (Apple Pill)
       - w11: Windows 11 (Rounded Box)
       - notch: macOS Notch (Top Edge Flush)
+  - TabOrder: "clock, calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, lyrics"
+    $name: Tab order
+    $description: "Type tab names in the order you want. All tabs: clock (or music, the same tab), calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, lyrics. Tabs that are turned off stay hidden. Unknown names are skipped, and tabs you leave out follow in the default order."
   - StripMode: false
     $name: Strip mode
     $description: Rests the island as a thin strip that uses almost no resources. Hover over it to open the island in the shape chosen above. Also available in the right-click menu under Shape style.
@@ -8734,6 +8737,7 @@ struct Settings {
     bool weather = true;
     bool weatherInPill = true;
     bool calendarTab = true;
+    std::vector<int> tabOrder;          // Appearance.TabOrder
     bool clockDesign = true;
     std::wstring weatherCity;
     bool weatherFahrenheit = false;
@@ -10029,17 +10033,81 @@ int PrimaryAndCalendarCount(const Settings& settings) {
     return settings.calendarTab ? 2 : 1;
 }
 
+// Listed in default order.
+enum IslandTab {
+    kIslandTabHome, kIslandTabCalendar, kIslandTabWeather, kIslandTabAir, kIslandTabTransfers,
+    kIslandTabHardware, kIslandTabFiles, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabLyrics,
+    kIslandTabCount
+};
+
+std::vector<int> ParseTabOrder(const std::wstring& text) {
+    static const struct { const wchar_t* name; int tab; } kNames[] = {
+        {L"clock", kIslandTabHome}, {L"music", kIslandTabHome}, {L"media", kIslandTabHome},
+        {L"home", kIslandTabHome}, {L"calendar", kIslandTabCalendar}, {L"calender", kIslandTabCalendar},
+        {L"weather", kIslandTabWeather}, {L"airquality", kIslandTabAir}, {L"aqi", kIslandTabAir},
+        {L"transfers", kIslandTabTransfers}, {L"transfer", kIslandTabTransfers},
+        {L"hardware", kIslandTabHardware}, {L"hardwaremonitor", kIslandTabHardware},
+        {L"systemmonitor", kIslandTabHardware}, {L"files", kIslandTabFiles}, {L"file", kIslandTabFiles},
+        {L"filetray", kIslandTabFiles}, {L"tray", kIslandTabFiles}, {L"clipboard", kIslandTabClipboard},
+        {L"bluetooth", kIslandTabBluetooth}, {L"lyrics", kIslandTabLyrics}};
+    auto lookup = [](const std::wstring& name) -> int {
+        for (const auto& entry : kNames) {
+            if (name == entry.name) return entry.tab;
+        }
+        return -1;
+    };
+
+    // Any non-letter separates words, so commas are optional.
+    std::vector<std::wstring> words;
+    std::wstring word;
+    for (size_t i = 0; i <= text.size(); ++i) {
+        if (i < text.size() && iswalpha(text[i])) {
+            word += static_cast<wchar_t>(towlower(text[i]));
+        } else if (!word.empty()) {
+            words.push_back(word);
+            word.clear();
+        }
+    }
+
+    std::vector<int> order;
+    for (size_t i = 0; i < words.size(); ++i) {
+        // Two-word names first: "file tray", "air quality".
+        int tab = i + 1 < words.size() ? lookup(words[i] + words[i + 1]) : -1;
+        if (tab >= 0) ++i;
+        else tab = lookup(words[i]);
+        if (tab >= 0) order.push_back(tab);
+    }
+    return order;
+}
+
+bool AirQualityTabOn(const Settings& settings) { return settings.weather && settings.airQuality; }
+
+std::vector<int> OrderedTabs(const Settings& settings, bool mediaView) {
+    const bool on[kIslandTabCount] = {
+        true, settings.calendarTab, settings.weather, AirQualityTabOn(settings), settings.transfers,
+        settings.hardwareMonitorModule, settings.fileTrayModule, settings.clipboardTab, settings.bluetoothTab,
+        mediaView && settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed)};
+    std::vector<int> tabs;
+    auto add = [&](int tab) {
+        if (on[tab] && std::find(tabs.begin(), tabs.end(), tab) == tabs.end()) tabs.push_back(tab);
+    };
+    if (settings.lyricsPinnedFirst) add(kIslandTabLyrics);
+    for (int tab : settings.tabOrder) add(tab);
+    for (int tab : {kIslandTabHome, kIslandTabCalendar, kIslandTabWeather, kIslandTabAir, kIslandTabHardware,
+                    kIslandTabFiles, kIslandTabTransfers, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabLyrics}) add(tab);
+    return tabs;
+}
+
+int TabPosition(const Settings& settings, int tab, bool mediaView) {
+    const std::vector<int> tabs = OrderedTabs(settings, mediaView);
+    const auto it = std::find(tabs.begin(), tabs.end(), tab);
+    return it == tabs.end() ? -1 : static_cast<int>(it - tabs.begin());
+}
+
+bool LyricsTabShowing() { return g_lyricsTabAvailable.load(std::memory_order_relaxed); }
+
 int ActiveTabCount(const Settings& settings) {
-    int count = PrimaryAndCalendarCount(settings);
-    if (settings.weather) ++count;
-    if (settings.weather && settings.airQuality) ++count;
-    if (settings.transfers) ++count;
-    if (settings.hardwareMonitorModule) ++count;
-    if (settings.fileTrayModule) ++count;
-    if (settings.clipboardTab) ++count;
-    if (settings.bluetoothTab) ++count;
-    if (settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed)) ++count;
-    return count;
+    return static_cast<int>(OrderedTabs(settings, LyricsTabShowing()).size());
 }
 
 int NormalizedTabIndex(const Settings& settings) {
@@ -10048,56 +10116,12 @@ int NormalizedTabIndex(const Settings& settings) {
     return ((raw % total) + total) % total;
 }
 
-// Tab order is always: primary, calendar?, weather?, air quality?, transfers?, hardware?, file tray?, ...
-// The expensive GPU / network counters are only sampled while the hardware card
-// is actually on screen, so that check needs the card's real index rather than
-// assuming it is the last tab -- which stopped being true once the File Tray
-// was added after it.
-// With "Pin lyrics as first tab" on (and a Lyrics tab present), the media view's
-// order is: lyrics, media, calendar, ... so the media tab and every tab after it
-// sit one position later. Returns the media tab's index: 0 normally, 1 when pinned.
-int MediaTabIndex(const Settings& settings) {
-    return (settings.lyricsPinnedFirst && settings.lyrics &&
-            g_lyricsTabAvailable.load(std::memory_order_relaxed)) ? 1 : 0;
-}
-
-// Weather comes right after the calendar, then Air Quality.
-// In the idle view (no media) the tab list never has a pinned Lyrics tab in front.
-int WeatherTabIndexIn(const Settings& settings, bool mediaView) {
-    return settings.weather ? PrimaryAndCalendarCount(settings) + (mediaView ? MediaTabIndex(settings) : 0) : -1;
-}
-
-bool AirQualityTabOn(const Settings& settings) { return settings.weather && settings.airQuality; }
-
-// Transfers comes right after Air quality.
-int TransfersTabIndexIn(const Settings& settings, bool mediaView) {
-    if (!settings.transfers) return -1;
-    return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (mediaView ? MediaTabIndex(settings) : 0);
-}
-
-int HardwareMonitorTabIndex(const Settings& settings) {
-    if (!settings.hardwareMonitorModule) {
-        return -1;
-    }
-    return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) + MediaTabIndex(settings);
-}
-
-int FileTrayTabIndex(const Settings& settings) {
-    if (!settings.fileTrayModule) {
-        return -1;
-    }
-    return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
-           (settings.hardwareMonitorModule ? 1 : 0) + MediaTabIndex(settings);
-}
-
-// The Clipboard tab comes right after the File Tray.
-int ClipboardTabIndex(const Settings& settings) {
-    if (!settings.clipboardTab) {
-        return -1;
-    }
-    return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
-           (settings.hardwareMonitorModule ? 1 : 0) + (settings.fileTrayModule ? 1 : 0) + MediaTabIndex(settings);
-}
+int MediaTabIndex(const Settings& settings) { return TabPosition(settings, kIslandTabHome, LyricsTabShowing()); }
+int WeatherTabIndexIn(const Settings& settings, bool mediaView) { return TabPosition(settings, kIslandTabWeather, mediaView); }
+int TransfersTabIndexIn(const Settings& settings, bool mediaView) { return TabPosition(settings, kIslandTabTransfers, mediaView); }
+int HardwareMonitorTabIndex(const Settings& settings) { return TabPosition(settings, kIslandTabHardware, LyricsTabShowing()); }
+int FileTrayTabIndex(const Settings& settings) { return TabPosition(settings, kIslandTabFiles, LyricsTabShowing()); }
+int ClipboardTabIndex(const Settings& settings) { return TabPosition(settings, kIslandTabClipboard, LyricsTabShowing()); }
 
 // ── what the Transfers card's icons do ───────────────────────────────────────
 // File Explorer with the file selected (its folder when the file isn't there under that name, yet or any more).
@@ -11949,6 +11973,7 @@ void LoadSettings() {
     next.weather = Wh_GetIntSetting(L"Modules.Weather") != 0;
     next.weatherInPill = Wh_GetIntSetting(L"Modules.WeatherInPill") != 0;
     next.calendarTab = Wh_GetIntSetting(L"Modules.CalendarTab") != 0;
+    next.tabOrder = ParseTabOrder(GetStringSettingCopy(L"Appearance.TabOrder"));
     next.clockDesign = Wh_GetIntSetting(L"Modules.ClockDesign") != 0;
     next.weatherCity = GetStringSettingWithFallback(L"Modules.WeatherCity", L"Weather.WeatherCity", L"CalendarWeather.WeatherCity");
     next.weatherFahrenheit = Wh_GetIntSetting(L"Modules.WeatherFahrenheit") != 0;
@@ -28312,15 +28337,8 @@ class Renderer {
 
             // Expanded Mode. Order must match ActiveTabCount()/FileTrayTabIndex().
             std::vector<int> activeTabs;
-            activeTabs.push_back(3); // Time (shown first when the island expands/on hover)
-            if (settings.calendarTab) activeTabs.push_back(0); // Calendar
-            if (settings.weather) activeTabs.push_back(1);
-            if (AirQualityTabOn(settings)) activeTabs.push_back(7);  // Air quality
-            if (settings.transfers) activeTabs.push_back(8);         // Transfers
-            if (settings.hardwareMonitorModule) activeTabs.push_back(2);
-            if (settings.fileTrayModule) activeTabs.push_back(4);
-            if (settings.clipboardTab) activeTabs.push_back(9);       // Clipboard
-            if (settings.bluetoothTab) activeTabs.push_back(6);
+            static constexpr int kIdleIds[] = {3, 0, 1, 7, 8, 2, 4, 9, 6};
+            for (int tab : OrderedTabs(settings, false)) activeTabs.push_back(kIdleIds[tab]);
 
             int maxTabs = static_cast<int>(activeTabs.size());
             int tabIdx = NormalizedTabIndex(settings);
@@ -28718,17 +28736,8 @@ class Renderer {
             std::vector<int> activeTabs;
             // Lyrics goes first when pinned; otherwise it stays last. Must match MediaTabIndex().
             const bool lyricsFirst = settings.lyricsPinnedFirst && settings.lyrics;
-            if (lyricsFirst) activeTabs.push_back(5);  // Lyrics (pinned first)
-            activeTabs.push_back(0); // Media
-            if (settings.calendarTab) activeTabs.push_back(1); // Calendar
-            if (settings.weather) activeTabs.push_back(2);
-            if (AirQualityTabOn(settings)) activeTabs.push_back(7);  // Air quality
-            if (settings.transfers) activeTabs.push_back(8);         // Transfers
-            if (settings.hardwareMonitorModule) activeTabs.push_back(3);
-            if (settings.fileTrayModule) activeTabs.push_back(4);
-            if (settings.clipboardTab) activeTabs.push_back(9);       // Clipboard
-            if (settings.bluetoothTab) activeTabs.push_back(6);
-            if (settings.lyrics && !lyricsFirst) activeTabs.push_back(5);  // Lyrics (last)
+            static constexpr int kMediaIds[] = {0, 1, 2, 7, 8, 3, 4, 9, 6, 5};
+            for (int tab : OrderedTabs(settings, true)) activeTabs.push_back(kMediaIds[tab]);
 
             // Same settings object as the list above, so the index can't be
             // normalised against a tab set that no longer matches.
@@ -38041,7 +38050,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         static double previewStart = -10.0, nextClockFrame = 0.0;
         const bool showReaction = frameSettings->clockDesign && !stripActive && !isHidden && !isFullscreen &&
             primary.kind == IslandKind::Idle &&
-            (pinned || isHoverExpanded) && NormalizedTabIndex(*frameSettings) == 0 &&
+            (pinned || isHoverExpanded) && NormalizedTabIndex(*frameSettings) == TabPosition(*frameSettings, kIslandTabHome, false) &&
             g_clockMotion.load() && !g_skyPaused.load() && !TransferReducedMotion();
         ClockReaction reaction;
         if (showReaction) {
