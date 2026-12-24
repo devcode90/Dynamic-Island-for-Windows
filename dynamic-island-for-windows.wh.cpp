@@ -194,7 +194,7 @@ We love community contributions! To ensure high-quality updates, please follow t
       - default: Default (Apple Pill)
       - w11: Windows 11 (Rounded Box)
       - notch: macOS Notch (Top Edge Flush)
-  - TabOrder: "clock, calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, lyrics"
+  - TabOrder: "clock, calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, screen time, lyrics"
     $name: Tab order
     $description: "Type tab names in the order you want. All tabs: clock (or music, the same tab), calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, lyrics. Tabs that are turned off stay hidden. Unknown names are skipped, and tabs you leave out follow in the default order."
   - RememberLastTab: false
@@ -476,6 +476,21 @@ We love community contributions! To ensure high-quality updates, please follow t
   - BluetoothIndicator: true
     $name: Bluetooth connect/disconnect indicator
     $description: Shows a card with the device name, category icon, and battery level (if available) when a Bluetooth device connects or disconnects.
+  - ScreenTimeStyle: bars
+    $name: Screen time style
+    $options:
+    - ring: Ring chart
+    - bars: Bar list
+    - big: Big total
+    - stacked: Stacked bar
+  - ScreenTimeMaxApps: 8
+    $name: Screen time maximum apps (3 to 10)
+  - ScreenTimeKeepDays: 365
+    $name: Screen time history (days)
+    $description: 7 to 730 days.
+  - ScreenTimeTab: false
+    $name: Screen time tab
+    $description: Adds a tab showing how long you use each app.
   - BluetoothTab: true
     $name: Bluetooth devices tab
     $description: Adds a tab to the expanded island listing every connected Bluetooth device (earbuds, headphones, speakers, mice, keyboards, controllers, any brand) with the battery level Windows reports for it. Earbuds show one number for the pair, because that is all Windows knows. Batteries are re-read every two minutes, and right away while the tab is on screen.
@@ -9278,6 +9293,10 @@ struct Settings {
     bool bluetoothIndicator = true;
     bool bluetoothShowBattery = true;
     bool bluetoothTab = true;          // Modules.BluetoothTab: the Bluetooth devices tab
+    bool screenTimeTab = false;
+    int screenTimeKeepDays = 365;
+    int screenTimeStyle = 1;
+    int screenTimeMaxApps = 8;
     bool clipboardTab = false;          // Modules.ClipboardTab: today's copies, after the File Tray
     bool bluetoothLowBattery = true;   // Modules.BluetoothLowBattery: pills at 20% and 10%
     D2D1_COLOR_F privacyDotsMicHex = D2D1::ColorF(1.0f, 0.584f, 0.0f, 1.0f); // #FF9500
@@ -10592,7 +10611,7 @@ int PrimaryAndCalendarCount(const Settings& settings) {
 // Listed in default order.
 enum IslandTab {
     kIslandTabHome, kIslandTabCalendar, kIslandTabWeather, kIslandTabAir, kIslandTabTransfers,
-    kIslandTabHardware, kIslandTabFiles, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabLyrics,
+    kIslandTabHardware, kIslandTabFiles, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabLyrics, kIslandTabScreenTime,
     kIslandTabCount
 };
 
@@ -10605,7 +10624,7 @@ std::vector<int> ParseTabOrder(const std::wstring& text) {
         {L"hardware", kIslandTabHardware}, {L"hardwaremonitor", kIslandTabHardware},
         {L"systemmonitor", kIslandTabHardware}, {L"files", kIslandTabFiles}, {L"file", kIslandTabFiles},
         {L"filetray", kIslandTabFiles}, {L"tray", kIslandTabFiles}, {L"clipboard", kIslandTabClipboard},
-        {L"bluetooth", kIslandTabBluetooth}, {L"lyrics", kIslandTabLyrics}};
+        {L"bluetooth", kIslandTabBluetooth}, {L"screentime", kIslandTabScreenTime}, {L"lyrics", kIslandTabLyrics}};
     auto lookup = [](const std::wstring& name) -> int {
         for (const auto& entry : kNames) {
             if (name == entry.name) return entry.tab;
@@ -10636,13 +10655,200 @@ std::vector<int> ParseTabOrder(const std::wstring& text) {
     return order;
 }
 
+namespace ScreenTime {
+struct Entry { int day; std::wstring app; double seconds; };
+std::mutex g_mutex;              // the drawing code will read g_entries too
+std::vector<Entry> g_entries;
+bool g_loaded = false;
+ULONGLONG g_lastTick = 0, g_lastSave = 0;
+
+std::wstring FilePath() {
+    wchar_t base[MAX_PATH] = {};
+    if (!Wh_GetModStoragePath(base, ARRAYSIZE(base))) return std::wstring();
+    CreateDirectoryW(base, nullptr);
+    return std::wstring(base) + L"\\screentime.tsv";
+}
+
+int DayKey(time_t t) {
+    tm d{};
+    localtime_s(&d, &t);
+    return (d.tm_year + 1900) * 10000 + (d.tm_mon + 1) * 100 + d.tm_mday;
+}
+
+void Load() {
+    g_loaded = true;
+    FILE* file = _wfopen(FilePath().c_str(), L"r, ccs=UTF-8");
+    if (!file) return;
+    wchar_t line[600];
+    while (fgetws(line, ARRAYSIZE(line), file)) {
+        wchar_t* a = wcschr(line, L'\t');
+        wchar_t* b = a ? wcschr(a + 1, L'\t') : nullptr;
+        if (!b) continue;
+        g_entries.push_back({_wtoi(line), std::wstring(a + 1, b), _wtof(b + 1)});
+    }
+    fclose(file);
+}
+
+void Save(int keepDays) {
+    const int cutoff = DayKey(time(nullptr) - static_cast<time_t>(keepDays - 1) * 86400);
+    for (size_t i = g_entries.size(); i-- > 0;)
+        if (g_entries[i].day < cutoff) g_entries.erase(g_entries.begin() + i);
+    const std::wstring path = FilePath(), temp = path + L".tmp";
+    FILE* file = _wfopen(temp.c_str(), L"w, ccs=UTF-8");
+    if (!file) return;
+    for (const Entry& e : g_entries)
+        fwprintf(file, L"%d\t%ls\t%.0f\n", e.day, e.app.c_str(), e.seconds);
+    fclose(file);
+    MoveFileExW(temp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING);
+}
+
+// Empty result means "don't count this moment".
+std::wstring ActiveApp() {
+    HWND window = GetForegroundWindow();
+    if (!window) return std::wstring();
+
+    LASTINPUTINFO input{sizeof(input)};
+    if (GetLastInputInfo(&input) && GetTickCount() - input.dwTime > 180000) {
+        RECT r{};
+        MONITORINFO mi{sizeof(mi)};
+        const bool fullscreen = GetWindowRect(window, &r) &&
+            GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &mi) &&
+            r.left <= mi.rcMonitor.left && r.top <= mi.rcMonitor.top &&
+            r.right >= mi.rcMonitor.right && r.bottom >= mi.rcMonitor.bottom;
+        if (!fullscreen) return std::wstring();
+    }
+
+    DWORD pid = 0;
+    GetWindowThreadProcessId(window, &pid);
+    HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!process) return std::wstring();
+    wchar_t path[MAX_PATH] = {};
+    DWORD size = ARRAYSIZE(path);
+    const BOOL ok = QueryFullProcessImageNameW(process, 0, path, &size);
+    CloseHandle(process);
+    if (!ok) return std::wstring();
+    const wchar_t* slash = wcsrchr(path, L'\\');
+    std::wstring name = slash ? slash + 1 : path;
+    return _wcsicmp(name.c_str(), L"LockApp.exe") == 0 ? std::wstring() : name;
+}
+
+void Tick(int keepDays) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    if (!g_loaded) Load();
+    const ULONGLONG now = GetTickCount64();
+    const double elapsed = g_lastTick ? (now - g_lastTick) / 1000.0 : 0.0;
+    g_lastTick = now;
+    if (elapsed > 10.0) return;  // sleep, or tracking was switched off
+
+    const std::wstring app = ActiveApp();
+    if (!app.empty()) {
+        const int today = DayKey(time(nullptr));
+        bool found = false;
+        for (Entry& e : g_entries)
+            if (e.day == today && e.app == app) { e.seconds += elapsed; found = true; break; }
+        if (!found) g_entries.push_back({today, app, elapsed});
+    }
+    if (now - g_lastSave > 60000) { g_lastSave = now; Save(keepDays); }
+}
+}  // namespace ScreenTime
+namespace ScreenTime {
+using Rows = std::vector<std::pair<std::wstring, double>>;
+
+Rows Sum(int from, int to, double* total) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    if (!g_loaded) Load();
+    Rows rows;
+    *total = 0;
+    for (const Entry& e : g_entries) {
+        if (e.day < from || e.day > to) continue;
+        *total += e.seconds;
+        size_t i = 0;
+        while (i < rows.size() && rows[i].first != e.app) ++i;
+        if (i == rows.size()) rows.push_back({e.app, 0});
+        rows[i].second += e.seconds;
+    }
+    std::sort(rows.begin(), rows.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
+    return rows;
+}
+
+// Buttons: 1 history, 2 back, 3 range (arg), 4 bar (arg = period)
+struct Hit { D2D1_RECT_F r; int action, arg; };
+struct Ui {
+    std::mutex mutex;
+    std::vector<Hit> hits;
+    D2D1_RECT_F drag{};
+    D2D1_MATRIX_3X2_F matrix{};
+    float dpiScale = 1, scroll = 0, maxScroll = 0, pan = 0, slot = 30;
+    int view = 0, range = 0, picked = 0;
+    bool down = false, moved = false;
+    D2D1_POINT_2F start{}, last{};
+    ULONGLONG drawnAt = 0;
+} g_ui;
+
+D2D1_POINT_2F ToContent(LPARAM lp) {
+    D2D1::Matrix3x2F m = *D2D1::Matrix3x2F::ReinterpretBaseType(&g_ui.matrix);
+    m.Invert();
+    return m.TransformPoint(D2D1::Point2F(GET_X_LPARAM(lp) / g_ui.dpiScale, GET_Y_LPARAM(lp) / g_ui.dpiScale));
+}
+bool Inside(D2D1_RECT_F r, D2D1_POINT_2F p) { return p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom; }
+
+bool Press(HWND hwnd, LPARAM lp) {
+    std::lock_guard<std::mutex> lock(g_ui.mutex);
+    if (GetTickCount64() - g_ui.drawnAt > 300) return false;
+    const D2D1_POINT_2F p = ToContent(lp);
+    bool claim = Inside(g_ui.drag, p);
+    for (const Hit& h : g_ui.hits) claim = claim || Inside(h.r, p);
+    if (!claim) return false;
+    g_ui.down = true;
+    g_ui.moved = false;
+    g_ui.start = g_ui.last = p;
+    SetCapture(hwnd);
+    return true;
+}
+
+bool Move(WPARAM wp, LPARAM lp) {
+    std::lock_guard<std::mutex> lock(g_ui.mutex);
+    if (!g_ui.down) return false;
+    if (!(wp & MK_LBUTTON)) { g_ui.down = false; return false; }
+    const D2D1_POINT_2F p = ToContent(lp);
+    if (fabsf(p.x - g_ui.start.x) > 4 || fabsf(p.y - g_ui.start.y) > 4) g_ui.moved = true;
+    if (g_ui.moved && Inside(g_ui.drag, g_ui.start)) {
+        if (g_ui.view == 1) g_ui.pan = std::max(0.0f, g_ui.pan + (p.x - g_ui.last.x) / g_ui.slot);
+        else g_ui.scroll = Clamp(g_ui.scroll - (p.y - g_ui.last.y), 0.0f, g_ui.maxScroll);
+    }
+    g_ui.last = p;
+    return true;
+}
+
+bool Release(LPARAM lp) {
+    std::unique_lock<std::mutex> lock(g_ui.mutex);
+    if (!g_ui.down) return false;
+    g_ui.down = false;
+    if (!g_ui.moved) {
+        const D2D1_POINT_2F p = ToContent(lp);
+        for (const Hit& h : g_ui.hits) {
+            if (!Inside(h.r, p)) continue;
+            if (h.action == 1) { g_ui.view = 1; g_ui.pan = 0; }
+            if (h.action == 2) g_ui.view = g_ui.view == 2 ? 1 : 0;
+            if (h.action == 3) { g_ui.range = h.arg; g_ui.pan = 0; }
+            if (h.action == 4) { g_ui.view = 2; g_ui.picked = h.arg; }
+            g_ui.scroll = 0;
+            break;
+        }
+    }
+    lock.unlock();
+    ReleaseCapture();
+    return true;
+}
+}  // namespace ScreenTime
 bool AirQualityTabOn(const Settings& settings) { return settings.weather && settings.airQuality; }
 
 std::vector<int> OrderedTabs(const Settings& settings, bool mediaView) {
     const bool on[kIslandTabCount] = {
         true, settings.calendarTab, settings.weather, AirQualityTabOn(settings), settings.transfers,
         settings.hardwareMonitorModule, settings.fileTrayModule, settings.clipboardTab, settings.bluetoothTab,
-        mediaView && settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed)};
+        mediaView && settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed),
+        settings.screenTimeTab};
     std::vector<int> tabs;
     auto add = [&](int tab) {
         if (on[tab] && std::find(tabs.begin(), tabs.end(), tab) == tabs.end()) tabs.push_back(tab);
@@ -10650,7 +10856,7 @@ std::vector<int> OrderedTabs(const Settings& settings, bool mediaView) {
     if (settings.lyricsPinnedFirst) add(kIslandTabLyrics);
     for (int tab : settings.tabOrder) add(tab);
     for (int tab : {kIslandTabHome, kIslandTabCalendar, kIslandTabWeather, kIslandTabAir, kIslandTabHardware,
-                    kIslandTabFiles, kIslandTabTransfers, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabLyrics}) add(tab);
+                    kIslandTabFiles, kIslandTabTransfers, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabScreenTime, kIslandTabLyrics}) add(tab);
     return tabs;
 }
 
@@ -12410,6 +12616,13 @@ void LoadSettings() {
     next.bluetoothIndicator = Wh_GetIntSetting(L"Modules.BluetoothIndicator") != 0;
     next.bluetoothShowBattery = Wh_GetIntSetting(L"Modules.BluetoothShowBattery") != 0;
     next.bluetoothTab = Wh_GetIntSetting(L"Modules.BluetoothTab") != 0;
+    next.screenTimeTab = Wh_GetIntSetting(L"Modules.ScreenTimeTab") != 0;
+    {
+        const std::wstring st = GetStringSettingCopy(L"Modules.ScreenTimeStyle");
+        next.screenTimeStyle = EqualsNoCase(st, L"ring") ? 0 : EqualsNoCase(st, L"big") ? 2 : EqualsNoCase(st, L"stacked") ? 3 : 1;
+    }
+    next.screenTimeMaxApps = std::clamp(static_cast<int>(Wh_GetIntSetting(L"Modules.ScreenTimeMaxApps")), 3, 10);
+    next.screenTimeKeepDays = std::clamp(static_cast<int>(Wh_GetIntSetting(L"Modules.ScreenTimeKeepDays")), 7, 730);
     next.clipboardTab = Wh_GetIntSetting(L"Modules.ClipboardTab") != 0;
     next.bluetoothLowBattery = Wh_GetIntSetting(L"Modules.BluetoothLowBattery") != 0;
     next.notificationBanners = Wh_GetIntSetting(L"Modules.NotificationBanners") != 0;
@@ -27238,6 +27451,201 @@ class Renderer {
     }
 
     // Bluetooth tab: every connected device with the battery Windows reports, in the File Tray's row style.
+    static std::wstring StDuration(double s) {
+        const int m = static_cast<int>(s / 60);
+        wchar_t b[32];
+        if (m >= 60) swprintf_s(b, L"%dh %02dm", m / 60, m % 60);
+        else swprintf_s(b, L"%dm", m);
+        return b;
+    }
+
+    void StText(IDWriteTextFormat* f, const std::wstring& s, D2D1_RECT_F r, DWRITE_TEXT_ALIGNMENT a, float alpha) {
+        if (!f) return;
+        const auto old = f->GetTextAlignment();
+        f->SetTextAlignment(a);
+        textBrush_->SetOpacity(alpha);
+        target_->DrawTextW(s.c_str(), static_cast<UINT32>(s.size()), f, r, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        f->SetTextAlignment(old);
+    }
+
+    D2D1_COLOR_F StColor(size_t i) {
+        const D2D1_COLOR_F c[] = {material_.accent, D2D1::ColorF(0x1D9E75), D2D1::ColorF(0xD85A30),
+                                  D2D1::ColorF(0xD4A017), D2D1::ColorF(0xD4537E), D2D1::ColorF(0x888888)};
+        return c[i % 6];
+    }
+
+    void DrawScreenTimeDashboard(const SharedState&, D2D1_RECT_F rect, const Settings& settings, float scale) {
+        using namespace ScreenTime;
+        std::lock_guard<std::mutex> lock(g_ui.mutex);
+        g_ui.hits.clear();
+        g_ui.drag = D2D1::RectF();
+        g_ui.drawnAt = GetTickCount64();
+        target_->GetTransform(&g_ui.matrix);
+        float dx = 96, dy = 96;
+        target_->GetDpi(&dx, &dy);
+        g_ui.dpiScale = dx / 96.0f;
+
+        ComPtr<ID2D1SolidColorBrush> brush;
+        if (FAILED(target_->CreateSolidColorBrush(material_.accent, &brush))) return;
+
+        const float s = scale, L = rect.left + 18 * s, R = rect.right - 30 * s;
+        const float top = rect.top + 16 * s, bodyTop = top + 28 * s, bottom = rect.bottom - 12 * s;
+        const auto LEAD = DWRITE_TEXT_ALIGNMENT_LEADING, MID = DWRITE_TEXT_ALIGNMENT_CENTER, END = DWRITE_TEXT_ALIGNMENT_TRAILING;
+        IDWriteTextFormat* small_ = smallTextFormat_.Get();
+        const time_t now = time(nullptr);
+        double total = 0;
+
+        auto button = [&](const std::wstring& label, D2D1_RECT_F r, int action, int arg, bool on) {
+            StText(small_, label, r, MID, on ? 1.0f : 0.55f);
+            g_ui.hits.push_back({r, action, arg});
+        };
+
+        // Period n steps back: day for week/month, calendar month for year.
+        auto period = [&](int n, int& from, int& to, std::wstring& label) {
+            tm d{};
+            localtime_s(&d, &now);
+            d.tm_hour = 12;
+            d.tm_isdst = -1;
+            const bool monthly = g_ui.range == 2;
+            if (monthly) { d.tm_mday = 1; d.tm_mon -= n; } else d.tm_mday -= n;
+            mktime(&d);
+            const int key = (d.tm_year + 1900) * 10000 + (d.tm_mon + 1) * 100 + d.tm_mday;
+            from = key;
+            to = monthly ? key + 30 : key;
+            wchar_t b[24] = {};
+            wcsftime(b, 24, monthly ? L"%b" : g_ui.range == 1 ? L"%d" : L"%a", &d);
+            label = b;
+        };
+
+        if (g_ui.view == 1) {  // history chart
+            button(L"<", D2D1::RectF(L, top, L + 20 * s, top + 20 * s), 2, 0, true);
+            const wchar_t* names[] = {L"Week", L"Month", L"Year"};
+            for (int i = 0; i < 3; ++i)
+                button(names[i], D2D1::RectF(R - (3 - i) * 50 * s, top, R - (2 - i) * 50 * s, top + 20 * s), 3, i, g_ui.range == i);
+
+            const int count = g_ui.range == 0 ? 7 : g_ui.range == 1 ? 30 : 12;
+            const int back = static_cast<int>(g_ui.pan);
+            std::vector<double> values(count);
+            std::vector<std::wstring> labels(count);
+            double peak = 60;
+            for (int i = 0; i < count; ++i) {
+                int from, to;
+                period(back + count - 1 - i, from, to, labels[i]);
+                Sum(from, to, &values[i]);
+                peak = std::max(peak, values[i]);
+            }
+            g_ui.drag = D2D1::RectF(L, bodyTop, R, bottom);
+            const float slot = (R - L) / count, base = bottom - 16 * s;
+            g_ui.slot = slot;
+            brush->SetColor(material_.accent);
+            for (int i = 0; i < count; ++i) {
+                const float x = L + i * slot, h = static_cast<float>(values[i] / peak) * (base - bodyTop);
+                target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x + slot * .18f, base - h, x + slot * .82f, base), 2 * s, 2 * s), brush.Get());
+                if (g_ui.range != 1 || i % 5 == 4)
+                    StText(small_, labels[i], D2D1::RectF(x - slot, base + 2 * s, x + slot * 2, bottom + 4 * s), MID, .6f);
+                g_ui.hits.push_back({D2D1::RectF(x, bodyTop, x + slot, bottom), 4, back + count - 1 - i});
+            }
+            return;
+        }
+
+        int from, to;
+        std::wstring title = L"Today";
+        if (g_ui.view == 2) {
+            period(g_ui.picked, from, to, title);
+            title += L" " + std::to_wstring(g_ui.range == 2 ? from / 10000 : from % 10000 / 100 * 100 + from % 100);
+            if (g_ui.range != 2) title = std::to_wstring(from % 100) + L"/" + std::to_wstring(from / 100 % 100);
+        } else {
+            from = to = DayKey(now);
+        }
+        Rows rows = Sum(from, to, &total);
+        const size_t maxApps = static_cast<size_t>(settings.screenTimeMaxApps);
+        if (rows.size() > maxApps) {
+            double other = 0;
+            for (size_t i = maxApps; i < rows.size(); ++i) other += rows[i].second;
+            rows.resize(maxApps);
+            rows.push_back({L"Other", other});
+        }
+        for (auto& row : rows) {
+            const size_t dot = row.first.rfind(L'.');
+            if (dot != std::wstring::npos) row.first.resize(dot);
+        }
+
+        if (g_ui.view == 2) {
+            button(L"<", D2D1::RectF(L, top, L + 20 * s, top + 20 * s), 2, 0, true);
+            StText(small_, title, D2D1::RectF(L + 26 * s, top, R, top + 20 * s), LEAD, .95f);
+        } else {
+            StText(small_, title, D2D1::RectF(L, top, L + 80 * s, top + 20 * s), LEAD, .95f);
+            button(L"History >", D2D1::RectF(L + 80 * s, top, L + 160 * s, top + 20 * s), 1, 0, false);
+        }
+        StText(small_, StDuration(total), D2D1::RectF(R - 100 * s, top, R, top + 20 * s), END, .95f);
+
+        if (rows.empty()) {
+            StText(small_, L"Nothing tracked yet", D2D1::RectF(L, bodyTop + 20 * s, R, bottom), MID, .6f);
+            return;
+        }
+
+        const int style = g_ui.view == 2 ? 1 : settings.screenTimeStyle;  // 0 ring, 1 bars, 2 big, 3 stacked
+        if (style == 2) {
+            StText(timeDashboardFormat_.Get(), StDuration(total), D2D1::RectF(L, bodyTop, R, bottom - 24 * s), MID, 1.0f);
+            StText(small_, L"Most used: " + rows[0].first + L", " + StDuration(rows[0].second),
+                   D2D1::RectF(L, bottom - 20 * s, R, bottom), MID, .8f);
+            return;
+        }
+
+        D2D1_RECT_F list = D2D1::RectF(L, bodyTop, R, bottom);
+        if (style == 0) {
+            const float radius = std::min((bottom - bodyTop) * .5f - 8 * s, 46 * s);
+            const D2D1_POINT_2F c = D2D1::Point2F(L + radius + 8 * s, (bodyTop + bottom) * .5f);
+            ComPtr<ID2D1Factory> factory;
+            target_->GetFactory(&factory);
+            float angle = -1.5708f;
+            for (size_t i = 0; i < rows.size(); ++i) {
+                const float sweep = static_cast<float>(rows[i].second / std::max(total, 1.0)) * 6.2832f;
+                ComPtr<ID2D1PathGeometry> path;
+                ComPtr<ID2D1GeometrySink> sink;
+                if (FAILED(factory->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) break;
+                auto at = [&](float a) { return D2D1::Point2F(c.x + radius * cosf(a), c.y + radius * sinf(a)); };
+                sink->BeginFigure(at(angle), D2D1_FIGURE_BEGIN_HOLLOW);
+                for (int k = 1; k <= 24; ++k) sink->AddLine(at(angle + sweep * k / 24));
+                sink->EndFigure(D2D1_FIGURE_END_OPEN);
+                sink->Close();
+                brush->SetColor(StColor(i));
+                target_->DrawGeometry(path.Get(), brush.Get(), 11 * s);
+                angle += sweep;
+            }
+            list.left = c.x + radius + 24 * s;
+        } else if (style == 3) {
+            float x = L;
+            for (size_t i = 0; i < rows.size(); ++i) {
+                const float w = static_cast<float>(rows[i].second / std::max(total, 1.0)) * (R - L);
+                brush->SetColor(StColor(i));
+                target_->FillRectangle(D2D1::RectF(x, bodyTop, x + std::max(0.0f, w - 1), bodyTop + 14 * s), brush.Get());
+                x += w;
+            }
+            list.top += 22 * s;
+        }
+
+        const float rowH = (style == 1 ? 26.0f : 19.0f) * s;
+        g_ui.drag = list;
+        g_ui.maxScroll = std::max(0.0f, rows.size() * rowH - (list.bottom - list.top));
+        g_ui.scroll = Clamp(g_ui.scroll, 0.0f, g_ui.maxScroll);
+        target_->PushAxisAlignedClip(list, D2D1_ANTIALIAS_MODE_ALIASED);
+        for (size_t i = 0; i < rows.size(); ++i) {
+            const float y = list.top + i * rowH - g_ui.scroll;
+            float x = list.left;
+            brush->SetColor(style == 1 ? material_.accent : StColor(i));
+            if (style != 1) {
+                target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x + 4 * s, y + 9 * s), 3.5f * s, 3.5f * s), brush.Get());
+                x += 14 * s;
+            } else {
+                const float w = static_cast<float>(rows[i].second / std::max(rows[0].second, 1.0)) * (list.right - x);
+                target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x, y + 19 * s, x + w, y + 22 * s), 1.5f * s, 1.5f * s), brush.Get());
+            }
+            StText(small_, rows[i].first, D2D1::RectF(x, y, list.right - 70 * s, y + 18 * s), LEAD, .92f);
+            StText(small_, StDuration(rows[i].second), D2D1::RectF(list.right - 68 * s, y, list.right, y + 18 * s), END, .75f);
+        }
+        target_->PopAxisAlignedClip();
+    }
     void DrawBluetoothDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, float scale) {
         if (settings.bluetoothShowBattery) g_btTabSeenAt.store(NowSeconds(), std::memory_order_relaxed);
         const float padX = FileTrayLayout::kPadX * scale;
@@ -28954,7 +29362,7 @@ class Renderer {
 
             // Expanded Mode. Order must match ActiveTabCount()/FileTrayTabIndex().
             std::vector<int> activeTabs;
-            static constexpr int kIdleIds[] = {3, 0, 1, 7, 8, 2, 4, 9, 6};
+            static constexpr int kIdleIds[] = {3, 0, 1, 7, 8, 2, 4, 9, 6, 5, 10};
             for (int tab : OrderedTabs(settings, false)) activeTabs.push_back(kIdleIds[tab]);
 
             int maxTabs = static_cast<int>(activeTabs.size());
@@ -28985,6 +29393,7 @@ class Renderer {
                 else if (activeTabId == 6) DrawBluetoothDashboard(state, fullRect, settings, scale);
                 else if (activeTabId == 7) DrawAirQualityDashboard(state, fullRect, settings, now, scale);
                 else if (activeTabId == 8) DrawTransfersDashboard(state, fullRect, settings, now, scale);
+                else if (activeTabId == 10) DrawScreenTimeDashboard(state, fullRect, settings, scale);
             });
 
             DrawTabPagination(fullRect, maxTabs);
@@ -29353,7 +29762,7 @@ class Renderer {
             std::vector<int> activeTabs;
             // Lyrics goes first when pinned; otherwise it stays last. Must match MediaTabIndex().
             const bool lyricsFirst = settings.lyricsPinnedFirst && settings.lyrics;
-            static constexpr int kMediaIds[] = {0, 1, 2, 7, 8, 3, 4, 9, 6, 5};
+            static constexpr int kMediaIds[] = {0, 1, 2, 7, 8, 3, 4, 9, 6, 5, 10};
             for (int tab : OrderedTabs(settings, true)) activeTabs.push_back(kMediaIds[tab]);
 
             // Same settings object as the list above, so the index can't be
@@ -29611,6 +30020,8 @@ class Renderer {
                 DrawAirQualityDashboard(state, rect, settings, now, 1.0f);
             } else if (activeTabId == 8) {
                 DrawTransfersDashboard(state, rect, settings, now, 1.0f);
+            } else if (activeTabId == 10) {
+                DrawScreenTimeDashboard(state, rect, settings, 1.0f);
             } else if (activeTabId == 5) {
                 // Laid out at the final expanded size and pinned to the top, so growing
                 // the island only reveals the lyrics instead of sliding them around.
@@ -36560,10 +36971,11 @@ void DashboardWorker(HWND hwnd) {
         next.tm_hour = next.tm_min = next.tm_sec = 0;
         next.tm_isdst = -1;
         const auto seconds = std::clamp<time_t>(mktime(&next) - now, 1, 15);
-        const DWORD timeout = CurrentSettings()->clipboardTab ? DWORD(seconds * 1000) : INFINITE;
+        const DWORD timeout = CurrentSettings()->screenTimeTab ? 1000 : CurrentSettings()->clipboardTab ? DWORD(seconds * 1000) : 5000;
         const DWORD event = WaitForMultipleObjects(ARRAYSIZE(events), events, FALSE, timeout);
         if (event == WAIT_OBJECT_0 || event == WAIT_FAILED) break;
         try {
+            if (CurrentSettings()->screenTimeTab) ScreenTime::Tick(CurrentSettings()->screenTimeKeepDays);
             if (CurrentSettings()->clipboardTab) PruneYesterday();
             if (event == WAIT_OBJECT_0 + 1) ClipHistoryCapture(hwnd);
             if (event == WAIT_OBJECT_0 + 2) UpdatePrivacyIndicators();
@@ -36840,6 +37252,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             break;
 
         case WM_LBUTTONDOWN:
+            if (ScreenTime::Press(hwnd, lParam)) return 0;
             {
                 int xPos = GET_X_LPARAM(lParam);
                 int yPos = GET_Y_LPARAM(lParam);
@@ -36923,6 +37336,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             break;
 
         case WM_MOUSEMOVE: {
+            if (ScreenTime::Move(wParam, lParam)) return 0;
             TRACKMOUSEEVENT tme = {};
             tme.cbSize = sizeof(TRACKMOUSEEVENT);
             tme.dwFlags = TME_LEAVE;
@@ -37115,6 +37529,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             return 0;
 
         case WM_LBUTTONUP:
+            if (ScreenTime::Release(lParam)) return 0;
             {
                 if (g_pressedMicDot.r > 0) {
                     const auto pressed = g_pressedMicDot;
