@@ -483,6 +483,12 @@ We love community contributions! To ensure high-quality updates, please follow t
   - HardwareMonitorModule: true
     $name: Include Hardware Monitor in scroll loop
     $description: Show CPU, GPU, memory, disk and network statistics on the Hardware Monitor tab.
+  - HardwareMonitorStyle: current
+    $name: Hardware Monitor style
+    $options:
+    - current: Simple cards
+    - rings: Rings
+    - sparklines: Sparklines
   - Weather: true
     $name: Weather module
     $description: Turn off to hide Weather and Air Quality and stop their background updates.
@@ -8777,6 +8783,7 @@ struct Settings {
     D2D1_COLOR_F contourBorderColor = D2D1::ColorF(0.200f, 0.200f, 0.220f, 1.0f); // #333338
     bool clockAccentGlow = true;
     bool hardwareMonitorModule = true;
+    int hardwareMonitorStyle = 0;    // 0 = cards, 1 = rings
     bool notificationBanners = true;
     bool doNotDisturbIndicator = true;
     bool notificationRespectDnD = true;
@@ -8993,6 +9000,11 @@ struct SystemSnapshot {
     float memoryUsedGB = 0.0f;
     float memoryTotalGB = 0.0f;
     int diskFreePercent = 0;
+    float diskReadKBs = 0.0f;
+    float diskWriteKBs = 0.0f;
+    int diskActivePercent = -1;
+    int cpuTempC = -1, gpuTempC = -1, diskTempC = -1;
+    float history[7][40] = {};   // cpu, ram, gpu, disk, read, write, active
     int gpuPercent = -1;
     float netUpMbps = 0.0f;
     float netDownMbps = 0.0f;
@@ -12194,6 +12206,10 @@ void LoadSettings() {
     next.autoHideFullscreen = Wh_GetIntSetting(L"Behavior.AutoHideFullscreen") != 0;
     LoadHiddenAppsSetting();
     next.hardwareMonitorModule = Wh_GetIntSetting(L"Modules.HardwareMonitorModule") != 0;
+    {
+        const std::wstring hw = GetStringSettingCopy(L"Modules.HardwareMonitorStyle");
+        next.hardwareMonitorStyle = EqualsNoCase(hw, L"rings") ? 1 : EqualsNoCase(hw, L"sparklines") ? 2 : 0;
+    }
     const std::wstring borderModeStr = GetStringSettingCopy(L"Themes.ContourBorderMode");
     if (EqualsNoCase(borderModeStr, L"borderless")) {
         next.contourBorderMode = ContourBorderMode::Borderless;
@@ -18598,6 +18614,110 @@ void UnbindMicEndpoint() {
     g_micEndpointStale = true;
 }
 
+// Hottest ACPI thermal zone: needs no driver or admin, but is not a per-core reading.
+int ReadCpuTemp() {
+    static PDH_HQUERY query = nullptr;
+    static PDH_HCOUNTER counter = nullptr;
+    if (!query) {
+        if (PdhOpenQueryW(nullptr, 0, &query) != ERROR_SUCCESS) return -1;
+        PdhAddEnglishCounterW(query, L"\\Thermal Zone Information(*)\\High Precision Temperature", 0, &counter);
+    }
+    if (PdhCollectQueryData(query) != ERROR_SUCCESS) return -1;
+    DWORD size = 0, count = 0;
+    if (PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &size, &count, nullptr) != PDH_MORE_DATA) return -1;
+    std::vector<BYTE> buffer(size);
+    auto items = reinterpret_cast<PDH_FMT_COUNTERVALUE_ITEM_W*>(buffer.data());
+    if (PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &size, &count, items) != ERROR_SUCCESS) return -1;
+    int best = -1;
+    for (DWORD i = 0; i < count; ++i) {
+        const int c = static_cast<int>(items[i].FmtValue.doubleValue / 10.0 - 273.15);
+        if (c > 0 && c < 120) best = std::max(best, c);
+    }
+    return best;
+}
+int ReadGpuTemp() {
+    struct Info { UINT handle; LUID luid; ULONG sources; BOOL precise; };
+    struct Enum { ULONG count; Info* adapters; };
+    struct Query { UINT handle; int type; void* data; UINT size; };
+    struct Perf {
+        UINT32 index; ULONGLONG memFreq, maxMemFreq, maxMemFreqOC, memBandwidth, pcieBandwidth;
+        ULONG fanRpm, power, temperature; UCHAR powerState;
+    };
+    using EnumFn = LONG(WINAPI*)(Enum*);
+    using QueryFn = LONG(WINAPI*)(Query*);
+    using CloseFn = LONG(WINAPI*)(UINT*);
+    HMODULE gdi = GetModuleHandleW(L"gdi32.dll");
+    if (!gdi) return -1;
+    auto enumerate = reinterpret_cast<EnumFn>(GetProcAddress(gdi, "D3DKMTEnumAdapters2"));
+    auto query = reinterpret_cast<QueryFn>(GetProcAddress(gdi, "D3DKMTQueryAdapterInfo"));
+    auto close = reinterpret_cast<CloseFn>(GetProcAddress(gdi, "D3DKMTCloseAdapter"));
+    if (!enumerate || !query || !close) return -1;
+
+    Info adapters[16] = {};
+    Enum list{16, adapters};
+    if (enumerate(&list) != 0) return -1;
+    int best = -1;
+    for (ULONG i = 0; i < list.count; ++i) {
+        Perf perf{};
+        Query q{adapters[i].handle, 62 /* adapter perf data */, &perf, sizeof(perf)};
+        if (query(&q) == 0 && perf.temperature > 0)
+            best = std::max(best, static_cast<int>(perf.temperature / 10));
+        close(&adapters[i].handle);
+    }
+    return best;
+}
+
+int ReadDiskTemp() {
+    int best = -1;
+    for (int d = 0; d < 4; ++d) {
+        wchar_t path[32];
+        swprintf_s(path, L"\\\\.\\PhysicalDrive%d", d);
+        HANDLE h = CreateFileW(path, 0, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr);
+        if (h == INVALID_HANDLE_VALUE) continue;
+        STORAGE_PROPERTY_QUERY q{};
+        q.PropertyId = static_cast<STORAGE_PROPERTY_ID>(52);  // device temperature
+        q.QueryType = PropertyStandardQuery;
+        BYTE out[512] = {};
+        DWORD got = 0;
+        if (DeviceIoControl(h, IOCTL_STORAGE_QUERY_PROPERTY, &q, sizeof(q), out, sizeof(out), &got, nullptr) && got >= 28) {
+            const WORD count = *reinterpret_cast<WORD*>(out + 12);
+            const SHORT temp = *reinterpret_cast<SHORT*>(out + 26);
+            if (count && temp > 0 && temp < 120) best = std::max(best, static_cast<int>(temp));
+        }
+        CloseHandle(h);
+    }
+    return best;
+}
+
+void PushHistory(SystemSnapshot& s) {
+    const float values[7] = {
+        static_cast<float>(s.cpuPercent), static_cast<float>(s.memoryPercent),
+        static_cast<float>(s.gpuPercent), static_cast<float>(100 - s.diskFreePercent),
+        s.diskReadKBs, s.diskWriteKBs, static_cast<float>(s.diskActivePercent)};
+    for (int i = 0; i < 7; ++i) {
+        std::memmove(s.history[i], s.history[i] + 1, 39 * sizeof(float));
+        s.history[i][39] = std::max(0.0f, values[i]);
+    }
+}
+
+void SampleDiskIo(SystemSnapshot& s) {
+    static PDH_HQUERY query = nullptr;
+    static PDH_HCOUNTER readC = nullptr, writeC = nullptr, idleC = nullptr;
+    if (!query) {
+        if (PdhOpenQueryW(nullptr, 0, &query) != ERROR_SUCCESS) return;
+        PdhAddEnglishCounterW(query, L"\\PhysicalDisk(_Total)\\Disk Read Bytes/sec", 0, &readC);
+        PdhAddEnglishCounterW(query, L"\\PhysicalDisk(_Total)\\Disk Write Bytes/sec", 0, &writeC);
+        PdhAddEnglishCounterW(query, L"\\PhysicalDisk(_Total)\\% Idle Time", 0, &idleC);
+    }
+    if (PdhCollectQueryData(query) != ERROR_SUCCESS) return;
+    PDH_FMT_COUNTERVALUE v{};
+    if (PdhGetFormattedCounterValue(readC, PDH_FMT_DOUBLE, nullptr, &v) == ERROR_SUCCESS)
+        s.diskReadKBs = static_cast<float>(v.doubleValue / 1024.0);
+    if (PdhGetFormattedCounterValue(writeC, PDH_FMT_DOUBLE, nullptr, &v) == ERROR_SUCCESS)
+        s.diskWriteKBs = static_cast<float>(v.doubleValue / 1024.0);
+    if (PdhGetFormattedCounterValue(idleC, PDH_FMT_DOUBLE, nullptr, &v) == ERROR_SUCCESS)
+        s.diskActivePercent = ClampInt(static_cast<int>(100.0 - v.doubleValue), 0, 100);
+}
 void UpdateSystemSnapshot(bool includeGpuStats, bool includeNetStats) {
     SystemSnapshot next;
     {
@@ -18613,6 +18733,10 @@ void UpdateSystemSnapshot(bool includeGpuStats, bool includeNetStats) {
     // value forward (already done via `next = g_state.system` above).
     if (includeGpuStats) {
         next.gpuPercent = GetGpuUsage();
+        SampleDiskIo(next);
+        next.cpuTempC = ReadCpuTemp();
+        next.gpuTempC = ReadGpuTemp();
+        next.diskTempC = ReadDiskTemp();
     }
     if (includeNetStats) {
         GetNetworkUsage(next.netUpMbps, next.netDownMbps);
@@ -18682,6 +18806,8 @@ void UpdateSystemSnapshot(bool includeGpuStats, bool includeNetStats) {
         g_prevKernelTime = kernel;
         g_prevUserTime = user;
     }
+
+    if (includeGpuStats) PushHistory(next);
 
     std::lock_guard lock(g_stateMutex);
     // Volume is owned by ApplyVolumeReading and may have moved since `next` was copied.
@@ -26611,6 +26737,168 @@ class Renderer {
         return material_.accent;
     }
 
+    void DrawHardwareStyled(const SharedState& state, D2D1_RECT_F rect, float scale, bool rings) {
+        const SystemSnapshot& s = state.system;
+        const float u = (rect.right - rect.left) / 485.0f;
+        const float midX = (rect.left + rect.right) * 0.5f;
+        const float titleY = rect.top + 24.0f * scale;
+        const D2D1_COLOR_F green = D2D1::ColorF(0x2FC05A), amber = D2D1::ColorF(0xD6A81E), red = D2D1::ColorF(0xE5484D);
+        const D2D1_COLOR_F blue = D2D1::ColorF(0x3B8FE0), orange = D2D1::ColorF(0xE08A2E);
+        auto level = [&](float v, float warn, float crit) { return v >= crit ? red : v >= warn ? amber : green; };
+
+        ComPtr<ID2D1Factory> factory;
+        target_->GetFactory(&factory);
+        ComPtr<IDWriteFactory> dwrite;
+        DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory),
+                            reinterpret_cast<IUnknown**>(dwrite.GetAddressOf()));
+        ComPtr<ID2D1StrokeStyle> round;
+        factory->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND),
+                                   nullptr, 0, &round);
+        const D2D1_COLOR_F white = D2D1::ColorF(1, 1, 1, 0.95f), grey = D2D1::ColorF(1, 1, 1, 0.55f);
+
+        auto width = [&](IDWriteTextFormat* fmt, const wchar_t* str) {
+            ComPtr<IDWriteTextLayout> layout;
+            DWRITE_TEXT_METRICS m{};
+            if (dwrite && fmt && SUCCEEDED(dwrite->CreateTextLayout(str, static_cast<UINT32>(wcslen(str)), fmt,
+                                                                   1000.0f, 100.0f, &layout)))
+                layout->GetMetrics(&m);
+            return m.widthIncludingTrailingWhitespace;
+        };
+        auto text = [&](IDWriteTextFormat* fmt, D2D1_COLOR_F color, const wchar_t* str, float x, float cy) {
+            if (!fmt) return;
+            fmt->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            fmt->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            if (ID2D1SolidColorBrush* b = AcquireBrush(color))
+                target_->DrawTextW(str, static_cast<UINT32>(wcslen(str)), fmt,
+                                   D2D1::RectF(x, cy - 12.0f * scale, x + 300.0f * scale, cy + 12.0f * scale),
+                                   b, D2D1_DRAW_TEXT_OPTIONS_NONE);
+            fmt->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            fmt->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        };
+        // A grey label followed by a coloured temperature, left aligned or centred on x.
+        auto label = [&](const wchar_t* name, int temp, float warn, float crit, float x, float cy, bool centred) {
+            wchar_t deg[16] = L"";
+            if (temp >= 0) swprintf_s(deg, L" %d\u00B0C", temp);
+            IDWriteTextFormat* f = smallTextFormat_.Get();
+            const float w = width(f, name);
+            if (centred) x -= (w + width(f, deg)) * 0.5f;
+            text(f, grey, name, x, cy);
+            if (temp >= 0) text(f, level(static_cast<float>(temp), warn, crit), deg, x + w, cy);
+        };
+
+        const float ramPct = s.memoryTotalGB > 0.01f ? s.memoryUsedGB * 100.0f / s.memoryTotalGB : -1.0f;
+        const float values[5] = {static_cast<float>(s.cpuPercent), ramPct, static_cast<float>(s.gpuPercent),
+                                 static_cast<float>(100 - s.diskFreePercent), static_cast<float>(s.diskActivePercent)};
+        const int temps[5] = {s.cpuTempC, -1, s.gpuTempC, s.diskTempC, -1};
+        auto percent = [](float v, wchar_t (&buf)[16]) {
+            if (v < 0) wcscpy_s(buf, L"--");
+            else swprintf_s(buf, L"%d%%", static_cast<int>(std::lround(v)));
+        };
+
+        if (rings) {
+            const wchar_t* names[5] = {L"CPU", L"RAM", L"GPU", L"DISK", L"ACTIVE"};
+            const float ringY = titleY + 82.0f * u, r = 30.0f * u, stroke = 8.0f * u;
+            for (int i = 0; i < 5; ++i) {
+                const float cx = midX + (i - 2) * 85.5f * u;
+                const D2D1_POINT_2F c = D2D1::Point2F(cx, ringY);
+                const float frac = Clamp(values[i] / 100.0f, 0.0f, 1.0f);
+                if (ID2D1SolidColorBrush* track = AcquireBrush(material_.raisedStrong))
+                    target_->DrawEllipse(D2D1::Ellipse(c, r, r), track, stroke);
+                ID2D1SolidColorBrush* fill = frac > 0.005f ? AcquireBrush(level(values[i], 70, 90)) : nullptr;
+                if (fill && frac > 0.995f) {
+                    target_->DrawEllipse(D2D1::Ellipse(c, r, r), fill, stroke);
+                } else if (fill) {
+                    ComPtr<ID2D1PathGeometry> path;
+                    ComPtr<ID2D1GeometrySink> sink;
+                    if (SUCCEEDED(factory->CreatePathGeometry(&path)) && SUCCEEDED(path->Open(&sink))) {
+                        const float a = frac * 6.2831853f;
+                        sink->BeginFigure(D2D1::Point2F(cx, ringY - r), D2D1_FIGURE_BEGIN_HOLLOW);
+                        sink->AddArc(D2D1::ArcSegment(
+                            D2D1::Point2F(cx + r * std::sin(a), ringY - r * std::cos(a)), D2D1::SizeF(r, r), 0.0f,
+                            D2D1_SWEEP_DIRECTION_CLOCKWISE, frac > 0.5f ? D2D1_ARC_SIZE_LARGE : D2D1_ARC_SIZE_SMALL));
+                        sink->EndFigure(D2D1_FIGURE_END_OPEN);
+                        sink->Close();
+                        target_->DrawGeometry(path.Get(), fill, stroke, round.Get());
+                    }
+                }
+                wchar_t buf[16];
+                percent(values[i], buf);
+                text(textFormat_.Get(), white, buf, cx - width(textFormat_.Get(), buf) * 0.5f, ringY);
+                label(names[i], temps[i], i == 3 ? 55.0f : 75.0f, i == 3 ? 70.0f : 90.0f, cx, titleY + 128.0f * u, true);
+            }
+            wchar_t io[96];
+            swprintf_s(io, L"DISK   R %.1f   W %.1f KB/s", s.diskReadKBs, s.diskWriteKBs);
+            text(smallTextFormat_.Get(), D2D1::ColorF(1, 1, 1, 0.4f), io,
+                 midX - width(smallTextFormat_.Get(), io) * 0.5f, titleY + 152.0f * u);
+            return;
+        }
+
+        const float gap = 7.0f * u, colGap = 11.0f * u, pad = 28.0f * u;
+        const float cardW = (rect.right - rect.left - pad * 2.0f - colGap) * 0.5f;
+        const float top = rect.top + 38.0f * scale;
+        const float cardH = std::min(55.0f * u, (rect.bottom - 10.0f * scale - top - gap * 2.0f) / 3.0f);
+
+        auto spark = [&](const float* data, float maxV, D2D1_COLOR_F color, D2D1_RECT_F card) {
+            const float left = card.left + 12.0f * u, right = card.right - 12.0f * u;
+            const float base = card.bottom - cardH * 0.16f, amp = cardH * 0.36f;
+            auto point = [&](int i) {
+                return D2D1::Point2F(left + (right - left) * i / 39.0f, base - amp * Clamp(data[i] / maxV, 0.0f, 1.0f));
+            };
+            for (int filled = 1; filled >= 0; --filled) {
+                ComPtr<ID2D1PathGeometry> path;
+                ComPtr<ID2D1GeometrySink> sink;
+                if (FAILED(factory->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) return;
+                sink->BeginFigure(filled ? D2D1::Point2F(left, base) : point(0),
+                                  filled ? D2D1_FIGURE_BEGIN_FILLED : D2D1_FIGURE_BEGIN_HOLLOW);
+                for (int i = 0; i < 40; ++i) sink->AddLine(point(i));
+                if (filled) sink->AddLine(D2D1::Point2F(right, base));
+                sink->EndFigure(filled ? D2D1_FIGURE_END_CLOSED : D2D1_FIGURE_END_OPEN);
+                sink->Close();
+                if (ID2D1SolidColorBrush* b = AcquireBrush(WithAlpha(color, filled ? 0.18f : 1.0f))) {
+                    if (filled) target_->FillGeometry(path.Get(), b);
+                    else target_->DrawGeometry(path.Get(), b, 1.6f * u, round.Get());
+                }
+            }
+        };
+
+        wchar_t ramName[32];
+        swprintf_s(ramName, L"RAM %.1f GB", s.memoryTotalGB);
+        for (int i = 0; i < 6; ++i) {   // CPU, RAM, GPU, DISK, R/W, ACTIVE
+            const float x = rect.left + pad + (i % 2) * (cardW + colGap);
+            const float y = top + (i / 2) * (cardH + gap);
+            const D2D1_RECT_F card = D2D1::RectF(x, y, x + cardW, y + cardH);
+            DrawCard(card, 11.0f * u);
+            const float lx = x + 12.0f * u, ly = y + cardH * 0.3f, rx = card.right - 12.0f * u;
+
+            if (i == 4) {
+                float peak = 1.0f;
+                for (int k = 0; k < 40; ++k) peak = std::max(peak, std::max(s.history[4][k], s.history[5][k]));
+                spark(s.history[4], peak, blue, card);
+                spark(s.history[5], peak, orange, card);
+                wchar_t rd[24], wr[24];
+                swprintf_s(rd, L"%.1f", s.diskReadKBs);
+                swprintf_s(wr, L"%.1f", s.diskWriteKBs);
+                IDWriteTextFormat* f = textFormat_.Get();
+                float px = rx - width(f, wr);
+                text(f, orange, wr, px, ly);
+                px -= width(f, L" / ");
+                text(f, grey, L" / ", px, ly);
+                text(f, blue, rd, px - width(f, rd), ly);
+                text(smallTextFormat_.Get(), grey, L"R/W KB/s", lx, ly);
+                continue;
+            }
+
+            const int metric = i == 5 ? 4 : i;            // index into values[]
+            const int series = i == 5 ? 6 : i;            // index into history[]
+            spark(s.history[series], 100.0f, level(values[metric], 70, 90), card);
+            const wchar_t* name = i == 0 ? L"CPU" : i == 1 ? ramName : i == 2 ? L"GPU" : i == 3 ? L"DISK" : L"DISK ACTIVE";
+            label(name, temps[metric], i == 3 ? 55.0f : 75.0f, i == 3 ? 70.0f : 90.0f, lx, ly, false);
+            wchar_t buf[16];
+            percent(values[metric], buf);
+            text(textFormat_.Get(), white, buf, rx - width(textFormat_.Get(), buf), ly);
+        }
+    }
+
     void DrawHardwareMonitorDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, float scale) {
         (void)settings;
 
@@ -26628,6 +26916,10 @@ class Renderer {
             boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
         }
 
+        if (settings.hardwareMonitorStyle != 0) {
+            DrawHardwareStyled(state, rect, scale, settings.hardwareMonitorStyle == 1);
+            return;
+        }
         wchar_t cpuBuf[32], ramBuf[40], gpuBuf[32], upBuf[32], downBuf[32], diskBuf[32];
         swprintf_s(cpuBuf, L"%d%%", state.system.cpuPercent);
         swprintf_s(ramBuf, L"%.1f / %.1f GB", state.system.memoryUsedGB, state.system.memoryTotalGB);
@@ -26684,6 +26976,24 @@ class Renderer {
 
             DrawCard(card, 9.0f * scale);
 
+            const int temp = m.glyph == 3 ? state.system.cpuTempC
+                           : m.glyph == 5 ? state.system.gpuTempC
+                           : m.glyph == 8 ? state.system.diskTempC : -1;
+            if (temp >= 0 && smallTextFormat_) {
+                const int warn = m.glyph == 8 ? 55 : 75, crit = m.glyph == 8 ? 70 : 90;
+                const D2D1_COLOR_F c = D2D1::ColorF(temp >= crit ? 0xE5484D : temp >= warn ? 0xD6A81E : 0x2FC05A);
+                wchar_t deg[16];
+                swprintf_s(deg, L"%d\u00B0C", temp);
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                if (ID2D1SolidColorBrush* b = AcquireBrush(c)) {
+                    target_->DrawTextW(deg, static_cast<UINT32>(wcslen(deg)), smallTextFormat_.Get(),
+                                       D2D1::RectF(card.left + 30.0f * scale, card.top + 2.0f * scale,
+                                                   card.right - 9.0f * scale, card.top + 15.0f * scale),
+                                       b, D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                }
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            }
             const bool hasBar = m.fraction >= 0.0f;
             const D2D1_COLOR_F tint = hasBar ? LoadStateColor(m.fraction) : material_.accent;
 
