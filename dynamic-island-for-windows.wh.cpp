@@ -138,6 +138,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
+- **[ViCiAsh](https://github.com/ViCiAsh)**: Added a few styles for hardware monitor, a toggle to remembering the last tab, Tab rearranging, strip styles. Added two new tabs/modules- ScreenTime, Per app Network monitor and Idle companion.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
