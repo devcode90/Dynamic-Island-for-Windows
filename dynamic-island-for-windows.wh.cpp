@@ -7,7 +7,7 @@
 // @homepage        https://island-site-phi.vercel.app/
 // @github          https://github.com/devcode90
 // @include         windhawk.exe
-// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lcrypt32 -lws2_32 -liphlpapi -lversion -DWIN32_LEAN_AND_MEAN
+// @compilerOptions -lole32 -loleaut32 -lshcore -ld2d1 -ldwrite -ldwmapi -lgdi32 -luser32 -lshell32 -lruntimeobject -lwindowscodecs -lsetupapi -lwinhttp -lpdh -lwinmm -lcrypt32 -lws2_32 -liphlpapi -lversion -ladvapi32 -DWIN32_LEAN_AND_MEAN
 // @license         MIT
 // ==/WindhawkMod==
 
@@ -53,6 +53,8 @@ With **Illustrated clock** enabled under **Settings → Modules & Features**, ri
 | **Microphone activity** | An orange dot shows microphone activity. Click to toggle the default microphone. | ![Orange microphone indicator for Voice Recorder](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/dashboard-microphone.png) |
 | **Live Lyrics** | Real-time synchronized lyrics with inline collapsed view and full lyrics tab. | ![Live Lyrics](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/lyrics.png) |
 | **Blur & Acrylic** | Genuine Windows DWM blur and acrylic backdrop effects for modern depth. | ![Blur & Acrylic](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/blur-acrylic.png) |
+| **Screen Time** | Track your screen time and app usage. | ![ScreenTime](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/ScreenTime.png) |
+| **Network Monitor** | Track your network usage by app. | ![Network Monitor](https://raw.githubusercontent.com/devcode90/Dynamic-Island-for-Windows/main/previews/NetworkMonitor.png) |
 
 ---
 
@@ -138,6 +140,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 - **[David Ravelo (DavidRaveloU) @GitHub](https://github.com/DavidRaveloU)**: Added selectable audio spectrum styles with a live frequency analyzer, new progress bar styles, optional track-change animations for the title, cover flip, playback controls and pill cover spin, an optional clock in the collapsed media pill, and a brightness slider flyout.
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
+- **[ViCiAsh @GitHub](https://github.com/ViCiAsh)**: Added a few styles for hardware monitor, a toggle to remembering the last tab, Tab rearranging, strip styles. Added two new tabs/modules- ScreenTime, Per app Network monitor and Idle companion.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -194,9 +197,23 @@ We love community contributions! To ensure high-quality updates, please follow t
       - default: Default (Apple Pill)
       - w11: Windows 11 (Rounded Box)
       - notch: macOS Notch (Top Edge Flush)
+  - TabOrder: "clock, calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, screen time, network, lyrics"
+    $name: Tab order
+    $description: "Type tab names in the order you want. All tabs: clock (or music, the same tab), calendar, weather, air quality, hardware, files, transfers, clipboard, bluetooth, lyrics. Tabs that are turned off stay hidden. Unknown names are skipped, and tabs you leave out follow in the default order."
+  - RememberLastTab: false
+    $name: Remember last tab
+    $description: Reopen the island on the tab you last scrolled or swiped to, instead of the first tab. Forgotten when the mod restarts.
   - StripMode: false
     $name: Strip mode
     $description: Rests the island as a thin strip that uses almost no resources. Hover over it to open the island in the shape chosen above. Also available in the right-click menu under Shape style.
+  - StripStyle: current
+    $name: Strip style
+    $description: Shape of the resting strip. Only used when Strip mode is on.
+    $options:
+      - current: Strip (Default)
+      - line: Thin line
+      - notch: Small notch
+      - dot: Dot
   - StripSensitivity: medium
     $name: Strip mode hover sensitivity
     $description: How close the cursor has to get to the strip before the island opens. Minimum means the cursor must be exactly on the strip. Maximum opens it as soon as the cursor comes near. Medium is the default. Only used when Strip mode is on.
@@ -260,6 +277,27 @@ We love community contributions! To ensure high-quality updates, please follow t
   - UnhideOnHover: true
     $name: Unhide on hover
     $description: Allow the hidden island to reappear when you hover your mouse over it.
+  - IdleCompanionStyle: "off"
+    $name: Idle companion
+    $description: A small character that appears in the island when you are away.
+    $options:
+      - "off": Off (default)
+      - eyes: Neon eyes
+      - ghost: Ghost
+      - cat: Cat
+  - IdleCompanionSeconds: "60"
+    $name: Idle companion delay
+    $description: How long without mouse or keyboard input before the companion appears.
+    $options:
+      - "10": 10 seconds
+      - "30": 30 seconds
+      - "60": 1 minute (default)
+      - "120": 2 minutes
+      - "300": 5 minutes
+      - "600": 10 minutes
+  - IdleCompanionInStrip: false
+    $name: Idle companion in strip mode
+    $description: Let the companion appear even when Strip mode is on.
   - HiddenApps: [""]
     $name: Hide in these apps
     $description: >-
@@ -441,6 +479,30 @@ We love community contributions! To ensure high-quality updates, please follow t
   - BluetoothIndicator: true
     $name: Bluetooth connect/disconnect indicator
     $description: Shows a card with the device name, category icon, and battery level (if available) when a Bluetooth device connects or disconnects.
+  - ScreenTimeStyle: bars
+    $name: Screen time style
+    $options:
+    - ring: Ring chart
+    - bars: Bar list
+    - big: Big total
+    - stacked: Stacked bar
+  - ScreenTimeMaxApps: 8
+    $name: Screen time maximum apps (3 to 10)
+  - ScreenTimeKeepDays: 365
+    $name: Screen time history (days)
+    $description: 7 to 730 days.
+  - NetworkStyle: tiles
+    $name: Network style
+    $options:
+    - tiles: App tiles
+    - spotlight: Spotlight
+    - split: Split bar
+  - NetworkTab: false
+    $name: Per-app network tab
+    $description: Needs your account in the Performance Log Users group, which lets any program you run control system traces. In an administrator PowerShell run Add-LocalGroupMember -SID S-1-5-32-559 -Member YourUserName, then sign out and back in. Undo with Remove-LocalGroupMember.
+  - ScreenTimeTab: false
+    $name: Screen time tab
+    $description: Adds a tab showing how long you use each app.
   - BluetoothTab: true
     $name: Bluetooth devices tab
     $description: Adds a tab to the expanded island listing every connected Bluetooth device (earbuds, headphones, speakers, mice, keyboards, controllers, any brand) with the battery level Windows reports for it. Earbuds show one number for the pair, because that is all Windows knows. Batteries are re-read every two minutes, and right away while the tab is on screen.
@@ -483,6 +545,12 @@ We love community contributions! To ensure high-quality updates, please follow t
   - HardwareMonitorModule: true
     $name: Include Hardware Monitor in scroll loop
     $description: Show CPU, GPU, memory, disk and network statistics on the Hardware Monitor tab.
+  - HardwareMonitorStyle: current
+    $name: Hardware Monitor style
+    $options:
+    - current: Simple cards
+    - rings: Rings
+    - sparklines: Sparklines
   - Weather: true
     $name: Weather module
     $description: Turn off to hide Weather and Air Quality and stop their background updates.
@@ -748,6 +816,9 @@ We love community contributions! To ensure high-quality updates, please follow t
 
 #include <winsock2.h>
 #include <windows.h>
+#include <evntrace.h>
+#include <evntcons.h>
+#include <tlhelp32.h>
 #include <winioctl.h>
 #include <unknwn.h>
 #include <dwmapi.h>
@@ -8456,9 +8527,527 @@ namespace StripModeLayout {
              : level == 3 ? 2.2f
                           : 4.0f;
     }
+    constexpr float Width(int style) {
+        return style == 1 ? 40.0f : style == 2 ? 48.0f : style == 3 ? 10.0f : kWidth;
+    }
+    constexpr float Height(int style) {
+        return style == 1 ? 3.0f : style == 2 ? 10.0f : style == 3 ? 10.0f : kHeight;
+    }
     constexpr float kContentFadeStart = 10.0f;  // content is invisible below this height
     constexpr float kContentFadeSpan = 22.0f;   // and fully visible above start + span
 }
+
+// Idle companion: state machine and vector art. Used by the render thread only.
+namespace IdleCompanion {
+constexpr float kWidth = 170.0f;
+constexpr float kHeight = 36.0f;
+constexpr double kHappySeconds = 3.0;
+constexpr double kLeaveSeconds = 1.4;
+constexpr double kWakeSeconds = 2.6;
+constexpr float kPi = 3.14159265f;
+
+enum class Phase { Off, Away, Happy, Leaving };
+struct State {
+    Phase phase = Phase::Off;
+    int style = 0;
+    double start = 0.0;
+    double awayFor = 0.0;  // lets the happy pose ease out of the exact search pose
+    DWORD inputTick = 0;
+    bool blocked = false;
+    D2D1_RECT_F pill{};
+};
+inline State g;
+
+inline DWORD LastInputTick() {
+    LASTINPUTINFO li{sizeof(li), 0};
+    return GetLastInputInfo(&li) ? li.dwTime : GetTickCount();
+}
+inline bool Due(int style, int seconds) {
+    return style && !g.blocked && g.phase == Phase::Off &&
+           GetTickCount() - LastInputTick() >= static_cast<DWORD>(seconds) * 1000u;
+}
+inline bool Visible() { return g.phase != Phase::Off; }
+
+inline bool Update(double now, int style, int seconds, bool allowed) {
+    g.blocked = !allowed;
+    if (!style || !allowed) {
+        g.phase = Phase::Off;
+        return false;
+    }
+    g.style = style;
+    switch (g.phase) {
+        case Phase::Off:
+            if (Due(style, seconds)) {
+                g.phase = Phase::Away;
+                g.start = now;
+                g.inputTick = LastInputTick();
+            }
+            break;
+        case Phase::Away:
+            if (LastInputTick() != g.inputTick) {
+                g.awayFor = now - g.start;
+                g.phase = Phase::Happy;
+                g.start = now;
+            }
+            break;
+        case Phase::Happy:
+            if (now - g.start >= kHappySeconds) {
+                g.phase = Phase::Leaving;
+                g.start = now;
+            }
+            break;
+        case Phase::Leaving:
+            if (now - g.start >= kLeaveSeconds) g.phase = Phase::Off;
+            break;
+    }
+    return Visible();
+}
+
+inline ID2D1RenderTarget* Target(ID2D1RenderTarget* p) { return p; }
+template <class T>
+inline ID2D1RenderTarget* Target(const Microsoft::WRL::ComPtr<T>& p) { return p.Get(); }
+
+inline float Unit(float v) { return v < 0.0f ? 0.0f : v > 1.0f ? 1.0f : v; }
+inline float Ease(double v) {
+    const float x = Unit(static_cast<float>(v));
+    return x * x * x * (x * (x * 6.0f - 15.0f) + 10.0f);
+}
+inline float Mix(float a, float b, float t) { return a + (b - a) * t; }
+inline float Wave(double v) { return static_cast<float>(std::sin(v)); }
+
+// Slow, deliberate glances: hold, then glide to the next spot. -1 left, 1 right.
+inline float Gaze(double t) {
+    if (t <= 0.0) return 0.0f;
+    static const float keys[] = {0.0f, -1.0f, -1.0f, 0.0f, 1.0f, 1.0f, 0.3f, -0.6f};
+    const double pos = t / 1.5;
+    const int i = static_cast<int>(pos) % 8;
+    return Mix(keys[i], keys[(i + 1) % 8], Ease((pos - std::floor(pos) - 0.55) / 0.45));
+}
+// 1 = open. A quick, occasional blink.
+inline float Blink(double t) {
+    const double m = std::fmod(t + 2.0, 5.3);
+    return m < 0.22 ? 1.0f - Wave(m / 0.22 * kPi) : 1.0f;
+}
+inline float WakeOpen(double t) { return 0.35f * Ease((t - 1.0) / 0.5) + 0.65f * Ease((t - 1.9) / 0.6); }
+
+struct Pen {
+    ID2D1RenderTarget* rt;
+    Microsoft::WRL::ComPtr<ID2D1SolidColorBrush> brush;
+    Microsoft::WRL::ComPtr<ID2D1Factory> factory;
+    Microsoft::WRL::ComPtr<ID2D1StrokeStyle> round;
+    float alpha = 1.0f;
+    float mist = 0.0f;  // ghost dissolving, 0..1
+
+    explicit Pen(ID2D1RenderTarget* target) : rt(target) {
+        rt->CreateSolidColorBrush(D2D1::ColorF(0xFFFFFF), brush.GetAddressOf());
+        rt->GetFactory(factory.GetAddressOf());
+        factory->CreateStrokeStyle(
+            D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                        D2D1_CAP_STYLE_ROUND, D2D1_LINE_JOIN_ROUND),
+            nullptr, 0, round.GetAddressOf());
+    }
+    void Color(UINT32 rgb, float a) { brush->SetColor(D2D1::ColorF(rgb, Unit(a * alpha))); }
+    void Oval(float x, float y, float rx, float ry, UINT32 c, float a = 1.0f) {
+        Color(c, a);
+        rt->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x, y), rx, ry), brush.Get());
+    }
+    void Line(float x1, float y1, float x2, float y2, float w, UINT32 c, float a = 1.0f) {
+        Color(c, a);
+        rt->DrawLine(D2D1::Point2F(x1, y1), D2D1::Point2F(x2, y2), brush.Get(), w, round.Get());
+    }
+    // One continuous stroke, so translucent curves have no beads at the joints.
+    void Curve(float x1, float y1, float cx, float cy, float x2, float y2, float w, UINT32 c, float a = 1.0f) {
+        Microsoft::WRL::ComPtr<ID2D1PathGeometry> path;
+        Microsoft::WRL::ComPtr<ID2D1GeometrySink> sink;
+        if (FAILED(factory->CreatePathGeometry(path.GetAddressOf())) || FAILED(path->Open(sink.GetAddressOf()))) return;
+        sink->BeginFigure(D2D1::Point2F(x1, y1), D2D1_FIGURE_BEGIN_HOLLOW);
+        sink->AddQuadraticBezier(D2D1::QuadraticBezierSegment(D2D1::Point2F(cx, cy), D2D1::Point2F(x2, y2)));
+        sink->EndFigure(D2D1_FIGURE_END_OPEN);
+        sink->Close();
+        Color(c, a);
+        rt->DrawGeometry(path.Get(), brush.Get(), w, round.Get());
+    }
+    void Shape(const D2D1_POINT_2F* pts, UINT32 n, UINT32 c, float a = 1.0f) {
+        Microsoft::WRL::ComPtr<ID2D1PathGeometry> path;
+        Microsoft::WRL::ComPtr<ID2D1GeometrySink> sink;
+        if (FAILED(factory->CreatePathGeometry(path.GetAddressOf())) || FAILED(path->Open(sink.GetAddressOf()))) return;
+        sink->BeginFigure(pts[0], D2D1_FIGURE_BEGIN_FILLED);
+        sink->AddLines(pts + 1, n - 1);
+        sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+        sink->Close();
+        Color(c, a);
+        rt->FillGeometry(path.Get(), brush.Get());
+    }
+};
+
+inline void Sleeping(Pen& p, float x, float y, double t, float fade) {
+    for (int i = 0; i < 3; ++i) {
+        const float f = static_cast<float>(std::fmod(t * 0.45 + i / 3.0, 1.0));
+        const float s = 1.4f + 1.8f * f, zx = x + 11.0f * f + Wave(f * 6.0f), zy = y - 12.0f * f;
+        const float a = Wave(f * kPi) * fade;
+        p.Line(zx - s, zy - s, zx + s, zy - s, 1.0f, 0xBFD8FF, a);
+        p.Line(zx + s, zy - s, zx - s, zy + s, 1.0f, 0xBFD8FF, a);
+        p.Line(zx - s, zy + s, zx + s, zy + s, 1.0f, 0xBFD8FF, a);
+    }
+}
+
+// A relaxed wave: the arm lifts, the forearm sways from the elbow and the
+// mitten follows a beat behind, then the arm lowers again. t = time since return.
+inline void WaveArm(Pen& p, float x, float y, double t, UINT32 c) {
+    const float up = Ease((t - 0.25) / 0.5) * (1.0f - Ease((t - 2.45) / 0.45));
+    if (up <= 0.01f) return;
+    const double beat = (t - 0.6) * 2.0 * kPi * 1.5;
+    const float arm = Mix(2.3f, 0.35f, up) + 0.32f * up * Wave(beat);
+    const float hand = arm + 0.28f * up * Wave(beat - 0.9);
+    const float saved = p.alpha;
+    p.alpha *= Unit(up * 3.0f);
+    const float wx = x + std::sin(arm) * 8.0f, wy = y - std::cos(arm) * 8.0f;
+    const float hx = wx + std::sin(hand) * 3.0f, hy = wy - std::cos(hand) * 3.0f;
+    p.Line(x, y, wx, wy, 3.8f, c);
+    p.Line(wx, wy, hx, hy, 6.4f, c);                                                   // mitten
+    p.Line(wx, wy, wx + std::sin(hand - 1.2f) * 4.0f, wy - std::cos(hand - 1.2f) * 4.0f, 2.4f, c);  // thumb
+    p.alpha = saved;
+}
+
+// Cyan-to-purple light that hugs the bottom edge of the pill.
+inline void BottomGlow(Pen& p, float strength) {
+    const D2D1_RECT_F r = g.pill;
+    const float radius = (r.bottom - r.top) * 0.5f;
+    Microsoft::WRL::ComPtr<ID2D1RoundedRectangleGeometry> shape;
+    Microsoft::WRL::ComPtr<ID2D1GradientStopCollection> stops;
+    Microsoft::WRL::ComPtr<ID2D1LinearGradientBrush> light;
+    const D2D1_GRADIENT_STOP colors[] = {{0.0f, D2D1::ColorF(0x19D3FF, 0.0f)}, {0.18f, D2D1::ColorF(0x19D3FF, 1.0f)},
+                                         {0.5f, D2D1::ColorF(0x3D7BFF, 0.9f)}, {0.82f, D2D1::ColorF(0x8E63FF, 1.0f)},
+                                         {1.0f, D2D1::ColorF(0x8E63FF, 0.0f)}};
+    if (FAILED(p.factory->CreateRoundedRectangleGeometry(D2D1::RoundedRect(r, radius, radius), shape.GetAddressOf())) ||
+        FAILED(p.rt->CreateGradientStopCollection(colors, 5, stops.GetAddressOf())) ||
+        FAILED(p.rt->CreateLinearGradientBrush(
+            D2D1::LinearGradientBrushProperties(D2D1::Point2F(r.left, r.bottom), D2D1::Point2F(r.right, r.bottom)),
+            stops.Get(), light.GetAddressOf())))
+        return;
+    for (int i = 0; i < 24; ++i) {  // thin slices give a smooth upward fade
+        const float fade = 1.0f - i / 24.0f;
+        light->SetOpacity(Unit(0.85f * fade * fade * fade * strength * p.alpha));
+        p.rt->PushAxisAlignedClip(D2D1::RectF(r.left, r.bottom - (i + 1) * 0.5f, r.right, r.bottom - i * 0.5f),
+                                  D2D1_ANTIALIAS_MODE_ALIASED);
+        p.rt->FillGeometry(shape.Get(), light.Get());
+        p.rt->PopAxisAlignedClip();
+    }
+}
+
+// A tiny open hand that rocks from the wrist. t = time since the user returned.
+inline void TinyHand(Pen& p, float x, float y, double t) {
+    const float up = Ease((t - 0.3) / 0.35) * (1.0f - Ease((t - 2.55) / 0.4));
+    if (up <= 0.01f) return;
+    const float tilt = 0.25f + 0.38f * up * Wave((t - 0.5) * 2.0 * kPi * 1.8);
+    const float saved = p.alpha;
+    p.alpha *= up;
+    const float wy = y + 4.0f + 3.0f * (1.0f - up);
+    const float px = x + std::sin(tilt) * 4.0f, py = wy - std::cos(tilt) * 4.0f;
+    p.Oval(px, py, 3.0f, 3.0f, 0xF4F6FF);
+    for (int i = 0; i < 4; ++i) {
+        const float a = tilt - 0.6f + i * 0.4f;
+        p.Line(px, py, px + std::sin(a) * 5.0f, py - std::cos(a) * 5.0f, 1.6f, 0xF4F6FF);
+    }
+    p.Line(px, py, px + std::sin(tilt - 1.6f) * 4.2f, py - std::cos(tilt - 1.6f) * 4.2f, 1.7f, 0xF4F6FF);
+    p.alpha = saved;
+}
+
+inline void NeonEyes(Pen& p, float cx, float cy, double t, bool happy) {
+    const UINT32 core = 0xEEF1FF, halo = 0x7C9CFF;
+    const double seen = happy ? g.awayFor : t;
+    const float back = happy ? Ease(t / 0.45) : 0.0f;
+    const float open = Mix(WakeOpen(seen) * (seen > kWakeSeconds ? Blink(seen) : 1.0f), 1.0f, back);
+    const float look = Gaze(seen - kWakeSeconds) * (1.0f - back);
+    const float smile = happy ? Ease((t - 0.15) / 0.35) : 0.0f;
+    const float bob = happy ? -1.0f * std::fabs(Wave(t * 4.2)) * (1.0f - Ease((t - 1.2) / 0.8)) : 0.3f * Wave(t * 1.8);
+    BottomGlow(p, 0.35f + 0.65f * open);
+    const float saved = p.alpha;
+    for (int side = -1; side <= 1; side += 2) {
+        const float x = cx + side * 11.0f + look * 8.0f, y = cy + 1.0f + bob;
+        p.alpha = saved * (1.0f - smile);
+        if (open < 0.05f) {
+            p.Curve(x - 5, y, x, y + 3, x + 5, y, 4.5f, halo, 0.2f);
+            p.Curve(x - 5, y, x, y + 3, x + 5, y, 2.0f, core, 0.85f);
+        } else if (smile < 0.99f) {
+            const float lid = 9.0f * open;
+            p.rt->PushAxisAlignedClip(D2D1::RectF(x - 10, y - lid, x + 10, y + lid), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            for (int i = 3; i >= 1; --i) p.Oval(x, y, 3.8f + i * 1.3f, 5.2f + i * 1.3f, halo, 0.11f);
+            p.Oval(x, y, 3.8f, 5.2f, core);
+            p.rt->PopAxisAlignedClip();
+        }
+        p.alpha = saved * smile;
+        p.Curve(x - 6, y + 3, x, y - 9, x + 6, y + 3, 8.0f, halo, 0.14f);
+        p.Curve(x - 6, y + 3, x, y - 9, x + 6, y + 3, 5.5f, halo, 0.3f);
+        p.Curve(x - 6, y + 3, x, y - 9, x + 6, y + 3, 3.6f, core);
+    }
+    p.alpha = saved;
+    if (happy) TinyHand(p, cx + 27.0f, cy + 1.0f, t);
+    else if (t < 2.3) Sleeping(p, cx + 24.0f, cy + 4.0f, t, 1.0f - Ease((t - 1.6) / 0.7));
+}
+
+inline void Ghost(Pen& p, float cx, float cy, double t, bool happy) {
+    const UINT32 white = 0xEEF3FF, ink = 0x2B2E48;
+    const double seen = happy ? g.awayFor : t;
+    const float back = happy ? Ease(t / 0.5) : 0.0f;
+    const float form = Mix(Ease((seen - 0.7) / 1.9), 1.0f, back) * (1.0f - Ease(p.mist * 1.6));
+    const float gone = Ease(p.mist);
+    for (int i = 0; i < 18; ++i) {
+        const float phase = static_cast<float>(i * 2.39996 + (happy ? g.awayFor + t : t) * 0.45);
+        const float spread = Mix(52.0f, 15.0f, form) * (0.4f + 0.6f * ((i * 7) % 18) / 18.0f);
+        const float a = Mix(0.07f, 0.015f, form) * (happy ? 1.0f : Ease(t / 0.8)) * (1.0f - Ease((p.mist - 0.45f) / 0.55f));
+        for (int k = 1; k <= 3; ++k)
+            p.Oval(cx + std::cos(phase) * spread * (1.0f + 1.8f * gone),
+                   cy + std::sin(phase * 1.3f) * spread * 0.25f - gone * (6.0f + (i % 5) * 3.0f),
+                   3.0f * k, 2.2f * k, white, a);
+    }
+    if (form <= 0.01f) return;
+    const float look = Gaze((seen - kWakeSeconds) * 0.75) * (1.0f - back);
+    const float x = cx + look * 14.0f;
+    const float y = cy + Wave((happy ? g.awayFor + t : t) * 2.0) * 1.3f;
+    const float saved = p.alpha;
+    p.alpha *= form;
+    D2D1_POINT_2F body[50];
+    for (int i = 0; i <= 24; ++i) {
+        const float a = kPi * (1.0f + i / 24.0f);
+        body[i] = D2D1::Point2F(x + std::cos(a) * 11.0f, y - 3.0f + std::sin(a) * 12.0f);
+    }
+    for (int i = 0; i <= 24; ++i) {
+        const float hx = x + 11.0f - 22.0f * i / 24.0f;
+        body[25 + i] = D2D1::Point2F(hx - look * 1.5f, y + 12.0f + Wave(i * 0.78 + (happy ? g.awayFor + t : t) * 3.0) * 1.8f);
+    }
+    p.Shape(body, 50, white, 0.95f);
+    const float ex = x + look * 3.0f, ey = y - 4.0f;
+    if (happy && t > 0.25) {
+        for (int s = -1; s <= 1; s += 2) {
+            p.Curve(ex + s * 4 - 2.5f, ey + 1, ex + s * 4, ey - 3.5f, ex + s * 4 + 2.5f, ey + 1, 1.6f, ink);
+            p.Oval(ex + s * 7, ey + 4, 2.2f, 1.4f, 0xFFA8C0, 0.8f * back);
+        }
+        p.Curve(ex - 2.5f, ey + 4, ex, ey + 8.5f, ex + 2.5f, ey + 4, 1.4f, ink);
+    } else {
+        for (int s = -1; s <= 1; s += 2) {
+            p.Oval(ex + s * 4, ey, 2.0f, 0.4f + 2.3f * Blink(seen), ink);
+            p.Curve(ex + s * 2, ey - 5.5f, ex + s * 5, ey - 5.5f, ex + s * 7, ey - 3.5f, 1.0f, ink);
+        }
+        p.Curve(ex - 2.5f, ey + 7.5f, ex, ey + 4.5f, ex + 2.5f, ey + 7.5f, 1.3f, ink);
+    }
+    p.Oval(x - 11, y + 3, 3.0f, 2.3f, white);
+    p.Oval(x + 11, y + 3, 3.0f, 2.3f, white, happy ? 1.0f - Ease((t - 0.25) / 0.2) + Ease((t - 2.7) / 0.2) : 1.0f);
+    if (happy) WaveArm(p, x + 10.0f, y + 3.0f, t, white);
+    p.alpha = saved;
+}
+
+inline void CatHead(Pen& p, float x, float y, float look, float open, float smile) {
+    const UINT32 fur = 0xFFFFFF, ink = 0x3A2A35, pink = 0xFFC4D4;
+    for (int s = -1; s <= 1; s += 2) {
+        p.Curve(x + s * 8.0f, y - 4, x + s * 9.5f, y - 13, x + s * 7.5f, y - 11.5f, 3.0f, fur);
+        const D2D1_POINT_2F ear[] = {{x + s * 10.0f, y - 2}, {x + s * 8.6f, y - 12}, {x + s * 7.0f, y - 12}, {x + s * 1.5f, y - 7}};
+        const D2D1_POINT_2F in[] = {{x + s * 8.4f, y - 5}, {x + s * 7.8f, y - 10}, {x + s * 3.8f, y - 7}};
+        p.Shape(ear, 4, fur);
+        p.Shape(in, 3, pink);
+    }
+    p.Oval(x, y, 11.0f, 9.2f, fur);
+    const float fx = x + look * 2.5f;
+    for (int s = -1; s <= 1; s += 2) {
+        const float ex = fx + s * 4.6f;
+        if (smile > 0.5f) p.Curve(ex - 2.4f, y + 0.5f, ex, y - 3.5f, ex + 2.4f, y + 0.5f, 1.4f, ink);
+        else if (open < 0.1f) p.Curve(ex - 2.3f, y - 0.5f, ex, y + 2, ex + 2.3f, y - 0.5f, 1.2f, ink);
+        else {
+            p.rt->PushAxisAlignedClip(D2D1::RectF(ex - 4, y - 3.6f * open, ex + 4, y + 3.6f * open), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+            p.Oval(ex, y, 2.7f, 3.2f, ink);
+            p.Oval(ex - 0.8f + look * 0.5f, y - 1.2f, 1.0f, 1.1f, 0xFFFFFF);
+            p.Oval(ex + 0.9f + look * 0.5f, y + 1.3f, 0.5f, 0.5f, 0xFFFFFF);
+            p.rt->PopAxisAlignedClip();
+        }
+        p.Oval(fx + s * 7.4f, y + 3.4f, 2.2f, 1.3f, pink, 0.75f);
+        p.Line(fx + s * 8, y + 2.0f, fx + s * 14.5f, y + 1.0f, 0.5f, 0xD9D3E0, 0.8f);
+        p.Line(fx + s * 8, y + 4.0f, fx + s * 14.5f, y + 4.8f, 0.5f, 0xD9D3E0, 0.8f);
+    }
+    p.Oval(fx, y + 2.8f, 1.2f, 0.8f, 0xFF9DB5);
+    p.Curve(fx - 2.2f, y + 4.4f, fx - 1.1f, y + 6.2f, fx, y + 4.0f, 0.8f, ink);
+    p.Curve(fx, y + 4.0f, fx + 1.1f, y + 6.2f, fx + 2.2f, y + 4.4f, 0.8f, ink);
+}
+
+// A pose: body, head, four legs (hip then paw), tail curve and ball.
+// Coordinates are relative to the pill centre (x) and the floor (y).
+struct Pose {
+    float v[31];
+};
+enum { BX, BY, BRX, BRY, HX, HY, HA, LEG = 7, TAIL = 23, BALLX = 29, BALLY = 30 };
+
+inline Pose Blend(const Pose& a, const Pose& b, float t) {
+    Pose out;
+    for (int i = 0; i < 31; ++i) out.v[i] = Mix(a.v[i], b.v[i], t);
+    return out;
+}
+
+inline const Pose kCurl = {{4,-8,17,8, -11,-8,-12, -4,-5,-8,-2, -7,-4,-12,-2, 14,-5,9,-2, 12,-4,6,-2,
+                            18,-5,24,2,-4,-2, 27,-5}};
+inline const Pose kSit = {{-8,-8.5f,9.5f,9, -8,-19,0, -6,-10,-5,-2, -11,-10,-13,-2, -3,-5,0,-2, -13,-5,-17,-2,
+                           -15,-3,-34,-1,-28,-17, 26,-5}};
+inline const Pose kCrouch = {{-10,-6,13,6, 0,-11,7, -3,-6,4,-2, -5,-6,1,-2, -17,-5,-13,-1.5f, -19,-5,-17,-1.5f,
+                              -21,-7,-33,-7,-33,-18, 24,-5}};
+inline const Pose kPounce = {{6,-13,13,6, 17,-14,18, 14,-12,25,-8, 12,-11,22,-5, -3,-11,-10,-4, -5,-11,-13,-7,
+                              -6,-14,-17,-15,-21,-24, 29,-5}};
+inline const Pose kSide = {{4,-7,14,7, -11,-10,-30, -3,-8,4,-16, -2,-6,10,-9, 12,-8,17,-15, 13,-6,21,-6,
+                            17,-6,29,-3,31,-13, 13,-11}};
+inline const Pose kBack = {{2,-6,14,6, -15,-9,-48, -6,-8,-4,-17, -3,-7,0,-13, 9,-8,6,-18, 11,-7,7,-13,
+                            15,-4,29,0,30,-11, 1,-18}};
+
+// One 13 s routine: crouch, wiggle, pounce, roll over, juggle, get up, look around.
+inline Pose PlayPose(double s) {
+    struct Key { double at; const Pose* pose; };
+    static const Key keys[] = {{0.0, &kSit}, {0.9, &kCrouch}, {1.9, &kCrouch}, {2.4, &kPounce}, {3.0, &kSide},
+                               {3.8, &kBack}, {8.2, &kBack},   {9.0, &kSide},   {10.0, &kSit},  {13.0, &kSit}};
+    int i = 0;
+    while (i < 8 && s >= keys[i + 1].at) ++i;
+    Pose q = Blend(*keys[i].pose, *keys[i + 1].pose, Ease((s - keys[i].at) / (keys[i + 1].at - keys[i].at)));
+
+    // Rear-end wiggle before the pounce.
+    const float wiggle = Ease((s - 1.0) / 0.2) * (1.0f - Ease((s - 1.7) / 0.2));
+    q.v[BX] += 1.8f * wiggle * Wave(s * 22.0);
+    q.v[TAIL + 4] += 4.0f * wiggle * Wave(s * 16.0);
+
+    // On its back: front paws steer the ball while the hind legs bunny-kick.
+    const float j = Ease((s - 3.8) / 0.5) * (1.0f - Ease((s - 7.6) / 0.6));
+    const float roll = 5.0f * j * Wave((s - 3.8) * 5.2), hop = -2.0f * j * std::fabs(Wave((s - 3.8) * 10.4));
+    q.v[BALLX] += roll;
+    q.v[BALLY] += hop;
+    for (int leg = 0; leg < 4; ++leg) {
+        float* paw = &q.v[LEG + leg * 4 + 2];
+        const float kick = Wave(s * 13.0 + leg * 2.4);
+        paw[0] += j * (leg < 2 ? roll * 0.8f : 1.5f * kick);
+        paw[1] += j * (leg < 2 ? hop * 0.6f + 1.2f * kick : 2.8f * kick);
+    }
+    q.v[BY] += 0.7f * j * Wave(s * 5.2);  // body rocks
+    q.v[HA] += 7.0f * j * Wave(s * 2.6);
+    q.v[TAIL + 3] += 3.0f * j * Wave(s * 6.0);
+    q.v[TAIL + 4] += 5.0f * j * Wave(s * 6.0);
+    return q;
+}
+
+inline void Leg(Pen& p, const float* l, float x, float floor, UINT32 fur) {
+    const float ax = x + l[0], ay = floor + l[1], bx = x + l[2], by = floor + l[3];
+    const float kx = (ax + bx) * 0.5f - (by - ay) * 0.18f, ky = (ay + by) * 0.5f + (bx - ax) * 0.08f;
+    p.Curve(ax, ay, kx, ky, bx, by, 5.2f, 0xD8D2E2);
+    p.Curve(ax, ay, kx, ky, bx, by, 4.0f, fur);
+}
+inline void Paw(Pen& p, const float* l, float x, float floor) {
+    const float px = x + l[2], py = floor + l[3];
+    p.Oval(px, py, 3.2f, 2.6f, 0xD8D2E2);
+    p.Oval(px, py, 2.6f, 2.0f, 0xFFFFFF);
+    p.Oval(px, py + 0.4f, 1.1f, 0.8f, 0xFFC4D4);  // toe bean
+}
+
+inline void Cat(Pen& p, float cx, float cy, double t, bool happy) {
+    const UINT32 fur = 0xFFFFFF, shade = 0xE9E5F0, pink = 0xFFC4D4;
+    const float floor = cy + 16.0f;
+    const double seen = happy ? g.awayFor : t;
+    const float back = happy ? Ease(t / 0.6) : 0.0f;
+    const double since = seen - kWakeSeconds;
+    const double cycle = since > 0.0 ? std::fmod(since, 13.0) : -1.0;
+
+    Pose q = since > 0.0 ? PlayPose(cycle) : Blend(kCurl, kSit, Ease((seen - 1.6) / 1.0));
+    if (happy) q = Blend(q, kSit, back);
+    const float breathe = 0.4f * Wave((happy ? g.awayFor + t : t) * 2.4);
+    q.v[BRY] += breathe;
+    q.v[HY] -= breathe;
+    if (since > 0.0) q.v[TAIL + 4] += (1.0f - back) * 1.5f * Wave(seen * 1.7);
+
+    // Happy: raise one front paw and wave it, tail up and swaying.
+    const float up = happy ? Ease((t - 0.5) / 0.5) * (1.0f - Ease((t - 2.5) / 0.45)) : 0.0f;
+    float* wave = &q.v[LEG];
+    wave[2] = Mix(wave[2], 6.0f + 2.5f * Wave((t - 0.8) * 9.0), up);
+    wave[3] = Mix(wave[3], -16.0f, up);
+    if (happy) {
+        q.v[TAIL + 4] = Mix(q.v[TAIL + 4], -24.0f + 3.0f * Wave(t * 3.0), back);
+        q.v[TAIL + 3] += 3.0f * Wave(t * 4.0) * back;
+    }
+
+    // Glances while sitting; while playing, the head follows the ball.
+    const float glance = cycle >= 10.0 ? Gaze(cycle - 9.4) * Ease((13.0 - cycle) / 0.6) : 0.0f;
+    const float chase = cycle > 0.0 && cycle < 10.0 ? Unit((q.v[BALLX] - q.v[HX]) / 30.0f) : 0.0f;
+    const float look = (glance + chase) * (1.0f - back);
+
+    const float* v = q.v;
+    p.Oval(cx + v[BX], floor, v[BRX] + 4.0f, 1.8f, 0x000000, 0.25f);  // contact shadow
+    p.Curve(cx + v[TAIL], floor + v[TAIL + 1], cx + v[TAIL + 2], floor + v[TAIL + 3],
+            cx + v[TAIL + 4], floor + v[TAIL + 5], 4.2f, shade);
+    Leg(p, &v[LEG], cx, floor, shade);
+    Leg(p, &v[LEG + 8], cx, floor, shade);
+    p.Oval(cx + v[BX], floor + v[BY], v[BRX] + 0.7f, v[BRY] + 0.7f, 0xD8D2E2);
+    p.Oval(cx + v[BX], floor + v[BY], v[BRX], v[BRY], fur);
+    Leg(p, &v[LEG + 4], cx, floor, fur);
+    Leg(p, &v[LEG + 12], cx, floor, fur);
+    if (up > 0.01f) Leg(p, &v[LEG], cx, floor, fur);
+
+    const float bx = cx + v[BALLX], by = floor + v[BALLY];
+    if (seen > 1.6) {
+        p.Oval(bx, by, 4.6f, 4.6f, 0xC9A6FF);
+        const float spin = v[BALLX] / 3.0f;
+        for (int i = 0; i < 2; ++i) {
+            const float a = spin + i * 1.5708f, dx = std::cos(a) * 3.9f, dy = std::sin(a) * 3.9f;
+            p.Curve(bx - dx, by - dy, bx - dy * 0.6f, by + dx * 0.6f, bx + dx, by + dy, 0.9f, pink);
+        }
+    }
+    for (int leg = 0; leg < 4; ++leg) Paw(p, &v[LEG + leg * 4], cx, floor);  // paws wrap over the ball
+
+    const float hx = cx + v[HX], hy = floor + v[HY];
+    D2D1_MATRIX_3X2_F old;
+    p.rt->GetTransform(&old);
+    p.rt->SetTransform(D2D1::Matrix3x2F::Rotation(v[HA], D2D1::Point2F(hx, hy)) * old);
+    CatHead(p, hx, hy, look, Mix(WakeOpen(seen) * (seen > kWakeSeconds ? Blink(seen) : 1.0f), 1.0f, back),
+            happy ? Ease((t - 0.2) / 0.3) : 0.0f);
+    p.rt->SetTransform(old);
+    if (!happy && t < 2.3) Sleeping(p, cx + 12, cy - 2, t, 1.0f - Ease((t - 1.6) / 0.7));
+}
+
+inline void Draw(ID2D1RenderTarget* rt, const D2D1_RECT_F& rect, double now) {
+    if (!rt || !Visible()) return;
+    Pen p(rt);
+    if (!p.brush || !p.factory || !p.round) return;
+    const bool happy = g.phase == Phase::Happy || g.phase == Phase::Leaving;
+    double t = now - g.start;
+    const float cx = (rect.left + rect.right) * 0.5f;
+    const float cy = (rect.top + rect.bottom) * 0.5f;
+    const float ledge = cy + 16.0f;
+    g.pill = rect;
+    float dy = 0.0f, scale = 1.0f, edge = 0.0f;
+    if (g.phase == Phase::Leaving && g.style == 1) {
+        p.alpha = 1.0f - Ease(t / kLeaveSeconds);  // neon eyes simply fade
+        t += kHappySeconds;
+    } else if (g.phase == Phase::Leaving && g.style == 2) {
+        p.mist = Unit(static_cast<float>(t / kLeaveSeconds));  // ghost turns to mist
+        t += kHappySeconds;
+    } else if (g.phase == Phase::Leaving) {
+        // Crouch, hop up and back, then drop out of sight behind a ledge.
+        const double k = t / kLeaveSeconds;
+        if (k < 0.25) {
+            dy = 3.0f * Wave(k / 0.25 * kPi * 0.5);
+        } else {
+            const float u = Unit(static_cast<float>((k - 0.25) / 0.6));
+            dy = 3.0f - 36.0f * u + 76.0f * u * u;
+            scale = 1.0f - 0.3f * Ease(u);
+        }
+        edge = Ease(k / 0.2) * (1.0f - Ease((k - 0.8) / 0.2));
+        t += kHappySeconds;
+    }
+    rt->PushAxisAlignedClip(D2D1::RectF(rect.left + 8, rect.top, rect.right - 8,
+                                        g.phase == Phase::Leaving && g.style == 3 ? ledge : rect.bottom),
+                            D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+    D2D1_MATRIX_3X2_F old;
+    rt->GetTransform(&old);
+    rt->SetTransform(D2D1::Matrix3x2F::Scale(scale, scale, D2D1::Point2F(cx, ledge)) *
+                     D2D1::Matrix3x2F::Translation(0.0f, dy) * old);
+    if (g.style == 1) NeonEyes(p, cx, cy, t, happy);
+    else if (g.style == 2) Ghost(p, cx, cy, t, happy);
+    else Cat(p, cx, cy, t, happy);
+    rt->SetTransform(old);
+    rt->PopAxisAlignedClip();
+    p.alpha = 1.0f;
+    if (edge > 0.0f) p.Line(cx - 38, ledge, cx + 38, ledge, 1.0f, 0xFFFFFF, 0.3f * edge);
+}
+}  // namespace IdleCompanion
 
 enum class IslandKind {
     Idle,
@@ -8719,6 +9308,12 @@ struct Settings {
     bool bluetoothIndicator = true;
     bool bluetoothShowBattery = true;
     bool bluetoothTab = true;          // Modules.BluetoothTab: the Bluetooth devices tab
+    bool screenTimeTab = false;
+    bool networkTab = false;
+    int networkStyle = 0;
+    int screenTimeKeepDays = 365;
+    int screenTimeStyle = 1;
+    int screenTimeMaxApps = 8;
     bool clipboardTab = false;          // Modules.ClipboardTab: today's copies, after the File Tray
     bool bluetoothLowBattery = true;   // Modules.BluetoothLowBattery: pills at 20% and 10%
     D2D1_COLOR_F privacyDotsMicHex = D2D1::ColorF(1.0f, 0.584f, 0.0f, 1.0f); // #FF9500
@@ -8728,6 +9323,7 @@ struct Settings {
     bool weather = true;
     bool weatherInPill = true;
     bool calendarTab = true;
+    std::vector<int> tabOrder;          // Appearance.TabOrder
     bool clockDesign = true;
     std::wstring weatherCity;
     bool weatherFahrenheit = false;
@@ -8766,7 +9362,11 @@ struct Settings {
     bool w11Style = false;
     bool notchStyle = false;
     bool stripMode = false;  // thin resting strip, opens on hover (independent of the shape)
+    int stripStyle = 0;  // 0 strip, 1 thin line, 2 small notch, 3 dot
     int stripSensitivity = 2;  // 0 = Minimum, 1 = Low, 2 = Medium, 3 = High, 4 = Maximum
+    int idleCompanionStyle = 0;  // 0 off, 1 neon eyes, 2 ghost, 3 cat
+    int idleCompanionSeconds = 60;
+    bool idleCompanionInStrip = false;
     // Color customization
     ThemePreset themePreset = ThemePreset::Obsidian;
     D2D1_COLOR_F pillBgColor = D2D1::ColorF(0.031f, 0.031f, 0.039f, 1.0f); // #08080A
@@ -8777,6 +9377,7 @@ struct Settings {
     D2D1_COLOR_F contourBorderColor = D2D1::ColorF(0.200f, 0.200f, 0.220f, 1.0f); // #333338
     bool clockAccentGlow = true;
     bool hardwareMonitorModule = true;
+    int hardwareMonitorStyle = 0;    // 0 = cards, 1 = rings
     bool notificationBanners = true;
     bool doNotDisturbIndicator = true;
     bool notificationRespectDnD = true;
@@ -8993,6 +9594,11 @@ struct SystemSnapshot {
     float memoryUsedGB = 0.0f;
     float memoryTotalGB = 0.0f;
     int diskFreePercent = 0;
+    float diskReadKBs = 0.0f;
+    float diskWriteKBs = 0.0f;
+    int diskActivePercent = -1;
+    int cpuTempC = -1, gpuTempC = -1, diskTempC = -1;
+    float history[7][40] = {};   // cpu, ram, gpu, disk, read, write, active
     int gpuPercent = -1;
     float netUpMbps = 0.0f;
     float netDownMbps = 0.0f;
@@ -9609,6 +10215,8 @@ HWINEVENTHOOK g_toastShowHook = nullptr;
 HANDLE g_bluetoothThread = nullptr;
 std::atomic<bool> g_running = false;
 std::atomic<int> g_idleTab = 0;
+std::atomic<int> g_lastTab{-1};               // which tab was last chosen (IslandTab), -1 = none
+std::atomic<bool> g_rememberLastTab{false};   // Appearance.RememberLastTab
 // True while a media pill exists, i.e. while the Lyrics tab can be shown.
 // Set by the render loop; read by ActiveTabCount().
 std::atomic<bool> g_lyricsTabAvailable{false};
@@ -10017,17 +10625,449 @@ int PrimaryAndCalendarCount(const Settings& settings) {
     return settings.calendarTab ? 2 : 1;
 }
 
+// Listed in default order.
+enum IslandTab {
+    kIslandTabHome, kIslandTabCalendar, kIslandTabWeather, kIslandTabAir, kIslandTabTransfers,
+    kIslandTabHardware, kIslandTabFiles, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabLyrics, kIslandTabScreenTime, kIslandTabNetwork,
+    kIslandTabCount
+};
+
+std::vector<int> ParseTabOrder(const std::wstring& text) {
+    static const struct { const wchar_t* name; int tab; } kNames[] = {
+        {L"clock", kIslandTabHome}, {L"music", kIslandTabHome}, {L"media", kIslandTabHome},
+        {L"home", kIslandTabHome}, {L"calendar", kIslandTabCalendar}, {L"calender", kIslandTabCalendar},
+        {L"weather", kIslandTabWeather}, {L"airquality", kIslandTabAir}, {L"aqi", kIslandTabAir},
+        {L"transfers", kIslandTabTransfers}, {L"transfer", kIslandTabTransfers},
+        {L"hardware", kIslandTabHardware}, {L"hardwaremonitor", kIslandTabHardware},
+        {L"systemmonitor", kIslandTabHardware}, {L"files", kIslandTabFiles}, {L"file", kIslandTabFiles},
+        {L"filetray", kIslandTabFiles}, {L"tray", kIslandTabFiles}, {L"clipboard", kIslandTabClipboard},
+        {L"bluetooth", kIslandTabBluetooth}, {L"screentime", kIslandTabScreenTime}, {L"network", kIslandTabNetwork}, {L"lyrics", kIslandTabLyrics}};
+    auto lookup = [](const std::wstring& name) -> int {
+        for (const auto& entry : kNames) {
+            if (name == entry.name) return entry.tab;
+        }
+        return -1;
+    };
+
+    // Any non-letter separates words, so commas are optional.
+    std::vector<std::wstring> words;
+    std::wstring word;
+    for (size_t i = 0; i <= text.size(); ++i) {
+        if (i < text.size() && iswalpha(text[i])) {
+            word += static_cast<wchar_t>(towlower(text[i]));
+        } else if (!word.empty()) {
+            words.push_back(word);
+            word.clear();
+        }
+    }
+
+    std::vector<int> order;
+    for (size_t i = 0; i < words.size(); ++i) {
+        // Two-word names first: "file tray", "air quality".
+        int tab = i + 1 < words.size() ? lookup(words[i] + words[i + 1]) : -1;
+        if (tab >= 0) ++i;
+        else tab = lookup(words[i]);
+        if (tab >= 0) order.push_back(tab);
+    }
+    return order;
+}
+
+namespace ScreenTime {
+struct Entry { int day; std::wstring app; double seconds; };
+std::mutex g_mutex;              // the drawing code will read g_entries too
+std::vector<Entry> g_entries;
+bool g_loaded = false;
+ULONGLONG g_lastTick = 0, g_lastSave = 0;
+
+std::wstring FilePath() {
+    wchar_t base[MAX_PATH] = {};
+    if (!Wh_GetModStoragePath(base, ARRAYSIZE(base))) return std::wstring();
+    CreateDirectoryW(base, nullptr);
+    return std::wstring(base) + L"\\screentime.tsv";
+}
+
+int DayKey(time_t t) {
+    tm d{};
+    localtime_s(&d, &t);
+    return (d.tm_year + 1900) * 10000 + (d.tm_mon + 1) * 100 + d.tm_mday;
+}
+
+void Load() {
+    g_loaded = true;
+    FILE* file = _wfopen(FilePath().c_str(), L"r, ccs=UTF-8");
+    if (!file) return;
+    wchar_t line[600];
+    while (fgetws(line, ARRAYSIZE(line), file)) {
+        wchar_t* a = wcschr(line, L'\t');
+        wchar_t* b = a ? wcschr(a + 1, L'\t') : nullptr;
+        if (!b) continue;
+        g_entries.push_back({_wtoi(line), std::wstring(a + 1, b), _wtof(b + 1)});
+    }
+    fclose(file);
+}
+
+void Save(int keepDays) {
+    const int cutoff = DayKey(time(nullptr) - static_cast<time_t>(keepDays - 1) * 86400);
+    for (size_t i = g_entries.size(); i-- > 0;)
+        if (g_entries[i].day < cutoff) g_entries.erase(g_entries.begin() + i);
+    const std::wstring path = FilePath(), temp = path + L".tmp";
+    FILE* file = _wfopen(temp.c_str(), L"w, ccs=UTF-8");
+    if (!file) return;
+    for (const Entry& e : g_entries)
+        fwprintf(file, L"%d\t%ls\t%.0f\n", e.day, e.app.c_str(), e.seconds);
+    fclose(file);
+    MoveFileExW(temp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING);
+}
+
+// Empty result means "don't count this moment".
+std::wstring ActiveApp() {
+    HWND window = GetForegroundWindow();
+    if (!window) return std::wstring();
+
+    LASTINPUTINFO input{sizeof(input)};
+    if (GetLastInputInfo(&input) && GetTickCount() - input.dwTime > 180000) {
+        RECT r{};
+        MONITORINFO mi{sizeof(mi)};
+        const bool fullscreen = GetWindowRect(window, &r) &&
+            GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &mi) &&
+            r.left <= mi.rcMonitor.left && r.top <= mi.rcMonitor.top &&
+            r.right >= mi.rcMonitor.right && r.bottom >= mi.rcMonitor.bottom;
+        if (!fullscreen) return std::wstring();
+    }
+
+    DWORD pid = 0;
+    GetWindowThreadProcessId(window, &pid);
+    HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!process) return std::wstring();
+    wchar_t path[MAX_PATH] = {};
+    DWORD size = ARRAYSIZE(path);
+    const BOOL ok = QueryFullProcessImageNameW(process, 0, path, &size);
+    CloseHandle(process);
+    if (!ok) return std::wstring();
+    const wchar_t* slash = wcsrchr(path, L'\\');
+    std::wstring name = slash ? slash + 1 : path;
+    return _wcsicmp(name.c_str(), L"LockApp.exe") == 0 ? std::wstring() : name;
+}
+
+void Tick(int keepDays) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    if (!g_loaded) Load();
+    const ULONGLONG now = GetTickCount64();
+    const double elapsed = g_lastTick ? (now - g_lastTick) / 1000.0 : 0.0;
+    g_lastTick = now;
+    if (elapsed > 10.0) return;  // sleep, or tracking was switched off
+
+    const std::wstring app = ActiveApp();
+    if (!app.empty()) {
+        const int today = DayKey(time(nullptr));
+        bool found = false;
+        for (Entry& e : g_entries)
+            if (e.day == today && e.app == app) { e.seconds += elapsed; found = true; break; }
+        if (!found) g_entries.push_back({today, app, elapsed});
+    }
+    if (now - g_lastSave > 60000) { g_lastSave = now; Save(keepDays); }
+}
+}  // namespace ScreenTime
+namespace ScreenTime {
+using Rows = std::vector<std::pair<std::wstring, double>>;
+
+Rows Sum(int from, int to, double* total) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    if (!g_loaded) Load();
+    Rows rows;
+    *total = 0;
+    for (const Entry& e : g_entries) {
+        if (e.day < from || e.day > to) continue;
+        *total += e.seconds;
+        size_t i = 0;
+        while (i < rows.size() && rows[i].first != e.app) ++i;
+        if (i == rows.size()) rows.push_back({e.app, 0});
+        rows[i].second += e.seconds;
+    }
+    std::sort(rows.begin(), rows.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
+    return rows;
+}
+
+// Buttons: 1 history, 2 back, 3 range (arg), 4 bar (arg = period)
+struct Hit { D2D1_RECT_F r; int action, arg; };
+struct Ui {
+    std::mutex mutex;
+    std::vector<Hit> hits;
+    D2D1_RECT_F drag{};
+    D2D1_MATRIX_3X2_F matrix{};
+    float cx = 0, cy = 0, zoom = 1; float dpiScale = 1, scroll = 0, maxScroll = 0, pan = 0, slot = 30;
+    int view = 0, range = 0, picked = 0;
+    bool down = false, moved = false;
+    D2D1_POINT_2F start{}, last{};
+    ULONGLONG drawnAt = 0;
+} g_ui;
+
+D2D1_POINT_2F ToContent(LPARAM lp) {
+    return D2D1::Point2F((GET_X_LPARAM(lp) - g_ui.cx) / g_ui.zoom + g_ui.cx,
+                         (GET_Y_LPARAM(lp) - g_ui.cy) / g_ui.zoom + g_ui.cy);
+}
+bool Inside(D2D1_RECT_F r, D2D1_POINT_2F p) { return p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom; }
+
+bool Press(HWND hwnd, LPARAM lp) {
+    std::lock_guard<std::mutex> lock(g_ui.mutex);
+    if (!g_ui.drawnAt) return false;
+    const D2D1_POINT_2F p = ToContent(lp);
+    Wh_Log(L"STDBG point %.0f,%.0f hits=%d dpi=%.2f", p.x, p.y, (int)g_ui.hits.size(), g_ui.dpiScale); for (const Hit& h : g_ui.hits) Wh_Log(L"STDBG button %d: %.0f,%.0f to %.0f,%.0f", h.action, h.r.left, h.r.top, h.r.right, h.r.bottom); bool claim = Inside(g_ui.drag, p);
+    for (const Hit& h : g_ui.hits) claim = claim || Inside(h.r, p);
+    if (!claim) return false;
+    g_ui.down = true;
+    g_ui.moved = false;
+    g_ui.start = g_ui.last = p;
+    SetCapture(hwnd);
+    return true;
+}
+
+bool Move(WPARAM wp, LPARAM lp) {
+    std::lock_guard<std::mutex> lock(g_ui.mutex);
+    if (!g_ui.down) return false;
+    if (!(wp & MK_LBUTTON)) { g_ui.down = false; return false; }
+    const D2D1_POINT_2F p = ToContent(lp);
+    if (fabsf(p.x - g_ui.start.x) > 4 || fabsf(p.y - g_ui.start.y) > 4) g_ui.moved = true;
+    if (g_ui.moved && Inside(g_ui.drag, g_ui.start)) {
+        if (g_ui.view == 1) g_ui.pan = std::max(0.0f, g_ui.pan + (p.x - g_ui.last.x) / g_ui.slot);
+        else g_ui.scroll = Clamp(g_ui.scroll - (p.y - g_ui.last.y), 0.0f, g_ui.maxScroll);
+    }
+    g_ui.last = p;
+    return true;
+}
+
+bool Release(LPARAM lp) {
+    std::unique_lock<std::mutex> lock(g_ui.mutex);
+    if (!g_ui.down) return false;
+    g_ui.down = false;
+    if (!g_ui.moved) {
+        const D2D1_POINT_2F p = ToContent(lp);
+        for (const Hit& h : g_ui.hits) {
+            if (!Inside(h.r, p)) continue;
+            if (h.action == 1) { g_ui.view = 1; g_ui.pan = 0; }
+            if (h.action == 2) g_ui.view = g_ui.view == 2 ? 1 : 0;
+            if (h.action == 3) { g_ui.range = h.arg; g_ui.pan = 0; }
+            if (h.action == 4) { g_ui.view = 2; g_ui.picked = h.arg; }
+            if (h.action == 5) { Wh_SetIntValue(L"NetStylePick", h.arg / 10); Wh_SetIntValue(L"NetStyleBase", h.arg % 10); }
+            g_ui.scroll = 0;
+            break;
+        }
+    }
+    lock.unlock();
+    ReleaseCapture();
+    return true;
+}
+}  // namespace ScreenTime
+namespace NetStats {
+struct Row { std::wstring name; double down = 0, up = 0; ULONGLONG active = 0; std::shared_ptr<std::vector<uint32_t>> icon; };
+std::mutex g_mutex, g_control;
+std::unordered_map<DWORD, std::pair<uint64_t, uint64_t>> g_bytes;  // pid -> down, up
+std::vector<Row> g_rows;
+double g_totalDown = 0, g_totalUp = 0;
+std::atomic<ULONG> g_error{0};
+TRACEHANDLE g_session = 0, g_consumer = 0;
+std::thread g_thread;
+bool g_tried = false, g_closed = false;
+ULONGLONG g_last = 0;
+struct Props { EVENT_TRACE_PROPERTIES p; wchar_t name[64]; };
+const wchar_t* const kName = L"DynamicIslandNet";
+
+Props MakeProps() {
+    Props s{};
+    s.p.Wnode.BufferSize = sizeof(s);
+    s.p.Wnode.Flags = WNODE_FLAG_TRACED_GUID;
+    s.p.Wnode.ClientContext = 1;
+    s.p.LogFileMode = EVENT_TRACE_REAL_TIME_MODE;
+    s.p.FlushTimer = 1;
+    s.p.LoggerNameOffset = offsetof(Props, name);
+    return s;
+}
+
+std::unordered_map<std::wstring, std::shared_ptr<std::vector<uint32_t>>> g_icons;
+
+// 32x32 pixels of the program's icon, or null. Plain pixels survive a lost render target.
+std::shared_ptr<std::vector<uint32_t>> ReadIcon(DWORD pid) {
+    wchar_t path[MAX_PATH] = {};
+    DWORD size = ARRAYSIZE(path);
+    HANDLE p = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!p) return nullptr;
+    const BOOL ok = QueryFullProcessImageNameW(p, 0, path, &size);
+    CloseHandle(p);
+    HICON icon = nullptr;
+    if (!ok || ExtractIconExW(path, 0, &icon, nullptr, 1) == 0 || !icon) return nullptr;
+    BITMAPINFO bi{};
+    bi.bmiHeader = {sizeof(BITMAPINFOHEADER), 32, -32, 1, 32, BI_RGB};
+    void* bits = nullptr;
+    HDC dc = CreateCompatibleDC(nullptr);
+    HBITMAP bmp = CreateDIBSection(dc, &bi, DIB_RGB_COLORS, &bits, nullptr, 0);
+    std::shared_ptr<std::vector<uint32_t>> out;
+    if (bmp) {
+        HGDIOBJ old = SelectObject(dc, bmp);
+        DrawIconEx(dc, 0, 0, icon, 32, 32, 0, nullptr, DI_NORMAL);
+        GdiFlush();
+        const uint32_t* px = static_cast<const uint32_t*>(bits);
+        out = std::make_shared<std::vector<uint32_t>>(px, px + 1024);
+        bool alpha = false;
+        for (uint32_t v : *out) alpha = alpha || (v >> 24);
+        if (!alpha) for (uint32_t& v : *out) if (v) v |= 0xFF000000;
+        SelectObject(dc, old);
+        DeleteObject(bmp);
+    }
+    DeleteDC(dc);
+    DestroyIcon(icon);
+    return out;
+}
+void WINAPI OnEvent(PEVENT_RECORD e) {
+    const USHORT id = e->EventHeader.EventDescriptor.Id;
+    const bool up = id == 10 || id == 26 || id == 42 || id == 58;
+    const bool down = id == 11 || id == 27 || id == 43 || id == 59;
+    if ((!up && !down) || e->UserDataLength < 8) return;
+    const BYTE* raw = static_cast<const BYTE*>(e->UserData);
+    const bool v4 = id == 10 || id == 11 || id == 42 || id == 43;
+    static const BYTE loop6[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
+    if (v4 && e->UserDataLength >= 12 && raw[8] == 127) return;
+    if (!v4 && e->UserDataLength >= 24 && memcmp(raw + 8, loop6, 16) == 0) return;
+    DWORD data[2];  // PID, size
+    memcpy(data, raw, sizeof(data));
+    std::lock_guard<std::mutex> lock(g_mutex);
+    (up ? g_bytes[data[0]].second : g_bytes[data[0]].first) += data[1];
+}
+
+void Stop() {
+    if (g_session) {
+        Props s = MakeProps();
+        ControlTraceW(g_session, nullptr, &s.p, EVENT_TRACE_CONTROL_STOP);
+        g_session = 0;
+    }
+    if (g_thread.joinable()) g_thread.join();
+    if (g_consumer) { CloseTrace(g_consumer); g_consumer = 0; }
+    std::lock_guard<std::mutex> lock(g_mutex);
+    g_bytes.clear();
+    g_rows.clear();
+    g_totalDown = g_totalUp = 0;
+}
+
+void Start() {
+    g_tried = true;
+    Props old = MakeProps();  // clear a session left behind by a crash
+    ControlTraceW(0, kName, &old.p, EVENT_TRACE_CONTROL_STOP);
+    Props s = MakeProps();
+    ULONG error = StartTraceW(&g_session, kName, &s.p);
+    if (error) { g_session = 0; g_error = error; return; }
+    static const GUID kProvider = {0x7DD42A49, 0x5329, 0x4832, {0x8D, 0xFD, 0x43, 0xD9, 0x79, 0x15, 0x3A, 0x88}};
+    error = EnableTraceEx2(g_session, &kProvider, EVENT_CONTROL_CODE_ENABLE_PROVIDER, 5, 0, 0, 0, nullptr);
+    if (!error) {
+        EVENT_TRACE_LOGFILEW log{};
+        log.LoggerName = const_cast<LPWSTR>(kName);
+        log.ProcessTraceMode = PROCESS_TRACE_MODE_REAL_TIME | PROCESS_TRACE_MODE_EVENT_RECORD;
+        log.EventRecordCallback = OnEvent;
+        g_consumer = OpenTraceW(&log);
+        if (g_consumer == reinterpret_cast<TRACEHANDLE>(INVALID_HANDLE_VALUE)) {
+            error = GetLastError();
+            g_consumer = 0;
+        }
+    }
+    g_error = error;
+    if (error) { Stop(); return; }
+    g_thread = std::thread([] { ProcessTrace(&g_consumer, 1, nullptr, nullptr); });
+}
+
+void Shutdown() {
+    std::lock_guard<std::mutex> control(g_control);
+    g_closed = true;
+    Stop();
+}
+
+void Tick(bool on) {
+    std::lock_guard<std::mutex> control(g_control);
+    if (g_closed) return;
+    if (!on) {
+        if (g_tried) { Stop(); g_tried = false; g_error = 0; }
+        return;
+    }
+    if (!g_tried) { Start(); g_last = GetTickCount64(); return; }
+    const ULONGLONG now = GetTickCount64();
+    if (!g_session || now - g_last < 900) return;
+    const double seconds = (now - g_last) / 1000.0;
+    g_last = now;
+
+    std::unordered_map<DWORD, std::wstring> names;
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snap != INVALID_HANDLE_VALUE) {
+        PROCESSENTRY32W pe{};
+        pe.dwSize = sizeof(pe);
+        for (BOOL ok = Process32FirstW(snap, &pe); ok; ok = Process32NextW(snap, &pe)) {
+            std::wstring name = pe.szExeFile;
+            if (name.size() > 4 && _wcsicmp(name.c_str() + name.size() - 4, L".exe") == 0) name.resize(name.size() - 4);
+            names[pe.th32ProcessID] = name;
+        }
+        CloseHandle(snap);
+    }
+
+    std::lock_guard<std::mutex> lock(g_mutex);
+    for (Row& r : g_rows) r.down = r.up = 0;
+    g_totalDown = g_totalUp = 0;
+    std::unordered_map<std::wstring, std::pair<double, double>> apps;
+    for (const auto& item : g_bytes) {
+        const auto found = names.find(item.first);
+        const std::wstring name = item.first && found != names.end() ? found->second : L"System / other";
+        apps[name].first += item.second.first / seconds;
+        apps[name].second += item.second.second / seconds;
+        if (!g_icons.count(name)) g_icons[name] = ReadIcon(item.first);
+    }
+    g_bytes.clear();
+    for (const auto& app : apps) {
+        g_totalDown += app.second.first;
+        g_totalUp += app.second.second;
+        const bool busy = app.second.first >= 1024 || app.second.second >= 1024;
+        size_t i = 0;
+        while (i < g_rows.size() && g_rows[i].name != app.first) ++i;
+        if (i == g_rows.size()) {
+            if (!busy) continue;
+            g_rows.push_back({app.first});
+        }
+        g_rows[i].icon = g_icons[app.first];
+        g_rows[i].down = app.second.first;
+        g_rows[i].up = app.second.second;
+        if (busy) g_rows[i].active = now;
+    }
+    for (size_t i = g_rows.size(); i-- > 0;)
+        if (now - g_rows[i].active > 10000) g_rows.erase(g_rows.begin() + i);
+    std::sort(g_rows.begin(), g_rows.end(), [](const Row& a, const Row& b) {
+        return a.down != b.down ? a.down > b.down : a.up > b.up;
+    });
+    if (g_rows.size() > 10) g_rows.resize(10);
+}
+}  // namespace NetStats
+bool AirQualityTabOn(const Settings& settings) { return settings.weather && settings.airQuality; }
+
+std::vector<int> OrderedTabs(const Settings& settings, bool mediaView) {
+    const bool on[kIslandTabCount] = {
+        true, settings.calendarTab, settings.weather, AirQualityTabOn(settings), settings.transfers,
+        settings.hardwareMonitorModule, settings.fileTrayModule, settings.clipboardTab, settings.bluetoothTab,
+        mediaView && settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed),
+        settings.screenTimeTab, settings.networkTab};
+    std::vector<int> tabs;
+    auto add = [&](int tab) {
+        if (on[tab] && std::find(tabs.begin(), tabs.end(), tab) == tabs.end()) tabs.push_back(tab);
+    };
+    if (settings.lyricsPinnedFirst) add(kIslandTabLyrics);
+    for (int tab : settings.tabOrder) add(tab);
+    for (int tab : {kIslandTabHome, kIslandTabCalendar, kIslandTabWeather, kIslandTabAir, kIslandTabHardware,
+                    kIslandTabFiles, kIslandTabTransfers, kIslandTabClipboard, kIslandTabBluetooth, kIslandTabScreenTime, kIslandTabNetwork, kIslandTabLyrics}) add(tab);
+    return tabs;
+}
+
+int TabPosition(const Settings& settings, int tab, bool mediaView) {
+    const std::vector<int> tabs = OrderedTabs(settings, mediaView);
+    const auto it = std::find(tabs.begin(), tabs.end(), tab);
+    return it == tabs.end() ? -1 : static_cast<int>(it - tabs.begin());
+}
+
+bool LyricsTabShowing() { return g_lyricsTabAvailable.load(std::memory_order_relaxed); }
+
 int ActiveTabCount(const Settings& settings) {
-    int count = PrimaryAndCalendarCount(settings);
-    if (settings.weather) ++count;
-    if (settings.weather && settings.airQuality) ++count;
-    if (settings.transfers) ++count;
-    if (settings.hardwareMonitorModule) ++count;
-    if (settings.fileTrayModule) ++count;
-    if (settings.clipboardTab) ++count;
-    if (settings.bluetoothTab) ++count;
-    if (settings.lyrics && g_lyricsTabAvailable.load(std::memory_order_relaxed)) ++count;
-    return count;
+    return static_cast<int>(OrderedTabs(settings, LyricsTabShowing()).size());
 }
 
 int NormalizedTabIndex(const Settings& settings) {
@@ -10036,56 +11076,12 @@ int NormalizedTabIndex(const Settings& settings) {
     return ((raw % total) + total) % total;
 }
 
-// Tab order is always: primary, calendar?, weather?, air quality?, transfers?, hardware?, file tray?, ...
-// The expensive GPU / network counters are only sampled while the hardware card
-// is actually on screen, so that check needs the card's real index rather than
-// assuming it is the last tab -- which stopped being true once the File Tray
-// was added after it.
-// With "Pin lyrics as first tab" on (and a Lyrics tab present), the media view's
-// order is: lyrics, media, calendar, ... so the media tab and every tab after it
-// sit one position later. Returns the media tab's index: 0 normally, 1 when pinned.
-int MediaTabIndex(const Settings& settings) {
-    return (settings.lyricsPinnedFirst && settings.lyrics &&
-            g_lyricsTabAvailable.load(std::memory_order_relaxed)) ? 1 : 0;
-}
-
-// Weather comes right after the calendar, then Air Quality.
-// In the idle view (no media) the tab list never has a pinned Lyrics tab in front.
-int WeatherTabIndexIn(const Settings& settings, bool mediaView) {
-    return settings.weather ? PrimaryAndCalendarCount(settings) + (mediaView ? MediaTabIndex(settings) : 0) : -1;
-}
-
-bool AirQualityTabOn(const Settings& settings) { return settings.weather && settings.airQuality; }
-
-// Transfers comes right after Air quality.
-int TransfersTabIndexIn(const Settings& settings, bool mediaView) {
-    if (!settings.transfers) return -1;
-    return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (mediaView ? MediaTabIndex(settings) : 0);
-}
-
-int HardwareMonitorTabIndex(const Settings& settings) {
-    if (!settings.hardwareMonitorModule) {
-        return -1;
-    }
-    return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) + MediaTabIndex(settings);
-}
-
-int FileTrayTabIndex(const Settings& settings) {
-    if (!settings.fileTrayModule) {
-        return -1;
-    }
-    return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
-           (settings.hardwareMonitorModule ? 1 : 0) + MediaTabIndex(settings);
-}
-
-// The Clipboard tab comes right after the File Tray.
-int ClipboardTabIndex(const Settings& settings) {
-    if (!settings.clipboardTab) {
-        return -1;
-    }
-    return PrimaryAndCalendarCount(settings) + (settings.weather ? 1 : 0) + (AirQualityTabOn(settings) ? 1 : 0) + (settings.transfers ? 1 : 0) +
-           (settings.hardwareMonitorModule ? 1 : 0) + (settings.fileTrayModule ? 1 : 0) + MediaTabIndex(settings);
-}
+int MediaTabIndex(const Settings& settings) { return TabPosition(settings, kIslandTabHome, LyricsTabShowing()); }
+int WeatherTabIndexIn(const Settings& settings, bool mediaView) { return TabPosition(settings, kIslandTabWeather, mediaView); }
+int TransfersTabIndexIn(const Settings& settings, bool mediaView) { return TabPosition(settings, kIslandTabTransfers, mediaView); }
+int HardwareMonitorTabIndex(const Settings& settings) { return TabPosition(settings, kIslandTabHardware, LyricsTabShowing()); }
+int FileTrayTabIndex(const Settings& settings) { return TabPosition(settings, kIslandTabFiles, LyricsTabShowing()); }
+int ClipboardTabIndex(const Settings& settings) { return TabPosition(settings, kIslandTabClipboard, LyricsTabShowing()); }
 
 // ── what the Transfers card's icons do ───────────────────────────────────────
 // File Explorer with the file selected (its folder when the file isn't there under that name, yet or any more).
@@ -10363,6 +11359,11 @@ bool HandleTransfersClick(float x, float y) {
     return false;
 }
 
+int RestingTabIndex(const Settings& settings, bool mediaView, int fallback) {
+    if (!g_rememberLastTab.load()) return fallback;
+    const int position = TabPosition(settings, g_lastTab.load(), mediaView);
+    return position >= 0 ? position : fallback;
+}
 // Moves the dashboard one tab (+1 = next, -1 = previous). Clamped at both ends:
 // pushing past the first or last tab is ignored completely (no wrap, no bounce),
 // so a free-spinning wheel or touchpad inertia can never make the edge tabs twitch.
@@ -10374,6 +11375,8 @@ void StepIdleTab(int direction) {
         return;
     }
     g_idleTab = next;
+    const std::vector<int> tabs = OrderedTabs(settings, LyricsTabShowing());
+    if (next < static_cast<int>(tabs.size())) g_lastTab = tabs[next];
     g_layoutDirty = true;
 }
 
@@ -11811,6 +12814,18 @@ void LoadSettings() {
     next.bluetoothIndicator = Wh_GetIntSetting(L"Modules.BluetoothIndicator") != 0;
     next.bluetoothShowBattery = Wh_GetIntSetting(L"Modules.BluetoothShowBattery") != 0;
     next.bluetoothTab = Wh_GetIntSetting(L"Modules.BluetoothTab") != 0;
+    {
+        const std::wstring ns = GetStringSettingCopy(L"Modules.NetworkStyle");
+        next.networkStyle = EqualsNoCase(ns, L"spotlight") ? 1 : EqualsNoCase(ns, L"split") ? 2 : 0;
+    }
+    next.networkTab = Wh_GetIntSetting(L"Modules.NetworkTab") != 0;
+    next.screenTimeTab = Wh_GetIntSetting(L"Modules.ScreenTimeTab") != 0;
+    {
+        const std::wstring st = GetStringSettingCopy(L"Modules.ScreenTimeStyle");
+        next.screenTimeStyle = EqualsNoCase(st, L"ring") ? 0 : EqualsNoCase(st, L"big") ? 2 : EqualsNoCase(st, L"stacked") ? 3 : 1;
+    }
+    next.screenTimeMaxApps = std::clamp(static_cast<int>(Wh_GetIntSetting(L"Modules.ScreenTimeMaxApps")), 3, 10);
+    next.screenTimeKeepDays = std::clamp(static_cast<int>(Wh_GetIntSetting(L"Modules.ScreenTimeKeepDays")), 7, 730);
     next.clipboardTab = Wh_GetIntSetting(L"Modules.ClipboardTab") != 0;
     next.bluetoothLowBattery = Wh_GetIntSetting(L"Modules.BluetoothLowBattery") != 0;
     next.notificationBanners = Wh_GetIntSetting(L"Modules.NotificationBanners") != 0;
@@ -11937,6 +12952,8 @@ void LoadSettings() {
     next.weather = Wh_GetIntSetting(L"Modules.Weather") != 0;
     next.weatherInPill = Wh_GetIntSetting(L"Modules.WeatherInPill") != 0;
     next.calendarTab = Wh_GetIntSetting(L"Modules.CalendarTab") != 0;
+    next.tabOrder = ParseTabOrder(GetStringSettingCopy(L"Appearance.TabOrder"));
+    g_rememberLastTab = Wh_GetIntSetting(L"Appearance.RememberLastTab") != 0;
     next.clockDesign = Wh_GetIntSetting(L"Modules.ClockDesign") != 0;
     next.weatherCity = GetStringSettingWithFallback(L"Modules.WeatherCity", L"Weather.WeatherCity", L"CalendarWeather.WeatherCity");
     next.weatherFahrenheit = Wh_GetIntSetting(L"Modules.WeatherFahrenheit") != 0;
@@ -11999,6 +13016,14 @@ void LoadSettings() {
     const std::wstring hideSec = GetStringSettingWithFallback(L"Behavior.AutoHideIdleSeconds", L"Appearance.AutoHideIdleSeconds");
     next.autoHideIdleSeconds = hideSec.empty() ? 0 : _wtoi(hideSec.c_str());
     next.unhideOnHover = Wh_GetIntSetting(L"Behavior.UnhideOnHover") != 0;
+    {
+        const std::wstring style = GetStringSettingCopy(L"Behavior.IdleCompanionStyle");
+        next.idleCompanionStyle = EqualsNoCase(style, L"eyes") ? 1 : EqualsNoCase(style, L"ghost") ? 2
+                                  : EqualsNoCase(style, L"cat") ? 3 : 0;
+        const int secs = _wtoi(GetStringSettingCopy(L"Behavior.IdleCompanionSeconds").c_str());
+        next.idleCompanionSeconds = secs > 0 ? secs : 60;
+        next.idleCompanionInStrip = Wh_GetIntSetting(L"Behavior.IdleCompanionInStrip") != 0;
+    }
     next.alwaysOnTop = Wh_GetIntSetting(L"Behavior.AlwaysOnTop") != 0;
     const int localExpandOnHover = Wh_GetIntValue(L"ExpandOnHoverOverride", -1);
     next.expandOnHover = localExpandOnHover >= 0 ? (localExpandOnHover != 0) : (Wh_GetIntSetting(L"Behavior.ExpandOnHover") != 0);
@@ -12054,6 +13079,10 @@ void LoadSettings() {
             stripOverride = -1;
         }
         next.stripMode = stripOverride >= 0 ? (stripOverride != 0) : (stripSetting != 0);
+
+        const std::wstring stripStyle = GetStringSettingCopy(L"Appearance.StripStyle");
+        next.stripStyle = EqualsNoCase(stripStyle, L"line") ? 1 : EqualsNoCase(stripStyle, L"notch") ? 2
+                        : EqualsNoCase(stripStyle, L"dot") ? 3 : 0;
 
         const std::wstring stripSens = GetStringSettingCopy(L"Appearance.StripSensitivity");
         if (EqualsNoCase(stripSens, L"minimum")) {
@@ -12194,6 +13223,10 @@ void LoadSettings() {
     next.autoHideFullscreen = Wh_GetIntSetting(L"Behavior.AutoHideFullscreen") != 0;
     LoadHiddenAppsSetting();
     next.hardwareMonitorModule = Wh_GetIntSetting(L"Modules.HardwareMonitorModule") != 0;
+    {
+        const std::wstring hw = GetStringSettingCopy(L"Modules.HardwareMonitorStyle");
+        next.hardwareMonitorStyle = EqualsNoCase(hw, L"rings") ? 1 : EqualsNoCase(hw, L"sparklines") ? 2 : 0;
+    }
     const std::wstring borderModeStr = GetStringSettingCopy(L"Themes.ContourBorderMode");
     if (EqualsNoCase(borderModeStr, L"borderless")) {
         next.contourBorderMode = ContourBorderMode::Borderless;
@@ -12911,6 +13944,13 @@ inline bool UsesFixedStage(const Settings&) {
     return true;
 }
 
+float StripNotchLift(const Settings& settings, const StageLayout& stage, float height) {
+    if (!settings.stripMode || settings.stripStyle != 2 || IsBottomPosition(settings.position)) return 0.0f;
+    const float scale = std::max(0.05f, settings.sizeScale);
+    const float resting = 1.0f - Clamp((height / scale - StripModeLayout::Height(2)) / 20.0f, 0.0f, 1.0f);
+    const float gap = static_cast<float>(stage.origin.y - GetAnchorWorkRect().top) + stage.pillTop;
+    return Clamp(gap, 0.0f, std::max(0.0f, stage.pillTop)) * resting;
+}
 StageLayout ComputeStageLayout(const Settings& settings, float pillW, float pillH) {
     StageLayout s;
     const bool flushTop = settings.notchStyle || settings.borderMergedMode;
@@ -14541,7 +15581,7 @@ DWORD WINAPI MediaThreadProc(void*) {
             if (isDifferentTrack) {
                 next.titleChangedAt = NowSeconds();
                 trackJustChanged = true;
-                if (!g_pinnedExpanded.load()) g_idleTab = 0;
+                if (!g_pinnedExpanded.load() && !g_rememberLastTab.load()) g_idleTab = 0;
             }
 
             if (!next.sourceIcon &&
@@ -18598,6 +19638,110 @@ void UnbindMicEndpoint() {
     g_micEndpointStale = true;
 }
 
+// Hottest ACPI thermal zone: needs no driver or admin, but is not a per-core reading.
+int ReadCpuTemp() {
+    static PDH_HQUERY query = nullptr;
+    static PDH_HCOUNTER counter = nullptr;
+    if (!query) {
+        if (PdhOpenQueryW(nullptr, 0, &query) != ERROR_SUCCESS) return -1;
+        PdhAddEnglishCounterW(query, L"\\Thermal Zone Information(*)\\High Precision Temperature", 0, &counter);
+    }
+    if (PdhCollectQueryData(query) != ERROR_SUCCESS) return -1;
+    DWORD size = 0, count = 0;
+    if (PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &size, &count, nullptr) != PDH_MORE_DATA) return -1;
+    std::vector<BYTE> buffer(size);
+    auto items = reinterpret_cast<PDH_FMT_COUNTERVALUE_ITEM_W*>(buffer.data());
+    if (PdhGetFormattedCounterArrayW(counter, PDH_FMT_DOUBLE, &size, &count, items) != ERROR_SUCCESS) return -1;
+    int best = -1;
+    for (DWORD i = 0; i < count; ++i) {
+        const int c = static_cast<int>(items[i].FmtValue.doubleValue / 10.0 - 273.15);
+        if (c > 0 && c < 120) best = std::max(best, c);
+    }
+    return best;
+}
+int ReadGpuTemp() {
+    struct Info { UINT handle; LUID luid; ULONG sources; BOOL precise; };
+    struct Enum { ULONG count; Info* adapters; };
+    struct Query { UINT handle; int type; void* data; UINT size; };
+    struct Perf {
+        UINT32 index; ULONGLONG memFreq, maxMemFreq, maxMemFreqOC, memBandwidth, pcieBandwidth;
+        ULONG fanRpm, power, temperature; UCHAR powerState;
+    };
+    using EnumFn = LONG(WINAPI*)(Enum*);
+    using QueryFn = LONG(WINAPI*)(Query*);
+    using CloseFn = LONG(WINAPI*)(UINT*);
+    HMODULE gdi = GetModuleHandleW(L"gdi32.dll");
+    if (!gdi) return -1;
+    auto enumerate = reinterpret_cast<EnumFn>(GetProcAddress(gdi, "D3DKMTEnumAdapters2"));
+    auto query = reinterpret_cast<QueryFn>(GetProcAddress(gdi, "D3DKMTQueryAdapterInfo"));
+    auto close = reinterpret_cast<CloseFn>(GetProcAddress(gdi, "D3DKMTCloseAdapter"));
+    if (!enumerate || !query || !close) return -1;
+
+    Info adapters[16] = {};
+    Enum list{16, adapters};
+    if (enumerate(&list) != 0) return -1;
+    int best = -1;
+    for (ULONG i = 0; i < list.count; ++i) {
+        Perf perf{};
+        Query q{adapters[i].handle, 62 /* adapter perf data */, &perf, sizeof(perf)};
+        if (query(&q) == 0 && perf.temperature > 0)
+            best = std::max(best, static_cast<int>(perf.temperature / 10));
+        close(&adapters[i].handle);
+    }
+    return best;
+}
+
+int ReadDiskTemp() {
+    int best = -1;
+    for (int d = 0; d < 4; ++d) {
+        wchar_t path[32];
+        swprintf_s(path, L"\\\\.\\PhysicalDrive%d", d);
+        HANDLE h = CreateFileW(path, 0, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING, 0, nullptr);
+        if (h == INVALID_HANDLE_VALUE) continue;
+        STORAGE_PROPERTY_QUERY q{};
+        q.PropertyId = static_cast<STORAGE_PROPERTY_ID>(52);  // device temperature
+        q.QueryType = PropertyStandardQuery;
+        BYTE out[512] = {};
+        DWORD got = 0;
+        if (DeviceIoControl(h, IOCTL_STORAGE_QUERY_PROPERTY, &q, sizeof(q), out, sizeof(out), &got, nullptr) && got >= 28) {
+            const WORD count = *reinterpret_cast<WORD*>(out + 12);
+            const SHORT temp = *reinterpret_cast<SHORT*>(out + 26);
+            if (count && temp > 0 && temp < 120) best = std::max(best, static_cast<int>(temp));
+        }
+        CloseHandle(h);
+    }
+    return best;
+}
+
+void PushHistory(SystemSnapshot& s) {
+    const float values[7] = {
+        static_cast<float>(s.cpuPercent), static_cast<float>(s.memoryPercent),
+        static_cast<float>(s.gpuPercent), static_cast<float>(100 - s.diskFreePercent),
+        s.diskReadKBs, s.diskWriteKBs, static_cast<float>(s.diskActivePercent)};
+    for (int i = 0; i < 7; ++i) {
+        std::memmove(s.history[i], s.history[i] + 1, 39 * sizeof(float));
+        s.history[i][39] = std::max(0.0f, values[i]);
+    }
+}
+
+void SampleDiskIo(SystemSnapshot& s) {
+    static PDH_HQUERY query = nullptr;
+    static PDH_HCOUNTER readC = nullptr, writeC = nullptr, idleC = nullptr;
+    if (!query) {
+        if (PdhOpenQueryW(nullptr, 0, &query) != ERROR_SUCCESS) return;
+        PdhAddEnglishCounterW(query, L"\\PhysicalDisk(_Total)\\Disk Read Bytes/sec", 0, &readC);
+        PdhAddEnglishCounterW(query, L"\\PhysicalDisk(_Total)\\Disk Write Bytes/sec", 0, &writeC);
+        PdhAddEnglishCounterW(query, L"\\PhysicalDisk(_Total)\\% Idle Time", 0, &idleC);
+    }
+    if (PdhCollectQueryData(query) != ERROR_SUCCESS) return;
+    PDH_FMT_COUNTERVALUE v{};
+    if (PdhGetFormattedCounterValue(readC, PDH_FMT_DOUBLE, nullptr, &v) == ERROR_SUCCESS)
+        s.diskReadKBs = static_cast<float>(v.doubleValue / 1024.0);
+    if (PdhGetFormattedCounterValue(writeC, PDH_FMT_DOUBLE, nullptr, &v) == ERROR_SUCCESS)
+        s.diskWriteKBs = static_cast<float>(v.doubleValue / 1024.0);
+    if (PdhGetFormattedCounterValue(idleC, PDH_FMT_DOUBLE, nullptr, &v) == ERROR_SUCCESS)
+        s.diskActivePercent = ClampInt(static_cast<int>(100.0 - v.doubleValue), 0, 100);
+}
 void UpdateSystemSnapshot(bool includeGpuStats, bool includeNetStats) {
     SystemSnapshot next;
     {
@@ -18613,6 +19757,10 @@ void UpdateSystemSnapshot(bool includeGpuStats, bool includeNetStats) {
     // value forward (already done via `next = g_state.system` above).
     if (includeGpuStats) {
         next.gpuPercent = GetGpuUsage();
+        SampleDiskIo(next);
+        next.cpuTempC = ReadCpuTemp();
+        next.gpuTempC = ReadGpuTemp();
+        next.diskTempC = ReadDiskTemp();
     }
     if (includeNetStats) {
         GetNetworkUsage(next.netUpMbps, next.netDownMbps);
@@ -18682,6 +19830,8 @@ void UpdateSystemSnapshot(bool includeGpuStats, bool includeNetStats) {
         g_prevKernelTime = kernel;
         g_prevUserTime = user;
     }
+
+    if (includeGpuStats) PushHistory(next);
 
     std::lock_guard lock(g_stateMutex);
     // Volume is owned by ApplyVolumeReading and may have moved since `next` was copied.
@@ -23145,7 +24295,7 @@ class Renderer {
         const int pixelHeight = stage.height;
 
         const bool flushTop = settings.notchStyle || settings.borderMergedMode;
-        const float top = stage.pillTop + (flushTop ? std::max(0.0f, nudge) : nudge);
+        const float top = stage.pillTop + (flushTop ? std::max(0.0f, nudge) : nudge) - StripNotchLift(settings, stage, height);
         const float left = stage.pillLeft;
 
         const BYTE alpha = static_cast<BYTE>(Clamp(settings.pillOpacity, 0.35f, 1.0f) * 255.0f);
@@ -24207,13 +25357,21 @@ class Renderer {
         SetPersistentBrush(raisedStrongBrush_, t.raisedStrong);
     }
 
-    void DrawPill(const SharedState& state, const Settings& settings, const Activity& activity,
+    void DrawPill(const SharedState& state, const Settings& baseSettings, const Activity& activity,
                   D2D1_RECT_F rect, float scale, double now) {
         const float cx = (rect.left + rect.right) * 0.5f;
         const float cy = (rect.top + rect.bottom) * 0.5f;
         const float w = (rect.right - rect.left) * scale;
         const float h = (rect.bottom - rect.top) * scale;
         rect = D2D1::RectF(cx - w * 0.5f, cy - h * 0.5f, cx + w * 0.5f, cy + h * 0.5f);
+
+        std::optional<Settings> stripShape;
+        if (baseSettings.stripMode && (baseSettings.stripStyle == 2 || baseSettings.stripStyle == 3) &&
+            h / std::max(0.05f, baseSettings.sizeScale) < StripModeLayout::Height(baseSettings.stripStyle) + 8.0f) {
+            stripShape = baseSettings;
+            stripShape->notchStyle = baseSettings.stripStyle == 2 && !IsBottomPosition(baseSettings.position);
+        }
+        const Settings& settings = stripShape ? *stripShape : baseSettings;
 
         float radius = settings.w11Style ? 8.0f * settings.sizeScale : (rect.bottom - rect.top) * 0.5f;
         if (settings.notchStyle) {
@@ -24327,7 +25485,10 @@ class Renderer {
                 break;
             case IslandKind::Idle:
             default:
-                DrawIdleDashboard(state, unscaledRect, settings, now);
+                if (IdleCompanion::Visible())
+                    IdleCompanion::Draw(IdleCompanion::Target(target_), unscaledRect, now);
+                else
+                    DrawIdleDashboard(state, unscaledRect, settings, now);
                 break;
         }
 
@@ -24571,8 +25732,24 @@ class Renderer {
         float r = std::min({radius, (rect.right - rect.left) * 0.5f, (rect.bottom - rect.top) * 0.5f});
         if (r < 0.0f) r = 0.0f;
 
-        sink->BeginFigure(D2D1::Point2F(rect.left, rect.top), D2D1_FIGURE_BEGIN_FILLED);
-        sink->AddLine(D2D1::Point2F(rect.right, rect.top));
+        // Small notch strip: concave shoulders that fade out as the island grows.
+        float notchFlare = 0.0f;
+        const auto current = CurrentSettings();
+        if (current->stripMode && current->stripStyle == 2) {
+            const float scale = std::max(0.05f, current->sizeScale);
+            const float height = rect.bottom - rect.top;
+            const float fade = 1.0f - Clamp((height / scale - StripModeLayout::Height(2)) / 8.0f, 0.0f, 1.0f);
+            notchFlare = std::max(0.0f, std::min(6.0f * scale, height - r)) * fade;
+        }
+
+        sink->BeginFigure(D2D1::Point2F(rect.left - notchFlare, rect.top), D2D1_FIGURE_BEGIN_FILLED);
+        sink->AddLine(D2D1::Point2F(rect.right + notchFlare, rect.top));
+        if (notchFlare > 0.0f) {
+            sink->AddArc(D2D1::ArcSegment(
+                D2D1::Point2F(rect.right, rect.top + notchFlare),
+                D2D1::SizeF(notchFlare, notchFlare), 0.0f,
+                D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
+        }
         sink->AddLine(D2D1::Point2F(rect.right, rect.bottom - r));
         if (r > 0.0f) {
             sink->AddArc(D2D1::ArcSegment(
@@ -24586,6 +25763,13 @@ class Renderer {
                 D2D1_SWEEP_DIRECTION_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
         } else {
             sink->AddLine(D2D1::Point2F(rect.left, rect.bottom));
+        }
+        if (notchFlare > 0.0f) {
+            sink->AddLine(D2D1::Point2F(rect.left, rect.top + notchFlare));
+            sink->AddArc(D2D1::ArcSegment(
+                D2D1::Point2F(rect.left - notchFlare, rect.top),
+                D2D1::SizeF(notchFlare, notchFlare), 0.0f,
+                D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL));
         }
         sink->EndFigure(D2D1_FIGURE_END_CLOSED);
         sink->Close();
@@ -26470,6 +27654,356 @@ class Renderer {
     }
 
     // Bluetooth tab: every connected device with the battery Windows reports, in the File Tray's row style.
+    static std::wstring StDuration(double s) {
+        const int m = static_cast<int>(s / 60); if (s > 0 && m == 0) return L"<1m";
+        wchar_t b[32];
+        if (m >= 60) swprintf_s(b, L"%dh %02dm", m / 60, m % 60);
+        else swprintf_s(b, L"%dm", m);
+        return b;
+    }
+
+    void StText(IDWriteTextFormat* f, const std::wstring& s, D2D1_RECT_F r, DWRITE_TEXT_ALIGNMENT a, float alpha) {
+        if (!f) return;
+        const auto old = f->GetTextAlignment();
+        f->SetTextAlignment(a);
+        textBrush_->SetOpacity(alpha);
+        target_->DrawTextW(s.c_str(), static_cast<UINT32>(s.size()), f, r, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        f->SetTextAlignment(old);
+    }
+
+    D2D1_COLOR_F StColor(size_t i) {
+        const D2D1_COLOR_F c[] = {material_.accent, D2D1::ColorF(0x1D9E75), D2D1::ColorF(0xD85A30),
+                                  D2D1::ColorF(0xD4A017), D2D1::ColorF(0xD4537E), D2D1::ColorF(0x888888)};
+        return c[i % 6];
+    }
+
+    void DrawScreenTimeDashboard(const SharedState&, D2D1_RECT_F rect, const Settings& settings, float scale) {
+        using namespace ScreenTime;
+        std::lock_guard<std::mutex> lock(g_ui.mutex);
+        g_ui.hits.clear();
+        g_ui.drag = D2D1::RectF();
+        g_ui.drawnAt = GetTickCount64();
+        g_ui.cx = (rect.left + rect.right) * 0.5f;
+        g_ui.cy = (rect.top + rect.bottom) * 0.5f;
+        g_ui.zoom = std::max(0.05f, static_cast<float>(settings.sizeScale));
+
+        ComPtr<ID2D1SolidColorBrush> brush;
+        if (FAILED(target_->CreateSolidColorBrush(material_.accent, &brush))) return;
+
+        const float s = scale, L = rect.left + 18 * s, R = rect.right - 30 * s;
+        const float top = rect.top + 16 * s, bodyTop = top + 28 * s, bottom = rect.bottom - 12 * s;
+        const auto LEAD = DWRITE_TEXT_ALIGNMENT_LEADING, MID = DWRITE_TEXT_ALIGNMENT_CENTER, END = DWRITE_TEXT_ALIGNMENT_TRAILING;
+        IDWriteTextFormat* small_ = smallTextFormat_.Get();
+        const time_t now = time(nullptr);
+        double total = 0;
+
+        auto button = [&](const std::wstring& label, D2D1_RECT_F r, int action, int arg, bool on) {
+            DrawCard(r, 9.0f * s, on); StText(small_, label, r, MID, on ? 1.0f : 0.7f);
+            g_ui.hits.push_back({r, action, arg});
+        };
+
+        // Period n steps back: day for week/month, calendar month for year.
+        auto period = [&](int n, int& from, int& to, std::wstring& label) {
+            tm d{};
+            localtime_s(&d, &now);
+            d.tm_hour = 12;
+            d.tm_isdst = -1;
+            const bool monthly = g_ui.range == 2;
+            if (monthly) { d.tm_mday = 1; d.tm_mon -= n; } else d.tm_mday -= n;
+            mktime(&d);
+            const int key = (d.tm_year + 1900) * 10000 + (d.tm_mon + 1) * 100 + d.tm_mday;
+            from = key;
+            to = monthly ? key + 30 : key;
+            wchar_t b[24] = {};
+            wcsftime(b, 24, monthly ? L"%b" : g_ui.range == 1 ? L"%d" : L"%a", &d);
+            label = b;
+        };
+
+        if (g_ui.view == 1) {  // history chart
+            button(L"<", D2D1::RectF(L, top, L + 20 * s, top + 20 * s), 2, 0, true);
+            const wchar_t* names[] = {L"Week", L"Month", L"Year"};
+            for (int i = 0; i < 3; ++i)
+                button(names[i], D2D1::RectF(R - (3 - i) * 50 * s, top, R - (2 - i) * 50 * s, top + 20 * s), 3, i, g_ui.range == i);
+
+            const int count = g_ui.range == 0 ? 7 : g_ui.range == 1 ? 30 : 12;
+            const int back = static_cast<int>(g_ui.pan);
+            std::vector<double> values(count);
+            std::vector<std::wstring> labels(count);
+            double peak = 60;
+            for (int i = 0; i < count; ++i) {
+                int from, to;
+                period(back + count - 1 - i, from, to, labels[i]);
+                Sum(from, to, &values[i]);
+                peak = std::max(peak, values[i]);
+            }
+            g_ui.drag = D2D1::RectF(L, bodyTop, R, bottom);
+            const float slot = (R - L) / count, base = bottom - 16 * s;
+            g_ui.slot = slot;
+            brush->SetColor(material_.accent);
+            for (int i = 0; i < count; ++i) {
+                const float x = L + i * slot, h = std::max(2.0f * s, static_cast<float>(values[i] / peak) * (base - bodyTop - 16 * s));
+                brush->SetOpacity(values[i] > 0 ? 1.0f : 0.25f);
+                if (g_ui.range == 0)
+                    StText(small_, StDuration(values[i]), D2D1::RectF(x - 4 * s, base - h - 16 * s, x + slot + 4 * s, base - h), MID, .7f);
+                target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x + slot * .18f, base - h, x + slot * .82f, base), 2 * s, 2 * s), brush.Get());
+                if (g_ui.range != 1 || i % 5 == 4)
+                    StText(small_, labels[i], D2D1::RectF(x - slot, base + 2 * s, x + slot * 2, bottom + 4 * s), MID, .6f);
+                g_ui.hits.push_back({D2D1::RectF(x, bodyTop, x + slot, bottom), 4, back + count - 1 - i});
+            }
+            return;
+        }
+
+        int from, to;
+        std::wstring title = L"Today";
+        if (g_ui.view == 2) {
+            period(g_ui.picked, from, to, title);
+            title += L" " + std::to_wstring(g_ui.range == 2 ? from / 10000 : from % 10000 / 100 * 100 + from % 100);
+            if (g_ui.range != 2) title = std::to_wstring(from % 100) + L"/" + std::to_wstring(from / 100 % 100);
+        } else {
+            from = to = DayKey(now);
+        }
+        Rows rows = Sum(from, to, &total);
+        const size_t maxApps = static_cast<size_t>(settings.screenTimeMaxApps);
+        if (rows.size() > maxApps) {
+            double other = 0;
+            for (size_t i = maxApps; i < rows.size(); ++i) other += rows[i].second;
+            rows.resize(maxApps);
+            rows.push_back({L"Other", other});
+        }
+        for (auto& row : rows) {
+            const size_t dot = row.first.rfind(L'.');
+            if (dot != std::wstring::npos) row.first.resize(dot);
+        }
+
+        if (g_ui.view == 2) {
+            button(L"<", D2D1::RectF(L, top, L + 20 * s, top + 20 * s), 2, 0, true);
+            StText(small_, title, D2D1::RectF(L + 26 * s, top, R, top + 20 * s), LEAD, .95f);
+        } else {
+            StText(small_, title, D2D1::RectF(L, top, L + 80 * s, top + 20 * s), LEAD, .95f);
+            button(L"History >", D2D1::RectF(L + 80 * s, top, L + 160 * s, top + 20 * s), 1, 0, false);
+        }
+        StText(small_, StDuration(total), D2D1::RectF(R - 100 * s, top, R, top + 20 * s), END, .95f);
+
+        if (rows.empty()) {
+            StText(small_, L"Nothing tracked yet", D2D1::RectF(L, bodyTop + 20 * s, R, bottom), MID, .6f);
+            return;
+        }
+
+        const int style = g_ui.view == 2 ? 1 : settings.screenTimeStyle;  // 0 ring, 1 bars, 2 big, 3 stacked
+        if (style == 2) {
+            StText(timeDashboardFormat_.Get(), StDuration(total), D2D1::RectF(L, bodyTop, R, bottom - 24 * s), MID, 1.0f);
+            StText(small_, L"Most used: " + rows[0].first + L", " + StDuration(rows[0].second),
+                   D2D1::RectF(L, bottom - 20 * s, R, bottom), MID, .8f);
+            return;
+        }
+
+        D2D1_RECT_F list = D2D1::RectF(L, bodyTop, R, bottom);
+        if (style == 0) {
+            const float radius = std::min((bottom - bodyTop) * .5f - 8 * s, 46 * s);
+            const D2D1_POINT_2F c = D2D1::Point2F(L + radius + 8 * s, (bodyTop + bottom) * .5f);
+            ComPtr<ID2D1Factory> factory;
+            target_->GetFactory(&factory);
+            float angle = -1.5708f;
+            for (size_t i = 0; i < rows.size(); ++i) {
+                const float sweep = static_cast<float>(rows[i].second / std::max(total, 1.0)) * 6.2832f;
+                ComPtr<ID2D1PathGeometry> path;
+                ComPtr<ID2D1GeometrySink> sink;
+                if (FAILED(factory->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) break;
+                auto at = [&](float a) { return D2D1::Point2F(c.x + radius * cosf(a), c.y + radius * sinf(a)); };
+                const float gap = sweep > 0.12f ? 0.07f : 0.0f; sink->BeginFigure(at(angle + gap / 2), D2D1_FIGURE_BEGIN_HOLLOW);
+                for (int k = 1; k <= 24; ++k) sink->AddLine(at(angle + gap / 2 + (sweep - gap) * k / 24));
+                sink->EndFigure(D2D1_FIGURE_END_OPEN);
+                sink->Close();
+                brush->SetColor(StColor(i));
+                target_->DrawGeometry(path.Get(), brush.Get(), 11 * s);
+                angle += sweep;
+            }
+            StText(small_, StDuration(total), D2D1::RectF(c.x - radius, c.y - 9 * s, c.x + radius, c.y + 9 * s), MID, 1.0f); list.left = c.x + radius + 20 * s;
+        } else if (style == 3) {
+            float x = L;
+            for (size_t i = 0; i < rows.size(); ++i) {
+                const float w = static_cast<float>(rows[i].second / std::max(total, 1.0)) * (R - L);
+                brush->SetColor(StColor(i));
+                target_->FillRectangle(D2D1::RectF(x, bodyTop, x + std::max(0.0f, w - 1), bodyTop + 14 * s), brush.Get());
+                x += w;
+            }
+            list.top += 22 * s;
+        }
+
+        const float rowH = (style == 1 ? 26.0f : 19.0f) * s;
+        g_ui.drag = list;
+        g_ui.maxScroll = std::max(0.0f, rows.size() * rowH - (list.bottom - list.top));
+        g_ui.scroll = Clamp(g_ui.scroll, 0.0f, g_ui.maxScroll);
+        target_->PushAxisAlignedClip(list, D2D1_ANTIALIAS_MODE_ALIASED);
+        for (size_t i = 0; i < rows.size(); ++i) {
+            const float y = list.top + i * rowH - g_ui.scroll; if (style != 1) DrawCard(D2D1::RectF(list.left, y, list.right, y + rowH - 2 * s), 6 * s);
+            float x = list.left;
+            brush->SetColor(style == 1 ? material_.accent : StColor(i));
+            if (style != 1) {
+                target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x + 10 * s, y + 9 * s), 3.5f * s, 3.5f * s), brush.Get()); x += 8 * s;
+                x += 14 * s;
+            } else {
+                const float w = static_cast<float>(rows[i].second / std::max(rows[0].second, 1.0)) * (list.right - x);
+                DrawAccentTrack(D2D1::RectF(x, y + 19 * s, list.right, y + 23 * s), w / (list.right - x), 2 * s);
+            }
+            StText(small_, rows[i].first, D2D1::RectF(x, y, list.right - 70 * s, y + 18 * s), LEAD, .92f);
+            StText(small_, StDuration(rows[i].second), D2D1::RectF(list.right - 74 * s, y, list.right - 8 * s, y + 18 * s), END, .75f);
+        }
+        target_->PopAxisAlignedClip();
+    }
+    struct NetAnim { float y = 0, down = 0, up = 0, alpha = 0; };
+    std::unordered_map<std::wstring, NetAnim> netAnim_;
+    ULONGLONG netAnimAt_ = 0;
+
+    void NetText(IDWriteTextFormat* f, const std::wstring& text, D2D1_RECT_F r, DWRITE_TEXT_ALIGNMENT align, D2D1_COLOR_F color, float alpha) {
+        ComPtr<ID2D1SolidColorBrush> b;
+        if (!f || FAILED(target_->CreateSolidColorBrush(color, &b))) return;
+        b->SetOpacity(alpha);
+        const auto old = f->GetTextAlignment();
+        f->SetTextAlignment(align);
+        target_->DrawTextW(text.c_str(), static_cast<UINT32>(text.size()), f, r, b.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+        f->SetTextAlignment(old);
+    }
+
+    void NetIcon(const NetStats::Row& row, D2D1_RECT_F r, float alpha, size_t index) {
+        ComPtr<ID2D1Bitmap> bmp;
+        if (row.icon && SUCCEEDED(target_->CreateBitmap(D2D1::SizeU(32, 32), row.icon->data(), 128,
+                D2D1::BitmapProperties(D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED)), &bmp))) {
+            target_->DrawBitmap(bmp.Get(), r, alpha);
+            return;
+        }
+        DrawCard(r, 6.0f, true);
+        NetText(smallTextFormat_.Get(), row.name.substr(0, 1), D2D1::RectF(r.left, r.top + 3, r.right, r.bottom),
+                DWRITE_TEXT_ALIGNMENT_CENTER, StColor(index), alpha);
+    }
+
+    void DrawNetworkDashboard(D2D1_RECT_F rect, const Settings& settings, float scale) {
+        const float s = scale, L = rect.left + 18 * s, R = rect.right - 30 * s;
+        const float top = rect.top + 16 * s, bottom = rect.bottom - 12 * s;
+        const auto LEAD = DWRITE_TEXT_ALIGNMENT_LEADING, MID = DWRITE_TEXT_ALIGNMENT_CENTER, END = DWRITE_TEXT_ALIGNMENT_TRAILING;
+        IDWriteTextFormat* f = smallTextFormat_.Get();
+        const D2D1_COLOR_F ink = material_.textPrimary, downC = material_.accent, upC = D2D1::ColorF(0x2FC79A);
+        auto speed = [](double v) { return TransferCore::FormatSpeed(v, false, nullptr); };
+
+        std::vector<NetStats::Row> rows;
+        double totalDown, totalUp;
+        {
+            std::lock_guard<std::mutex> lock(NetStats::g_mutex);
+            rows = NetStats::g_rows;
+            totalDown = NetStats::g_totalDown;
+            totalUp = NetStats::g_totalUp;
+        }
+
+        const int style = Wh_GetIntValue(L"NetStyleBase", -1) == settings.networkStyle
+            ? Wh_GetIntValue(L"NetStylePick", 0) : settings.networkStyle;
+        const wchar_t* const styleNames[] = {L"Tiles", L"Spotlight", L"Split"};
+
+        NetText(f, L"Network", D2D1::RectF(L, top, L + 62 * s, top + 20 * s), LEAD, ink, .95f);
+        const D2D1_RECT_F button = D2D1::RectF(L + 64 * s, top - 1 * s, L + 138 * s, top + 19 * s);
+        DrawCard(button, 9 * s, false);
+        NetText(f, std::wstring(styleNames[style % 3]) + L" \u203A", D2D1::RectF(button.left, top + 1 * s, button.right, button.bottom), MID, ink, .8f);
+        NetText(f, L"\u2193 " + speed(totalDown), D2D1::RectF(R - 170 * s, top, R - 84 * s, top + 20 * s), END, downC, 1);
+        NetText(f, L"\u2191 " + speed(totalUp), D2D1::RectF(R - 82 * s, top, R, top + 20 * s), END, upC, 1);
+
+        const float bodyTop = top + 28 * s;
+        D2D1_RECT_F list = D2D1::RectF(L, bodyTop, R, bottom);
+        const float split = L + (R - L) * .42f;
+        if (style == 1) list.left = split + 10 * s;
+        if (style == 2) list.top += 18 * s;
+        const float rowH = (style == 0 ? 33.0f : style == 1 ? 28.0f : 24.0f) * s;
+        const size_t first = style == 1 ? 1 : 0;
+        const size_t listed = rows.size() > first ? rows.size() - first : 0;
+
+        float scroll = 0;
+        {
+            std::lock_guard<std::mutex> lock(ScreenTime::g_ui.mutex);
+            auto& ui = ScreenTime::g_ui;
+            ui.hits.clear();
+            ui.hits.push_back({button, 5, ((style + 1) % 3) * 10 + settings.networkStyle});
+            ui.view = 0;
+            ui.drag = list;
+            ui.drawnAt = GetTickCount64();
+            ui.cx = (rect.left + rect.right) * 0.5f;
+            ui.cy = (rect.top + rect.bottom) * 0.5f;
+            ui.zoom = std::max(0.05f, static_cast<float>(settings.sizeScale));
+            ui.maxScroll = std::max(0.0f, listed * rowH - (list.bottom - list.top));
+            ui.scroll = scroll = Clamp(ui.scroll, 0.0f, ui.maxScroll);
+        }
+
+        const ULONG error = NetStats::g_error.load();
+        if (error || rows.empty()) {
+            const wchar_t* message = error == ERROR_ACCESS_DENIED ? L"Permission needed. See this tab's setting."
+                                   : error ? L"Could not start network tracking" : L"No network activity";
+            NetText(f, message, D2D1::RectF(L, bodyTop + 24 * s, R, bottom), MID, ink, .65f);
+            return;
+        }
+
+        const ULONGLONG now = GetTickCount64();
+        if (now - netAnimAt_ > 1000) netAnim_.clear();
+        const float k = 1.0f - std::exp(-10.0f * std::min(0.1f, (now - netAnimAt_) / 1000.0f));
+        netAnimAt_ = now;
+        double peak = 1024;
+        for (const auto& r : rows) peak = std::max(peak, std::max(r.down, r.up));
+        const double total = std::max(1.0, totalDown + totalUp);
+
+        if (style == 1) {  // Spotlight card for the top app
+            const auto& r = rows[0];
+            DrawCard(D2D1::RectF(L, bodyTop, split, bottom), 14 * s, false);
+            NetIcon(r, D2D1::RectF(L + 10 * s, bodyTop + 10 * s, L + 38 * s, bodyTop + 38 * s), 1, 0);
+            NetText(f, L"Top app", D2D1::RectF(L + 46 * s, bodyTop + 8 * s, split - 6 * s, bodyTop + 23 * s), LEAD, ink, .55f);
+            NetText(f, r.name, D2D1::RectF(L + 46 * s, bodyTop + 24 * s, split - 6 * s, bodyTop + 41 * s), LEAD, ink, 1);
+            NetText(boldTextFormat_.Get(), L"\u2193 " + speed(r.down), D2D1::RectF(L + 10 * s, bodyTop + 52 * s, split - 8 * s, bodyTop + 78 * s), LEAD, downC, 1);
+            NetText(f, L"\u2191 " + speed(r.up), D2D1::RectF(L + 10 * s, bodyTop + 80 * s, split - 8 * s, bodyTop + 98 * s), LEAD, upC, 1);
+        }
+        if (style == 2) {  // Split bar across the top
+            float x = L;
+            for (size_t i = 0; i < rows.size(); ++i) {
+                NetAnim& a = netAnim_[rows[i].name];
+                a.down += (static_cast<float>((rows[i].down + rows[i].up) / total) - a.down) * k;
+                const float w = Clamp(a.down, 0.0f, 1.0f) * (R - L);
+                ComPtr<ID2D1SolidColorBrush> b;
+                if (w > 3 && x < R && SUCCEEDED(target_->CreateSolidColorBrush(StColor(i), &b)))
+                    target_->FillRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(x, bodyTop, std::min(R, x + w - 2), bodyTop + 11 * s), 4 * s, 4 * s), b.Get());
+                x += w;
+            }
+        }
+
+        target_->PushAxisAlignedClip(list, D2D1_ANTIALIAS_MODE_ALIASED);
+        for (size_t i = first; i < rows.size(); ++i) {
+            const auto& r = rows[i];
+            const float goal = (i - first) * rowH;
+            NetAnim& a = netAnim_[r.name];
+            if (a.alpha == 0) a.y = goal;
+            const bool idle = r.down < 1024 && r.up < 1024;
+            a.y += (goal - a.y) * k;
+            a.alpha += ((idle ? 0.4f : 1.0f) - a.alpha) * std::max(k, 0.05f);
+            const float y = list.top + a.y - scroll, x = list.left;
+            DrawCard(D2D1::RectF(x, y, R, y + rowH - 3 * s), 9 * s, false);
+            if (style == 0) {
+                NetIcon(r, D2D1::RectF(x + 6 * s, y + 3 * s, x + 30 * s, y + 27 * s), a.alpha, i);
+                NetText(f, r.name, D2D1::RectF(x + 38 * s, y, R - 162 * s, y + 15 * s), LEAD, ink, a.alpha);
+                NetText(f, std::to_wstring(static_cast<int>((r.down + r.up) * 100 / total + .5)) + L"% of traffic",
+                        D2D1::RectF(x + 38 * s, y + 14 * s, R - 162 * s, y + 29 * s), LEAD, ink, a.alpha * .5f);
+                NetText(f, L"\u2193 " + speed(r.down), D2D1::RectF(R - 160 * s, y + 7 * s, R - 82 * s, y + 24 * s), END, downC, a.alpha);
+                NetText(f, L"\u2191 " + speed(r.up), D2D1::RectF(R - 80 * s, y + 7 * s, R - 8 * s, y + 24 * s), END, upC, a.alpha);
+            } else if (style == 1) {
+                a.up += (static_cast<float>(r.down / peak) - a.up) * k;
+                NetText(f, r.name, D2D1::RectF(x + 8 * s, y + 2 * s, R - 84 * s, y + 19 * s), LEAD, ink, a.alpha);
+                NetText(f, L"\u2193 " + speed(r.down), D2D1::RectF(R - 82 * s, y + 2 * s, R - 8 * s, y + 19 * s), END, downC, a.alpha);
+                DrawAccentTrack(D2D1::RectF(x + 8 * s, y + 19 * s, R - 8 * s, y + 22 * s), a.up, 1.5f * s);
+            } else {
+                ComPtr<ID2D1SolidColorBrush> dot;
+                if (SUCCEEDED(target_->CreateSolidColorBrush(StColor(i), &dot))) {
+                    dot->SetOpacity(a.alpha);
+                    target_->FillEllipse(D2D1::Ellipse(D2D1::Point2F(x + 11 * s, y + 10.5f * s), 4 * s, 4 * s), dot.Get());
+                }
+                NetText(f, r.name, D2D1::RectF(x + 22 * s, y + 2 * s, R - 162 * s, y + 20 * s), LEAD, ink, a.alpha);
+                NetText(f, L"\u2193 " + speed(r.down), D2D1::RectF(R - 160 * s, y + 2 * s, R - 82 * s, y + 20 * s), END, downC, a.alpha);
+                NetText(f, L"\u2191 " + speed(r.up), D2D1::RectF(R - 80 * s, y + 2 * s, R - 8 * s, y + 20 * s), END, upC, a.alpha);
+            }
+        }
+        target_->PopAxisAlignedClip();
+    }
     void DrawBluetoothDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, float scale) {
         if (settings.bluetoothShowBattery) g_btTabSeenAt.store(NowSeconds(), std::memory_order_relaxed);
         const float padX = FileTrayLayout::kPadX * scale;
@@ -26611,6 +28145,168 @@ class Renderer {
         return material_.accent;
     }
 
+    void DrawHardwareStyled(const SharedState& state, D2D1_RECT_F rect, float scale, bool rings) {
+        const SystemSnapshot& s = state.system;
+        const float u = (rect.right - rect.left) / 485.0f;
+        const float midX = (rect.left + rect.right) * 0.5f;
+        const float titleY = rect.top + 24.0f * scale;
+        const D2D1_COLOR_F green = D2D1::ColorF(0x2FC05A), amber = D2D1::ColorF(0xD6A81E), red = D2D1::ColorF(0xE5484D);
+        const D2D1_COLOR_F blue = D2D1::ColorF(0x3B8FE0), orange = D2D1::ColorF(0xE08A2E);
+        auto level = [&](float v, float warn, float crit) { return v >= crit ? red : v >= warn ? amber : green; };
+
+        ComPtr<ID2D1Factory> factory;
+        target_->GetFactory(&factory);
+        ComPtr<IDWriteFactory> dwrite;
+        DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED, __uuidof(IDWriteFactory),
+                            reinterpret_cast<IUnknown**>(dwrite.GetAddressOf()));
+        ComPtr<ID2D1StrokeStyle> round;
+        factory->CreateStrokeStyle(D2D1::StrokeStyleProperties(D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND),
+                                   nullptr, 0, &round);
+        const D2D1_COLOR_F white = D2D1::ColorF(1, 1, 1, 0.95f), grey = D2D1::ColorF(1, 1, 1, 0.55f);
+
+        auto width = [&](IDWriteTextFormat* fmt, const wchar_t* str) {
+            ComPtr<IDWriteTextLayout> layout;
+            DWRITE_TEXT_METRICS m{};
+            if (dwrite && fmt && SUCCEEDED(dwrite->CreateTextLayout(str, static_cast<UINT32>(wcslen(str)), fmt,
+                                                                   1000.0f, 100.0f, &layout)))
+                layout->GetMetrics(&m);
+            return m.widthIncludingTrailingWhitespace;
+        };
+        auto text = [&](IDWriteTextFormat* fmt, D2D1_COLOR_F color, const wchar_t* str, float x, float cy) {
+            if (!fmt) return;
+            fmt->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            fmt->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+            if (ID2D1SolidColorBrush* b = AcquireBrush(color))
+                target_->DrawTextW(str, static_cast<UINT32>(wcslen(str)), fmt,
+                                   D2D1::RectF(x, cy - 12.0f * scale, x + 300.0f * scale, cy + 12.0f * scale),
+                                   b, D2D1_DRAW_TEXT_OPTIONS_NONE);
+            fmt->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            fmt->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
+        };
+        // A grey label followed by a coloured temperature, left aligned or centred on x.
+        auto label = [&](const wchar_t* name, int temp, float warn, float crit, float x, float cy, bool centred) {
+            wchar_t deg[16] = L"";
+            if (temp >= 0) swprintf_s(deg, L" %d\u00B0C", temp);
+            IDWriteTextFormat* f = smallTextFormat_.Get();
+            const float w = width(f, name);
+            if (centred) x -= (w + width(f, deg)) * 0.5f;
+            text(f, grey, name, x, cy);
+            if (temp >= 0) text(f, level(static_cast<float>(temp), warn, crit), deg, x + w, cy);
+        };
+
+        const float ramPct = s.memoryTotalGB > 0.01f ? s.memoryUsedGB * 100.0f / s.memoryTotalGB : -1.0f;
+        const float values[5] = {static_cast<float>(s.cpuPercent), ramPct, static_cast<float>(s.gpuPercent),
+                                 static_cast<float>(100 - s.diskFreePercent), static_cast<float>(s.diskActivePercent)};
+        const int temps[5] = {s.cpuTempC, -1, s.gpuTempC, s.diskTempC, -1};
+        auto percent = [](float v, wchar_t (&buf)[16]) {
+            if (v < 0) wcscpy_s(buf, L"--");
+            else swprintf_s(buf, L"%d%%", static_cast<int>(std::lround(v)));
+        };
+
+        if (rings) {
+            const wchar_t* names[5] = {L"CPU", L"RAM", L"GPU", L"DISK", L"ACTIVE"};
+            const float ringY = titleY + 82.0f * u, r = 30.0f * u, stroke = 8.0f * u;
+            for (int i = 0; i < 5; ++i) {
+                const float cx = midX + (i - 2) * 85.5f * u;
+                const D2D1_POINT_2F c = D2D1::Point2F(cx, ringY);
+                const float frac = Clamp(values[i] / 100.0f, 0.0f, 1.0f);
+                if (ID2D1SolidColorBrush* track = AcquireBrush(material_.raisedStrong))
+                    target_->DrawEllipse(D2D1::Ellipse(c, r, r), track, stroke);
+                ID2D1SolidColorBrush* fill = frac > 0.005f ? AcquireBrush(level(values[i], 70, 90)) : nullptr;
+                if (fill && frac > 0.995f) {
+                    target_->DrawEllipse(D2D1::Ellipse(c, r, r), fill, stroke);
+                } else if (fill) {
+                    ComPtr<ID2D1PathGeometry> path;
+                    ComPtr<ID2D1GeometrySink> sink;
+                    if (SUCCEEDED(factory->CreatePathGeometry(&path)) && SUCCEEDED(path->Open(&sink))) {
+                        const float a = frac * 6.2831853f;
+                        sink->BeginFigure(D2D1::Point2F(cx, ringY - r), D2D1_FIGURE_BEGIN_HOLLOW);
+                        sink->AddArc(D2D1::ArcSegment(
+                            D2D1::Point2F(cx + r * std::sin(a), ringY - r * std::cos(a)), D2D1::SizeF(r, r), 0.0f,
+                            D2D1_SWEEP_DIRECTION_CLOCKWISE, frac > 0.5f ? D2D1_ARC_SIZE_LARGE : D2D1_ARC_SIZE_SMALL));
+                        sink->EndFigure(D2D1_FIGURE_END_OPEN);
+                        sink->Close();
+                        target_->DrawGeometry(path.Get(), fill, stroke, round.Get());
+                    }
+                }
+                wchar_t buf[16];
+                percent(values[i], buf);
+                text(textFormat_.Get(), white, buf, cx - width(textFormat_.Get(), buf) * 0.5f, ringY);
+                label(names[i], temps[i], i == 3 ? 55.0f : 75.0f, i == 3 ? 70.0f : 90.0f, cx, titleY + 128.0f * u, true);
+            }
+            wchar_t io[96];
+            swprintf_s(io, L"DISK   R %ls   W %ls", TransferCore::FormatSpeed(s.diskReadKBs * 1024.0, false, nullptr).c_str(), TransferCore::FormatSpeed(s.diskWriteKBs * 1024.0, false, nullptr).c_str());
+            text(smallTextFormat_.Get(), D2D1::ColorF(1, 1, 1, 0.4f), io,
+                 midX - width(smallTextFormat_.Get(), io) * 0.5f, titleY + 152.0f * u);
+            return;
+        }
+
+        const float gap = 7.0f * u, colGap = 11.0f * u, pad = 28.0f * u;
+        const float cardW = (rect.right - rect.left - pad * 2.0f - colGap) * 0.5f;
+        const float top = rect.top + 38.0f * scale;
+        const float cardH = std::min(55.0f * u, (rect.bottom - 10.0f * scale - top - gap * 2.0f) / 3.0f);
+
+        auto spark = [&](const float* data, float maxV, D2D1_COLOR_F color, D2D1_RECT_F card) {
+            const float left = card.left + 12.0f * u, right = card.right - 12.0f * u;
+            const float base = card.bottom - cardH * 0.16f, amp = cardH * 0.36f;
+            auto point = [&](int i) {
+                return D2D1::Point2F(left + (right - left) * i / 39.0f, base - amp * Clamp(data[i] / maxV, 0.0f, 1.0f));
+            };
+            for (int filled = 1; filled >= 0; --filled) {
+                ComPtr<ID2D1PathGeometry> path;
+                ComPtr<ID2D1GeometrySink> sink;
+                if (FAILED(factory->CreatePathGeometry(&path)) || FAILED(path->Open(&sink))) return;
+                sink->BeginFigure(filled ? D2D1::Point2F(left, base) : point(0),
+                                  filled ? D2D1_FIGURE_BEGIN_FILLED : D2D1_FIGURE_BEGIN_HOLLOW);
+                for (int i = 0; i < 40; ++i) sink->AddLine(point(i));
+                if (filled) sink->AddLine(D2D1::Point2F(right, base));
+                sink->EndFigure(filled ? D2D1_FIGURE_END_CLOSED : D2D1_FIGURE_END_OPEN);
+                sink->Close();
+                if (ID2D1SolidColorBrush* b = AcquireBrush(WithAlpha(color, filled ? 0.18f : 1.0f))) {
+                    if (filled) target_->FillGeometry(path.Get(), b);
+                    else target_->DrawGeometry(path.Get(), b, 1.6f * u, round.Get());
+                }
+            }
+        };
+
+        wchar_t ramName[32];
+        swprintf_s(ramName, L"RAM %.1f GB", s.memoryTotalGB);
+        for (int i = 0; i < 6; ++i) {   // CPU, RAM, GPU, DISK, R/W, ACTIVE
+            const float x = rect.left + pad + (i % 2) * (cardW + colGap);
+            const float y = top + (i / 2) * (cardH + gap);
+            const D2D1_RECT_F card = D2D1::RectF(x, y, x + cardW, y + cardH);
+            DrawCard(card, 11.0f * u);
+            const float lx = x + 12.0f * u, ly = y + cardH * 0.3f, rx = card.right - 12.0f * u;
+
+            if (i == 4) {
+                float peak = 1.0f;
+                for (int k = 0; k < 40; ++k) peak = std::max(peak, std::max(s.history[4][k], s.history[5][k]));
+                spark(s.history[4], peak, blue, card);
+                spark(s.history[5], peak, orange, card);
+                wchar_t rd[24], wr[24];
+                swprintf_s(rd, L"%ls", TransferCore::FormatSpeed(s.diskReadKBs * 1024.0, false, nullptr).c_str());
+                swprintf_s(wr, L"%ls", TransferCore::FormatSpeed(s.diskWriteKBs * 1024.0, false, nullptr).c_str());
+                IDWriteTextFormat* f = smallTextFormat_.Get();
+                float px = rx - width(f, wr);
+                text(f, orange, wr, px, ly);
+                px -= width(f, L" / ");
+                text(f, grey, L" / ", px, ly);
+                text(f, blue, rd, px - width(f, rd), ly);
+                text(smallTextFormat_.Get(), grey, L"R/W", lx, ly);
+                continue;
+            }
+
+            const int metric = i == 5 ? 4 : i;            // index into values[]
+            const int series = i == 5 ? 6 : i;            // index into history[]
+            spark(s.history[series], 100.0f, level(values[metric], 70, 90), card);
+            const wchar_t* name = i == 0 ? L"CPU" : i == 1 ? ramName : i == 2 ? L"GPU" : i == 3 ? L"DISK" : L"DISK ACTIVE";
+            label(name, temps[metric], i == 3 ? 55.0f : 75.0f, i == 3 ? 70.0f : 90.0f, lx, ly, false);
+            wchar_t buf[16];
+            percent(values[metric], buf);
+            text(textFormat_.Get(), white, buf, rx - width(textFormat_.Get(), buf), ly);
+        }
+    }
+
     void DrawHardwareMonitorDashboard(const SharedState& state, D2D1_RECT_F rect, const Settings& settings, float scale) {
         (void)settings;
 
@@ -26628,6 +28324,10 @@ class Renderer {
             boldTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_CENTER);
         }
 
+        if (settings.hardwareMonitorStyle != 0) {
+            DrawHardwareStyled(state, rect, scale, settings.hardwareMonitorStyle == 1);
+            return;
+        }
         wchar_t cpuBuf[32], ramBuf[40], gpuBuf[32], upBuf[32], downBuf[32], diskBuf[32];
         swprintf_s(cpuBuf, L"%d%%", state.system.cpuPercent);
         swprintf_s(ramBuf, L"%.1f / %.1f GB", state.system.memoryUsedGB, state.system.memoryTotalGB);
@@ -26684,6 +28384,24 @@ class Renderer {
 
             DrawCard(card, 9.0f * scale);
 
+            const int temp = m.glyph == 3 ? state.system.cpuTempC
+                           : m.glyph == 5 ? state.system.gpuTempC
+                           : m.glyph == 8 ? state.system.diskTempC : -1;
+            if (temp >= 0 && smallTextFormat_) {
+                const int warn = m.glyph == 8 ? 55 : 75, crit = m.glyph == 8 ? 70 : 90;
+                const D2D1_COLOR_F c = D2D1::ColorF(temp >= crit ? 0xE5484D : temp >= warn ? 0xD6A81E : 0x2FC05A);
+                wchar_t deg[16];
+                swprintf_s(deg, L"%d\u00B0C", temp);
+                smallTextFormat_->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING);
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER);
+                if (ID2D1SolidColorBrush* b = AcquireBrush(c)) {
+                    target_->DrawTextW(deg, static_cast<UINT32>(wcslen(deg)), smallTextFormat_.Get(),
+                                       D2D1::RectF(card.left + 30.0f * scale, card.top + 2.0f * scale,
+                                                   card.right - 9.0f * scale, card.top + 15.0f * scale),
+                                       b, D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                }
+                smallTextFormat_->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
+            }
             const bool hasBar = m.fraction >= 0.0f;
             const D2D1_COLOR_F tint = hasBar ? LoadStateColor(m.fraction) : material_.accent;
 
@@ -28002,15 +29720,8 @@ class Renderer {
 
             // Expanded Mode. Order must match ActiveTabCount()/FileTrayTabIndex().
             std::vector<int> activeTabs;
-            activeTabs.push_back(3); // Time (shown first when the island expands/on hover)
-            if (settings.calendarTab) activeTabs.push_back(0); // Calendar
-            if (settings.weather) activeTabs.push_back(1);
-            if (AirQualityTabOn(settings)) activeTabs.push_back(7);  // Air quality
-            if (settings.transfers) activeTabs.push_back(8);         // Transfers
-            if (settings.hardwareMonitorModule) activeTabs.push_back(2);
-            if (settings.fileTrayModule) activeTabs.push_back(4);
-            if (settings.clipboardTab) activeTabs.push_back(9);       // Clipboard
-            if (settings.bluetoothTab) activeTabs.push_back(6);
+            static constexpr int kIdleIds[] = {3, 0, 1, 7, 8, 2, 4, 9, 6, 5, 10, 11};
+            for (int tab : OrderedTabs(settings, false)) activeTabs.push_back(kIdleIds[tab]);
 
             int maxTabs = static_cast<int>(activeTabs.size());
             int tabIdx = NormalizedTabIndex(settings);
@@ -28040,6 +29751,8 @@ class Renderer {
                 else if (activeTabId == 6) DrawBluetoothDashboard(state, fullRect, settings, scale);
                 else if (activeTabId == 7) DrawAirQualityDashboard(state, fullRect, settings, now, scale);
                 else if (activeTabId == 8) DrawTransfersDashboard(state, fullRect, settings, now, scale);
+                else if (activeTabId == 10) DrawScreenTimeDashboard(state, fullRect, settings, scale);
+                else if (activeTabId == 11) DrawNetworkDashboard(fullRect, settings, scale);
             });
 
             DrawTabPagination(fullRect, maxTabs);
@@ -28050,7 +29763,7 @@ class Renderer {
         }
 
         if (expandedAlpha <= 0.01f && !g_trayDragOver.load(std::memory_order_relaxed)) {
-            g_idleTab = transferPillShown_ ? std::max(0, TransfersTabIndexIn(settings, false)) : 0;
+            g_idleTab = RestingTabIndex(settings, false, transferPillShown_ ? std::max(0, TransfersTabIndexIn(settings, false)) : 0);
             ResetTabTransition();
         }
 
@@ -28408,17 +30121,8 @@ class Renderer {
             std::vector<int> activeTabs;
             // Lyrics goes first when pinned; otherwise it stays last. Must match MediaTabIndex().
             const bool lyricsFirst = settings.lyricsPinnedFirst && settings.lyrics;
-            if (lyricsFirst) activeTabs.push_back(5);  // Lyrics (pinned first)
-            activeTabs.push_back(0); // Media
-            if (settings.calendarTab) activeTabs.push_back(1); // Calendar
-            if (settings.weather) activeTabs.push_back(2);
-            if (AirQualityTabOn(settings)) activeTabs.push_back(7);  // Air quality
-            if (settings.transfers) activeTabs.push_back(8);         // Transfers
-            if (settings.hardwareMonitorModule) activeTabs.push_back(3);
-            if (settings.fileTrayModule) activeTabs.push_back(4);
-            if (settings.clipboardTab) activeTabs.push_back(9);       // Clipboard
-            if (settings.bluetoothTab) activeTabs.push_back(6);
-            if (settings.lyrics && !lyricsFirst) activeTabs.push_back(5);  // Lyrics (last)
+            static constexpr int kMediaIds[] = {0, 1, 2, 7, 8, 3, 4, 9, 6, 5, 10, 11};
+            for (int tab : OrderedTabs(settings, true)) activeTabs.push_back(kMediaIds[tab]);
 
             // Same settings object as the list above, so the index can't be
             // normalised against a tab set that no longer matches.
@@ -28675,6 +30379,10 @@ class Renderer {
                 DrawAirQualityDashboard(state, rect, settings, now, 1.0f);
             } else if (activeTabId == 8) {
                 DrawTransfersDashboard(state, rect, settings, now, 1.0f);
+            } else if (activeTabId == 11) {
+                DrawNetworkDashboard(rect, settings, 1.0f);
+            } else if (activeTabId == 10) {
+                DrawScreenTimeDashboard(state, rect, settings, 1.0f);
             } else if (activeTabId == 5) {
                 // Laid out at the final expanded size and pinned to the top, so growing
                 // the island only reveals the lyrics instead of sliding them around.
@@ -28700,7 +30408,7 @@ class Renderer {
         if (collapsedAlpha > 0.01f && mask && layer && !g_trayDragOver.load(std::memory_order_relaxed)) {
             // A transfer ring beside the visualiser: expanding opens on Transfers, like the idle island does.
             const bool transferRing = settings.transfers && settings.transfersInPill && !state.traffic.items.empty();
-            g_idleTab = transferRing ? std::max(0, TransfersTabIndexIn(settings, true)) : 0;
+            g_idleTab = RestingTabIndex(settings, true, transferRing ? std::max(0, TransfersTabIndexIn(settings, true)) : 0);
             ResetTabTransition();
             target_->PushLayer(D2D1::LayerParameters(rect, mask.Get(), D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1::IdentityMatrix(), collapsedAlpha, nullptr, D2D1_LAYER_OPTIONS_NONE), layer);;
 
@@ -35624,10 +37332,12 @@ void DashboardWorker(HWND hwnd) {
         next.tm_hour = next.tm_min = next.tm_sec = 0;
         next.tm_isdst = -1;
         const auto seconds = std::clamp<time_t>(mktime(&next) - now, 1, 15);
-        const DWORD timeout = CurrentSettings()->clipboardTab ? DWORD(seconds * 1000) : INFINITE;
+        const DWORD timeout = (CurrentSettings()->screenTimeTab || CurrentSettings()->networkTab) ? 1000 : CurrentSettings()->clipboardTab ? DWORD(seconds * 1000) : 5000;
         const DWORD event = WaitForMultipleObjects(ARRAYSIZE(events), events, FALSE, timeout);
         if (event == WAIT_OBJECT_0 || event == WAIT_FAILED) break;
         try {
+            NetStats::Tick(CurrentSettings()->networkTab);
+            if (CurrentSettings()->screenTimeTab) ScreenTime::Tick(CurrentSettings()->screenTimeKeepDays);
             if (CurrentSettings()->clipboardTab) PruneYesterday();
             if (event == WAIT_OBJECT_0 + 1) ClipHistoryCapture(hwnd);
             if (event == WAIT_OBJECT_0 + 2) UpdatePrivacyIndicators();
@@ -35904,6 +37614,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             break;
 
         case WM_LBUTTONDOWN:
+            Wh_Log(L"STDBG down %d,%d tab=%d screentime=%d", GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam), NormalizedTabIndex(GetSettingsCopy()), TabPosition(GetSettingsCopy(), kIslandTabScreenTime, LyricsTabShowing()));
+            { const Settings st = GetSettingsCopy(); const int tab = NormalizedTabIndex(st);
+              if ((tab == TabPosition(st, kIslandTabScreenTime, LyricsTabShowing()) || tab == TabPosition(st, kIslandTabNetwork, LyricsTabShowing())) && ScreenTime::Press(hwnd, lParam)) return 0; }
             {
                 int xPos = GET_X_LPARAM(lParam);
                 int yPos = GET_Y_LPARAM(lParam);
@@ -35987,6 +37700,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             break;
 
         case WM_MOUSEMOVE: {
+            if (ScreenTime::Move(wParam, lParam)) { g_layoutDirty = true; return 0; }
             TRACKMOUSEEVENT tme = {};
             tme.cbSize = sizeof(TRACKMOUSEEVENT);
             tme.dwFlags = TME_LEAVE;
@@ -36179,6 +37893,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             return 0;
 
         case WM_LBUTTONUP:
+            if (ScreenTime::Release(lParam)) { g_layoutDirty = true; return 0; }
             {
                 if (g_pressedMicDot.r > 0) {
                     const auto pressed = g_pressedMicDot;
@@ -36972,8 +38687,14 @@ DWORD WINAPI RenderThreadProc(void*) {
                 } else {
                 // Some foreground apps consume mouse hook events. Only poll while
                 // parked for idle with hover wake enabled, never over fullscreen apps.
+                if (IdleCompanion::Due(frameSettings->idleCompanionStyle, frameSettings->idleCompanionSeconds) &&
+                    !ShouldSuppressForForeground(hwnd)) {
+                    g_autoHiddenParked = false;
+                    continue;
+                }
                 const bool wakeOnHover = frameSettings->unhideOnHover;
-                if (MsgWaitForMultipleObjects(1, &g_stopEvent, FALSE, wakeOnHover ? 150 : INFINITE,
+                if (MsgWaitForMultipleObjects(1, &g_stopEvent, FALSE,
+                                              wakeOnHover ? 150 : (frameSettings->idleCompanionStyle ? 1000 : INFINITE),
                                               QS_ALLINPUT) == WAIT_TIMEOUT && wakeOnHover) {
                     POINT pt{};
                     RECT dock = GetIslandDockRect();
@@ -37143,7 +38864,8 @@ DWORD WINAPI RenderThreadProc(void*) {
         const StageLayout hoverStage =
             ComputeStageLayout(*frameSettings, widthSpring.value, heightSpring.value);
         const float hoverTop = hoverStage.pillTop +
-            (flushTopNow ? std::max(0.0f, nudgeSpring.value) : nudgeSpring.value);
+            (flushTopNow ? std::max(0.0f, nudgeSpring.value) : nudgeSpring.value) -
+            StripNotchLift(*frameSettings, hoverStage, heightSpring.value);
         RECT pillRect = {
             hoverStage.origin.x + static_cast<int>(std::lround(hoverStage.pillLeft)),
             hoverStage.origin.y + static_cast<int>(std::lround(hoverTop)),
@@ -37157,7 +38879,7 @@ DWORD WINAPI RenderThreadProc(void*) {
             if (frameSettings->stripMode) {
                 // Padding follows the chosen sensitivity while the island is still strip-sized,
                 // and eases back to the Medium margin as it opens so it can't flicker shut mid-expand.
-                const float stripH = StripModeLayout::kHeight * frameSettings->sizeScale;
+                const float stripH = StripModeLayout::Height(frameSettings->stripStyle) * frameSettings->sizeScale;
                 const float openH = MediaLayout::kExpandedHeight * frameSettings->sizeScale;
                 const float openT = Clamp((heightSpring.value - stripH) / std::max(1.0f, openH - stripH), 0.0f, 1.0f);
                 const float padMul = StripModeLayout::HoverPadScale(frameSettings->stripSensitivity) * (1.0f - openT) + openT;
@@ -37305,9 +39027,26 @@ DWORD WINAPI RenderThreadProc(void*) {
         const bool camIndicatorActive = snapshot.system.cameraActive && frameSettings->privacyDots && frameSettings->privacyDotsCam;
         const bool privacyActive = micIndicatorActive || camIndicatorActive;
 
+        const bool companionKind = primary.kind == IslandKind::Idle ||
+                                   (primary.kind == IslandKind::Media && !snapshot.media.playing);
+        const bool companionAllowed = companionKind && !hover && !isTransientAlert && !pinned && !isFullscreen &&
+                                      !snapshot.system.micActive && !snapshot.system.cameraActive &&
+                                      !snapshot.timer.running && !snapshot.timer.justFinished &&
+                                      (!frameSettings->stripMode || frameSettings->idleCompanionInStrip);
+        const bool companionWasOn = IdleCompanion::Visible();
+        const bool companionOn = IdleCompanion::Update(now, frameSettings->idleCompanionStyle,
+                                                       frameSettings->idleCompanionSeconds, companionAllowed);
+        if (companionOn != companionWasOn) g_layoutDirty = true;
+        if (companionOn) {
+            primary.kind = IslandKind::Idle;
+            secondary.reset();
+            isHidden = false;
+            isHoverExpanded = false;
+        }
+
         // Strip mode: rest as a thin strip unless something needs the full island.
         const bool stripActive = frameSettings->stripMode && !hover && !pinned && !isTransientAlert &&
-                                 !privacyActive && !snapshot.timer.justFinished;
+                                 !privacyActive && !snapshot.timer.justFinished && !companionOn;
 
         // Sample GPU and network counters only while Hardware Monitor is visible.
         const int metricTabIdx = NormalizedTabIndex(*frameSettings);
@@ -37387,9 +39126,14 @@ DWORD WINAPI RenderThreadProc(void*) {
         }
 
         if (stripActive && primary.width > 0.0f) {
-            primary.width = StripModeLayout::kWidth * frameSettings->sizeScale;
-            primary.height = StripModeLayout::kHeight * frameSettings->sizeScale;
+            primary.width = StripModeLayout::Width(frameSettings->stripStyle) * frameSettings->sizeScale;
+            primary.height = StripModeLayout::Height(frameSettings->stripStyle) * frameSettings->sizeScale;
             secondary.reset();
+        }
+
+        if (companionOn) {
+            primary.width = IdleCompanion::kWidth * frameSettings->sizeScale;
+            primary.height = IdleCompanion::kHeight * frameSettings->sizeScale;
         }
 
         const bool fullscreenSuppressed =
@@ -37629,7 +39373,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         const bool songIdAnimating = primary.kind == IslandKind::SongId;
         const bool continuousAnimation =
-            mediaAnimating || songIdAnimating || isTransientPill(primary.kind) ||
+            companionOn || mediaAnimating || songIdAnimating || isTransientPill(primary.kind) ||
             (secondary && isTransientPill(secondary->kind)) ||
             (countdownBarsOn && (hasCountdownBar(primary.kind) ||
                                  (secondary && hasCountdownBar(secondary->kind))));
@@ -37731,7 +39475,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         static double previewStart = -10.0, nextClockFrame = 0.0;
         const bool showReaction = frameSettings->clockDesign && !stripActive && !isHidden && !isFullscreen &&
             primary.kind == IslandKind::Idle &&
-            (pinned || isHoverExpanded) && NormalizedTabIndex(*frameSettings) == 0 &&
+            (pinned || isHoverExpanded) && NormalizedTabIndex(*frameSettings) == TabPosition(*frameSettings, kIslandTabHome, false) &&
             g_clockMotion.load() && !g_skyPaused.load() && !TransferReducedMotion();
         ClockReaction reaction;
         if (showReaction) {
@@ -38923,6 +40667,7 @@ void Wh_ModSettingsChanged() {
 }
 
 void Wh_ModUninit() {
+    NetStats::Shutdown();
     if (g_isToolModProcessLauncher) {
         return;
     }
