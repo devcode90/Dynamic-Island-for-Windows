@@ -8353,6 +8353,11 @@ namespace ImmersiveLayout {
 }
 std::atomic<bool> g_immersiveLyrics{false};   // lyrics view requested
 std::atomic<bool> g_hoveredLyricsBtn{false};
+// Untimed lyrics in the immersive view: published while they are drawn, so the wheel can scroll them.
+std::atomic<double> g_plainLyricsSeenAt{-1.0};
+std::atomic<int> g_plainLyricsLast{0};         // index of the last line
+std::atomic<float> g_plainLyricsAuto{0.0f};    // where the song's progress puts the text
+std::atomic<float> g_plainLyricsOffset{0.0f};  // added by the wheel, in lines
 std::atomic<float> g_immersiveMixPub{0.0f};   // eased 0..1 mix, published by DrawMedia for hit tests
 
 // Layout for the File Tray card (#33). Shared by DrawFileTrayDashboard and the
@@ -30988,6 +30993,74 @@ class Renderer {
         immFmtFamily_ = settings.fontFamily;
     }
 
+    // Lyrics without timings: plain text that moves with the song's progress (only an
+    // estimate, so no line is highlighted) and can be scrolled with the wheel.
+    void DrawImmersivePlainLyrics(const SharedState& state, const Settings& settings, double now,
+                                  float dt, bool fresh, float cx, float cy, float availW) {
+        EnsureImmersiveFormat(settings);
+        const auto& lines = state.lyrics.lines;
+        const int last = static_cast<int>(lines.size()) - 1;
+
+        const std::wstring trackKey = state.lyrics.matchedArtist + L"|" + state.lyrics.matchedTitle + L"|plain";
+        const bool newTrack = trackKey != immTrackKey_;
+        if (newTrack) {
+            immTrackKey_ = trackKey;
+            immCache_.clear();
+            g_plainLyricsOffset.store(0.0f);
+        }
+
+        double posSec = state.media.positionTicks / 10000000.0;
+        if (state.media.playing && state.media.lastUpdatedTicks > 0) {
+            posSec += (GetTickCount64() - state.media.lastUpdatedTicks) / 1000.0;
+        }
+        const double durSec = state.media.endTicks / 10000000.0;
+        const float progress = durSec > 1.0 ? Clamp(static_cast<float>(posSec / durSec), 0.0f, 1.0f) : 0.0f;
+        // Start and end with a full zone of text instead of blank space.
+        const float lo = std::min(1.0f, last * 0.5f);
+        const float hi = std::max(lo, static_cast<float>(last) - 1.0f);
+        const float autoPos = lo + (hi - lo) * progress;
+        const float target = Clamp(autoPos + g_plainLyricsOffset.load(), lo, hi);
+        g_plainLyricsOffset.store(target - autoPos);
+        g_plainLyricsAuto.store(autoPos);
+        g_plainLyricsLast.store(last);
+        g_plainLyricsSeenAt.store(now);
+
+        immVel_ = 0.0f;
+        if (!fresh || newTrack) immScroll_ = target;
+        immScroll_ += (target - immScroll_) * (1.0f - std::exp(-dt / 0.12f));
+        if (std::fabs(target - immScroll_) > 0.01f) {
+            g_layoutDirty = true;  // keep moving while paused
+        } else {
+            immScroll_ = target;
+        }
+
+        constexpr float kPitch = 22.0f;
+        D2D1_MATRIX_3X2_F oldTransform;
+        target_->GetTransform(&oldTransform);
+        const int first = static_cast<int>(std::floor(immScroll_)) - 2;
+        for (int i = std::max(0, first); i <= std::min(last, first + 5); ++i) {
+            const float d = static_cast<float>(i) - immScroll_;
+            const float alpha = 0.90f * (1.0f - SmoothStep01(Clamp((std::fabs(d) - 1.0f) / 0.35f, 0.0f, 1.0f)));
+            if (alpha <= 0.01f || lines[i].text.empty()) continue;
+            auto it = immCache_.find(i);
+            if (it == immCache_.end()) {
+                if (immCache_.size() > 16) immCache_.clear();
+                CollapsedLyricLine built;
+                BuildCollapsedLyricLine(built, lines[i].text, immFormat_.Get());
+                it = immCache_.emplace(i, std::move(built)).first;
+            }
+            CollapsedLyricLine& L = it->second;
+            if (!L.layout || L.width <= 0.0f) continue;
+            const float s = std::min(0.88f, availW / L.width);
+            const float yc = cy + d * kPitch;
+            target_->SetTransform(D2D1::Matrix3x2F::Scale(s, s, D2D1::Point2F(cx, yc)) * oldTransform);
+            textBrush_->SetOpacity(alpha);
+            target_->DrawTextLayout(D2D1::Point2F(cx - L.width * 0.5f, yc - L.height * 0.5f), L.layout.Get(),
+                                    textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        }
+        target_->SetTransform(oldTransform);
+    }
+
     void DrawImmersiveLyricsView(const SharedState& state, D2D1_RECT_F rect, const Settings& settings,
                                  double now, float mix) {
         if (mix <= 0.003f || !textFormat_ || !smallTextFormat_ || !dwriteFactory_) {
@@ -31063,7 +31136,14 @@ class Renderer {
             state.lyrics.matchedTitle == state.media.title &&
             state.lyrics.matchedArtist == state.media.artist;
 
-        if (!usable) {
+        const bool plain =
+            state.lyrics.hasData && !state.lyrics.synced && !lines.empty() &&
+            state.lyrics.matchedTitle == state.media.title &&
+            state.lyrics.matchedArtist == state.media.artist;
+
+        if (plain) {
+            DrawImmersivePlainLyrics(state, settings, now, dt, fresh, cx, cy, availW);
+        } else if (!usable) {
             immCache_.clear();
             immTrackKey_.clear();
             const wchar_t* msg = state.lyrics.fetching ? Loc(L"Fetching lyrics...")
@@ -38619,6 +38699,26 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             const ULONGLONG wheelNow = GetTickCount64();
             const int delta = GET_WHEEL_DELTA_WPARAM(wParam);
             if (delta == 0) return 0;
+
+            // Untimed lyrics in the immersive view: the wheel scrolls the text while the cursor
+            // is over it. At either end it switches tabs as usual.
+            if (NowSeconds() - g_plainLyricsSeenAt.load() < 1.2 &&
+                g_immersiveMixPub.load(std::memory_order_relaxed) > 0.5f &&
+                NormalizedTabIndex(settings) == MediaTabIndex(settings)) {
+                POINT wheelPt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+                ScreenToClient(hwnd, &wheelPt);
+                const MediaContentPoint wheelCp = MediaContentFromClient(wheelPt.x, wheelPt.y);
+                const float last = static_cast<float>(g_plainLyricsLast.load());
+                const float at = g_plainLyricsAuto.load() + g_plainLyricsOffset.load();
+                const bool room = delta > 0 ? at > 1.05f : at < last - 1.05f;
+                if (wheelCp.valid && room && wheelCp.y >= ImmersiveLayout::kLyricsTop &&
+                    wheelCp.y <= ImmersiveLayout::kLyricsBottom) {
+                    g_plainLyricsOffset.store(g_plainLyricsOffset.load() - delta / 120.0f);
+                    s_wheelAccum = 0;
+                    g_layoutDirty = true;
+                    return 0;
+                }
+            }
 
             // File Tray: with the cursor over the list, the wheel scrolls it row by row.
             // At the top / bottom edge the list swallows leftover inertia of the same

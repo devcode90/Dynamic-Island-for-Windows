@@ -6,7 +6,7 @@ With it, Anghami songs show their title, artist, cover, position and lyrics in t
 
 ## Install
 
-**One-click setup:** download `Anghami-Island.zip` from [this release](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.2). It also installs a modified copy of the mod (1.5.1 with the right-to-left lyrics fix and the heart button), and Windhawk if it is missing.
+**One-click setup:** download `Anghami-Island.zip` from [this release](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.3). It also installs a modified copy of the mod (1.5.1 with the right-to-left lyrics fix, the heart button and the untimed lyrics view), and Windhawk if it is missing.
 
 1. Install Anghami's Windows app from anghami.com, open it once and sign in.
 2. Right-click the ZIP, choose **Extract All**, and open the new folder.
@@ -25,7 +25,7 @@ With it, Anghami songs show their title, artist, cover, position and lyrics in t
 ### التثبيت بالعربية
 
 1. ثبّت تطبيق أنغامي لويندوز من anghami.com، وافتحه مرة واحدة وسجّل الدخول.
-2. حمّل `Anghami-Island.zip` من [هنا](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.2)، ثم اضغط عليه بالزر الأيمن واختر **Extract All** وافتح المجلد الجديد.
+2. حمّل `Anghami-Island.zip` من [هنا](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.3)، ثم اضغط عليه بالزر الأيمن واختر **Extract All** وافتح المجلد الجديد.
 3. اضغط مرتين على **Anghami Island Setup**. البرنامج غير موقّع، لذلك قد تظهر نافذة "Windows protected your PC". إذا كنت تثق بالمصدر فاضغط **More info** ثم **Run anyway**.
 4. اضغط **تثبيت**، ثم **نعم** إذا طلب ويندوز الإذن.
 5. افتح أنغامي من أيقونته المعتادة دائماً.
