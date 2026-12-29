@@ -15355,12 +15355,23 @@ DWORD WINAPI MediaThreadProc(void*) {
                             npP && next.title == g_state.media.title && next.artist == g_state.media.artist &&
                             next.sourceAppUserModelId == g_state.media.sourceAppUserModelId && g_state.media.playing && ne == g_state.media.endTicks;
 
-                        // A player may publish the same position for minutes. Keep our
-                        // running clock (including local seeks) until the session actually changes.
-                        if (sameTrackPlaying && pendingSeekBaseline < 0 && ne > 0 && next.timelineStamp == g_state.media.timelineStamp &&
+                        // A player may publish the same position for minutes, or never publish one at all.
+                        // Keep our running clock (including local seeks) until the session actually changes,
+                        // also across pause / resume: a pause that comes with no new position must neither
+                        // send the clock back to the stale value (0:00 for a player without a timeline) nor
+                        // count the time spent paused once it plays again.
+                        const bool sameTrack =
+                            g_state.media.available && next.title == g_state.media.title &&
+                            next.artist == g_state.media.artist &&
+                            next.sourceAppUserModelId == g_state.media.sourceAppUserModelId &&
+                            ne == g_state.media.endTicks;
+                        if (sameTrack && pendingSeekBaseline < 0 && next.timelineStamp == g_state.media.timelineStamp &&
                             rawPos == g_state.media.reportedPosition) {
-                            np = std::min<int64_t>(ne, g_state.media.positionTicks +
-                                (static_cast<int64_t>(GetTickCount64()) - g_state.media.lastUpdatedTicks) * 10000);
+                            np = g_state.media.positionTicks;
+                            if (g_state.media.playing) {
+                                np += (static_cast<int64_t>(GetTickCount64()) - g_state.media.lastUpdatedTicks) * 10000;
+                            }
+                            if (ne > 0) np = std::min<int64_t>(ne, np);
                         }
                         next.reportedPosition = rawPos;
                         if (sameTrackPlaying && ne > 0 && np < ne) {
@@ -23078,7 +23089,18 @@ void SeekMediaToTicks(int64_t targetTicks) {
                 if (!session) session = manager.GetCurrentSession();
 
                 if (session) {
-                    session.TryChangePlaybackPositionAsync(targetTicks).get();
+                    // A session that cannot seek may still answer true, so ask what it supports first.
+                    if (!session.GetPlaybackInfo().Controls().IsPlaybackPositionEnabled() ||
+                        !session.TryChangePlaybackPositionAsync(targetTicks).get()) {
+                        // Refused: the scrubber already moved our clock, so drop it and let the media
+                        // thread read the real position again.
+                        Wh_Log(L"Seek was refused by the session.");
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            g_state.media.reportedPosition = -1;
+                        }
+                        if (g_mediaRefreshEvent) SetEvent(g_mediaRefreshEvent);
+                    }
                 }
             }
         } catch (...) {}
@@ -24006,8 +24028,17 @@ inline bool IsCjkLike(wchar_t c) {
            (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0xF900 && c <= 0xFAFF);
 }
 
+// Vowel signs and other marks written on top of a letter (Latin, Hebrew, Arabic). They belong to the
+// word they sit in; iswalnum() says no to them, which used to split a vocalised word at every mark.
+inline bool IsCombiningMark(wchar_t c) {
+    return (c >= 0x0300 && c <= 0x036F) || (c >= 0x0591 && c <= 0x05BD) || c == 0x05BF || c == 0x05C1 ||
+           c == 0x05C2 || c == 0x05C4 || c == 0x05C5 || c == 0x05C7 || (c >= 0x0610 && c <= 0x061A) ||
+           (c >= 0x064B && c <= 0x065F) || c == 0x0670 || (c >= 0x06D6 && c <= 0x06DC) ||
+           (c >= 0x06DF && c <= 0x06E4) || c == 0x06E7 || c == 0x06E8 || (c >= 0x06EA && c <= 0x06ED);
+}
+
 inline bool IsWordChar(wchar_t c) {
-    return iswalnum(c) || c == L'\'' || c == 0x2019 || (c >= 0xD800 && c <= 0xDFFF);
+    return iswalnum(c) || c == L'\'' || c == 0x2019 || (c >= 0xD800 && c <= 0xDFFF) || IsCombiningMark(c);
 }
 
 inline bool IsVowel(wchar_t c) {
@@ -24225,6 +24256,93 @@ inline float LitCharsToX(IDWriteTextLayout* layout, double litChars, UINT32 len,
 
 }  // namespace KaraokeTiming
 
+// Right-to-left lyrics (Arabic, Hebrew, Persian, Urdu...). Such a line is sung from its right edge, and
+// a line that mixes scripts is sung in several separate stretches, so "everything left of x" cannot
+// describe the sung part. These helpers ask DirectWrite where the sung characters really are.
+namespace RtlText {
+
+inline bool IsRtlLetter(wchar_t c) {
+    if (KaraokeTiming::IsCombiningMark(c)) return false;
+    if ((c >= 0x0600 && c <= 0x0605) || (c >= 0x0660 && c <= 0x066C) || (c >= 0x06F0 && c <= 0x06F9)) {
+        return false;  // Arabic digits and number signs: not strong right-to-left characters
+    }
+    return (c >= 0x05BE && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFC);
+}
+
+inline bool Contains(const std::wstring& text) {
+    return std::any_of(text.begin(), text.end(), IsRtlLetter);
+}
+
+// Direction of the whole line: that of its first letter.
+inline bool IsRtlLine(const std::wstring& text) {
+    for (const wchar_t c : text) {
+        if (IsRtlLetter(c)) return true;
+        if (iswalpha(c)) return false;
+    }
+    return false;
+}
+
+inline DWRITE_READING_DIRECTION Direction(const std::wstring& text) {
+    return IsRtlLine(text) ? DWRITE_READING_DIRECTION_RIGHT_TO_LEFT : DWRITE_READING_DIRECTION_LEFT_TO_RIGHT;
+}
+
+struct Sung {
+    std::vector<D2D1_RECT_F> rects;  // layout coordinates; only left / right matter for a single line
+    float edge = 0.0f;               // x of the wipe edge
+    bool edgeRtl = false;            // the wipe is moving left at the edge
+};
+
+// The part of a single-line layout covered by its first `litChars` characters.
+inline Sung SungPart(IDWriteTextLayout* layout, double litChars, UINT32 len) {
+    Sung out;
+    if (!layout || len == 0) return out;
+    const bool all = litChars >= len;
+    const double lit = all ? static_cast<double>(len) : (litChars > 0.0 ? litChars : 0.0);  // also NaN
+
+    // The character the edge is in, only partly sung.
+    const UINT32 at = std::min(static_cast<UINT32>(lit), len - 1);
+    FLOAT px = 0.0f;
+    FLOAT py = 0.0f;
+    DWRITE_HIT_TEST_METRICS m{};
+    if (FAILED(layout->HitTestTextPosition(at, FALSE, &px, &py, &m)) || m.length == 0) return out;
+    out.edgeRtl = (m.bidiLevel & 1) != 0;
+    const float within = static_cast<float>(std::clamp((lit - m.textPosition) / m.length, 0.0, 1.0));
+    out.edge = out.edgeRtl ? m.left + m.width * (1.0f - within) : m.left + m.width * within;
+
+    // Everything before it.
+    const UINT32 whole = all ? len : m.textPosition;
+    if (whole > 0) {
+        UINT32 count = 0;
+        layout->HitTestTextRange(0, whole, 0.0f, 0.0f, nullptr, 0, &count);
+        std::vector<DWRITE_HIT_TEST_METRICS> runs(count);
+        if (count > 0 && SUCCEEDED(layout->HitTestTextRange(0, whole, 0.0f, 0.0f, runs.data(), count, &count))) {
+            for (UINT32 i = 0; i < count; ++i) {
+                out.rects.push_back(D2D1::RectF(runs[i].left, 0.0f, runs[i].left + runs[i].width, 0.0f));
+            }
+        }
+    }
+    if (!all && within > 0.0f && m.width > 0.0f) {
+        out.rects.push_back(out.edgeRtl ? D2D1::RectF(out.edge, 0.0f, m.left + m.width, 0.0f)
+                                        : D2D1::RectF(m.left, 0.0f, out.edge, 0.0f));
+    }
+
+    // Join stretches that touch, so no seam shows between them.
+    std::sort(out.rects.begin(), out.rects.end(),
+              [](const D2D1_RECT_F& a, const D2D1_RECT_F& b) { return a.left < b.left; });
+    std::vector<D2D1_RECT_F> joined;
+    for (const auto& r : out.rects) {
+        if (!joined.empty() && r.left <= joined.back().right + 0.5f) {
+            joined.back().right = std::max(joined.back().right, r.right);
+        } else {
+            joined.push_back(r);
+        }
+    }
+    out.rects = std::move(joined);
+    return out;
+}
+
+}  // namespace RtlText
+
 // One pre-built lyric line. Built once when the line changes, then reused every
 // frame, so animating it costs a DrawTextLayout and nothing else.
 struct CollapsedLyricLine {
@@ -24233,6 +24351,8 @@ struct CollapsedLyricLine {
     float width = 0.0f;
     float height = 0.0f;
     bool isTitle = false;  // true when this is the media-title fallback, not a lyric line
+    bool rtl = false;      // reads right to left
+    bool hasRtl = false;   // has right-to-left letters somewhere
 };
 
 class Renderer {
@@ -28846,6 +28966,8 @@ class Renderer {
                 const std::wstring& line = state.lyrics.lines[idx].text;
                 const wchar_t* toDraw = line.empty() ? L"\u266A" : line.c_str();
                 const UINT32 toDrawLen = static_cast<UINT32>(line.empty() ? 1 : line.size());
+                const bool hasRtl = RtlText::Contains(line);
+                const DWRITE_READING_DIRECTION direction = RtlText::Direction(line);
 
                 float activeBlend = 0.0f;
                 float glowPulse = 0.0f;
@@ -28904,6 +29026,7 @@ class Renderer {
 
                     const float availableWidth = activeLineRect.right - activeLineRect.left;
                     IDWriteTextFormat* drawFormat = activeFormat;
+                    activeFormat->SetReadingDirection(direction);
 
                     ComPtr<IDWriteTextLayout> measureLayout;
                     dwriteFactory_->CreateTextLayout(toDraw, toDrawLen, activeFormat,
@@ -28927,6 +29050,7 @@ class Renderer {
                         }
                         if (lyricsActiveFitTextFormat_) {
                             drawFormat = lyricsActiveFitTextFormat_.Get();
+                            drawFormat->SetReadingDirection(direction);
                         }
                     }
 
@@ -28942,9 +29066,39 @@ class Renderer {
                                                                toDrawLen, textWidth) / textWidth,
                                     0.0f, 1.0f)
                             : karaokeProgress;
-                        const float wipeX = activeLineRect.left + sungFraction * renderedTextWidth;
+                        float wipeX = activeLineRect.left + sungFraction * renderedTextWidth;
+                        float wipeDir = 1.0f;
 
-                        if (settings.karaokeLetterGlow) {
+                        if (hasRtl) {
+                            // Drawn as one line, not letter by letter: Arabic letters change shape to join
+                            // their neighbours, and would come apart if drawn one at a time.
+                            ComPtr<IDWriteTextLayout> drawLayout = measureLayout;
+                            if (drawFormat != activeFormat || !drawLayout) {
+                                drawLayout.Reset();
+                                dwriteFactory_->CreateTextLayout(toDraw, toDrawLen, drawFormat, availableWidth,
+                                                                 lineHeight, &drawLayout);
+                            }
+                            if (drawLayout) {
+                                const D2D1_POINT_2F origin = D2D1::Point2F(activeLineRect.left, activeLineRect.top);
+                                const RtlText::Sung sung =
+                                    RtlText::SungPart(drawLayout.Get(), karaokeLitChars, toDrawLen);
+                                wipeX = activeLineRect.left + sung.edge;
+                                wipeDir = sung.edgeRtl ? -1.0f : 1.0f;
+                                mutedBrush_->SetOpacity(activeBlend * edgeFade * kKaraokeUnsungOpacity);
+                                target_->DrawTextLayout(origin, drawLayout.Get(), mutedBrush_.Get(),
+                                                        D2D1_DRAW_TEXT_OPTIONS_NONE);
+                                textBrush_->SetOpacity(activeBlend * edgeFade);
+                                for (const auto& r : sung.rects) {
+                                    target_->PushAxisAlignedClip(
+                                        D2D1::RectF(activeLineRect.left + r.left, activeLineRect.top,
+                                                    activeLineRect.left + r.right, activeLineRect.bottom),
+                                        D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+                                    target_->DrawTextLayout(origin, drawLayout.Get(), textBrush_.Get(),
+                                                            D2D1_DRAW_TEXT_OPTIONS_NONE);
+                                    target_->PopAxisAlignedClip();
+                                }
+                            }
+                        } else if (settings.karaokeLetterGlow) {
                             DrawKaraokeLetterPop(toDraw, toDrawLen, drawFormat, activeLineRect,
                                                  wipeX, activeBlend * edgeFade, kKaraokeUnsungOpacity,
                                                  settings.karaokeLetterGlow, lyricsFxMix_);
@@ -28983,8 +29137,8 @@ class Renderer {
                                 ComPtr<ID2D1LinearGradientBrush> glowBrush;
                                 target_->CreateLinearGradientBrush(
                                     D2D1::LinearGradientBrushProperties(
-                                        D2D1::Point2F(wipeX - trailWidth, y),
-                                        D2D1::Point2F(wipeX + leadWidth, y)),
+                                        D2D1::Point2F(wipeX - trailWidth * wipeDir, y),
+                                        D2D1::Point2F(wipeX + leadWidth * wipeDir, y)),
                                     glowStopCollection.Get(), &glowBrush);
                                 if (glowBrush) {
                                     target_->DrawTextW(toDraw, toDrawLen, drawFormat, activeLineRect,
@@ -29037,8 +29191,10 @@ class Renderer {
                 const float dimOpacity = kMaxNeighborOpacity * (1.0f - activeBlend) * edgeFade;
                 if (dimOpacity > 0.01f) {
                     mutedBrush_->SetOpacity(dimOpacity);
+                    textFormat_->SetReadingDirection(direction);
                     target_->DrawTextW(toDraw, toDrawLen, textFormat_.Get(), lineRect,
                                        mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                    textFormat_->SetReadingDirection(DWRITE_READING_DIRECTION_LEFT_TO_RIGHT);  // shared format
                 }
             }
 
@@ -29057,9 +29213,11 @@ class Renderer {
                     bodyRect.left, bodyRect.top + i * lineHeight,
                     bodyRect.right, bodyRect.top + (i + 1) * lineHeight);
                 const std::wstring& line = state.lyrics.lines[i].text;
+                textFormat_->SetReadingDirection(RtlText::Direction(line));
                 target_->DrawTextW(line.c_str(), static_cast<UINT32>(line.size()), textFormat_.Get(),
                                    lineRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
             }
+            textFormat_->SetReadingDirection(DWRITE_READING_DIRECTION_LEFT_TO_RIGHT);  // shared format
             textBrush_->SetOpacity(0.96f);
         }
     }
@@ -30920,11 +31078,14 @@ class Renderer {
                     const float p = span > 0
                         ? Clamp(static_cast<float>(posMs - startMs) / static_cast<float>(span), 0.0f, 1.0f)
                         : 1.0f;
-                    const float wipeX = origin.x - 8.0f + (L.width + 16.0f) * p;
+                    // Bright behind the edge, dim ahead of it. Right-to-left lines run the other way.
+                    const float dir = L.rtl ? -1.0f : 1.0f;
+                    const float wipeX = L.rtl ? origin.x + L.width + 8.0f - (L.width + 16.0f) * p
+                                              : origin.x - 8.0f + (L.width + 16.0f) * p;
                     if (focus > 0.01f) {
                         if (ID2D1LinearGradientBrush* wipe = UseLinearGradient(
                                 immKaraokeGrad_, wipeStops, 2,
-                                D2D1::Point2F(wipeX - 8.0f, yc), D2D1::Point2F(wipeX + 8.0f, yc))) {
+                                D2D1::Point2F(wipeX - 8.0f * dir, yc), D2D1::Point2F(wipeX + 8.0f * dir, yc))) {
                             wipe->SetOpacity(alpha * focus);
                             target_->DrawTextLayout(origin, L.layout.Get(), wipe,
                                                     D2D1_DRAW_TEXT_OPTIONS_NONE);
@@ -30997,6 +31158,7 @@ class Renderer {
                 !layout) {
                 return;
             }
+            layout->SetReadingDirection(RtlText::Direction(text));
             DWRITE_TEXT_METRICS tm{};
             layout->GetMetrics(&tm);
             out.layout = layout;
@@ -31146,6 +31308,7 @@ class Renderer {
                 }
                 DWRITE_TEXT_METRICS tm{};
                 if (auto layout = MakeLineLayout(s, smallTextFormat_.Get(), textW, &tm, true)) {
+                    layout->SetReadingDirection(RtlText::Direction(s));
                     mutedBrush_->SetOpacity(0.50f * e);
                     target_->DrawTextLayout(D2D1::Point2F(textLeft, centerY - tm.height * 0.5f),
                                             layout.Get(), mutedBrush_.Get(),
@@ -31214,7 +31377,12 @@ class Renderer {
             out.layout) {
             // Other draw code flips the shared format's alignment temporarily;
             // pin it here so positioning below never depends on that.
-            out.layout->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            // A right-to-left line gets its own reading direction (word order, punctuation); the
+            // trailing side is then the left one, so x = 0 stays the left edge of the text.
+            out.rtl = RtlText::IsRtlLine(text);
+            out.hasRtl = RtlText::Contains(text);
+            out.layout->SetReadingDirection(RtlText::Direction(text));
+            out.layout->SetTextAlignment(out.rtl ? DWRITE_TEXT_ALIGNMENT_TRAILING : DWRITE_TEXT_ALIGNMENT_LEADING);
             out.layout->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
             DWRITE_TEXT_METRICS tm{};
             out.layout->GetMetrics(&tm);
@@ -31329,8 +31497,8 @@ class Renderer {
             float x = area.left;
             if (p.width <= availW) {
                 x = area.left + (availW - p.width) * 0.5f;
-            } else if (!p.isTitle) {
-                x = area.left - (p.width - availW);  // lyric rests at its panned end
+            } else if (!p.isTitle && !p.rtl) {
+                x = area.left - (p.width - availW);  // lyric rests at its panned end (RTL: its left edge)
             }
             const float y = cy - p.height * 0.5f - e * kSlidePx;
             textBrush_->SetOpacity(alpha * (1.0f - Clamp(t * 1.6f, 0.0f, 1.0f)) * 0.9f);
@@ -31343,10 +31511,11 @@ class Renderer {
             const CollapsedLyricLine& c = collapsedLyricCur_;
             float x = area.left + (availW - c.width) * 0.5f;  // centred when it fits
             const float overflow = c.width - availW;
-            float titleCycle = 0.0f;  // > 0 only when the title is scrolling as a marquee
+            float titleCycle = 0.0f;  // set only when the title is scrolling as a marquee (< 0: to the right)
 
             // Karaoke: where the sung part ends, in layout coordinates (-1 = no wipe).
             float wipeLocal = -1.0f;
+            RtlText::Sung sungPart;  // only used for lines with right-to-left letters
             if (karaoke && !c.isTitle && showIdx >= 0 && !lines[showIdx].text.empty() &&
                 c.text == lines[showIdx].text) {
                 const int64_t startMs = lines[showIdx].timeMs;
@@ -31357,20 +31526,30 @@ class Renderer {
                     endMs = state.media.endTicks / 10000;
                 }
                 const double lit = KaraokeTiming::LitChars(lines[showIdx], endMs, KaraokePace(state), posMs);
-                wipeLocal = KaraokeTiming::LitCharsToX(c.layout.Get(), lit,
-                                                       static_cast<UINT32>(c.text.size()), c.width);
+                if (c.hasRtl) {
+                    sungPart = RtlText::SungPart(c.layout.Get(), lit, static_cast<UINT32>(c.text.size()));
+                    wipeLocal = std::max(0.0f, sungPart.edge);
+                } else {
+                    wipeLocal = KaraokeTiming::LitCharsToX(c.layout.Get(), lit,
+                                                           static_cast<UINT32>(c.text.size()), c.width);
+                }
             }
 
             if (overflow > 0.0f && wipeLocal >= 0.0f) {
-                // Long lyric: keep the wipe edge in view, a little right of centre.
-                x = area.left - Clamp(wipeLocal - availW * 0.62f, 0.0f, overflow);
+                // Long lyric: keep the wipe edge in view, a little past the centre.
+                x = area.left - Clamp(wipeLocal - availW * (c.rtl ? 0.38f : 0.62f), 0.0f, overflow);
             } else if (overflow > 0.0f) {
                 if (c.isTitle) {
                     // Long title: scroll it in a loop, like the other marquees.
                     titleCycle = c.width + 38.0f;
                     x = area.left - std::fmod(static_cast<float>(now) * 30.0f, titleCycle);
+                    if (c.rtl) {
+                        // Starts at its right edge and moves right; the second copy follows on the left.
+                        x = area.left - overflow + std::fmod(static_cast<float>(now) * 30.0f, titleCycle);
+                        titleCycle = -titleCycle;
+                    }
                 } else if (showIdx >= 0) {
-                    // Long lyric: start at the left edge and pan across as it is sung.
+                    // Long lyric: start at the edge it reads from and pan across as it is sung.
                     const int64_t startMs = lines[showIdx].timeMs;
                     int64_t endMs = startMs + 4000;
                     if (showIdx + 1 < static_cast<int>(lines.size())) {
@@ -31382,7 +31561,8 @@ class Renderer {
                     const float prog = span > 0
                         ? Clamp(static_cast<float>(posMs - startMs) / static_cast<float>(span), 0.0f, 1.0f)
                         : 1.0f;
-                    x = area.left - overflow * SmoothStep01((prog - 0.12f) / 0.70f);
+                    const float pan = SmoothStep01((prog - 0.12f) / 0.70f);
+                    x = area.left - overflow * (c.rtl ? 1.0f - pan : pan);
                 }
             }
             const float y = cy - c.height * 0.5f + (1.0f - e) * kSlidePx;
@@ -31393,7 +31573,19 @@ class Renderer {
                 textBrush_->SetOpacity(lineOpacity * kUnsungOpacity);
                 target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
                                         D2D1_DRAW_TEXT_OPTIONS_NONE);
-                if (wipeLocal > 0.0f) {
+                if (c.hasRtl) {
+                    textBrush_->SetOpacity(lineOpacity);
+                    for (const auto& r : sungPart.rects) {
+                        // Letters may overhang the line's own ends a little.
+                        const float l = x + (r.left <= 0.5f ? r.left - 4.0f : r.left);
+                        const float rt = x + (r.right >= c.width - 0.5f ? r.right + 4.0f : r.right);
+                        target_->PushAxisAlignedClip(D2D1::RectF(l, area.top, rt, area.bottom),
+                                                     D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+                        target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
+                                                D2D1_DRAW_TEXT_OPTIONS_NONE);
+                        target_->PopAxisAlignedClip();
+                    }
+                } else if (wipeLocal > 0.0f) {
                     const D2D1_RECT_F sung = D2D1::RectF(area.left, area.top,
                                                          std::min(area.right, x + wipeLocal), area.bottom);
                     if (sung.right > sung.left) {
@@ -31409,7 +31601,7 @@ class Renderer {
                 target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
                                         D2D1_DRAW_TEXT_OPTIONS_NONE);
             }
-            if (titleCycle > 0.0f) {
+            if (titleCycle != 0.0f) {
                 target_->DrawTextLayout(D2D1::Point2F(x + titleCycle, y), c.layout.Get(),
                                         textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
             }
