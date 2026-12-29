@@ -4,13 +4,37 @@ The Anghami desktop app does not publish a Windows media session, so the island 
 
 With it, Anghami songs show their title, artist, cover, position and lyrics in the island, and play, pause, next, previous and the progress bar work.
 
-## Use
+## Install
 
-1. Run `build.ps1` to build `AnghamiIsland.exe`. It uses the C# compiler that ships with Windows.
-2. Open the exe and press **Install**. The window is in English and Arabic.
-3. Keep opening Anghami from its usual icon.
+**One-click setup:** download `Anghami-Island.zip` from [this release](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.1). It also installs a modified copy of the mod (1.5.1 with the right-to-left lyrics fix), and Windhawk if it is missing.
 
-Remove it from Windows Settings > Apps, or open the exe again and choose **Remove it**.
+1. Install Anghami's Windows app from anghami.com, open it once and sign in.
+2. Right-click the ZIP, choose **Extract All**, and open the new folder.
+3. Double-click **Anghami Island Setup**. The program is not signed, so Windows may show "Windows protected your PC". If you trust the source, press **More info**, then **Run anyway**.
+4. Press **Install**, and **Yes** if Windows asks for permission.
+5. Keep opening Anghami from its usual icon.
+
+**From source (helper only):** run `build.ps1`, open `AnghamiIsland.exe` and press **Install**. It uses the C# compiler that ships with Windows.
+
+**Not working?** Close Anghami and open it again from its usual icon. If that does not help, run the setup again.
+
+**Remove:** Windows Settings > Apps > Installed apps > **Anghami Island (unofficial)** > **Uninstall**.
+
+<div dir="rtl">
+
+### التثبيت بالعربية
+
+1. ثبّت تطبيق أنغامي لويندوز من anghami.com، وافتحه مرة واحدة وسجّل الدخول.
+2. حمّل `Anghami-Island.zip` من [هنا](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.1)، ثم اضغط عليه بالزر الأيمن واختر **Extract All** وافتح المجلد الجديد.
+3. اضغط مرتين على **Anghami Island Setup**. البرنامج غير موقّع، لذلك قد تظهر نافذة "Windows protected your PC". إذا كنت تثق بالمصدر فاضغط **More info** ثم **Run anyway**.
+4. اضغط **تثبيت**، ثم **نعم** إذا طلب ويندوز الإذن.
+5. افتح أنغامي من أيقونته المعتادة دائماً.
+
+**لا يعمل؟** أغلق أنغامي ثم افتحه من أيقونته المعتادة، أو شغّل ملف التثبيت مرة أخرى.
+
+**الإزالة:** إعدادات ويندوز > Apps > Installed apps > **Anghami Island (unofficial)** > **Uninstall**.
+
+</div>
 
 ## How it works
 
