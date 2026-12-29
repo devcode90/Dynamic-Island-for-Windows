@@ -17,8 +17,8 @@ using Windows.Media.Playback;
 
 [assembly: System.Reflection.AssemblyTitle("Anghami Island (unofficial)")]
 [assembly: System.Reflection.AssemblyProduct("Anghami Island")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.1.0.0")]
 
 static partial class Program
 {
@@ -174,6 +174,10 @@ static partial class Program
         Stopwatch lastSent = null;
         int misses = 0;
         var clock = new SongClock();
+        // The island reads the like state here and sets the event to change it. Both go away with this program.
+        var likeShared = System.IO.MemoryMappedFiles.MemoryMappedFile.CreateOrOpen("Local\\AnghamiIslandLike", 4);
+        var likeState = likeShared.CreateViewAccessor(0, 4);
+        var likeToggle = new EventWaitHandle(false, EventResetMode.AutoReset, "Local\\AnghamiIslandLikeToggle");
         do
         {
             try
@@ -187,6 +191,7 @@ static partial class Program
                     if (active && ++misses >= 20)
                     {
                         active = playing = false;
+                        likeState.Write(0, 0);
                         shown = cover = wantedCover = null;
                         smtc.PlaybackStatus = MediaPlaybackStatus.Closed;
                         smtc.DisplayUpdater.ClearAll();
@@ -217,6 +222,8 @@ static partial class Program
                 }
 
                 AnghamiLink.State st = link.Read();
+                likeState.Write(0, st == null ? 0 : st.Like);
+                if (likeToggle.WaitOne(0) && st != null) link.ToggleLike();
                 // Offer moving the song only while it can work.
                 if ((st != null) != seekable)
                 {
@@ -247,6 +254,7 @@ static partial class Program
             catch (Exception ex) { Trace.WriteLine("AnghamiIsland: " + ex); }
         } while (!stop.WaitOne(100));
 
+        likeToggle.Dispose(); likeState.Dispose(); likeShared.Dispose();
         smtc.IsEnabled = false;
         player.Dispose();
     }
@@ -551,6 +559,7 @@ sealed class AnghamiLink
     {
         public double Position, Duration;
         public bool Paused;
+        public int Like;    // 0 = unknown, 1 = not liked, 2 = liked
         public string Title, Artist, Cover;
         public Stopwatch Age;
     }
@@ -558,8 +567,10 @@ sealed class AnghamiLink
     // Remembers the player Anghami last started; the page itself keeps it out of reach.
     const string Hook = "(()=>{if(window.__anghamiIsland)return;const s=window.__anghamiIsland={el:null},p=HTMLMediaElement.prototype,o=p.play;" +
         "p.play=function(){s.el=this;return o.apply(this,arguments)}})()";
+    // The heart next to the song in Anghami's own player bar.
+    const string LikeIcon = "'.player-wrapper use[*|href=\"#all--like\"],.player-wrapper use[*|href=\"#all--liked\"]'";
     const string Query = "(()=>{const s=window.__anghamiIsland,a=s&&s.el;if(!a||!(a.duration>1))return null;const m=navigator.mediaSession.metadata;" +
-        "return [a.currentTime,a.duration,a.paused,m?m.title:'',m?m.artist:'',m&&m.artwork.length?m.artwork[0].src:'']})()";
+        "return [a.currentTime,a.duration,a.paused,m?m.title:'',m?m.artist:'',m&&m.artwork.length?m.artwork[0].src:'',(h=>!h?0:/#all--liked$/.test(h.getAttribute('xlink:href'))?2:1)(document.querySelector(" + LikeIcon + "))]})()";
 
     readonly System.Web.Script.Serialization.JavaScriptSerializer json = new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = 32 << 20 };
     readonly object gate = new object();
@@ -734,10 +745,13 @@ sealed class AnghamiLink
         double half = asked.Elapsed.TotalSeconds / 2;
         var v = value as object[];
         if (v == null) return null;
-        var st = new State { Duration = Convert.ToDouble(v[1]), Paused = (bool)v[2], Title = v[3] as string, Artist = v[4] as string, Cover = v[5] as string, Age = Stopwatch.StartNew() };
+        var st = new State { Duration = Convert.ToDouble(v[1]), Paused = (bool)v[2], Title = v[3] as string, Artist = v[4] as string, Cover = v[5] as string, Like = Convert.ToInt32(v[6]), Age = Stopwatch.StartNew() };
         st.Position = Convert.ToDouble(v[0]) + (st.Paused ? 0 : half);
         return st;
     }
+
+    // Presses Anghami's own heart, so the like is saved the same way as in the app.
+    public void ToggleLike() { object v; Run("(()=>{const u=document.querySelector(" + LikeIcon + "),b=u&&u.closest('anghami-icon');if(b)b.click()})()", out v); }
 
     public bool Seek(double seconds)
     {
@@ -941,7 +955,7 @@ static class Setup
         using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(UninstallKey))
         {
             k.SetValue("DisplayName", "Anghami Island (unofficial)");
-            k.SetValue("DisplayVersion", "1.0");
+            k.SetValue("DisplayVersion", "1.1");
             k.SetValue("DisplayIcon", Exe);
             k.SetValue("InstallLocation", Home);
             k.SetValue("UninstallString", "\"" + Exe + "\" --uninstall");

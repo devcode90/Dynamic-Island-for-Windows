@@ -11971,6 +11971,87 @@ bool MediaLyricsButtonHitTest(const MediaContentPoint& rawPt) {
            std::fabs(pt.y - MediaLayout::kControlsY) <= reach;
 }
 
+// ── Like button (Anghami companion) ─────────────────────────────────────────
+// Windows' media sessions have no "like", so the optional Anghami companion shares
+// it: a named 4-byte mapping holds the current song's state, and a named event asks
+// the companion to toggle it. Without the companion no button is shown.
+namespace AnghamiLike {
+constexpr wchar_t kStateName[] = L"Local\\AnghamiIslandLike";
+constexpr wchar_t kToggleName[] = L"Local\\AnghamiIslandLikeToggle";
+enum : int { kNone = 0, kNotLiked = 1, kLiked = 2 };
+
+std::atomic<int> g_state{kNone};
+std::atomic<bool> g_hovered{false};
+std::atomic<int> g_pending{kNone};        // shown right after a click, until the companion confirms
+std::atomic<double> g_pendingUntil{0.0};
+std::atomic<double> g_nextPoll{0.0};
+
+// The mapping is opened for each read, so it disappears together with the companion.
+int ReadShared() {
+    int value = kNone;
+    HANDLE map = OpenFileMappingW(FILE_MAP_READ, FALSE, kStateName);
+    if (!map) return kNone;
+    if (const void* view = MapViewOfFile(map, FILE_MAP_READ, 0, 0, sizeof(int))) {
+        value = *static_cast<const volatile int*>(view);
+        UnmapViewOfFile(view);
+    }
+    CloseHandle(map);
+    return value == kNotLiked || value == kLiked ? value : kNone;
+}
+
+// Called while the media tab is drawn. Only Anghami's own session gets the button.
+int Refresh(const std::wstring& sourceAumid, double now) {
+    if (sourceAumid.find(L"anghami") == std::wstring::npos) {
+        g_state.store(kNone);
+        g_pending.store(kNone);
+        g_nextPoll.store(0.0);
+        return kNone;
+    }
+    if (now >= g_nextPoll.load()) {
+        g_nextPoll.store(now + 0.1);
+        g_state.store(ReadShared());
+    }
+    const int state = g_state.load();
+    const int pending = g_pending.load();
+    if (pending != kNone) {
+        if (state == kNone || state == pending || now >= g_pendingUntil.load()) {
+            g_pending.store(kNone);
+        } else {
+            return pending;
+        }
+    }
+    return state;
+}
+
+void Toggle() {
+    const double now = NowSeconds();
+    const int state = g_state.load();
+    if (state == kNone || g_pending.load() != kNone) return;   // ignore a double click
+    HANDLE ev = OpenEventW(EVENT_MODIFY_STATE, FALSE, kToggleName);
+    if (!ev) return;
+    g_pendingUntil.store(now + 1.5);
+    g_pending.store(state == kLiked ? kNotLiked : kLiked);
+    SetEvent(ev);
+    CloseHandle(ev);
+}
+}  // namespace AnghamiLike
+
+// Centre of the like button, measured from the content rect's right edge: left of the
+// lyrics button when that is shown, otherwise in its place.
+float LikeButtonInsetRight(bool lyricsButtonShown) {
+    const float lyrics = ImmersiveLayout::kBtnInsetRight + ImmersiveLayout::kBtnRadius;
+    return lyricsButtonShown ? lyrics + 40.0f : lyrics;
+}
+
+bool LikeButtonHitTest(const MediaContentPoint& rawPt, bool lyricsButtonShown) {
+    if (AnghamiLike::g_state.load(std::memory_order_relaxed) == AnghamiLike::kNone) return false;
+    const MediaContentPoint pt = MediaPlayerZonePoint(rawPt);
+    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight) return false;
+    const float reach = ImmersiveLayout::kBtnRadius + 4.0f;
+    return std::fabs(pt.x - (pt.width - LikeButtonInsetRight(lyricsButtonShown))) <= reach &&
+           std::fabs(pt.y - MediaLayout::kControlsY) <= reach;
+}
+
 // ── Source dock: slot layout + hit testing ──────────────────────────────────
 struct DockSlots {
     int count = 0;                      // slots drawn
@@ -30507,6 +30588,8 @@ class Renderer {
                 if (settings.mediaTabLyrics) {
                     DrawImmersiveLyricsButton(rect, immersiveMix);
                 }
+                DrawLikeButton(rect, AnghamiLike::Refresh(state.media.sourceAppUserModelId, now),
+                               settings.mediaTabLyrics);
                 target_->SetTransform(playerZoneOldTransform);
                 if (sideLyricsExtra > 1.0f) {
                     DrawMediaSideLyrics(state,
@@ -30795,6 +30878,47 @@ class Renderer {
 
     void EndImmersiveFade(bool began) {
         if (began) target_->PopLayer();
+    }
+
+    // Heart button: outline = not liked, filled = liked.
+    void DrawLikeButton(D2D1_RECT_F rect, int likeState, bool lyricsButtonShown) {
+        if (likeState == AnghamiLike::kNone || !EnsureRoundJoinStyle()) return;
+        if (!heartGeometry_) {
+            ComPtr<ID2D1PathGeometry> geo;
+            ComPtr<ID2D1GeometrySink> sink;
+            if (FAILED(d2dFactory_->CreatePathGeometry(&geo)) || FAILED(geo->Open(&sink))) return;
+            sink->BeginFigure(D2D1::Point2F(0.0f, 6.6f), D2D1_FIGURE_BEGIN_FILLED);
+            sink->AddBezier(D2D1::BezierSegment(D2D1::Point2F(-3.6f, 3.9f), D2D1::Point2F(-7.4f, 1.1f),
+                                                D2D1::Point2F(-7.4f, -2.3f)));
+            sink->AddBezier(D2D1::BezierSegment(D2D1::Point2F(-7.4f, -7.0f), D2D1::Point2F(-1.9f, -7.6f),
+                                                D2D1::Point2F(0.0f, -3.7f)));
+            sink->AddBezier(D2D1::BezierSegment(D2D1::Point2F(1.9f, -7.6f), D2D1::Point2F(7.4f, -7.0f),
+                                                D2D1::Point2F(7.4f, -2.3f)));
+            sink->AddBezier(D2D1::BezierSegment(D2D1::Point2F(7.4f, 1.1f), D2D1::Point2F(3.6f, 3.9f),
+                                                D2D1::Point2F(0.0f, 6.6f)));
+            sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+            if (FAILED(sink->Close())) return;
+            heartGeometry_ = geo;
+        }
+        const bool liked = likeState == AnghamiLike::kLiked;
+        const bool hovered = AnghamiLike::g_hovered.load(std::memory_order_relaxed);
+        const float r = ImmersiveLayout::kBtnRadius;
+        const D2D1_POINT_2F c = D2D1::Point2F(rect.right - LikeButtonInsetRight(lyricsButtonShown),
+                                              rect.top + MediaLayout::kControlsY);
+        const D2D1_COLOR_F bgColor =
+            liked ? D2D1::ColorF(currentAccent_.r, currentAccent_.g, currentAccent_.b, hovered ? 0.32f : 0.24f)
+                  : D2D1::ColorF(1.0f, 1.0f, 1.0f, hovered ? 0.09f : 0.040f);
+        if (ID2D1SolidColorBrush* bg = AcquireBrush(bgColor)) {
+            target_->FillEllipse(D2D1::Ellipse(c, r, r), bg);
+        }
+        D2D1_MATRIX_3X2_F old;
+        target_->GetTransform(&old);
+        target_->SetTransform(D2D1::Matrix3x2F::Translation(c.x, c.y) * old);
+        accentBrush_->SetOpacity(liked ? 1.0f : (hovered ? 0.92f : 0.62f));
+        if (liked) target_->FillGeometry(heartGeometry_.Get(), accentBrush_.Get());
+        target_->DrawGeometry(heartGeometry_.Get(), accentBrush_.Get(), 1.4f, roundJoinStyle_.Get());
+        accentBrush_->SetOpacity(1.0f);
+        target_->SetTransform(old);
     }
 
     // Speech-bubble button. Lights up in the accent colour while the lyrics view is open.
@@ -35481,6 +35605,7 @@ class Renderer {
     double       playMorphLastDrawn_ = -1.0;
     bool         playMorphInit_ = false;
     ComPtr<ID2D1StrokeStyle> roundJoinStyle_;
+    ComPtr<ID2D1PathGeometry> heartGeometry_;
     std::vector<TitleGlyph> titleOld_;  // title change: shared letters slide, the rest dissolve
     std::vector<TitleGlyph> titleNew_;
     std::wstring titleShown_;
@@ -37777,7 +37902,8 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                                                MediaTransportHitTest(cp) != -1 ||
                                                MediaScrubFractionFromContent(cp) >= 0.0f ||
                                                g_hoveredSourceSlot.load(std::memory_order_relaxed) >= 0 ||
-                                               (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp));
+                                               (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp)) ||
+                                               LikeButtonHitTest(cp, settings.mediaTabLyrics);
                     if (hoverClickable) {
                         SetCursor(LoadCursorW(nullptr, IDC_HAND));
                         return TRUE;
@@ -37961,6 +38087,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 if (g_hoveredLyricsBtn.exchange(onLyricsBtn) != onLyricsBtn) {
                     g_layoutDirty = true;
                 }
+                const bool onLike = mediaActive && currentTab == MediaTabIndex(settings) &&
+                                    LikeButtonHitTest(MediaContentFromClient(xPos, yPos), settings.mediaTabLyrics);
+                if (AnghamiLike::g_hovered.exchange(onLike) != onLike) {
+                    g_layoutDirty = true;
+                }
             }
 
             // Transfers card hover: the icon or row under the mouse brightens and the card says what it does.
@@ -38052,6 +38183,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 g_layoutDirty = true;
             }
             if (g_hoveredLyricsBtn.exchange(false)) {
+                g_layoutDirty = true;
+            }
+            if (AnghamiLike::g_hovered.exchange(false)) {
                 g_layoutDirty = true;
             }
             s_trayPressActive = false;
@@ -38435,6 +38569,12 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 
                     if (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp)) {
                         g_immersiveLyrics.store(!g_immersiveLyrics.load());
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+
+                    if (LikeButtonHitTest(cp, settings.mediaTabLyrics)) {
+                        AnghamiLike::Toggle();
                         g_layoutDirty = true;
                         return 0;
                     }

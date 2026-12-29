@@ -1,12 +1,12 @@
 # Anghami companion (unofficial)
 
-The Anghami desktop app does not publish a Windows media session, so the island cannot see it. This small helper publishes one on its behalf. The mod itself needs no changes for it.
+The Anghami desktop app does not publish a Windows media session, so the island cannot see it. This small helper publishes one on its behalf.
 
-With it, Anghami songs show their title, artist, cover, position and lyrics in the island, and play, pause, next, previous and the progress bar work.
+With it, Anghami songs show their title, artist, cover, position and lyrics in the island, and play, pause, next, previous and the progress bar work. A heart button in the media view likes or unlikes the current song in Anghami. It is only shown while Anghami is the active player, because Windows has no "like" that other apps could share.
 
 ## Install
 
-**One-click setup:** download `Anghami-Island.zip` from [this release](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.1). It also installs a modified copy of the mod (1.5.1 with the right-to-left lyrics fix), and Windhawk if it is missing.
+**One-click setup:** download `Anghami-Island.zip` from [this release](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.2). It also installs a modified copy of the mod (1.5.1 with the right-to-left lyrics fix and the heart button), and Windhawk if it is missing.
 
 1. Install Anghami's Windows app from anghami.com, open it once and sign in.
 2. Right-click the ZIP, choose **Extract All**, and open the new folder.
@@ -25,7 +25,7 @@ With it, Anghami songs show their title, artist, cover, position and lyrics in t
 ### التثبيت بالعربية
 
 1. ثبّت تطبيق أنغامي لويندوز من anghami.com، وافتحه مرة واحدة وسجّل الدخول.
-2. حمّل `Anghami-Island.zip` من [هنا](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.1)، ثم اضغط عليه بالزر الأيمن واختر **Extract All** وافتح المجلد الجديد.
+2. حمّل `Anghami-Island.zip` من [هنا](https://github.com/mido200566/Dynamic-Island-for-Windows/releases/tag/anghami-island-1.2)، ثم اضغط عليه بالزر الأيمن واختر **Extract All** وافتح المجلد الجديد.
 3. اضغط مرتين على **Anghami Island Setup**. البرنامج غير موقّع، لذلك قد تظهر نافذة "Windows protected your PC". إذا كنت تثق بالمصدر فاضغط **More info** ثم **Run anyway**.
 4. اضغط **تثبيت**، ثم **نعم** إذا طلب ويندوز الإذن.
 5. افتح أنغامي من أيقونته المعتادة دائماً.
@@ -38,9 +38,10 @@ With it, Anghami songs show their title, artist, cover, position and lyrics in t
 
 ## How it works
 
-- It starts Anghami with `--remote-debugging-pipe`, a private pair of pipes that only Anghami and the helper hold. No network port is opened. Through it, the helper reads the player's exact position and cover address, and seeks.
-- If Anghami was opened some other way, it falls back to the window title, media keys and the elapsed time from Anghami's accessible text. The position can then be up to about half a second off, and seeking and covers are not available.
+- It starts Anghami with `--remote-debugging-pipe`, a private pair of pipes that only Anghami and the helper hold. No network port is opened. Through it, the helper reads the player's exact position, cover address and like state, seeks, and presses Anghami's own heart.
+- If Anghami was opened some other way, it falls back to the window title, media keys and the elapsed time from Anghami's accessible text. The position can then be up to about half a second off, and seeking, covers and the heart are not available.
 - It publishes all of this through `SystemMediaTransportControls` under Anghami's own app ID.
+- Media sessions have no "like", so the helper shares it with the island directly: `Local\AnghamiIslandLike` (a 4-byte mapping: 0 unknown, 1 not liked, 2 liked) and `Local\AnghamiIslandLikeToggle` (an event that asks for a change). Without the helper, the island shows no heart.
 
 ## What it changes
 
