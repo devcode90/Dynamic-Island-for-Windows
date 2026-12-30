@@ -141,6 +141,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
 - **[ViCiAsh @GitHub](https://github.com/ViCiAsh)**: Added a few styles for hardware monitor, a toggle to remembering the last tab, Tab rearranging, strip styles. Added two new tabs/modules- ScreenTime, Per app Network monitor and Idle companion.
+- **[mido200566 @GitHub](https://github.com/mido200566)**: Fixed right-to-left lyrics (Arabic, Hebrew, Persian and Urdu) and the media clock for players that don't share their position, added an optional companion for the Anghami desktop app with a heart button, and made the immersive view show lyrics without timings.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
@@ -8353,6 +8354,11 @@ namespace ImmersiveLayout {
 }
 std::atomic<bool> g_immersiveLyrics{false};   // lyrics view requested
 std::atomic<bool> g_hoveredLyricsBtn{false};
+// Untimed lyrics in the immersive view: published while they are drawn, so the wheel can scroll them.
+std::atomic<double> g_plainLyricsSeenAt{-1.0};
+std::atomic<int> g_plainLyricsLast{0};         // index of the last line
+std::atomic<float> g_plainLyricsAuto{0.0f};    // where the song's progress puts the text
+std::atomic<float> g_plainLyricsOffset{0.0f};  // added by the wheel, in lines
 std::atomic<float> g_immersiveMixPub{0.0f};   // eased 0..1 mix, published by DrawMedia for hit tests
 
 // Layout for the File Tray card (#33). Shared by DrawFileTrayDashboard and the
@@ -11971,6 +11977,87 @@ bool MediaLyricsButtonHitTest(const MediaContentPoint& rawPt) {
            std::fabs(pt.y - MediaLayout::kControlsY) <= reach;
 }
 
+// ── Like button (Anghami companion) ─────────────────────────────────────────
+// Windows' media sessions have no "like", so the optional Anghami companion shares
+// it: a named 4-byte mapping holds the current song's state, and a named event asks
+// the companion to toggle it. Without the companion no button is shown.
+namespace AnghamiLike {
+constexpr wchar_t kStateName[] = L"Local\\AnghamiIslandLike";
+constexpr wchar_t kToggleName[] = L"Local\\AnghamiIslandLikeToggle";
+enum : int { kNone = 0, kNotLiked = 1, kLiked = 2 };
+
+std::atomic<int> g_state{kNone};
+std::atomic<bool> g_hovered{false};
+std::atomic<int> g_pending{kNone};        // shown right after a click, until the companion confirms
+std::atomic<double> g_pendingUntil{0.0};
+std::atomic<double> g_nextPoll{0.0};
+
+// The mapping is opened for each read, so it disappears together with the companion.
+int ReadShared() {
+    int value = kNone;
+    HANDLE map = OpenFileMappingW(FILE_MAP_READ, FALSE, kStateName);
+    if (!map) return kNone;
+    if (const void* view = MapViewOfFile(map, FILE_MAP_READ, 0, 0, sizeof(int))) {
+        value = *static_cast<const volatile int*>(view);
+        UnmapViewOfFile(view);
+    }
+    CloseHandle(map);
+    return value == kNotLiked || value == kLiked ? value : kNone;
+}
+
+// Called while the media tab is drawn. Only Anghami's own session gets the button.
+int Refresh(const std::wstring& sourceAumid, double now) {
+    if (sourceAumid.find(L"anghami") == std::wstring::npos) {
+        g_state.store(kNone);
+        g_pending.store(kNone);
+        g_nextPoll.store(0.0);
+        return kNone;
+    }
+    if (now >= g_nextPoll.load()) {
+        g_nextPoll.store(now + 0.1);
+        g_state.store(ReadShared());
+    }
+    const int state = g_state.load();
+    const int pending = g_pending.load();
+    if (pending != kNone) {
+        if (state == kNone || state == pending || now >= g_pendingUntil.load()) {
+            g_pending.store(kNone);
+        } else {
+            return pending;
+        }
+    }
+    return state;
+}
+
+void Toggle() {
+    const double now = NowSeconds();
+    const int state = g_state.load();
+    if (state == kNone || g_pending.load() != kNone) return;   // ignore a double click
+    HANDLE ev = OpenEventW(EVENT_MODIFY_STATE, FALSE, kToggleName);
+    if (!ev) return;
+    g_pendingUntil.store(now + 1.5);
+    g_pending.store(state == kLiked ? kNotLiked : kLiked);
+    SetEvent(ev);
+    CloseHandle(ev);
+}
+}  // namespace AnghamiLike
+
+// Centre of the like button, measured from the content rect's right edge: left of the
+// lyrics button when that is shown, otherwise in its place.
+float LikeButtonInsetRight(bool lyricsButtonShown) {
+    const float lyrics = ImmersiveLayout::kBtnInsetRight + ImmersiveLayout::kBtnRadius;
+    return lyricsButtonShown ? lyrics + 40.0f : lyrics;
+}
+
+bool LikeButtonHitTest(const MediaContentPoint& rawPt, bool lyricsButtonShown) {
+    if (AnghamiLike::g_state.load(std::memory_order_relaxed) == AnghamiLike::kNone) return false;
+    const MediaContentPoint pt = MediaPlayerZonePoint(rawPt);
+    if (!pt.valid || pt.height <= MediaLayout::kExpandedMinHeight) return false;
+    const float reach = ImmersiveLayout::kBtnRadius + 4.0f;
+    return std::fabs(pt.x - (pt.width - LikeButtonInsetRight(lyricsButtonShown))) <= reach &&
+           std::fabs(pt.y - MediaLayout::kControlsY) <= reach;
+}
+
 // ── Source dock: slot layout + hit testing ──────────────────────────────────
 struct DockSlots {
     int count = 0;                      // slots drawn
@@ -15355,12 +15442,23 @@ DWORD WINAPI MediaThreadProc(void*) {
                             npP && next.title == g_state.media.title && next.artist == g_state.media.artist &&
                             next.sourceAppUserModelId == g_state.media.sourceAppUserModelId && g_state.media.playing && ne == g_state.media.endTicks;
 
-                        // A player may publish the same position for minutes. Keep our
-                        // running clock (including local seeks) until the session actually changes.
-                        if (sameTrackPlaying && pendingSeekBaseline < 0 && ne > 0 && next.timelineStamp == g_state.media.timelineStamp &&
+                        // A player may publish the same position for minutes, or never publish one at all.
+                        // Keep our running clock (including local seeks) until the session actually changes,
+                        // also across pause / resume: a pause that comes with no new position must neither
+                        // send the clock back to the stale value (0:00 for a player without a timeline) nor
+                        // count the time spent paused once it plays again.
+                        const bool sameTrack =
+                            g_state.media.available && next.title == g_state.media.title &&
+                            next.artist == g_state.media.artist &&
+                            next.sourceAppUserModelId == g_state.media.sourceAppUserModelId &&
+                            ne == g_state.media.endTicks;
+                        if (sameTrack && pendingSeekBaseline < 0 && next.timelineStamp == g_state.media.timelineStamp &&
                             rawPos == g_state.media.reportedPosition) {
-                            np = std::min<int64_t>(ne, g_state.media.positionTicks +
-                                (static_cast<int64_t>(GetTickCount64()) - g_state.media.lastUpdatedTicks) * 10000);
+                            np = g_state.media.positionTicks;
+                            if (g_state.media.playing) {
+                                np += (static_cast<int64_t>(GetTickCount64()) - g_state.media.lastUpdatedTicks) * 10000;
+                            }
+                            if (ne > 0) np = std::min<int64_t>(ne, np);
                         }
                         next.reportedPosition = rawPos;
                         if (sameTrackPlaying && ne > 0 && np < ne) {
@@ -23078,7 +23176,18 @@ void SeekMediaToTicks(int64_t targetTicks) {
                 if (!session) session = manager.GetCurrentSession();
 
                 if (session) {
-                    session.TryChangePlaybackPositionAsync(targetTicks).get();
+                    // A session that cannot seek may still answer true, so ask what it supports first.
+                    if (!session.GetPlaybackInfo().Controls().IsPlaybackPositionEnabled() ||
+                        !session.TryChangePlaybackPositionAsync(targetTicks).get()) {
+                        // Refused: the scrubber already moved our clock, so drop it and let the media
+                        // thread read the real position again.
+                        Wh_Log(L"Seek was refused by the session.");
+                        {
+                            std::lock_guard lock(g_stateMutex);
+                            g_state.media.reportedPosition = -1;
+                        }
+                        if (g_mediaRefreshEvent) SetEvent(g_mediaRefreshEvent);
+                    }
                 }
             }
         } catch (...) {}
@@ -24006,8 +24115,17 @@ inline bool IsCjkLike(wchar_t c) {
            (c >= 0xAC00 && c <= 0xD7AF) || (c >= 0xF900 && c <= 0xFAFF);
 }
 
+// Vowel signs and other marks written on top of a letter (Latin, Hebrew, Arabic). They belong to the
+// word they sit in; iswalnum() says no to them, which used to split a vocalised word at every mark.
+inline bool IsCombiningMark(wchar_t c) {
+    return (c >= 0x0300 && c <= 0x036F) || (c >= 0x0591 && c <= 0x05BD) || c == 0x05BF || c == 0x05C1 ||
+           c == 0x05C2 || c == 0x05C4 || c == 0x05C5 || c == 0x05C7 || (c >= 0x0610 && c <= 0x061A) ||
+           (c >= 0x064B && c <= 0x065F) || c == 0x0670 || (c >= 0x06D6 && c <= 0x06DC) ||
+           (c >= 0x06DF && c <= 0x06E4) || c == 0x06E7 || c == 0x06E8 || (c >= 0x06EA && c <= 0x06ED);
+}
+
 inline bool IsWordChar(wchar_t c) {
-    return iswalnum(c) || c == L'\'' || c == 0x2019 || (c >= 0xD800 && c <= 0xDFFF);
+    return iswalnum(c) || c == L'\'' || c == 0x2019 || (c >= 0xD800 && c <= 0xDFFF) || IsCombiningMark(c);
 }
 
 inline bool IsVowel(wchar_t c) {
@@ -24225,6 +24343,93 @@ inline float LitCharsToX(IDWriteTextLayout* layout, double litChars, UINT32 len,
 
 }  // namespace KaraokeTiming
 
+// Right-to-left lyrics (Arabic, Hebrew, Persian, Urdu...). Such a line is sung from its right edge, and
+// a line that mixes scripts is sung in several separate stretches, so "everything left of x" cannot
+// describe the sung part. These helpers ask DirectWrite where the sung characters really are.
+namespace RtlText {
+
+inline bool IsRtlLetter(wchar_t c) {
+    if (KaraokeTiming::IsCombiningMark(c)) return false;
+    if ((c >= 0x0600 && c <= 0x0605) || (c >= 0x0660 && c <= 0x066C) || (c >= 0x06F0 && c <= 0x06F9)) {
+        return false;  // Arabic digits and number signs: not strong right-to-left characters
+    }
+    return (c >= 0x05BE && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFC);
+}
+
+inline bool Contains(const std::wstring& text) {
+    return std::any_of(text.begin(), text.end(), IsRtlLetter);
+}
+
+// Direction of the whole line: that of its first letter.
+inline bool IsRtlLine(const std::wstring& text) {
+    for (const wchar_t c : text) {
+        if (IsRtlLetter(c)) return true;
+        if (iswalpha(c)) return false;
+    }
+    return false;
+}
+
+inline DWRITE_READING_DIRECTION Direction(const std::wstring& text) {
+    return IsRtlLine(text) ? DWRITE_READING_DIRECTION_RIGHT_TO_LEFT : DWRITE_READING_DIRECTION_LEFT_TO_RIGHT;
+}
+
+struct Sung {
+    std::vector<D2D1_RECT_F> rects;  // layout coordinates; only left / right matter for a single line
+    float edge = 0.0f;               // x of the wipe edge
+    bool edgeRtl = false;            // the wipe is moving left at the edge
+};
+
+// The part of a single-line layout covered by its first `litChars` characters.
+inline Sung SungPart(IDWriteTextLayout* layout, double litChars, UINT32 len) {
+    Sung out;
+    if (!layout || len == 0) return out;
+    const bool all = litChars >= len;
+    const double lit = all ? static_cast<double>(len) : (litChars > 0.0 ? litChars : 0.0);  // also NaN
+
+    // The character the edge is in, only partly sung.
+    const UINT32 at = std::min(static_cast<UINT32>(lit), len - 1);
+    FLOAT px = 0.0f;
+    FLOAT py = 0.0f;
+    DWRITE_HIT_TEST_METRICS m{};
+    if (FAILED(layout->HitTestTextPosition(at, FALSE, &px, &py, &m)) || m.length == 0) return out;
+    out.edgeRtl = (m.bidiLevel & 1) != 0;
+    const float within = static_cast<float>(std::clamp((lit - m.textPosition) / m.length, 0.0, 1.0));
+    out.edge = out.edgeRtl ? m.left + m.width * (1.0f - within) : m.left + m.width * within;
+
+    // Everything before it.
+    const UINT32 whole = all ? len : m.textPosition;
+    if (whole > 0) {
+        UINT32 count = 0;
+        layout->HitTestTextRange(0, whole, 0.0f, 0.0f, nullptr, 0, &count);
+        std::vector<DWRITE_HIT_TEST_METRICS> runs(count);
+        if (count > 0 && SUCCEEDED(layout->HitTestTextRange(0, whole, 0.0f, 0.0f, runs.data(), count, &count))) {
+            for (UINT32 i = 0; i < count; ++i) {
+                out.rects.push_back(D2D1::RectF(runs[i].left, 0.0f, runs[i].left + runs[i].width, 0.0f));
+            }
+        }
+    }
+    if (!all && within > 0.0f && m.width > 0.0f) {
+        out.rects.push_back(out.edgeRtl ? D2D1::RectF(out.edge, 0.0f, m.left + m.width, 0.0f)
+                                        : D2D1::RectF(m.left, 0.0f, out.edge, 0.0f));
+    }
+
+    // Join stretches that touch, so no seam shows between them.
+    std::sort(out.rects.begin(), out.rects.end(),
+              [](const D2D1_RECT_F& a, const D2D1_RECT_F& b) { return a.left < b.left; });
+    std::vector<D2D1_RECT_F> joined;
+    for (const auto& r : out.rects) {
+        if (!joined.empty() && r.left <= joined.back().right + 0.5f) {
+            joined.back().right = std::max(joined.back().right, r.right);
+        } else {
+            joined.push_back(r);
+        }
+    }
+    out.rects = std::move(joined);
+    return out;
+}
+
+}  // namespace RtlText
+
 // One pre-built lyric line. Built once when the line changes, then reused every
 // frame, so animating it costs a DrawTextLayout and nothing else.
 struct CollapsedLyricLine {
@@ -24233,6 +24438,8 @@ struct CollapsedLyricLine {
     float width = 0.0f;
     float height = 0.0f;
     bool isTitle = false;  // true when this is the media-title fallback, not a lyric line
+    bool rtl = false;      // reads right to left
+    bool hasRtl = false;   // has right-to-left letters somewhere
 };
 
 class Renderer {
@@ -28846,6 +29053,8 @@ class Renderer {
                 const std::wstring& line = state.lyrics.lines[idx].text;
                 const wchar_t* toDraw = line.empty() ? L"\u266A" : line.c_str();
                 const UINT32 toDrawLen = static_cast<UINT32>(line.empty() ? 1 : line.size());
+                const bool hasRtl = RtlText::Contains(line);
+                const DWRITE_READING_DIRECTION direction = RtlText::Direction(line);
 
                 float activeBlend = 0.0f;
                 float glowPulse = 0.0f;
@@ -28904,6 +29113,7 @@ class Renderer {
 
                     const float availableWidth = activeLineRect.right - activeLineRect.left;
                     IDWriteTextFormat* drawFormat = activeFormat;
+                    activeFormat->SetReadingDirection(direction);
 
                     ComPtr<IDWriteTextLayout> measureLayout;
                     dwriteFactory_->CreateTextLayout(toDraw, toDrawLen, activeFormat,
@@ -28927,6 +29137,7 @@ class Renderer {
                         }
                         if (lyricsActiveFitTextFormat_) {
                             drawFormat = lyricsActiveFitTextFormat_.Get();
+                            drawFormat->SetReadingDirection(direction);
                         }
                     }
 
@@ -28942,9 +29153,39 @@ class Renderer {
                                                                toDrawLen, textWidth) / textWidth,
                                     0.0f, 1.0f)
                             : karaokeProgress;
-                        const float wipeX = activeLineRect.left + sungFraction * renderedTextWidth;
+                        float wipeX = activeLineRect.left + sungFraction * renderedTextWidth;
+                        float wipeDir = 1.0f;
 
-                        if (settings.karaokeLetterGlow) {
+                        if (hasRtl) {
+                            // Drawn as one line, not letter by letter: Arabic letters change shape to join
+                            // their neighbours, and would come apart if drawn one at a time.
+                            ComPtr<IDWriteTextLayout> drawLayout = measureLayout;
+                            if (drawFormat != activeFormat || !drawLayout) {
+                                drawLayout.Reset();
+                                dwriteFactory_->CreateTextLayout(toDraw, toDrawLen, drawFormat, availableWidth,
+                                                                 lineHeight, &drawLayout);
+                            }
+                            if (drawLayout) {
+                                const D2D1_POINT_2F origin = D2D1::Point2F(activeLineRect.left, activeLineRect.top);
+                                const RtlText::Sung sung =
+                                    RtlText::SungPart(drawLayout.Get(), karaokeLitChars, toDrawLen);
+                                wipeX = activeLineRect.left + sung.edge;
+                                wipeDir = sung.edgeRtl ? -1.0f : 1.0f;
+                                mutedBrush_->SetOpacity(activeBlend * edgeFade * kKaraokeUnsungOpacity);
+                                target_->DrawTextLayout(origin, drawLayout.Get(), mutedBrush_.Get(),
+                                                        D2D1_DRAW_TEXT_OPTIONS_NONE);
+                                textBrush_->SetOpacity(activeBlend * edgeFade);
+                                for (const auto& r : sung.rects) {
+                                    target_->PushAxisAlignedClip(
+                                        D2D1::RectF(activeLineRect.left + r.left, activeLineRect.top,
+                                                    activeLineRect.left + r.right, activeLineRect.bottom),
+                                        D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+                                    target_->DrawTextLayout(origin, drawLayout.Get(), textBrush_.Get(),
+                                                            D2D1_DRAW_TEXT_OPTIONS_NONE);
+                                    target_->PopAxisAlignedClip();
+                                }
+                            }
+                        } else if (settings.karaokeLetterGlow) {
                             DrawKaraokeLetterPop(toDraw, toDrawLen, drawFormat, activeLineRect,
                                                  wipeX, activeBlend * edgeFade, kKaraokeUnsungOpacity,
                                                  settings.karaokeLetterGlow, lyricsFxMix_);
@@ -28983,8 +29224,8 @@ class Renderer {
                                 ComPtr<ID2D1LinearGradientBrush> glowBrush;
                                 target_->CreateLinearGradientBrush(
                                     D2D1::LinearGradientBrushProperties(
-                                        D2D1::Point2F(wipeX - trailWidth, y),
-                                        D2D1::Point2F(wipeX + leadWidth, y)),
+                                        D2D1::Point2F(wipeX - trailWidth * wipeDir, y),
+                                        D2D1::Point2F(wipeX + leadWidth * wipeDir, y)),
                                     glowStopCollection.Get(), &glowBrush);
                                 if (glowBrush) {
                                     target_->DrawTextW(toDraw, toDrawLen, drawFormat, activeLineRect,
@@ -29037,8 +29278,10 @@ class Renderer {
                 const float dimOpacity = kMaxNeighborOpacity * (1.0f - activeBlend) * edgeFade;
                 if (dimOpacity > 0.01f) {
                     mutedBrush_->SetOpacity(dimOpacity);
+                    textFormat_->SetReadingDirection(direction);
                     target_->DrawTextW(toDraw, toDrawLen, textFormat_.Get(), lineRect,
                                        mutedBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
+                    textFormat_->SetReadingDirection(DWRITE_READING_DIRECTION_LEFT_TO_RIGHT);  // shared format
                 }
             }
 
@@ -29057,9 +29300,11 @@ class Renderer {
                     bodyRect.left, bodyRect.top + i * lineHeight,
                     bodyRect.right, bodyRect.top + (i + 1) * lineHeight);
                 const std::wstring& line = state.lyrics.lines[i].text;
+                textFormat_->SetReadingDirection(RtlText::Direction(line));
                 target_->DrawTextW(line.c_str(), static_cast<UINT32>(line.size()), textFormat_.Get(),
                                    lineRect, textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_CLIP);
             }
+            textFormat_->SetReadingDirection(DWRITE_READING_DIRECTION_LEFT_TO_RIGHT);  // shared format
             textBrush_->SetOpacity(0.96f);
         }
     }
@@ -30349,6 +30594,8 @@ class Renderer {
                 if (settings.mediaTabLyrics) {
                     DrawImmersiveLyricsButton(rect, immersiveMix);
                 }
+                DrawLikeButton(rect, AnghamiLike::Refresh(state.media.sourceAppUserModelId, now),
+                               settings.mediaTabLyrics);
                 target_->SetTransform(playerZoneOldTransform);
                 if (sideLyricsExtra > 1.0f) {
                     DrawMediaSideLyrics(state,
@@ -30639,6 +30886,47 @@ class Renderer {
         if (began) target_->PopLayer();
     }
 
+    // Heart button: outline = not liked, filled = liked.
+    void DrawLikeButton(D2D1_RECT_F rect, int likeState, bool lyricsButtonShown) {
+        if (likeState == AnghamiLike::kNone || !EnsureRoundJoinStyle()) return;
+        if (!heartGeometry_) {
+            ComPtr<ID2D1PathGeometry> geo;
+            ComPtr<ID2D1GeometrySink> sink;
+            if (FAILED(d2dFactory_->CreatePathGeometry(&geo)) || FAILED(geo->Open(&sink))) return;
+            sink->BeginFigure(D2D1::Point2F(0.0f, 6.6f), D2D1_FIGURE_BEGIN_FILLED);
+            sink->AddBezier(D2D1::BezierSegment(D2D1::Point2F(-3.6f, 3.9f), D2D1::Point2F(-7.4f, 1.1f),
+                                                D2D1::Point2F(-7.4f, -2.3f)));
+            sink->AddBezier(D2D1::BezierSegment(D2D1::Point2F(-7.4f, -7.0f), D2D1::Point2F(-1.9f, -7.6f),
+                                                D2D1::Point2F(0.0f, -3.7f)));
+            sink->AddBezier(D2D1::BezierSegment(D2D1::Point2F(1.9f, -7.6f), D2D1::Point2F(7.4f, -7.0f),
+                                                D2D1::Point2F(7.4f, -2.3f)));
+            sink->AddBezier(D2D1::BezierSegment(D2D1::Point2F(7.4f, 1.1f), D2D1::Point2F(3.6f, 3.9f),
+                                                D2D1::Point2F(0.0f, 6.6f)));
+            sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+            if (FAILED(sink->Close())) return;
+            heartGeometry_ = geo;
+        }
+        const bool liked = likeState == AnghamiLike::kLiked;
+        const bool hovered = AnghamiLike::g_hovered.load(std::memory_order_relaxed);
+        const float r = ImmersiveLayout::kBtnRadius;
+        const D2D1_POINT_2F c = D2D1::Point2F(rect.right - LikeButtonInsetRight(lyricsButtonShown),
+                                              rect.top + MediaLayout::kControlsY);
+        const D2D1_COLOR_F bgColor =
+            liked ? D2D1::ColorF(currentAccent_.r, currentAccent_.g, currentAccent_.b, hovered ? 0.32f : 0.24f)
+                  : D2D1::ColorF(1.0f, 1.0f, 1.0f, hovered ? 0.09f : 0.040f);
+        if (ID2D1SolidColorBrush* bg = AcquireBrush(bgColor)) {
+            target_->FillEllipse(D2D1::Ellipse(c, r, r), bg);
+        }
+        D2D1_MATRIX_3X2_F old;
+        target_->GetTransform(&old);
+        target_->SetTransform(D2D1::Matrix3x2F::Translation(c.x, c.y) * old);
+        accentBrush_->SetOpacity(liked ? 1.0f : (hovered ? 0.92f : 0.62f));
+        if (liked) target_->FillGeometry(heartGeometry_.Get(), accentBrush_.Get());
+        target_->DrawGeometry(heartGeometry_.Get(), accentBrush_.Get(), 1.4f, roundJoinStyle_.Get());
+        accentBrush_->SetOpacity(1.0f);
+        target_->SetTransform(old);
+    }
+
     // Speech-bubble button. Lights up in the accent colour while the lyrics view is open.
     void DrawImmersiveLyricsButton(D2D1_RECT_F rect, float mix) {
         if (!EnsureRoundJoinStyle()) return;
@@ -30704,6 +30992,74 @@ class Renderer {
         }
         immFmtScale_ = ts;
         immFmtFamily_ = settings.fontFamily;
+    }
+
+    // Lyrics without timings: plain text that moves with the song's progress (only an
+    // estimate, so no line is highlighted) and can be scrolled with the wheel.
+    void DrawImmersivePlainLyrics(const SharedState& state, const Settings& settings, double now,
+                                  float dt, bool fresh, float cx, float cy, float availW) {
+        EnsureImmersiveFormat(settings);
+        const auto& lines = state.lyrics.lines;
+        const int last = static_cast<int>(lines.size()) - 1;
+
+        const std::wstring trackKey = state.lyrics.matchedArtist + L"|" + state.lyrics.matchedTitle + L"|plain";
+        const bool newTrack = trackKey != immTrackKey_;
+        if (newTrack) {
+            immTrackKey_ = trackKey;
+            immCache_.clear();
+            g_plainLyricsOffset.store(0.0f);
+        }
+
+        double posSec = state.media.positionTicks / 10000000.0;
+        if (state.media.playing && state.media.lastUpdatedTicks > 0) {
+            posSec += (GetTickCount64() - state.media.lastUpdatedTicks) / 1000.0;
+        }
+        const double durSec = state.media.endTicks / 10000000.0;
+        const float progress = durSec > 1.0 ? Clamp(static_cast<float>(posSec / durSec), 0.0f, 1.0f) : 0.0f;
+        // Start and end with a full zone of text instead of blank space.
+        const float lo = std::min(1.0f, last * 0.5f);
+        const float hi = std::max(lo, static_cast<float>(last) - 1.0f);
+        const float autoPos = lo + (hi - lo) * progress;
+        const float target = Clamp(autoPos + g_plainLyricsOffset.load(), lo, hi);
+        g_plainLyricsOffset.store(target - autoPos);
+        g_plainLyricsAuto.store(autoPos);
+        g_plainLyricsLast.store(last);
+        g_plainLyricsSeenAt.store(now);
+
+        immVel_ = 0.0f;
+        if (!fresh || newTrack) immScroll_ = target;
+        immScroll_ += (target - immScroll_) * (1.0f - std::exp(-dt / 0.12f));
+        if (std::fabs(target - immScroll_) > 0.01f) {
+            g_layoutDirty = true;  // keep moving while paused
+        } else {
+            immScroll_ = target;
+        }
+
+        constexpr float kPitch = 22.0f;
+        D2D1_MATRIX_3X2_F oldTransform;
+        target_->GetTransform(&oldTransform);
+        const int first = static_cast<int>(std::floor(immScroll_)) - 2;
+        for (int i = std::max(0, first); i <= std::min(last, first + 5); ++i) {
+            const float d = static_cast<float>(i) - immScroll_;
+            const float alpha = 0.90f * (1.0f - SmoothStep01(Clamp((std::fabs(d) - 1.0f) / 0.35f, 0.0f, 1.0f)));
+            if (alpha <= 0.01f || lines[i].text.empty()) continue;
+            auto it = immCache_.find(i);
+            if (it == immCache_.end()) {
+                if (immCache_.size() > 16) immCache_.clear();
+                CollapsedLyricLine built;
+                BuildCollapsedLyricLine(built, lines[i].text, immFormat_.Get());
+                it = immCache_.emplace(i, std::move(built)).first;
+            }
+            CollapsedLyricLine& L = it->second;
+            if (!L.layout || L.width <= 0.0f) continue;
+            const float s = std::min(0.88f, availW / L.width);
+            const float yc = cy + d * kPitch;
+            target_->SetTransform(D2D1::Matrix3x2F::Scale(s, s, D2D1::Point2F(cx, yc)) * oldTransform);
+            textBrush_->SetOpacity(alpha);
+            target_->DrawTextLayout(D2D1::Point2F(cx - L.width * 0.5f, yc - L.height * 0.5f), L.layout.Get(),
+                                    textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
+        }
+        target_->SetTransform(oldTransform);
     }
 
     void DrawImmersiveLyricsView(const SharedState& state, D2D1_RECT_F rect, const Settings& settings,
@@ -30781,7 +31137,14 @@ class Renderer {
             state.lyrics.matchedTitle == state.media.title &&
             state.lyrics.matchedArtist == state.media.artist;
 
-        if (!usable) {
+        const bool plain =
+            state.lyrics.hasData && !state.lyrics.synced && !lines.empty() &&
+            state.lyrics.matchedTitle == state.media.title &&
+            state.lyrics.matchedArtist == state.media.artist;
+
+        if (plain) {
+            DrawImmersivePlainLyrics(state, settings, now, dt, fresh, cx, cy, availW);
+        } else if (!usable) {
             immCache_.clear();
             immTrackKey_.clear();
             const wchar_t* msg = state.lyrics.fetching ? Loc(L"Fetching lyrics...")
@@ -30920,11 +31283,14 @@ class Renderer {
                     const float p = span > 0
                         ? Clamp(static_cast<float>(posMs - startMs) / static_cast<float>(span), 0.0f, 1.0f)
                         : 1.0f;
-                    const float wipeX = origin.x - 8.0f + (L.width + 16.0f) * p;
+                    // Bright behind the edge, dim ahead of it. Right-to-left lines run the other way.
+                    const float dir = L.rtl ? -1.0f : 1.0f;
+                    const float wipeX = L.rtl ? origin.x + L.width + 8.0f - (L.width + 16.0f) * p
+                                              : origin.x - 8.0f + (L.width + 16.0f) * p;
                     if (focus > 0.01f) {
                         if (ID2D1LinearGradientBrush* wipe = UseLinearGradient(
                                 immKaraokeGrad_, wipeStops, 2,
-                                D2D1::Point2F(wipeX - 8.0f, yc), D2D1::Point2F(wipeX + 8.0f, yc))) {
+                                D2D1::Point2F(wipeX - 8.0f * dir, yc), D2D1::Point2F(wipeX + 8.0f * dir, yc))) {
                             wipe->SetOpacity(alpha * focus);
                             target_->DrawTextLayout(origin, L.layout.Get(), wipe,
                                                     D2D1_DRAW_TEXT_OPTIONS_NONE);
@@ -30997,6 +31363,7 @@ class Renderer {
                 !layout) {
                 return;
             }
+            layout->SetReadingDirection(RtlText::Direction(text));
             DWRITE_TEXT_METRICS tm{};
             layout->GetMetrics(&tm);
             out.layout = layout;
@@ -31146,6 +31513,7 @@ class Renderer {
                 }
                 DWRITE_TEXT_METRICS tm{};
                 if (auto layout = MakeLineLayout(s, smallTextFormat_.Get(), textW, &tm, true)) {
+                    layout->SetReadingDirection(RtlText::Direction(s));
                     mutedBrush_->SetOpacity(0.50f * e);
                     target_->DrawTextLayout(D2D1::Point2F(textLeft, centerY - tm.height * 0.5f),
                                             layout.Get(), mutedBrush_.Get(),
@@ -31214,7 +31582,12 @@ class Renderer {
             out.layout) {
             // Other draw code flips the shared format's alignment temporarily;
             // pin it here so positioning below never depends on that.
-            out.layout->SetTextAlignment(DWRITE_TEXT_ALIGNMENT_LEADING);
+            // A right-to-left line gets its own reading direction (word order, punctuation); the
+            // trailing side is then the left one, so x = 0 stays the left edge of the text.
+            out.rtl = RtlText::IsRtlLine(text);
+            out.hasRtl = RtlText::Contains(text);
+            out.layout->SetReadingDirection(RtlText::Direction(text));
+            out.layout->SetTextAlignment(out.rtl ? DWRITE_TEXT_ALIGNMENT_TRAILING : DWRITE_TEXT_ALIGNMENT_LEADING);
             out.layout->SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_NEAR);
             DWRITE_TEXT_METRICS tm{};
             out.layout->GetMetrics(&tm);
@@ -31329,8 +31702,8 @@ class Renderer {
             float x = area.left;
             if (p.width <= availW) {
                 x = area.left + (availW - p.width) * 0.5f;
-            } else if (!p.isTitle) {
-                x = area.left - (p.width - availW);  // lyric rests at its panned end
+            } else if (!p.isTitle && !p.rtl) {
+                x = area.left - (p.width - availW);  // lyric rests at its panned end (RTL: its left edge)
             }
             const float y = cy - p.height * 0.5f - e * kSlidePx;
             textBrush_->SetOpacity(alpha * (1.0f - Clamp(t * 1.6f, 0.0f, 1.0f)) * 0.9f);
@@ -31343,10 +31716,11 @@ class Renderer {
             const CollapsedLyricLine& c = collapsedLyricCur_;
             float x = area.left + (availW - c.width) * 0.5f;  // centred when it fits
             const float overflow = c.width - availW;
-            float titleCycle = 0.0f;  // > 0 only when the title is scrolling as a marquee
+            float titleCycle = 0.0f;  // set only when the title is scrolling as a marquee (< 0: to the right)
 
             // Karaoke: where the sung part ends, in layout coordinates (-1 = no wipe).
             float wipeLocal = -1.0f;
+            RtlText::Sung sungPart;  // only used for lines with right-to-left letters
             if (karaoke && !c.isTitle && showIdx >= 0 && !lines[showIdx].text.empty() &&
                 c.text == lines[showIdx].text) {
                 const int64_t startMs = lines[showIdx].timeMs;
@@ -31357,20 +31731,30 @@ class Renderer {
                     endMs = state.media.endTicks / 10000;
                 }
                 const double lit = KaraokeTiming::LitChars(lines[showIdx], endMs, KaraokePace(state), posMs);
-                wipeLocal = KaraokeTiming::LitCharsToX(c.layout.Get(), lit,
-                                                       static_cast<UINT32>(c.text.size()), c.width);
+                if (c.hasRtl) {
+                    sungPart = RtlText::SungPart(c.layout.Get(), lit, static_cast<UINT32>(c.text.size()));
+                    wipeLocal = std::max(0.0f, sungPart.edge);
+                } else {
+                    wipeLocal = KaraokeTiming::LitCharsToX(c.layout.Get(), lit,
+                                                           static_cast<UINT32>(c.text.size()), c.width);
+                }
             }
 
             if (overflow > 0.0f && wipeLocal >= 0.0f) {
-                // Long lyric: keep the wipe edge in view, a little right of centre.
-                x = area.left - Clamp(wipeLocal - availW * 0.62f, 0.0f, overflow);
+                // Long lyric: keep the wipe edge in view, a little past the centre.
+                x = area.left - Clamp(wipeLocal - availW * (c.rtl ? 0.38f : 0.62f), 0.0f, overflow);
             } else if (overflow > 0.0f) {
                 if (c.isTitle) {
                     // Long title: scroll it in a loop, like the other marquees.
                     titleCycle = c.width + 38.0f;
                     x = area.left - std::fmod(static_cast<float>(now) * 30.0f, titleCycle);
+                    if (c.rtl) {
+                        // Starts at its right edge and moves right; the second copy follows on the left.
+                        x = area.left - overflow + std::fmod(static_cast<float>(now) * 30.0f, titleCycle);
+                        titleCycle = -titleCycle;
+                    }
                 } else if (showIdx >= 0) {
-                    // Long lyric: start at the left edge and pan across as it is sung.
+                    // Long lyric: start at the edge it reads from and pan across as it is sung.
                     const int64_t startMs = lines[showIdx].timeMs;
                     int64_t endMs = startMs + 4000;
                     if (showIdx + 1 < static_cast<int>(lines.size())) {
@@ -31382,7 +31766,8 @@ class Renderer {
                     const float prog = span > 0
                         ? Clamp(static_cast<float>(posMs - startMs) / static_cast<float>(span), 0.0f, 1.0f)
                         : 1.0f;
-                    x = area.left - overflow * SmoothStep01((prog - 0.12f) / 0.70f);
+                    const float pan = SmoothStep01((prog - 0.12f) / 0.70f);
+                    x = area.left - overflow * (c.rtl ? 1.0f - pan : pan);
                 }
             }
             const float y = cy - c.height * 0.5f + (1.0f - e) * kSlidePx;
@@ -31393,7 +31778,19 @@ class Renderer {
                 textBrush_->SetOpacity(lineOpacity * kUnsungOpacity);
                 target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
                                         D2D1_DRAW_TEXT_OPTIONS_NONE);
-                if (wipeLocal > 0.0f) {
+                if (c.hasRtl) {
+                    textBrush_->SetOpacity(lineOpacity);
+                    for (const auto& r : sungPart.rects) {
+                        // Letters may overhang the line's own ends a little.
+                        const float l = x + (r.left <= 0.5f ? r.left - 4.0f : r.left);
+                        const float rt = x + (r.right >= c.width - 0.5f ? r.right + 4.0f : r.right);
+                        target_->PushAxisAlignedClip(D2D1::RectF(l, area.top, rt, area.bottom),
+                                                     D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+                        target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
+                                                D2D1_DRAW_TEXT_OPTIONS_NONE);
+                        target_->PopAxisAlignedClip();
+                    }
+                } else if (wipeLocal > 0.0f) {
                     const D2D1_RECT_F sung = D2D1::RectF(area.left, area.top,
                                                          std::min(area.right, x + wipeLocal), area.bottom);
                     if (sung.right > sung.left) {
@@ -31409,7 +31806,7 @@ class Renderer {
                 target_->DrawTextLayout(D2D1::Point2F(x, y), c.layout.Get(), textBrush_.Get(),
                                         D2D1_DRAW_TEXT_OPTIONS_NONE);
             }
-            if (titleCycle > 0.0f) {
+            if (titleCycle != 0.0f) {
                 target_->DrawTextLayout(D2D1::Point2F(x + titleCycle, y), c.layout.Get(),
                                         textBrush_.Get(), D2D1_DRAW_TEXT_OPTIONS_NONE);
             }
@@ -35289,6 +35686,7 @@ class Renderer {
     double       playMorphLastDrawn_ = -1.0;
     bool         playMorphInit_ = false;
     ComPtr<ID2D1StrokeStyle> roundJoinStyle_;
+    ComPtr<ID2D1PathGeometry> heartGeometry_;
     std::vector<TitleGlyph> titleOld_;  // title change: shared letters slide, the rest dissolve
     std::vector<TitleGlyph> titleNew_;
     std::wstring titleShown_;
@@ -37585,7 +37983,8 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                                                MediaTransportHitTest(cp) != -1 ||
                                                MediaScrubFractionFromContent(cp) >= 0.0f ||
                                                g_hoveredSourceSlot.load(std::memory_order_relaxed) >= 0 ||
-                                               (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp));
+                                               (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp)) ||
+                                               LikeButtonHitTest(cp, settings.mediaTabLyrics);
                     if (hoverClickable) {
                         SetCursor(LoadCursorW(nullptr, IDC_HAND));
                         return TRUE;
@@ -37769,6 +38168,11 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 if (g_hoveredLyricsBtn.exchange(onLyricsBtn) != onLyricsBtn) {
                     g_layoutDirty = true;
                 }
+                const bool onLike = mediaActive && currentTab == MediaTabIndex(settings) &&
+                                    LikeButtonHitTest(MediaContentFromClient(xPos, yPos), settings.mediaTabLyrics);
+                if (AnghamiLike::g_hovered.exchange(onLike) != onLike) {
+                    g_layoutDirty = true;
+                }
             }
 
             // Transfers card hover: the icon or row under the mouse brightens and the card says what it does.
@@ -37860,6 +38264,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 g_layoutDirty = true;
             }
             if (g_hoveredLyricsBtn.exchange(false)) {
+                g_layoutDirty = true;
+            }
+            if (AnghamiLike::g_hovered.exchange(false)) {
                 g_layoutDirty = true;
             }
             s_trayPressActive = false;
@@ -38247,6 +38654,12 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                         return 0;
                     }
 
+                    if (LikeButtonHitTest(cp, settings.mediaTabLyrics)) {
+                        AnghamiLike::Toggle();
+                        g_layoutDirty = true;
+                        return 0;
+                    }
+
                     const int cmd = MediaTransportHitTest(cp);
                     if (cmd != -1) {
                         if (cmd == 0) g_skipTriggerPrev.fetch_add(1);
@@ -38287,6 +38700,26 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
             const ULONGLONG wheelNow = GetTickCount64();
             const int delta = GET_WHEEL_DELTA_WPARAM(wParam);
             if (delta == 0) return 0;
+
+            // Untimed lyrics in the immersive view: the wheel scrolls the text while the cursor
+            // is over it. At either end it switches tabs as usual.
+            if (NowSeconds() - g_plainLyricsSeenAt.load() < 1.2 &&
+                g_immersiveMixPub.load(std::memory_order_relaxed) > 0.5f &&
+                NormalizedTabIndex(settings) == MediaTabIndex(settings)) {
+                POINT wheelPt = {GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
+                ScreenToClient(hwnd, &wheelPt);
+                const MediaContentPoint wheelCp = MediaContentFromClient(wheelPt.x, wheelPt.y);
+                const float last = static_cast<float>(g_plainLyricsLast.load());
+                const float at = g_plainLyricsAuto.load() + g_plainLyricsOffset.load();
+                const bool room = delta > 0 ? at > 1.05f : at < last - 1.05f;
+                if (wheelCp.valid && room && wheelCp.y >= ImmersiveLayout::kLyricsTop &&
+                    wheelCp.y <= ImmersiveLayout::kLyricsBottom) {
+                    g_plainLyricsOffset.store(g_plainLyricsOffset.load() - delta / 120.0f);
+                    s_wheelAccum = 0;
+                    g_layoutDirty = true;
+                    return 0;
+                }
+            }
 
             // File Tray: with the cursor over the list, the wheel scrolls it row by row.
             // At the top / bottom edge the list swallows leftover inertia of the same
