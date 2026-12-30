@@ -141,6 +141,7 @@ Per-app rates need Windows 11 24H2 or later and a 64-bit Windhawk host such as W
 - **[Retr0dev-jpg @GitHub](https://github.com/Retr0dev-jpg)**: Event-driven volume flyout with animated bar and default device switching, plus a calendar that follows the Windows locale for weekday initials and first day of the week (with a Monday/Sunday override).
 - **[youraverageguy-123 @GitHub](https://github.com/youraverageguy-123)** contributed system-wide microphone mute, Bluetooth device and battery monitoring, low-battery alerts, transfer tracking and history, the Clipboard tab, File Tray screenshot support, animated weather, air quality, word-by-word karaoke lyrics and the original README previews.
 - **[ViCiAsh @GitHub](https://github.com/ViCiAsh)**: Added a few styles for hardware monitor, a toggle to remembering the last tab, Tab rearranging, strip styles. Added two new tabs/modules- ScreenTime, Per app Network monitor and Idle companion.
+- **[mido200566 @GitHub](https://github.com/mido200566)**: Fixed right-to-left lyrics (Arabic, Hebrew, Persian and Urdu) and the media clock for players that don't share their position, added an optional companion for the Anghami desktop app with a heart button, and made the immersive view show lyrics without timings.
 
 ### 🤝 Contributing
 We love community contributions! To ensure high-quality updates, please follow these rules:
