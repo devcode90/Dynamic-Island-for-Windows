@@ -4,6 +4,10 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 
 [Explore the interactive demo and installation guide](https://island-site-phi.vercel.app/)
 
+Thanks for giving the island a spot on your desktop. 💜 If you’d like to chip in, your support gives me more time to work on the fixes and ideas you share.
+
+[![Sponsor Himanshu on GitHub](https://img.shields.io/badge/Sponsor-21262D?style=for-the-badge&logo=githubsponsors&logoColor=EA4AAA)](https://github.com/sponsors/devcode90)
+
 ---
 
 ## Screenshots
