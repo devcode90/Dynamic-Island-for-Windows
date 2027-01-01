@@ -48383,11 +48383,12 @@ public:
         float level = 0.0f;   // 0..1
     };
 
-    // Reports start arriving now: a finger that is already down isn't a fresh touch.
+    // Reports start arriving now: treat the next single-finger edge touch as fresh
+    // so sliding right after hovering does not get dropped waiting for a 40ms gap.
     void Listen(double now) {
         state_ = State::Idle;
         lastAt_ = now;
-        lifted_ = false;
+        lifted_ = true;
     }
     State Where() const { return state_; }
     int Side() const { return side_; }
@@ -88180,6 +88181,7 @@ void End(double now) {
 
 void Act(const GestureCore::Edge::Out& out, double now) {
     if (out.began) {
+        Wh_Log(L"Edge slide: began side=%d level=%.2f", out.side, out.level);
         // Again on the same side while the capsule is still there: it stays, without sliding in anew.
         const bool again = g_edgeSide == out.side && now - g_edgeEndedAt < 0.6 && g_edgeOnOpen == g_islandIsOpen;
         g_edgeBeganAt = again ? now - 1.0 : now;
@@ -88263,7 +88265,19 @@ void OnInput(HRAWINPUT handle) {
         }
         Lean::vector<GestureCore::Finger> down;
         if (!g_contacts.Add(static_cast<int>(count), seen, &down)) continue;
-        Act(g_edge.Frame(now, down, g_islandHovered.load(), pad.aspect, LevelNow), now);
+        const auto prevState = g_edge.Where();
+        const bool hoveredNow = g_islandHovered.load();
+        const auto out = g_edge.Frame(now, down, hoveredNow, pad.aspect, LevelNow);
+        const auto nextState = g_edge.Where();
+        if (nextState != prevState && !down.empty() &&
+            (nextState == GestureCore::Edge::State::Waiting ||
+             nextState == GestureCore::Edge::State::Sliding ||
+             (prevState == GestureCore::Edge::State::Idle && nextState == GestureCore::Edge::State::Ignored))) {
+            Wh_Log(L"Edge slide: state %d->%d hover=%d x=%.3f y=%.3f cnt=%lu",
+                   static_cast<int>(prevState), static_cast<int>(nextState), hoveredNow ? 1 : 0,
+                   down[0].x, down[0].y, count);
+        }
+        Act(out, now);
     }
     Hold();
 }
