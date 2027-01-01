@@ -61200,6 +61200,8 @@ DWORD WINAPI AudioThreadProc(void*) {
                 if (amplitude <= 0.001f) {
                     PushWaveformSample(0.0f);
                     DecayAndPublishSpectrum();
+                } else {
+                    PushWaveformSample(amplitude);
                 }
             } else {
                 PushWaveformSample(0.0f);
