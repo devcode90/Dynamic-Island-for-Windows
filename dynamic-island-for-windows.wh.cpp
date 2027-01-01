@@ -48000,7 +48000,7 @@ std::atomic<bool> g_fontsChanged{false};      // Windows said so: a font was ins
 
 // ── Sound tab: what the window thread asks of the audio sessions thread ──
 // The tab's sliders, mute buttons and output chips (content units, written each frame by the renderer).
-enum class SoundHitKind { Slider, Mute, Output, Route };
+enum class SoundHitKind { Slider, Mute, Output, Route, MoreOutputs };
 struct SoundHit {
     D2D1_RECT_F r = {};
     SoundHitKind kind = SoundHitKind::Slider;
@@ -60757,7 +60757,8 @@ bool MediaPillLyricsButtonHitTest(const MediaContentPoint& rawPt) {
     const bool sideSlotTaken = SpotifyLike::g_shownPub.load(std::memory_order_relaxed) ||
                                Carry::g_shownPub.load(std::memory_order_relaxed);
     const D2D1_POINT_2F c = MediaPillLyricsButtonCenter(pt.width, mediaTabLyrics, sideSlotTaken);
-    const float reach = ImmersiveLayout::kBtnRadius + ImmersiveLayout::kBtnHitPad;
+    const float r = (mediaTabLyrics && sideSlotTaken) ? 12.0f : ImmersiveLayout::kBtnRadius;
+    const float reach = r + ((mediaTabLyrics && sideSlotTaken) ? 3.0f : ImmersiveLayout::kBtnHitPad);
     return std::fabs(pt.x - c.x) <= reach && std::fabs(pt.y - c.y) <= reach;
 }
 
@@ -65974,6 +65975,56 @@ void ShowMediaSourcePopup(HWND hwnd, POINT screenPoint) {
     DwmBackdrop::EnsureBehind(hwnd);
     g_layoutDirty = true;
     ApplyMediaSourceMenuCommand(cmd, items);
+}
+
+void ShowSoundOutputsPopup(HWND hwnd, POINT screenPoint, const std::wstring& askAppKey) {
+    Lean::vector<SoundOutput> outputs;
+    {
+        std::lock_guard lock(g_stateMutex);
+        outputs = g_state.sound.outputs;
+    }
+    if (outputs.empty()) return;
+    HMENU menu = CreatePopupMenu();
+    for (size_t i = 0; i < outputs.size(); ++i) {
+        const UINT flags = MF_STRING | (outputs[i].isDefault ? MF_CHECKED : 0);
+        AppendMenuW(menu, flags, static_cast<UINT_PTR>(i + 1), outputs[i].name.c_str());
+    }
+    SetForegroundWindow(hwnd);
+    DwmBackdrop::EnsureBehind(hwnd);
+    const UINT cmd = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON,
+                                    screenPoint.x, screenPoint.y, 0, hwnd, nullptr);
+    DestroyMenu(menu);
+    PostMessageW(hwnd, WM_NULL, 0, 0);
+    DwmBackdrop::EnsureBehind(hwnd);
+    if (cmd == 0 || cmd > outputs.size()) {
+        g_layoutDirty = true;
+        return;
+    }
+    const SoundOutput& chosen = outputs[cmd - 1];
+    if (!askAppKey.empty()) {
+        SoundRouteApp(askAppKey, chosen.id);
+        g_layoutDirty = true;
+        return;
+    }
+    if (!chosen.isDefault) {
+        {
+            std::lock_guard lock(g_soundCmdMutex);
+            g_soundSetOutput = chosen.id;
+        }
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (SoundAppRow& row : g_state.sound.apps) {
+                if (!row.pinned) row.output = chosen.id;
+            }
+            for (SoundOutput& o : g_state.sound.outputs) {
+                o.isDefault = (o.id == chosen.id);
+                if (o.isDefault) g_state.sound.outputChangedTo = o.name;
+            }
+            g_state.sound.outputChangedAt = NowSeconds();
+        }
+        SoundWake();
+    }
+    g_layoutDirty = true;
 }
 
 // `trayPath` is the File Tray file under the cursor (empty if none), for "Send to phone".
@@ -79228,7 +79279,11 @@ private:
                                                    rect.top + 20.0f + (artSize + waveH) * 0.5f);
 
                 const float textLeft = artRect.right + 18.0f;
-                const float textRight = waveRect.left - 16.0f;
+                const bool pillLyricsSideLeft = settings.mediaTabLyrics &&
+                                                (SpotifyLike::g_shownPub.load(std::memory_order_relaxed) ||
+                                                 Carry::g_shownPub.load(std::memory_order_relaxed));
+                const float textRight = pillLyricsSideLeft ? std::min(waveRect.left - 16.0f, rect.right - 88.0f)
+                                                           : (waveRect.left - 16.0f);
 
                 songLayer = songSlides && BeginSongSlide(songBox, songDx, songAlpha);
                 // Title — bold, prominent.
@@ -80014,7 +80069,8 @@ private:
     // Mini-pill icon button. Toggles lyrics on the collapsed (mini) island.
     void DrawPillLyricsButton(D2D1_RECT_F rect, bool on, bool mediaTabLyrics, bool sideSlotTaken) {
         if (!EnsureRoundJoinStyle()) return;
-        const float r = ImmersiveLayout::kBtnRadius;
+        const bool compact = mediaTabLyrics && sideSlotTaken;
+        const float r = compact ? 12.0f : ImmersiveLayout::kBtnRadius;
         const D2D1_POINT_2F offset = MediaPillLyricsButtonCenter(rect.right - rect.left, mediaTabLyrics, sideSlotTaken);
         const D2D1_POINT_2F c = D2D1::Point2F(rect.left + offset.x, rect.top + offset.y);
         const bool hovered = g_hoveredPillLyricsBtn.load(std::memory_order_relaxed);
@@ -80030,9 +80086,10 @@ private:
         const float restOpacity = hovered ? 0.92f : 0.62f;
         const float opacity = Clamp(restOpacity + (1.0f - restOpacity) * mix, 0.0f, 1.0f);
         const float sw = 1.4f;
+        const float sc = compact ? 0.86f : 1.0f;
         ID2D1StrokeStyle* st = roundJoinStyle_.Get();
-        const D2D1_RECT_F pill = D2D1::RectF(c.x - 7.8f, c.y - 4.4f, c.x + 7.8f, c.y + 4.4f);
-        const D2D1_ROUNDED_RECT rr = D2D1::RoundedRect(pill, 4.4f, 4.4f);
+        const D2D1_RECT_F pill = D2D1::RectF(c.x - 7.8f * sc, c.y - 4.4f * sc, c.x + 7.8f * sc, c.y + 4.4f * sc);
+        const D2D1_ROUNDED_RECT rr = D2D1::RoundedRect(pill, 4.4f * sc, 4.4f * sc);
 
         if (on) {
             accentBrush_->SetOpacity(0.28f);
@@ -80041,9 +80098,9 @@ private:
         accentBrush_->SetOpacity(opacity);
         target_->DrawRoundedRectangle(rr, accentBrush_.Get(), sw, st);
         // Two tiny lyric lines centered inside the mini pill
-        target_->DrawLine(D2D1::Point2F(c.x - 4.0f, c.y - 1.3f), D2D1::Point2F(c.x + 4.0f, c.y - 1.3f),
+        target_->DrawLine(D2D1::Point2F(c.x - 4.0f * sc, c.y - 1.3f * sc), D2D1::Point2F(c.x + 4.0f * sc, c.y - 1.3f * sc),
                           accentBrush_.Get(), 1.15f, st);
-        target_->DrawLine(D2D1::Point2F(c.x - 4.0f, c.y + 1.5f), D2D1::Point2F(c.x + 1.6f, c.y + 1.5f),
+        target_->DrawLine(D2D1::Point2F(c.x - 4.0f * sc, c.y + 1.5f * sc), D2D1::Point2F(c.x + 1.6f * sc, c.y + 1.5f * sc),
                           accentBrush_.Get(), 1.15f, st);
         accentBrush_->SetOpacity(1.0f);
     }
@@ -84513,21 +84570,28 @@ private:
 
         const auto outputGlyph = [](int kind) { return kind == 1 ? L"\xE7F6" : kind == 2 ? L"\xE7F4" : L"\xE7F5"; };
 
-        // Outputs: as many as fit, the default always among them.
+        // Outputs: keep chips readable; when not all fit, reserve a "+N" button that opens all devices.
         {
-            // Share the row width across outputs instead of letting long names drop chips out.
+            constexpr float kMinChip = 70.0f;
+            constexpr float kMoreW = 36.0f;
             float widest = W - 48.0f;
-            if (snd.outputs.size() >= 2) {
-                Lean::vector<float> widths;
-                for (const SoundOutput& o : snd.outputs) widths.push_back(UiTextWidth(o.name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
-                const auto total = [&](float cap) {
-                    float sum = -6.0f;
-                    for (float w : widths) sum += std::min(cap, w) + 6.0f;
-                    return sum;
-                };
-                const float minChip = snd.outputs.size() > 4 ? 56.0f : 70.0f;
-                while (widest > minChip && total(widest) > W - 48.0f) widest -= 2.0f;
+            Lean::vector<float> allWidths;
+            allWidths.reserve(snd.outputs.size());
+            for (const SoundOutput& o : snd.outputs) {
+                allWidths.push_back(UiTextWidth(o.name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
             }
+            const auto totalWith = [&](float cap) {
+                float sum = -6.0f;
+                for (float w : allWidths) sum += std::min(cap, w) + 6.0f;
+                return sum;
+            };
+            if (snd.outputs.size() >= 2) {
+                while (widest > kMinChip && totalWith(widest) > W - 48.0f) widest -= 2.0f;
+            }
+            const bool needMore = totalWith(widest) > W - 48.0f + 0.5f && snd.outputs.size() > 1;
+            const float rightEdge = needMore ? (W - 24.0f - kMoreW - 6.0f) : (W - 24.0f);
+            const float availW = rightEdge - 24.0f;
+
             Lean::vector<const SoundOutput*> outs;
             for (const SoundOutput& o : snd.outputs) {
                 if (o.isDefault) outs.insert(outs.begin(), &o);
@@ -84540,8 +84604,8 @@ private:
             Lean::vector<std::pair<const SoundOutput*, float>> placed;
             for (const SoundOutput* o : outs) {
                 const float w = std::min(widest, UiTextWidth(o->name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
-                if (x + w > W - 24.0f) {
-                    if (placed.empty()) placed.push_back({o, W - 48.0f});
+                if (x + w > rightEdge) {
+                    if (placed.empty()) placed.push_back({o, std::max(kMinChip, availW)});
                     continue;
                 }
                 placed.push_back({o, w});
@@ -84550,7 +84614,7 @@ private:
             Steady::Sort(placed.begin(), placed.end(), [&](const auto& a, const auto& b) {
                 return std::distance(snd.outputs.data(), a.first) < std::distance(snd.outputs.data(), b.first);
             });
-            float spare = W - 24.0f - 24.0f + 6.0f;  // room for the small icons of the apps sent to an output
+            float spare = availW + 6.0f;  // room for the small icons of the apps sent to an output
             for (const auto& p : placed) spare -= p.second + 6.0f;
             x = 24.0f;
             for (const auto& [o, base] : placed) {
@@ -84591,6 +84655,22 @@ private:
                 }
                 if (!o->isDefault || askApp) g_soundHits.push_back({D2D1::RectF(x, 38, x + w, 62), SoundHitKind::Output, o->id});
                 x += w + 6.0f;
+            }
+            if (needMore && placed.size() < snd.outputs.size()) {
+                const int extra = static_cast<int>(snd.outputs.size() - placed.size());
+                const float mx0 = W - 24.0f - kMoreW;
+                const D2D1_RECT_F mr = Rc(mx0, 38, mx0 + kMoreW, 62);
+                FillRound(mr, 12.0f, faint);
+                if (asking > 0.01f) {
+                    const float pulse = TransferReducedMotion() ? 0.7f : 0.55f + 0.3f * std::sin(static_cast<float>(std::fmod(now * 7.0, 6.283185307)));
+                    const D2D1_ROUNDED_RECT ring = D2D1::RoundedRect(D2D1::RectF(mr.left + 0.75f, mr.top + 0.75f, mr.right - 0.75f, mr.bottom - 0.75f), 11.2f, 11.2f);
+                    if (ID2D1SolidColorBrush* b = AcquireBrush(WithAlpha(material_.textPrimary, asking * pulse))) target_->DrawRoundedRectangle(ring, b, 1.5f);
+                }
+                wchar_t label[16];
+                swprintf_s(label, L"+%d", extra);
+                UiText(label, (mr.left + mr.right) * 0.5f, (mr.top + mr.bottom) * 0.5f, 11.5f,
+                       DWRITE_FONT_WEIGHT_SEMI_BOLD, white, kMoreW - 4.0f, DWRITE_TEXT_ALIGNMENT_CENTER);
+                g_soundHits.push_back({D2D1::RectF(mx0, 38, mx0 + kMoreW, 62), SoundHitKind::MoreOutputs, L""});
             }
         }
 
@@ -125913,7 +125993,18 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                             s_trayPressActive = false;
                             if (!askKey.empty()) {
                                 if (h.kind == SoundHitKind::Output) SoundRouteApp(askKey, h.key);
+                                else if (h.kind == SoundHitKind::MoreOutputs) {
+                                    POINT sp = {xPos, yPos};
+                                    ClientToScreen(hwnd, &sp);
+                                    ShowSoundOutputsPopup(hwnd, sp, askKey);
+                                }
                                 else if (h.kind == SoundHitKind::Route && h.key != askKey) SoundRouteClick(h.key);
+                                return 0;
+                            }
+                            if (h.kind == SoundHitKind::MoreOutputs) {
+                                POINT sp = {xPos, yPos};
+                                ClientToScreen(hwnd, &sp);
+                                ShowSoundOutputsPopup(hwnd, sp, L"");
                                 return 0;
                             }
                             if (h.kind == SoundHitKind::Route) {
