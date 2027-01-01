@@ -55870,6 +55870,17 @@ void DecayAndPublishSpectrum() {
 }
 
 void PushWaveformSample(float amplitude) {
+    // Slow auto-gain so Classic Bars still animate at low system/app volume
+    // (matches SpectrumAnalyzer's behavior for led/plasma/orb without amplifying noise).
+    static float s_peak = 0.15f;
+    if (amplitude > s_peak) {
+        s_peak = s_peak * 0.75f + amplitude * 0.25f;
+    } else if (amplitude > 0.002f) {
+        s_peak = std::max(0.03f, s_peak * 0.9992f);
+    }
+    const float gain = Clamp(0.95f / std::max(s_peak, 0.03f), 1.0f, 12.0f);
+    const float scaled = amplitude <= 0.002f ? 0.0f : Clamp(amplitude * gain, 0.0f, 1.0f);
+
     std::lock_guard lock(g_stateMutex);
 
     float lastVal = 0.0f;
@@ -55880,10 +55891,10 @@ void PushWaveformSample(float amplitude) {
     // Apply an attack/release envelope (Exponential Moving Average)
     // Quick snappy attack (0.7) for beats, buttery smooth release (0.85) for decay.
     float smoothed;
-    if (amplitude > lastVal) {
-        smoothed = lastVal * 0.3f + amplitude * 0.7f;
+    if (scaled > lastVal) {
+        smoothed = lastVal * 0.3f + scaled * 0.7f;
     } else {
-        smoothed = lastVal * 0.85f + amplitude * 0.15f;
+        smoothed = lastVal * 0.85f + scaled * 0.15f;
     }
 
     g_state.waveform[g_state.waveformWrite % g_state.waveform.size()] = smoothed;
@@ -61201,8 +61212,6 @@ DWORD WINAPI AudioThreadProc(void*) {
                 if (amplitude <= 0.001f) {
                     PushWaveformSample(0.0f);
                     DecayAndPublishSpectrum();
-                } else {
-                    PushWaveformSample(amplitude);
                 }
             } else {
                 PushWaveformSample(0.0f);
