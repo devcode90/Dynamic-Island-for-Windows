@@ -8,8 +8,8 @@ Pick one in Quick settings under **Looks**, **Weather**.
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Simple</b><br><br><img src="../previews/weather.gif" width="500" alt="The weather card and the air quality card"><br><br>A sky drawn for the real conditions, and the next hours. This is the default.</td>
-    <td width="50%" align="center" valign="top"><b>Pixel landscape</b><br><br><img src="../previews/weather/pixel.gif" width="500" alt="A pixel landscape going through an afternoon and the next day"><br><br>A small landscape that lives through your real weather, season and time of day. Point at the bars to look through the next 24 hours.</td>
+    <td width="50%" align="center" valign="top"><b>Simple</b><br><br><img src="../previews/weather.gif" width="100%" alt="The weather card and the air quality card"><br><br>A sky drawn for the real conditions, and the next hours. This is the default.</td>
+    <td width="50%" align="center" valign="top"><b>Pixel landscape</b><br><br><img src="../previews/weather/pixel.gif" width="100%" alt="A pixel landscape going through an afternoon and the next day"><br><br>A small landscape that lives through your real weather, season and time of day. Point at the bars to look through the next 24 hours.</td>
   </tr>
 </table>
 

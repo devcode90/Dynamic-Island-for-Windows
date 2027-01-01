@@ -42,16 +42,16 @@ A smooth, interactive overlay for your desktop, inspired by Apple's Dynamic Isla
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Your phone joins in</b><br><br><img src="previews/drop-send.gif" width="500" alt="A photo dragged onto the island and sent to the phone"><br><br><b>Island Drop</b> sends files, photos and text both ways. <a href="#island-drop-your-phone-and-your-pc">Set it up</a></td>
-    <td width="50%" align="center" valign="top"><b>84 small jobs, done on the spot</b><br><br><img src="previews/tools/strangers.gif" width="500" alt="Several photos of one place become one without strangers"><br><br>The <b>Toolbox</b>, here taking strangers out of a photo. <a href="docs/toolbox.md">See them all</a></td>
+    <td width="50%" align="center" valign="top"><b>Your phone joins in</b><br><br><img src="previews/drop-send.gif" width="100%" alt="A photo dragged onto the island and sent to the phone"><br><br><b>Island Drop</b> sends files, photos and text both ways. <a href="#island-drop-your-phone-and-your-pc">Set it up</a></td>
+    <td width="50%" align="center" valign="top"><b>84 small jobs, done on the spot</b><br><br><img src="previews/tools/strangers.gif" width="100%" alt="Several photos of one place become one without strangers"><br><br>The <b>Toolbox</b>, here taking strangers out of a photo. <a href="docs/toolbox.md">See them all</a></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Clocks that are alive</b><br><br><img src="previews/clocks/cat.gif" width="500" alt="A cat pushes the old minute off its shelf"><br><br><b>24 scenes</b> that follow your day and your weather. <a href="docs/clocks.md">See them all</a></td>
-    <td width="50%" align="center" valign="top"><b>Weather in pixels</b><br><br><img src="previews/weather/pixel.gif" width="500" alt="A pixel landscape in an afternoon and the next day"><br><br>More than fifty kinds of weather, and a number you can put right. <a href="docs/weather.md">About it</a></td>
+    <td width="50%" align="center" valign="top"><b>Clocks that are alive</b><br><br><img src="previews/clocks/cat.gif" width="100%" alt="A cat pushes the old minute off its shelf"><br><br><b>24 scenes</b> that follow your day and your weather. <a href="docs/clocks.md">See them all</a></td>
+    <td width="50%" align="center" valign="top"><b>Weather in pixels</b><br><br><img src="previews/weather/pixel.gif" width="100%" alt="A pixel landscape in an afternoon and the next day"><br><br>More than fifty kinds of weather, and a number you can put right. <a href="docs/weather.md">About it</a></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Right-click and just type</b><br><br><img src="previews/quick-settings.gif" width="500" alt="The search, the tiles and a change of theme"><br><br><b>Quick settings</b>: point at anything to read what it does.</td>
-    <td width="50%" align="center" valign="top"><b>Lyrics that perform</b><br><br><img src="previews/lyrics.gif" width="500" alt="The line being sung on the pill, in the player and on the Lyrics tab"><br><br>The line being sung, a map of the song, and a jump to the chorus.</td>
+    <td width="50%" align="center" valign="top"><b>Right-click and just type</b><br><br><img src="previews/quick-settings.gif" width="100%" alt="The search, the tiles and a change of theme"><br><br><b>Quick settings</b>: point at anything to read what it does.</td>
+    <td width="50%" align="center" valign="top"><b>Lyrics that perform</b><br><br><img src="previews/lyrics.gif" width="100%" alt="The line being sung on the pill, in the player and on the Lyrics tab"><br><br>The line being sung, a map of the song, and a jump to the chorus.</td>
   </tr>
 </table>
 
@@ -142,16 +142,16 @@ Thanks for giving the island a spot on your desktop. 💜 If you’d like to chi
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Media player</b><br><br><img src="previews/dashboard-player.png" width="500" alt="Last Light playing with a sunset cover and playback controls"><br><br>Playback, seeking and a live spectrum, in the album's colors.</td>
-    <td width="50%" align="center" valign="top"><b>Lyrics</b><br><br><img src="previews/lyrics.gif" width="500" alt="The line being sung on the closed pill, in the player and on the Lyrics tab"><br><br>On the closed pill, in the player and on their own tab. Switch on <b>Lyrics on pill</b> in Quick settings.</td>
+    <td width="50%" align="center" valign="top"><b>Media player</b><br><br><img src="previews/dashboard-player.png" width="100%" alt="Last Light playing with a sunset cover and playback controls"><br><br>Playback, seeking and a live spectrum, in the album's colors.</td>
+    <td width="50%" align="center" valign="top"><b>Lyrics</b><br><br><img src="previews/lyrics.gif" width="100%" alt="The line being sung on the closed pill, in the player and on the Lyrics tab"><br><br>On the closed pill, in the player and on their own tab. Switch on <b>Lyrics on pill</b> in Quick settings.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Song Map</b><br><br><img src="previews/song-map.gif" width="500" alt="Progress bar split into song parts with a button that jumps to the chorus"><br><br>See the verse, chorus and bridge. Hover a part for its first line, or jump to the next chorus.</td>
-    <td width="50%" align="center" valign="top"><b>Lyrics that perform</b><br><br><img src="previews/performing-lyrics.gif" width="500" alt="Lyric words growing bolder as they are sung"><br><br>Words get bolder the louder they are sung. Ad-libs in brackets float away.</td>
+    <td width="50%" align="center" valign="top"><b>Song Map</b><br><br><img src="previews/song-map.gif" width="100%" alt="Progress bar split into song parts with a button that jumps to the chorus"><br><br>See the verse, chorus and bridge. Hover a part for its first line, or jump to the next chorus.</td>
+    <td width="50%" align="center" valign="top"><b>Lyrics that perform</b><br><br><img src="previews/performing-lyrics.gif" width="100%" alt="Lyric words growing bolder as they are sung"><br><br>Words get bolder the louder they are sung. Ad-libs in brackets float away.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Breathe before the chorus</b><br><br><img src="previews/chorus-bloom.gif" width="500" alt="The pill draws in and blooms on the first word of the chorus"><br><br>The pill draws in before each chorus and blooms on its first word.</td>
-    <td width="50%" align="center" valign="top"><b>Song changes</b><br><br><img src="previews/song-swipe.gif" width="500" alt="A two-finger swipe on a touchpad skipping to the next song"><br><br>The pill shows the new song for a moment. Swipe two fingers to skip.</td>
+    <td width="50%" align="center" valign="top"><b>Breathe before the chorus</b><br><br><img src="previews/chorus-bloom.gif" width="100%" alt="The pill draws in and blooms on the first word of the chorus"><br><br>The pill draws in before each chorus and blooms on its first word.</td>
+    <td width="50%" align="center" valign="top"><b>Song changes</b><br><br><img src="previews/song-swipe.gif" width="100%" alt="A two-finger swipe on a touchpad skipping to the next song"><br><br>The pill shows the new song for a moment. Swipe two fingers to skip.</td>
   </tr>
 </table>
 
@@ -163,12 +163,12 @@ Thanks for giving the island a spot on your desktop. 💜 If you’d like to chi
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Sound tab</b><br><br><img src="previews/sound-tab.gif" width="500" alt="Volume sliders for three apps and a row of outputs"><br><br>A volume slider and mute button for every app with sound, and one click to change the PC's output.</td>
-    <td width="50%" align="center" valign="top"><b>An output for each app</b><br><br><img src="previews/app-outputs.gif" width="500" alt="A game moved from the headphones to the speakers while music stays"><br><br>Keep music on your headphones and send a game to the speakers. It uses an undocumented Windows interface, so a Windows update could break it.</td>
+    <td width="50%" align="center" valign="top"><b>Sound tab</b><br><br><img src="previews/sound-tab.gif" width="100%" alt="Volume sliders for three apps and a row of outputs"><br><br>A volume slider and mute button for every app with sound, and one click to change the PC's output.</td>
+    <td width="50%" align="center" valign="top"><b>An output for each app</b><br><br><img src="previews/app-outputs.gif" width="100%" alt="A game moved from the headphones to the speakers while music stays"><br><br>Keep music on your headphones and send a game to the speakers. It uses an undocumented Windows interface, so a Windows update could break it.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Smart audio</b><br><br><img src="previews/smart-audio.gif" width="500" alt="Music turning down for a video and pausing for a call"><br><br>Music steps aside for a video or a call and comes back afterwards.</td>
-    <td width="50%" align="center" valign="top"><b>Touchpad edges</b><br><br><img src="previews/edge-slides.gif" width="500" alt="Brightness and volume sliders following a finger on a touchpad"><br><br>The left edge is brightness, the right edge volume. Needs a precision touchpad and, for brightness, a built-in screen.</td>
+    <td width="50%" align="center" valign="top"><b>Smart audio</b><br><br><img src="previews/smart-audio.gif" width="100%" alt="Music turning down for a video and pausing for a call"><br><br>Music steps aside for a video or a call and comes back afterwards.</td>
+    <td width="50%" align="center" valign="top"><b>Touchpad edges</b><br><br><img src="previews/edge-slides.gif" width="100%" alt="Brightness and volume sliders following a finger on a touchpad"><br><br>The left edge is brightness, the right edge volume. Needs a precision touchpad and, for brightness, a built-in screen.</td>
   </tr>
 </table>
 
@@ -182,24 +182,24 @@ Send files, photos and text both ways between the PC and an Android phone. There
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Connect a phone</b><br><br><img src="previews/phone-setup.gif" width="500" alt="Two codes to scan, then the phone is connected"><br><br>Two codes to scan, once.</td>
-    <td width="50%" align="center" valign="top"><b>Send to the phone</b><br><br><img src="previews/drop-send.gif" width="500" alt="A photo dragged onto the island and let go on To phone"><br><br>Drag a file onto the island. Let go on <b>File Tray</b> to keep it, on <b>To phone</b> to send it.</td>
+    <td width="50%" align="center" valign="top"><b>Connect a phone</b><br><br><img src="previews/phone-setup.gif" width="100%" alt="Two codes to scan, then the phone is connected"><br><br>Two codes to scan, once.</td>
+    <td width="50%" align="center" valign="top"><b>Send to the phone</b><br><br><img src="previews/drop-send.gif" width="100%" alt="A photo dragged onto the island and let go on To phone"><br><br>Drag a file onto the island. Let go on <b>File Tray</b> to keep it, on <b>To phone</b> to send it.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Take back</b><br><br><img src="previews/take-back.gif" width="500" alt="A sent photo taken back from the phone"><br><br>Sent the wrong file? Take it off the phone again right after sending.</td>
-    <td width="50%" align="center" valign="top"><b>From the phone</b><br><br><img src="previews/receive.gif" width="500" alt="Three photos arriving on a card with Copy all, Open and Folder"><br><br>Share to <b>Island</b> on the phone. It lands in Downloads and on the clipboard, ready to paste.</td>
+    <td width="50%" align="center" valign="top"><b>Take back</b><br><br><img src="previews/take-back.gif" width="100%" alt="A sent photo taken back from the phone"><br><br>Sent the wrong file? Take it off the phone again right after sending.</td>
+    <td width="50%" align="center" valign="top"><b>From the phone</b><br><br><img src="previews/receive.gif" width="100%" alt="Three photos arriving on a card with Copy all, Open and Folder"><br><br>Share to <b>Island</b> on the phone. It lands in Downloads and on the clipboard, ready to paste.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Phone page</b><br><br><img src="previews/phone-page.gif" width="500" alt="Newest phone photos and a list with remove, Undo and Disconnect"><br><br>The phone's newest pictures (once you allow it), what went to and fro, <b>Ring</b> and <b>Disconnect</b>.</td>
-    <td width="50%" align="center" valign="top"><b>Shared tray</b><br><br><img src="previews/shared-tray.gif" width="500" alt="The same files on the PC and on the phone"><br><br>The File Tray shows the same things on both. A file only moves when you tap it.</td>
+    <td width="50%" align="center" valign="top"><b>Phone page</b><br><br><img src="previews/phone-page.gif" width="100%" alt="Newest phone photos and a list with remove, Undo and Disconnect"><br><br>The phone's newest pictures (once you allow it), what went to and fro, <b>Ring</b> and <b>Disconnect</b>.</td>
+    <td width="50%" align="center" valign="top"><b>Shared tray</b><br><br><img src="previews/shared-tray.gif" width="100%" alt="The same files on the PC and on the phone"><br><br>The File Tray shows the same things on both. A file only moves when you tap it.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Scan a document</b><br><br><img src="previews/scan.gif" width="500" alt="The phone scanning three pages that arrive as one PDF"><br><br>Your phone's own camera is the scanner. Several pages arrive as one PDF.</td>
-    <td width="50%" align="center" valign="top"><b>Text and links in photos</b><br><br><img src="previews/photo-text.gif" width="500" alt="Copy the text, open the link or save a PDF from a photo"><br><br>Copy the words in a photo, open its QR code or save it as a PDF. It is read on your PC.</td>
+    <td width="50%" align="center" valign="top"><b>Scan a document</b><br><br><img src="previews/scan.gif" width="100%" alt="The phone scanning three pages that arrive as one PDF"><br><br>Your phone's own camera is the scanner. Several pages arrive as one PDF.</td>
+    <td width="50%" align="center" valign="top"><b>Text and links in photos</b><br><br><img src="previews/photo-text.gif" width="100%" alt="Copy the text, open the link or save a PDF from a photo"><br><br>Copy the words in a photo, open its QR code or save it as a PDF. It is read on your PC.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Carry on watching</b><br><br><img src="previews/continue-video.gif" width="500" alt="A YouTube video going on on the phone at the same second"><br><br>A YouTube video goes on on the phone where you left off.</td>
-    <td width="50%" align="center" valign="top"><b>Clicker</b><br><br><img src="previews/clicker.gif" width="500" alt="The phone becoming the clicker of a slideshow"><br><br>In a slideshow the phone offers Next, Back, a timer and a red dot.</td>
+    <td width="50%" align="center" valign="top"><b>Carry on watching</b><br><br><img src="previews/continue-video.gif" width="100%" alt="A YouTube video going on on the phone at the same second"><br><br>A YouTube video goes on on the phone where you left off.</td>
+    <td width="50%" align="center" valign="top"><b>Clicker</b><br><br><img src="previews/clicker.gif" width="100%" alt="The phone becoming the clicker of a slideshow"><br><br>In a slideshow the phone offers Next, Back, a timer and a red dot.</td>
   </tr>
 </table>
 
@@ -219,12 +219,12 @@ Every list has an ✕ on each row and a button that clears it, with **Undo** for
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>File Tray</b><br><br><img src="previews/file-tray.gif" width="500" alt="A file taken off the tray, the tray cleared, and Undo"><br><br>Drag files here to keep them within reach, and out again into any app. Paste a screenshot to save it as a PNG.</td>
-    <td width="50%" align="center" valign="top"><b>Clipboard history</b><br><br><img src="previews/clipboard.gif" width="500" alt="An entry pinned, the rest cleared, and Undo"><br><br>Reuse today's text, pictures and files. Pin what you want to keep. Off by default.</td>
+    <td width="50%" align="center" valign="top"><b>File Tray</b><br><br><img src="previews/file-tray.gif" width="100%" alt="A file taken off the tray, the tray cleared, and Undo"><br><br>Drag files here to keep them within reach, and out again into any app. Paste a screenshot to save it as a PNG.</td>
+    <td width="50%" align="center" valign="top"><b>Clipboard history</b><br><br><img src="previews/clipboard.gif" width="100%" alt="An entry pinned, the rest cleared, and Undo"><br><br>Reuse today's text, pictures and files. Pin what you want to keep. Off by default.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Transfers</b><br><br><img src="previews/transfers.gif" width="500" alt="Two downloads and a file copy with speed and progress"><br><br>Downloads, uploads and file copies with speed and time left.</td>
-    <td width="50%" align="center" valign="top"><b>Recent downloads</b><br><br><img src="previews/recent-downloads.gif" width="500" alt="The list of finished downloads by day, with remove and Undo"><br><br>What finished, by day. Click one to open it. The history is optional.</td>
+    <td width="50%" align="center" valign="top"><b>Transfers</b><br><br><img src="previews/transfers.gif" width="100%" alt="Two downloads and a file copy with speed and progress"><br><br>Downloads, uploads and file copies with speed and time left.</td>
+    <td width="50%" align="center" valign="top"><b>Recent downloads</b><br><br><img src="previews/recent-downloads.gif" width="100%" alt="The list of finished downloads by day, with remove and Undo"><br><br>What finished, by day. Click one to open it. The history is optional.</td>
   </tr>
 </table>
 
@@ -242,8 +242,8 @@ There are two looks: **Simple**, and **Pixel landscape**, a small scene living t
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Pixel landscape</b><br><br><img src="previews/weather/pixel.gif" width="500" alt="A pixel landscape going through an afternoon and the next day"><br><br>Your real weather in a small landscape. Point at the bars to look through the next 24 hours.</td>
-    <td width="50%" align="center" valign="top"><b>Put the number right</b><br><br><img src="previews/weather/correct.gif" width="500" alt="The big number clicked, two arrows, and Take it back"><br><br>Click the big number, use the arrows. <b>Take it back</b> undoes it.</td>
+    <td width="50%" align="center" valign="top"><b>Pixel landscape</b><br><br><img src="previews/weather/pixel.gif" width="100%" alt="A pixel landscape going through an afternoon and the next day"><br><br>Your real weather in a small landscape. Point at the bars to look through the next 24 hours.</td>
+    <td width="50%" align="center" valign="top"><b>Put the number right</b><br><br><img src="previews/weather/correct.gif" width="100%" alt="The big number clicked, two arrows, and Take it back"><br><br>Click the big number, use the arrows. <b>Take it back</b> undoes it.</td>
   </tr>
 </table>
 
@@ -251,12 +251,12 @@ More about it: **[Weather](docs/weather.md)**.
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Weather and air</b><br><br><img src="previews/weather.gif" width="500" alt="The weather card and the air quality card"><br><br>A sky drawn for the real conditions, the next hours, and the air you breathe.</td>
-    <td width="50%" align="center" valign="top"><b>Sun and moon</b><br><br><img src="previews/dashboard-sky.png" width="500" alt="Sunset countdown, moon phase and daylight hours"><br><br>Select <b>Sky</b> for daylight hours and the moon phase.</td>
+    <td width="50%" align="center" valign="top"><b>Weather and air</b><br><br><img src="previews/weather.gif" width="100%" alt="The weather card and the air quality card"><br><br>A sky drawn for the real conditions, the next hours, and the air you breathe.</td>
+    <td width="50%" align="center" valign="top"><b>Sun and moon</b><br><br><img src="previews/dashboard-sky.png" width="100%" alt="Sunset countdown, moon phase and daylight hours"><br><br>Select <b>Sky</b> for daylight hours and the moon phase.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Air quality</b><br><br><img src="previews/dashboard-air-quality.png" width="500" alt="Air quality index and particulate levels over 24 hours"><br><br>The Indian, US or European index, each pollutant and the last 24 hours. Off by default.</td>
-    <td width="50%" align="center" valign="top"><b>Calendar</b><br><br><img src="previews/dashboard-calendar.png" width="500" alt="December calendar with Wednesday the 16th highlighted"><br><br>The month at a glance. Weeks start as Windows does, or on the day you choose.</td>
+    <td width="50%" align="center" valign="top"><b>Air quality</b><br><br><img src="previews/dashboard-air-quality.png" width="100%" alt="Air quality index and particulate levels over 24 hours"><br><br>The Indian, US or European index, each pollutant and the last 24 hours. Off by default.</td>
+    <td width="50%" align="center" valign="top"><b>Calendar</b><br><br><img src="previews/dashboard-calendar.png" width="100%" alt="December calendar with Wednesday the 16th highlighted"><br><br>The month at a glance. Weeks start as Windows does, or on the day you choose.</td>
   </tr>
 </table>
 
@@ -266,20 +266,20 @@ More about it: **[Weather](docs/weather.md)**.
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Notifications</b><br><br><img src="previews/notifications.gif" width="500" alt="A message, then a login code with a Copy code button"><br><br>Click one to open its app, or copy a one-time code without it staying in the clipboard history.</td>
-    <td width="50%" align="center" valign="top"><b>While you were away</b><br><br><img src="previews/away-card.gif" width="500" alt="Card listing messages, downloads and paused music"><br><br>One card after a long lock: messages by app, finished downloads and your paused music.</td>
+    <td width="50%" align="center" valign="top"><b>Notifications</b><br><br><img src="previews/notifications.gif" width="100%" alt="A message, then a login code with a Copy code button"><br><br>Click one to open its app, or copy a one-time code without it staying in the clipboard history.</td>
+    <td width="50%" align="center" valign="top"><b>While you were away</b><br><br><img src="previews/away-card.gif" width="100%" alt="Card listing messages, downloads and paused music"><br><br>One card after a long lock: messages by app, finished downloads and your paused music.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Lock, keep awake, internet</b><br><br><img src="previews/lock-awake-internet.gif" width="500" alt="Music pausing on lock, Keep awake, and the internet dropping and coming back"><br><br>Music pauses when you lock. Keep the PC awake for an hour. Know when the internet drops.</td>
-    <td width="50%" align="center" valign="top"><b>Bluetooth</b><br><br><img src="previews/bluetooth.gif" width="500" alt="Headphones connecting with their battery, then a low battery warning"><br><br>A device's battery when it connects, and a warning at 20% and 10%.</td>
+    <td width="50%" align="center" valign="top"><b>Lock, keep awake, internet</b><br><br><img src="previews/lock-awake-internet.gif" width="100%" alt="Music pausing on lock, Keep awake, and the internet dropping and coming back"><br><br>Music pauses when you lock. Keep the PC awake for an hour. Know when the internet drops.</td>
+    <td width="50%" align="center" valign="top"><b>Bluetooth</b><br><br><img src="previews/bluetooth.gif" width="100%" alt="Headphones connecting with their battery, then a low battery warning"><br><br>A device's battery when it connects, and a warning at 20% and 10%.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Bluetooth devices</b><br><br><img src="previews/dashboard-bluetooth.png" width="500" alt="Headphones, mouse and keyboard with battery levels"><br><br>Every connected device, with its battery when Windows reports it.</td>
-    <td width="50%" align="center" valign="top"><b>Hardware Monitor</b><br><br><img src="previews/dashboard-hardware.png" width="500" alt="CPU, RAM, GPU, network and disk readings"><br><br>CPU, RAM, GPU, disk and network use.</td>
+    <td width="50%" align="center" valign="top"><b>Bluetooth devices</b><br><br><img src="previews/dashboard-bluetooth.png" width="100%" alt="Headphones, mouse and keyboard with battery levels"><br><br>Every connected device, with its battery when Windows reports it.</td>
+    <td width="50%" align="center" valign="top"><b>Hardware Monitor</b><br><br><img src="previews/dashboard-hardware.png" width="100%" alt="CPU, RAM, GPU, network and disk readings"><br><br>CPU, RAM, GPU, disk and network use.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Camera activity</b><br><br><img src="previews/dashboard-camera.png" width="500" alt="Green camera indicator for Teams"><br><br>A green dot while an app uses the camera.</td>
-    <td width="50%" align="center" valign="top"><b>Microphone activity</b><br><br><img src="previews/dashboard-microphone.png" width="500" alt="Orange microphone indicator for Voice Recorder"><br><br>An orange dot while an app listens. Click it to mute the microphone.</td>
+    <td width="50%" align="center" valign="top"><b>Camera activity</b><br><br><img src="previews/dashboard-camera.png" width="100%" alt="Green camera indicator for Teams"><br><br>A green dot while an app uses the camera.</td>
+    <td width="50%" align="center" valign="top"><b>Microphone activity</b><br><br><img src="previews/dashboard-microphone.png" width="100%" alt="Orange microphone indicator for Voice Recorder"><br><br>An orange dot while an app listens. Click it to mute the microphone.</td>
   </tr>
 </table>
 
@@ -311,12 +311,12 @@ See what each one does and how to start it: **[Every tool, with a picture](docs/
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Point at Fig. 7, see it</b><br><br><img src="previews/tools/figure.gif" width="500" alt="A figure sliding out of the island while reading a PDF"><br><br>In an open PDF. A click goes to its page.</td>
-    <td width="50%" align="center" valign="top"><b>Lighter</b><br><br><img src="previews/tools/lighter.gif" width="500" alt="A file getting smaller on the island"><br><br>Smaller without losing anything, or step by step.</td>
+    <td width="50%" align="center" valign="top"><b>Point at Fig. 7, see it</b><br><br><img src="previews/tools/figure.gif" width="100%" alt="A figure sliding out of the island while reading a PDF"><br><br>In an open PDF. A click goes to its page.</td>
+    <td width="50%" align="center" valign="top"><b>Lighter</b><br><br><img src="previews/tools/lighter.gif" width="100%" alt="A file getting smaller on the island"><br><br>Smaller without losing anything, or step by step.</td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Strangers leave the photo</b><br><br><img src="previews/tools/strangers.gif" width="500" alt="Several photos of one place become one without strangers"><br><br>From three photos of the same spot.</td>
-    <td width="50%" align="center" valign="top"><b>It steps aside</b><br><br><img src="previews/tools/steps-aside.gif" width="500" alt="The island folding away from what lies under it"><br><br>Go for something under the island, and it makes room.</td>
+    <td width="50%" align="center" valign="top"><b>Strangers leave the photo</b><br><br><img src="previews/tools/strangers.gif" width="100%" alt="Several photos of one place become one without strangers"><br><br>From three photos of the same spot.</td>
+    <td width="50%" align="center" valign="top"><b>It steps aside</b><br><br><img src="previews/tools/steps-aside.gif" width="100%" alt="The island folding away from what lies under it"><br><br>Go for something under the island, and it makes room.</td>
   </tr>
 </table>
 
@@ -339,8 +339,8 @@ Right-click the island and open **Looks**. Your own colors and font are in the m
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Eight color themes</b><br><br><img src="previews/themes.gif" width="500" alt="Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum and Porcelain, one after the other"><br><br>Obsidian (black, the default), Graphite, Slate, Nord, Evergreen, Espresso, Plum and the light Porcelain.</td>
-    <td width="50%" align="center" valign="top"><b>Three shapes</b><br><br><img src="previews/shapes.gif" width="500" alt="The island as a pill, a notch and a Windows 11 flyout, closed and open"><br><br>The pill, the notch at the edge of the screen, and the Windows 11 look.</td>
+    <td width="50%" align="center" valign="top"><b>Eight color themes</b><br><br><img src="previews/themes.gif" width="100%" alt="Obsidian, Graphite, Slate, Nord, Evergreen, Espresso, Plum and Porcelain, one after the other"><br><br>Obsidian (black, the default), Graphite, Slate, Nord, Evergreen, Espresso, Plum and the light Porcelain.</td>
+    <td width="50%" align="center" valign="top"><b>Three shapes</b><br><br><img src="previews/shapes.gif" width="100%" alt="The island as a pill, a notch and a Windows 11 flyout, closed and open"><br><br>The pill, the notch at the edge of the screen, and the Windows 11 look.</td>
   </tr>
 </table>
 
@@ -354,12 +354,12 @@ With **Illustrated clock** enabled under **Settings → Modules & Features**, pr
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Sky Cat</b><br><br><img src="previews/idle-sky-cat.png" width="500" alt="Sky Cat with a crescent under a starry sky"></td>
-    <td width="50%" align="center" valign="top"><b>Aurora Planet</b><br><br><img src="previews/idle-aurora-planet.png" width="500" alt="Aurora Planet with lavender rings and two moons"></td>
+    <td width="50%" align="center" valign="top"><b>Sky Cat</b><br><br><img src="previews/idle-sky-cat.png" width="100%" alt="Sky Cat with a crescent under a starry sky"></td>
+    <td width="50%" align="center" valign="top"><b>Aurora Planet</b><br><br><img src="previews/idle-aurora-planet.png" width="100%" alt="Aurora Planet with lavender rings and two moons"></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Astronaut</b><br><br><img src="previews/idle-astronaut.png" width="500" alt="Astronaut with a gold visor in the morning sky"></td>
-    <td width="50%" align="center" valign="top"><b>Black Hole</b><br><br><img src="previews/idle-black-hole.png" width="500" alt="Black Hole with a luminous tilted disc"></td>
+    <td width="50%" align="center" valign="top"><b>Astronaut</b><br><br><img src="previews/idle-astronaut.png" width="100%" alt="Astronaut with a gold visor in the morning sky"></td>
+    <td width="50%" align="center" valign="top"><b>Black Hole</b><br><br><img src="previews/idle-black-hole.png" width="100%" alt="Black Hole with a luminous tilted disc"></td>
   </tr>
 </table>
 
@@ -369,8 +369,8 @@ With **Illustrated clock** enabled under **Settings → Modules & Features**, pr
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Two pop-ups at once</b><br><br><img src="previews/two-at-once.gif" width="500" alt="A price is copied: its value on the island, the phone in a small pill beside it"><br><br>One has the island, the other waits beside it. A click sends the copy to the phone.</td>
-    <td width="50%" align="center" valign="top"><b>Put it away</b><br><br><img src="previews/hide.gif" width="500" alt="The island slides away and comes back from a thin line"><br><br>A scroll click hides it. A scroll click on the thin line brings it back.</td>
+    <td width="50%" align="center" valign="top"><b>Two pop-ups at once</b><br><br><img src="previews/two-at-once.gif" width="100%" alt="A price is copied: its value on the island, the phone in a small pill beside it"><br><br>One has the island, the other waits beside it. A click sends the copy to the phone.</td>
+    <td width="50%" align="center" valign="top"><b>Put it away</b><br><br><img src="previews/hide.gif" width="100%" alt="The island slides away and comes back from a thin line"><br><br>A scroll click hides it. A scroll click on the thin line brings it back.</td>
   </tr>
 </table>
 
