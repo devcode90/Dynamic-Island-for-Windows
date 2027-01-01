@@ -4,6 +4,55 @@ All notable changes, enhancements, and bug fixes for **Dynamic Island for Window
 
 ---
 
+## [Unreleased]
+
+* Right-click now opens a Quick settings page. Shift + right-click, or its Classic menu button, opens the previous menu, which keeps every command.
+* Added Song Map, lyrics that perform, chorus and beat motion, and a lyric line and album colours in the player. Each has its own setting.
+* Added a Sound tab with each app's volume, mute and output, and Smart audio, which turns music down for other sound and pauses it for calls.
+* Notifications open their app when clicked, and one-time codes get a Copy button that keeps them out of clipboard history.
+* Added a while-you-were-away card, pausing music on lock, internet alerts and Keep awake for an hour.
+* Added touchpad edge slides for brightness and volume, and two-finger swipes to change songs.
+* Added an optional Spotify Like button and phone playback, using your own Spotify Client ID, and an optional second lyrics source. Both are off by default. See **Network access**.
+* Lyrics follow one smooth song clock through seeks and pauses, and each song's timing can be corrected and remembered.
+* Added Island Drop: send files, photos and text between the PC and an Android phone over the same Wi-Fi, encrypted, with no account and no server. Connect it with two codes on the new **Phone** page. A self-hosted relay for different networks is optional.
+* With a phone connected: take back what you just sent, scan documents with the phone's camera, share the File Tray, see the phone's newest photos, carry on a YouTube video, use the phone as a clicker, ring it, and copy text or open links from its photos. **Disconnect** is on the Phone page.
+* A phone that has been away for a while is found quickly again: opening the Phone page or sending something starts a fast search.
+* Send a file to a friend without the app: they scan a code and it opens in their browser.
+* A dragged file can stay in the File Tray, go to the phone or go to a friend. Which half you let go on decides.
+* The File Tray, clipboard history, recent downloads and Phone page have an ✕ on each row and a clear button, with Undo. Files are never deleted.
+* Added **Weather place**: type your town or use this PC's location instead of the guess from your internet address, which could be a state away.
+* Fixed Bluetooth devices showing 60% for a moment when they connect or disconnect. No level is shown until the device has reported one.
+* Fixed downloads shown long after they had stalled or finished.
+* Added 24 clock scenes and matching closed islands, drawn as pixels or illustrations. The plain clock and island stay the default look you can return to at any time.
+* Added a second weather look, drawn in pixels, with landscapes to choose from.
+* Added a **Toolbox** with 84 tools for files, photos, documents, copying, sound, windows and the phone. Drop a file on the island to see the ones that fit. Every helper has its own switch, and one switch turns all of them off. Results are copies, your originals stay as they are.
+* Downloads and transfers to the phone now show inside the chosen clock scene instead of replacing it.
+* Hide the island with a scroll click or by pushing it up. A thin line stays and brings it back.
+* Pop-ups give way: point at one or click it and the island opens. While you use the island, new ones wait. Notifications, copied text and the connection check have an ✕, and several can be cleared at once.
+* Two pop-ups at once stand side by side: one has the island, the other waits as a small pill beside it. Copy an amount, and you see it converted and can still send it to the phone. Click the small one and they change places.
+* Quick settings opens with a search and five pages: Tools, Looks, Music, Phone and Behaviour. Point at anything, and a line at the bottom says what it does.
+* Less memory needed to compile: small lists and tables of its own replace the standard ones.
+* The temperature is worked out for the current minute from two forecasts and the height of your place. Half-hour time zones such as India were read half an hour ahead before.
+* The clock scenes follow your day and your weather: light by day, dark at night, with rain, snow and storms in the scene. One switch turns it off.
+* Added sixteen kinds of weather, among them squalls, blowing snow, ice pellets, smoke, fogbows and high waves. Funnel clouds, ashfall and storm surges are only shown when an official source warns of them.
+* A browser downloading parts of itself no longer shows up as a download.
+* The island no longer disappears behind maximised Store apps and other windows with their own title bar when the taskbar hides itself. Real full screen still hides it.
+* The light line under a resting pointer follows the edge of the island. Before, it lay as a white oval inside every card and pop-up.
+* The connection check says what is wrong with a site: every status code and every way a connection can fail has its sentence, and a site that is blocked on the way is no longer called the site's fault. When a site that was down is back, the island says so.
+* Words marked in a PDF are read as well, white letters on the browser's blue included.
+* The temperature can be put right: click the big number on the pixel weather card and use the arrows. It counts everywhere on the island, fades as the forecast's own mistake does, and "Take it back" undoes it.
+* "Take back" on a file just sent stays while the pointer is on the card, for as long as the phone gives it back.
+* A click on what is playing goes to its window and its browser tab. With Firefox it found neither, because Windows calls it `308046B0AF4A39CB`; the card shows its name now, and `firefox.exe` works in the list of blocked players.
+* The island no longer keeps your disk busy. To see new notifications it asked Windows for the whole list every few seconds, and each time Windows wrote its list to the disk again. Now it looks for something new first and only then asks.
+* Much less work while music is paused, and the island follows songs and videos played faster or slower than normal.
+* Small gray words are easier to read: the year and the weekend in the calendar, the titles on the volume, battery and Bluetooth pills, and the hints in Quick Lookup.
+* Alt+Tab and Task View no longer count as full screen.
+* The page of the mod now says what it is good for, how to set it up in five minutes and what is good to know.
+* "Ready to play" comes once, when a Steam game really is ready. An update that Steam put back in its queue used to announce it again and again.
+* **Ignore these apps** now hides an app from Transfers completely. A progress bar on the taskbar and games in Steam's own files used to show anyway.
+
+---
+
 ## [1.5.1] — 2026-12-20
 
 * Fixed memory growth while Weather, Air Quality or Transfers was open. The cards now reuse the ellipsis for each text format. Thanks to [youraverageguy-123](https://github.com/devcode90/Dynamic-Island-for-Windows/pull/241).
