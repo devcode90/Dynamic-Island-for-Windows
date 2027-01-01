@@ -62318,11 +62318,22 @@ void UpdatePrivacyIndicators() {
     std::wstring camApp;
     const bool mic = (CurrentSettings()->privacyDots && CurrentSettings()->privacyDotsMic) ? IsMicrophoneActive(&micApp) : false;
     const bool cam = (CurrentSettings()->privacyDots && CurrentSettings()->privacyDotsCam) ? IsCameraActive(&camApp) : false;
-    std::lock_guard lock(g_stateMutex);
-    g_state.system.micActive = mic;
-    g_state.system.cameraActive = cam;
-    g_state.system.micApp = micApp;
-    g_state.system.cameraApp = camApp;
+    bool changed = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        changed = (g_state.system.micActive != mic) || (g_state.system.cameraActive != cam) ||
+                  (g_state.system.micApp != micApp) || (g_state.system.cameraApp != camApp);
+        g_state.system.micActive = mic;
+        g_state.system.cameraActive = cam;
+        g_state.system.micApp = micApp;
+        g_state.system.cameraApp = camApp;
+    }
+    if (changed) {
+        Wh_Log(L"Privacy indicator: mic=%d (%s) cam=%d (%s)", mic ? 1 : 0, micApp.c_str(),
+               cam ? 1 : 0, camApp.c_str());
+        g_layoutDirty = true;
+        if (g_hwnd) PostMessageW(g_hwnd, WM_NULL, 0, 0);
+    }
 }
 
 // The clipboard must be open. True when the copying app asked clipboard tools to leave this content alone,
