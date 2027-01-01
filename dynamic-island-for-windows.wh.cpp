@@ -36165,6 +36165,7 @@ namespace ImmersiveLayout {
 }
 std::atomic<bool> g_immersiveLyrics{false};   // lyrics view requested
 std::atomic<bool> g_hoveredLyricsBtn{false};
+std::atomic<bool> g_hoveredPillLyricsBtn{false};
 std::atomic<float> g_immersiveMixPub{0.0f};   // eased 0..1 mix, published by DrawMedia for hit tests
 std::atomic<float> g_immersiveShiftPub{0.0f}; // how far the transport block sits lower (design px), ditto
 
@@ -50095,6 +50096,18 @@ bool MediaLyricsButtonHitTest(const MediaContentPoint& rawPt) {
            std::fabs(pt.y - MediaLayout::kControlsY) <= reach;
 }
 
+// Content-space center for the built-in "lyrics on collapsed island" toggle button.
+// When MediaTabLyrics is off, it sits in the right-aligned controls-row slot.
+// When MediaTabLyrics is on (occupying that slot), it sits at y=77 on the right edge,
+// stepping left if the Spotify Like heart or phone-carry button is shown there.
+inline D2D1_POINT_2F MediaPillLyricsButtonCenter(float contentWidth, bool mediaTabLyrics, bool sideSlotTaken) {
+    const float rightX = contentWidth - ImmersiveLayout::kBtnInsetRight - ImmersiveLayout::kBtnRadius;
+    if (!mediaTabLyrics) {
+        return D2D1::Point2F(rightX, MediaLayout::kControlsY);
+    }
+    return D2D1::Point2F(sideSlotTaken ? (rightX - 32.0f) : rightX, 77.0f);
+}
+
 // ── Source dock: slot layout + hit testing ──────────────────────────────────
 struct DockSlots {
     int count = 0;                      // slots drawn
@@ -60719,6 +60732,23 @@ bool LikeHeartHitTest(const MediaContentPoint& pt) {
     return std::fabs(pt.x - c.x) <= 13.0f && std::fabs(pt.y - c.y) <= 12.0f;
 }
 
+// True when the point is over the built-in mini-lyrics toggle button.
+bool MediaPillLyricsButtonHitTest(const MediaContentPoint& rawPt) {
+    if (!rawPt.valid || rawPt.height <= MediaLayout::kExpandedMinHeight) {
+        return false;
+    }
+    const bool mediaTabLyrics = CurrentSettings()->mediaTabLyrics;
+    if (mediaTabLyrics && g_immersiveMixPub.load(std::memory_order_relaxed) > 0.5f) {
+        return false;
+    }
+    const MediaContentPoint pt = mediaTabLyrics ? rawPt : MediaPlayerZonePoint(rawPt);
+    const bool sideSlotTaken = SpotifyLike::g_shownPub.load(std::memory_order_relaxed) ||
+                               Carry::g_shownPub.load(std::memory_order_relaxed);
+    const D2D1_POINT_2F c = MediaPillLyricsButtonCenter(pt.width, mediaTabLyrics, sideSlotTaken);
+    const float reach = ImmersiveLayout::kBtnRadius + ImmersiveLayout::kBtnHitPad;
+    return std::fabs(pt.x - c.x) <= reach && std::fabs(pt.y - c.y) <= reach;
+}
+
 // Asks NetEase for `title`/`artist` and keeps its lyrics in *pick when they beat what is there (word
 // timing over line timing). The best search hit must match the title, and the artist or the length.
 // Returns false when a request failed (network), so the answer can't be trusted as "nothing better".
@@ -62155,6 +62185,24 @@ bool IsDeviceActiveViaRegistry(const wchar_t* capability, std::wstring* outAppNa
     return isActive;
 }
 
+// True for Windows audio infrastructure processes (e.g. Audiosrv inside svchost.exe
+// or audiodg.exe) that can hold virtual capture sessions active even when no app is
+// actually recording from a microphone.
+bool IsSystemAudioProcess(DWORD pid) {
+    if (pid == 0) return false;
+    HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!process) return false;
+    wchar_t path[MAX_PATH * 2];
+    DWORD size = ARRAYSIZE(path);
+    const BOOL ok = QueryFullProcessImageNameW(process, 0, path, &size);
+    CloseHandle(process);
+    if (!ok || size == 0) return false;
+    std::wstring exe(path, size);
+    const size_t slash = exe.find_last_of(L"\\/");
+    const wchar_t* name = (slash == std::wstring::npos) ? exe.c_str() : exe.c_str() + slash + 1;
+    return _wcsicmp(name, L"svchost.exe") == 0 || _wcsicmp(name, L"audiodg.exe") == 0;
+}
+
 // Collects the process ids that have a capture session in the Active state on
 // any active recording device, i.e. a microphone stream that is open and
 // running right now. Returns false only when Core Audio itself can't be
@@ -62210,6 +62258,7 @@ bool GetActiveCaptureProcessIds(Lean::vector<DWORD>* outPids) {
             // still mean the microphone is open, just without a name to show.
             DWORD pid = 0;
             if (control2->GetProcessId(&pid) != S_OK) pid = 0;
+            if (IsSystemAudioProcess(pid)) continue;
             outPids->push_back(pid);
         }
     }
@@ -62233,17 +62282,21 @@ std::wstring AppNameFromProcessId(DWORD pid) {
     return CleanActiveAppName(raw);
 }
 
-// The ConsentStore timestamps only say when an app last started and stopped
-// using the microphone. When an app crashes or the PC loses power mid-use, the
-// stop is never written and the entry looks "in use" forever, so the registry
-// alone kept the orange dot lit for apps that weren't even running. The
-// microphone now counts as in use only while some process actually has a
-// running capture stream, and the name shown is that process's.
+// Hybrid check with minimal overhead:
+// 1. Fast path: Windows ConsentStore registry (microseconds, zero COM/WASAPI work
+//    while idle). If Windows itself reports no app using the mic, return false.
+// 2. Verification path: only when ConsentStore says an app is active, verify via
+//    Core Audio (ignoring svchost.exe / audiodg.exe) so crashed apps whose stop
+//    timestamp was never written do not leave the dot stuck on.
 bool IsMicrophoneActive(std::wstring* outAppName = nullptr) {
+    std::wstring regApp;
+    if (!IsDeviceActiveViaRegistry(L"microphone", outAppName ? &regApp : nullptr)) {
+        return false;
+    }
     Lean::vector<DWORD> capturePids;
     if (!GetActiveCaptureProcessIds(&capturePids)) {
-        // Core Audio unavailable: fall back to the registry rather than going blind.
-        return IsDeviceActiveViaRegistry(L"microphone", outAppName);
+        if (outAppName) *outAppName = regApp;
+        return true;
     }
     if (capturePids.empty()) {
         return false;
@@ -62253,9 +62306,10 @@ bool IsMicrophoneActive(std::wstring* outAppName = nullptr) {
             std::wstring name = AppNameFromProcessId(pid);
             if (!name.empty()) {
                 *outAppName = name;
-                break;
+                return true;
             }
         }
+        *outAppName = regApp;
     }
     return true;
 }
@@ -79217,6 +79271,10 @@ private:
                     FillCircle(pc, Carry::kButtonR, material_.accent);
                     UiGlyph(L"\xE8EA", pc, 13.0f, D2D1::ColorF(0x06212B));
                 }
+                if (settings.mediaTabLyrics) {
+                    DrawPillLyricsButton(rect, settings.collapsedLyrics, true,
+                                         SpotifyLike::g_shownPub.load(std::memory_order_relaxed) || carry);
+                }
 
                 // Source line, under the artist (or under the album when there is one). With lyrics on, the
                 // line being sung takes its place while there is one.
@@ -79388,6 +79446,8 @@ private:
                 }
                 if (settings.mediaTabLyrics) {
                     DrawImmersiveLyricsButton(rect, immersiveMix);
+                } else {
+                    DrawPillLyricsButton(rect, settings.collapsedLyrics, false, false);
                 }
                 target_->SetTransform(playerZoneOldTransform);
                 if (sideLyricsExtra > 1.0f) {
@@ -79932,6 +79992,43 @@ private:
                           accentBrush_.Get(), 1.2f, st);
         target_->DrawLine(D2D1::Point2F(c.x - 3.8f, c.y - 0.2f), D2D1::Point2F(c.x + 1.4f, c.y - 0.2f),
                           accentBrush_.Get(), 1.2f, st);
+        accentBrush_->SetOpacity(1.0f);
+    }
+
+    // Mini-pill icon button. Toggles lyrics on the collapsed (mini) island.
+    void DrawPillLyricsButton(D2D1_RECT_F rect, bool on, bool mediaTabLyrics, bool sideSlotTaken) {
+        if (!EnsureRoundJoinStyle()) return;
+        const float r = ImmersiveLayout::kBtnRadius;
+        const D2D1_POINT_2F offset = MediaPillLyricsButtonCenter(rect.right - rect.left, mediaTabLyrics, sideSlotTaken);
+        const D2D1_POINT_2F c = D2D1::Point2F(rect.left + offset.x, rect.top + offset.y);
+        const bool hovered = g_hoveredPillLyricsBtn.load(std::memory_order_relaxed);
+        const float mix = on ? 1.0f : 0.0f;
+
+        const D2D1_COLOR_F restBg = D2D1::ColorF(1.0f, 1.0f, 1.0f, hovered ? 0.09f : 0.040f);
+        const D2D1_COLOR_F onBg = D2D1::ColorF(currentAccent_.r, currentAccent_.g, currentAccent_.b,
+                                               hovered ? 0.32f : 0.24f);
+        if (ID2D1SolidColorBrush* bg = AcquireBrush(MixColor(restBg, onBg, mix))) {
+            target_->FillEllipse(D2D1::Ellipse(c, r, r), bg);
+        }
+
+        const float restOpacity = hovered ? 0.92f : 0.62f;
+        const float opacity = Clamp(restOpacity + (1.0f - restOpacity) * mix, 0.0f, 1.0f);
+        const float sw = 1.4f;
+        ID2D1StrokeStyle* st = roundJoinStyle_.Get();
+        const D2D1_RECT_F pill = D2D1::RectF(c.x - 7.8f, c.y - 4.4f, c.x + 7.8f, c.y + 4.4f);
+        const D2D1_ROUNDED_RECT rr = D2D1::RoundedRect(pill, 4.4f, 4.4f);
+
+        if (on) {
+            accentBrush_->SetOpacity(0.28f);
+            target_->FillRoundedRectangle(rr, accentBrush_.Get());
+        }
+        accentBrush_->SetOpacity(opacity);
+        target_->DrawRoundedRectangle(rr, accentBrush_.Get(), sw, st);
+        // Two tiny lyric lines centered inside the mini pill
+        target_->DrawLine(D2D1::Point2F(c.x - 4.0f, c.y - 1.3f), D2D1::Point2F(c.x + 4.0f, c.y - 1.3f),
+                          accentBrush_.Get(), 1.15f, st);
+        target_->DrawLine(D2D1::Point2F(c.x - 4.0f, c.y + 1.5f), D2D1::Point2F(c.x + 1.6f, c.y + 1.5f),
+                          accentBrush_.Get(), 1.15f, st);
         accentBrush_->SetOpacity(1.0f);
     }
 
@@ -125582,6 +125679,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                                                ChorusChipHitTest(cp) ||
                                                g_hoveredSourceSlot.load(std::memory_order_relaxed) >= 0 ||
                                                (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp)) ||
+                                               MediaPillLyricsButtonHitTest(cp) ||
                                                LikeHeartHitTest(cp);
                     if (hoverClickable) {
                         SetCursor(LoadCursorW(nullptr, IDC_HAND));
@@ -126048,6 +126146,13 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 if (g_hoveredLyricsBtn.exchange(onLyricsBtn) != onLyricsBtn) {
                     g_layoutDirty = true;
                 }
+                bool onPillLyricsBtn = false;
+                if (mediaActive && currentTab == MediaTabIndex(settings)) {
+                    onPillLyricsBtn = MediaPillLyricsButtonHitTest(MediaContentFromClient(xPos, yPos));
+                }
+                if (g_hoveredPillLyricsBtn.exchange(onPillLyricsBtn) != onPillLyricsBtn) {
+                    g_layoutDirty = true;
+                }
                 const bool onHeart = mediaActive && currentTab == MediaTabIndex(*CurrentSettings()) &&
                                      LikeHeartHitTest(MediaContentFromClient(xPos, yPos));
                 if (SpotifyLike::g_hovered.exchange(onHeart) != onHeart) {
@@ -126235,6 +126340,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 g_layoutDirty = true;
             }
             if (g_hoveredLyricsBtn.exchange(false)) {
+                g_layoutDirty = true;
+            }
+            if (g_hoveredPillLyricsBtn.exchange(false)) {
                 g_layoutDirty = true;
             }
             if (SpotifyLike::g_hovered.exchange(false)) {
@@ -126842,6 +126950,14 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     if (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp)) {
                         g_immersiveLyrics.store(!g_immersiveLyrics.load());
                         g_layoutDirty = true;
+                        return 0;
+                    }
+
+                    if (MediaPillLyricsButtonHitTest(cp)) {
+                        Wh_SetIntValue(L"CollapsedLyrics", Wh_GetIntValue(L"CollapsedLyrics", 0) ? 0 : 1);
+                        LoadSettings();
+                        g_layoutDirty = true;
+                        TriggerNudge();
                         return 0;
                     }
 
@@ -128212,7 +128328,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         // in hidden apps, don't let alerts or the mic/cam dots bring it back
         const bool appListSuppressed =
             fullscreenSuppressed && g_foregroundAppHidden.load(std::memory_order_relaxed);
-        if (((fullscreenSuppressed || (isHidden && !isHoverExpanded)) && (!privacyActive || appListSuppressed) &&
+        if (((fullscreenSuppressed || (isHidden && !isHoverExpanded)) && (!privacyActive || fullscreenSuppressed) &&
             !pinned && (!isTransientAlert || appListSuppressed || (fullscreenSuppressed && recentTrackChange))) || (g_tuck.on && fullscreenSuppressed)) {
             primary.width = 0.0f;
             primary.height = 0.0f;
@@ -128855,7 +128971,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         const bool wantsAutoHiddenPark =
             !g_manuallyHidden.load() && !pinned && !isHoverExpanded && !tuckMoves &&
             (!isTransientAlert || appListSuppressed || (fullscreenSuppressed && recentTrackChange)) &&
-            (!privacyActive || appListSuppressed || g_tuck.on) && (isHidden || fullscreenSuppressed) &&
+            (!privacyActive || fullscreenSuppressed || g_tuck.on) && (isHidden || fullscreenSuppressed) &&
             widthSpring.value < 0.5f && heightSpring.value < 0.5f &&
             std::fabs(widthSpring.velocity) < 0.5f && std::fabs(heightSpring.velocity) < 0.5f;
 
