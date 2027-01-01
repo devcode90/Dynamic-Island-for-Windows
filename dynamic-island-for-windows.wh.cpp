@@ -38530,7 +38530,7 @@ inline Lean::vector<std::wstring> Tokens(const std::wstring& text) {
         if (ch == L'(' || ch == L'[') { ++depth; continue; }
         if (ch == L')' || ch == L']') { depth = std::max(0, depth - 1); continue; }
         if (depth > 0) continue;
-        if (ch == L'\'' || ch == L'’') continue;  // "don't" and "dont" are the same word
+        if (ch == L'\'' || ch == L'\u2019') continue;  // "don't" and "dont" are the same word
         if (iswalnum(ch)) {
             cur.push_back(static_cast<wchar_t>(towlower(ch)));
         } else if (!cur.empty()) {
