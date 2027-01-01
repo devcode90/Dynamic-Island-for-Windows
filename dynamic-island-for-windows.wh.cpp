@@ -62284,21 +62284,15 @@ std::wstring AppNameFromProcessId(DWORD pid) {
     return CleanActiveAppName(raw);
 }
 
-// Hybrid check with minimal overhead:
-// 1. Fast path: Windows ConsentStore registry (microseconds, zero COM/WASAPI work
-//    while idle). If Windows itself reports no app using the mic, return false.
-// 2. Verification path: only when ConsentStore says an app is active, verify via
-//    Core Audio (ignoring svchost.exe / audiodg.exe) so crashed apps whose stop
-//    timestamp was never written do not leave the dot stuck on.
+// The ConsentStore timestamps do not reliably update for every app (e.g.
+// Windows Sound Recorder on some builds) and can get stuck on crash. Query
+// Core Audio capture sessions directly while skipping system audio service
+// processes (svchost.exe / audiodg.exe) that hold virtual capture devices open.
 bool IsMicrophoneActive(std::wstring* outAppName = nullptr) {
-    std::wstring regApp;
-    if (!IsDeviceActiveViaRegistry(L"microphone", outAppName ? &regApp : nullptr)) {
-        return false;
-    }
     Lean::vector<DWORD> capturePids;
     if (!GetActiveCaptureProcessIds(&capturePids)) {
-        if (outAppName) *outAppName = regApp;
-        return true;
+        // Core Audio unavailable: fall back to the registry rather than going blind.
+        return IsDeviceActiveViaRegistry(L"microphone", outAppName);
     }
     if (capturePids.empty()) {
         return false;
@@ -62308,10 +62302,9 @@ bool IsMicrophoneActive(std::wstring* outAppName = nullptr) {
             std::wstring name = AppNameFromProcessId(pid);
             if (!name.empty()) {
                 *outAppName = name;
-                return true;
+                break;
             }
         }
-        *outAppName = regApp;
     }
     return true;
 }
