@@ -68561,7 +68561,7 @@ class Renderer {
         g_transferSpot = {};      // whoever draws it says where
 
         g_frameMicDots = {};
-        const float hoverScale = (settings.expandOnHover && (hover || pinned)) ? 1.025f : 1.0f;
+        const float hoverScale = (settings.expandOnHover && (hover || pinned) && primary.kind != IslandKind::Quick) ? 1.025f : 1.0f;
         const float scale = hoverScale;
         hoverScale_ = scale;
 
@@ -84494,9 +84494,9 @@ private:
 
         // Outputs: as many as fit, the default always among them.
         {
-            // Up to four long names share the width instead of one of them dropping out.
+            // Share the row width across outputs instead of letting long names drop chips out.
             float widest = W - 48.0f;
-            if (snd.outputs.size() <= 4) {
+            if (snd.outputs.size() >= 2) {
                 Lean::vector<float> widths;
                 for (const SoundOutput& o : snd.outputs) widths.push_back(UiTextWidth(o.name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
                 const auto total = [&](float cap) {
@@ -84504,7 +84504,8 @@ private:
                     for (float w : widths) sum += std::min(cap, w) + 6.0f;
                     return sum;
                 };
-                while (widest > 70.0f && total(widest) > W - 48.0f) widest -= 2.0f;
+                const float minChip = snd.outputs.size() > 4 ? 56.0f : 70.0f;
+                while (widest > minChip && total(widest) > W - 48.0f) widest -= 2.0f;
             }
             Lean::vector<const SoundOutput*> outs;
             for (const SoundOutput& o : snd.outputs) {
@@ -129965,6 +129966,8 @@ DWORD WINAPI SoundThreadProc(void*) {
             if (!output.empty()) {
                 if (SetDefaultOutput(output)) {
                     Wh_Log(L"Sound tab: output switched");
+                    deviceId = output;
+                    for (SoundOutput& o : outputs) o.isDefault = (o.id == output);
                 } else {
                     Wh_Log(L"Sound tab: Windows refused to switch the output");
                 }
