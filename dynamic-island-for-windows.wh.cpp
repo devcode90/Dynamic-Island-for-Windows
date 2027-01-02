@@ -55875,16 +55875,16 @@ void DecayAndPublishSpectrum() {
 }
 
 void PushWaveformSample(float amplitude) {
-    // Calm auto-gain so Classic Bars still animate at low system/app volume
-    // without pegging or jittering on quiet/mid passages.
-    static float s_peak = 0.22f;
+    // Adaptive auto-gain with soft knee (tanh) so Classic Bars never peg flat at max
+    // on loud tracks while still breathing clearly at low volume.
+    static float s_peak = 0.18f;
     if (amplitude > s_peak) {
-        s_peak = s_peak * 0.80f + amplitude * 0.20f;
-    } else if (amplitude > 0.003f) {
-        s_peak = std::max(0.08f, s_peak * 0.9994f);
+        s_peak = s_peak * 0.60f + amplitude * 0.40f;
+    } else if (amplitude > 0.002f) {
+        s_peak = std::max(0.03f, s_peak * 0.9985f);
     }
-    const float gain = Clamp(0.62f / std::max(s_peak, 0.08f), 1.0f, 4.2f);
-    const float scaled = amplitude <= 0.003f ? 0.0f : Clamp(amplitude * gain, 0.0f, 1.0f);
+    const float gain = Clamp(0.62f / std::max(s_peak, 0.03f), 1.0f, 8.0f);
+    const float scaled = amplitude <= 0.002f ? 0.0f : Clamp(std::tanh(amplitude * gain * 1.1f), 0.0f, 1.0f);
 
     std::lock_guard lock(g_stateMutex);
 
@@ -55893,13 +55893,12 @@ void PushWaveformSample(float amplitude) {
         lastVal = g_state.waveform[(g_state.waveformWrite - 1) % g_state.waveform.size()];
     }
 
-    // Smooth attack/release envelope (Exponential Moving Average)
-    // Gentle attack (0.35) and silky release (0.10) to avoid frantic jumping.
+    // Light envelope here; DrawWaveform handles smooth per-bar frame easing.
     float smoothed;
     if (scaled > lastVal) {
-        smoothed = lastVal * 0.65f + scaled * 0.35f;
+        smoothed = lastVal * 0.45f + scaled * 0.55f;
     } else {
-        smoothed = lastVal * 0.90f + scaled * 0.10f;
+        smoothed = lastVal * 0.80f + scaled * 0.20f;
     }
 
     g_state.waveform[g_state.waveformWrite % g_state.waveform.size()] = smoothed;
@@ -84408,22 +84407,17 @@ private:
         const float centerY = (rect.top + rect.bottom) * 0.5f;
         const float maxH = (rect.bottom - rect.top) * 0.86f;
 
-        // Average a small window per bar and ease each bar over time so motion glides
-        // smoothly instead of snapping between ring-buffer slots every frame.
+        // Smooth per-bar easing so bars glide between frames without flattening peaks.
         const size_t step = 3;
-        const float kAttack = 1.0f - std::exp(-dt / 0.065f);
-        const float kRelease = 1.0f - std::exp(-dt / 0.16f);
+        const float kAttack = 1.0f - std::exp(-dt / 0.035f);
+        const float kRelease = 1.0f - std::exp(-dt / 0.11f);
 
         const float t = specT_;
         for (size_t i = 0; i < count; ++i) {
-            const size_t baseOffset = (count - i) * step;
-            float sum = 0.0f;
-            for (size_t k = 0; k < 2; ++k) {
-                const size_t source = (state.waveformWrite + state.waveform.size() - baseOffset - k) %
-                                      state.waveform.size();
-                sum += Clamp(state.waveform[source], 0.0f, 1.0f);
-            }
-            const float target = Clamp(sum * 0.5f, 0.03f, 1.0f);
+            const size_t source = (state.waveformWrite + state.waveform.size() - (count - i) * step) %
+                                  state.waveform.size();
+            const float raw = Clamp(state.waveform[source], 0.0f, 1.0f);
+            const float target = Clamp(std::pow(raw, 1.15f), 0.03f, 1.0f);
             float& smooth = waveSmooth_[i];
             smooth += (target - smooth) * (target > smooth ? kAttack : kRelease);
             const float amp = Clamp(smooth, 0.03f, 1.0f);
