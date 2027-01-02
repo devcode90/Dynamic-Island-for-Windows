@@ -120968,8 +120968,14 @@ struct RealDesk : Desk8 {
         return ok;
     }
     void Forward(HWND h) override {
-        if (IsIconic(h)) Show(h, SW_SHOWNOACTIVATE, nullptr);
-        SetWindowPos(h, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
+        const bool wasIconic = IsIconic(h) != 0;
+        if (wasIconic) ShowWindowAsync(h, SW_SHOWNOACTIVATE);
+        const bool wasTop = (GetWindowLongPtrW(h, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0;
+        const BOOL ok1 = SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        BOOL ok2 = TRUE;
+        if (!wasTop) ok2 = SetWindowPos(h, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+        Wh_Log(L"ComeCard forward: h=0x%p iconic=%d wasTop=%d ok1=%d ok2=%d err=%lu",
+               h, wasIconic ? 1 : 0, wasTop ? 1 : 0, ok1 ? 1 : 0, ok2 ? 1 : 0, GetLastError());
     }
 } g_realDesk;
 Desk8* g_desk = &g_realDesk;
@@ -121461,7 +121467,7 @@ struct ComeCard : Card {
         if (const DropSpot s = DropSpotAt(client.x, client.y); s.kind == DropSpotKind::BoxAct && s.key >= 1 && s.key <= all.size()) is = int(s.key) - 1;
         if (!moved) is = -1;
         if (is != over) over = is, overAt = now, g_layoutDirty = true;
-        else if (over >= 0 && chosen < 0 && now - overAt > 0.45) chosen = over, overAt = now, after = [h = all[size_t(over)].h] { if (IsWindow(h)) g_desk->Forward(h); };
+        else if (over >= 0 && chosen < 0 && now - overAt > 0.65) chosen = over, overAt = now, after = [h = all[size_t(over)].h] { if (IsWindow(h)) g_desk->Forward(h); };
     }
     void Tick(double now) override {
         if (after) return;
