@@ -1162,6 +1162,9 @@ We love community contributions! To ensure high-quality updates, please follow t
   - IslandDropAddToTray: true
     $name: Island Drop puts received files on the File Tray
     $description: Also adds every file from the phone to the File Tray shelf, ready to drag somewhere. Turn off if you only want them in the save folder. Shared text and links always go to the tray.
+  - DragCatchRing: true
+    $name: Drag-catch outer ring
+    $description: Shows a subtle translucent outer ring around the island while dragging a file nearby so it intercepts the drag instead of passing through to unsupported windows behind it. Turn off to hide the ring (hold Ctrl while hovering to pass through anytime).
   - ComeAlong: true
     $name: Island Drop comes along when you leave
     $description: "When you lock the PC or its screen goes off, what the island is watching hops onto your phone: the focus timer, downloads, copies and exports with their progress. The phone tells you when one is ready or got stuck. Back at the PC it leaves the phone again. Needs the Island app, paired. Nothing is sent while nothing is going on."
@@ -37620,6 +37623,7 @@ struct Settings {
     bool islandDropClipboardSync = false; // Modules.IslandDropClipboardSync: copied text goes to the phone
     bool islandDropOpenLinks = false;  // Modules.IslandDropOpenLinks: links from the phone open right away
     bool islandDropCopyImages = true;  // Modules.IslandDropCopyImages: received images go onto the clipboard
+    bool dragCatchRing = true;         // Modules.DragCatchRing: outer drag-catch halo while dragging near island
 
     // ── Media auto-expand exclusions (#62) ───────────────────────────────────
     Lean::vector<std::wstring> mediaExpandBlocklist;
@@ -51220,6 +51224,7 @@ void LoadSettings() {
         next.islandDropClipboardSync = Wh_GetIntSetting(L"Modules.IslandDropClipboardSync") != 0;
         next.islandDropOpenLinks = Wh_GetIntSetting(L"Modules.IslandDropOpenLinks") != 0;
         next.islandDropCopyImages = Wh_GetIntSetting(L"Modules.IslandDropCopyImages") != 0;
+        next.dragCatchRing = Wh_GetIntSetting(L"Modules.DragCatchRing") != 0;
     }
 
 
@@ -69804,7 +69809,7 @@ class Renderer {
         // While a file is dragged near the island, draw a subtle outer catch ring with
         // non-zero alpha so UpdateLayeredWindow intercepts the drag instead of passing
         // through to an unsupported window (e.g. Terminal tab bar / Acrobat toolbar).
-        if (firstPill && lean_ > 0.02f && !DropTargetUp() && activity.kind != IslandKind::Box && accentBrush_) {
+        if (firstPill && settings.dragCatchRing && lean_ > 0.02f && !DropTargetUp() && activity.kind != IslandKind::Box && accentBrush_) {
             const float ringPadX = std::min(18.0f * settings.sizeScale, kRenderPadX - 4.0f);
             const float ringPadY = std::min(16.0f * settings.sizeScale, kRenderPadY - 4.0f);
             const D2D1_RECT_F ringRect = D2D1::RectF(
@@ -128749,10 +128754,13 @@ DWORD WINAPI RenderThreadProc(void*) {
         volumeBarSpring.Step(dt * speed, 520.0f, 46.0f);
         snapshot.volume.displayPercent = volumeBarSpring.value;
 
+        const bool lmbHeld = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
+        const bool lmbInPill = lmbHeld && PtInRect(&pillRect, cursor);
         const bool activeDrag = SomethingDragged();
-        const bool dragNearPill = activeDrag && cursor.x >= pillRect.left - 28 && cursor.x <= pillRect.right + 28 &&
+        const bool dragNearPill = (activeDrag || lmbHeld) && cursor.x >= pillRect.left - 28 && cursor.x <= pillRect.right + 28 &&
                                   cursor.y >= pillRect.top - 28 && cursor.y <= pillRect.bottom + 28;
-        const bool draggingOrHover = hover || dragNearPill || ((GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0 && PtInRect(&pillRect, cursor));
+        const bool draggingOrHover = hover || dragNearPill || lmbInPill;
+        const bool holdDragCatch = activeDrag || lmbInPill;
 
         // Ctrl+hover see-through: holding Ctrl while hovering makes the island
         // transparent and click-through in ANY state, so clicks pass through
@@ -128769,7 +128777,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         // A click given on by the line: open until that is over.
         if (now < g_tuck.passUntil && ((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) g_tuck.passUntil = std::max(g_tuck.passUntil, now + 0.3);
-        SetClickThrough(hwnd, g_tuck.on ? now < g_tuck.passUntil : (g_tuck.duck && !activeDrag) || (!g_tuck.down && !g_tuck.bridge && ((primary.kind == IslandKind::Idle && !draggingOrHover && !pinned) || ctrlHoverCT)));
+        SetClickThrough(hwnd, g_tuck.on ? now < g_tuck.passUntil : (g_tuck.duck && !holdDragCatch) || (!g_tuck.down && !g_tuck.bridge && ((primary.kind == IslandKind::Idle && !draggingOrHover && !pinned) || ctrlHoverCT)));
         RouteDashboardWheel(hover && !stripActive && !ctrlHoverCT && !fullscreenSuppressed &&
                             !g_lookupUi.open && (isHoverExpanded || pinned || g_clickExpanded.load()) &&
                             (primary.kind == IslandKind::Media || primary.kind == IslandKind::Idle));
