@@ -95028,7 +95028,13 @@ class TrayDropTarget final : public IDropTarget {
     STDMETHODIMP DragEnter(IDataObject* data, DWORD, POINTL pt, DWORD* effect) override {
         accept_ = false;
         g_dragTools = 0;
-        if (Box::Coming({pt.x, pt.y})) return effect ? *effect &= DROPEFFECT_COPY | DROPEFFECT_LINK : 0, S_OK;
+        if (Box::Coming({pt.x, pt.y})) {
+            if (effect) {
+                const DWORD allow = *effect & (DROPEFFECT_COPY | DROPEFFECT_LINK);
+                *effect = allow ? allow : (*effect & DROPEFFECT_MOVE);
+            }
+            return S_OK;
+        }
         const bool places = TrayModuleEnabled() || g_dropReady.load(), handy = GetSettingsCopy().fileTools || GetSettingsCopy().toolbox;
         if (!g_trayInternalDrag.load() && (places || handy) && data) {
             FORMATETC fmt = {CF_HDROP, nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL};
@@ -95073,7 +95079,13 @@ class TrayDropTarget final : public IDropTarget {
     }
 
     STDMETHODIMP DragOver(DWORD, POINTL pt, DWORD* effect) override {
-        if (!accept_ && Box::Coming({pt.x, pt.y})) return effect ? *effect &= DROPEFFECT_COPY | DROPEFFECT_LINK : 0, S_OK;
+        if (!accept_ && Box::Coming({pt.x, pt.y})) {
+            if (effect) {
+                const DWORD allow = *effect & (DROPEFFECT_COPY | DROPEFFECT_LINK);
+                *effect = allow ? allow : (*effect & DROPEFFECT_MOVE);
+            }
+            return S_OK;
+        }
         if (accept_ && tab_ >= 0) {
             g_idleTab = tab_;  // stay on the tray while the island expands
         }
@@ -128680,7 +128692,10 @@ DWORD WINAPI RenderThreadProc(void*) {
         volumeBarSpring.Step(dt * speed, 520.0f, 46.0f);
         snapshot.volume.displayPercent = volumeBarSpring.value;
 
-        const bool draggingOrHover = hover || ((GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0 && PtInRect(&pillRect, cursor));
+        const bool activeDrag = SomethingDragged();
+        const bool dragNearPill = activeDrag && cursor.x >= pillRect.left - 28 && cursor.x <= pillRect.right + 28 &&
+                                  cursor.y >= pillRect.top - 28 && cursor.y <= pillRect.bottom + 28;
+        const bool draggingOrHover = hover || dragNearPill || ((GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0 && PtInRect(&pillRect, cursor));
 
         // Ctrl+hover see-through: holding Ctrl while hovering makes the island
         // transparent and click-through in ANY state, so clicks pass through
@@ -128697,7 +128712,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         // A click given on by the line: open until that is over.
         if (now < g_tuck.passUntil && ((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) g_tuck.passUntil = std::max(g_tuck.passUntil, now + 0.3);
-        SetClickThrough(hwnd, g_tuck.on ? now < g_tuck.passUntil : g_tuck.duck || (!g_tuck.down && !g_tuck.bridge && ((primary.kind == IslandKind::Idle && !draggingOrHover && !pinned) || ctrlHoverCT)));
+        SetClickThrough(hwnd, g_tuck.on ? now < g_tuck.passUntil : (g_tuck.duck && !activeDrag) || (!g_tuck.down && !g_tuck.bridge && ((primary.kind == IslandKind::Idle && !draggingOrHover && !pinned) || ctrlHoverCT)));
         RouteDashboardWheel(hover && !stripActive && !ctrlHoverCT && !fullscreenSuppressed &&
                             !g_lookupUi.open && (isHoverExpanded || pinned || g_clickExpanded.load()) &&
                             (primary.kind == IslandKind::Media || primary.kind == IslandKind::Idle));
