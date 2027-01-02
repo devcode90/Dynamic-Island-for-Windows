@@ -62320,168 +62320,7 @@ bool IsMicrophoneActive(std::wstring* outAppName = nullptr) {
     return true;
 }
 
-// Live camera activity monitor via Media Foundation's IMFSensorActivityMonitor
-// (mfsensorgroup.dll). Works even on Windows builds where ConsentStore\webcam
-// does not update LastUsedTimeStart/Stop while an app is streaming.
-namespace CameraSensorMonitor {
-constexpr GUID kIID_Callback = {0x40386096, 0x6aa4, 0x4bc6, {0xa7, 0x05, 0xad, 0x34, 0xee, 0xb7, 0x56, 0xa6}};
-
-struct SensorProcessActivity : IUnknown {
-    virtual HRESULT STDMETHODCALLTYPE GetProcessId(ULONG* pPID) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetStreamingState(BOOL* pfStreaming) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetStreamingMode(int* pMode) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetReportTime(FILETIME* pft) = 0;
-};
-struct SensorActivityReport : IUnknown {
-    virtual HRESULT STDMETHODCALLTYPE GetFriendlyName(LPWSTR s, ULONG cch, ULONG* out) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetSymbolicLink(LPWSTR s, ULONG cch, ULONG* out) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetProcessActivityCount(ULONG* count) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetProcessActivity(ULONG idx, SensorProcessActivity** act) = 0;
-};
-struct SensorActivitiesReport : IUnknown {
-    virtual HRESULT STDMETHODCALLTYPE GetCount(ULONG* count) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetActivityReport(ULONG idx, SensorActivityReport** rep) = 0;
-    virtual HRESULT STDMETHODCALLTYPE GetActivityReportByDeviceName(LPCWSTR name, SensorActivityReport** rep) = 0;
-};
-struct SensorActivityMonitor : IUnknown {
-    virtual HRESULT STDMETHODCALLTYPE Start() = 0;
-    virtual HRESULT STDMETHODCALLTYPE Stop() = 0;
-};
-
-using MFCreateSensorActivityMonitor_t = HRESULT(WINAPI*)(void*, SensorActivityMonitor**);
-using MFStartup_t = HRESULT(WINAPI*)(ULONG, DWORD);
-using MFShutdown_t = HRESULT(WINAPI*)();
-
-std::atomic<bool> g_started{false};
-std::atomic<bool> g_active{false};
-std::mutex g_mutex;
-std::wstring g_app;
-SensorActivityMonitor* g_monitor = nullptr;
-bool g_mfStarted = false;
-
-struct Callback final : IUnknown {
-    std::atomic<ULONG> refs{1};
-    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, void** ppv) override {
-        if (riid == IID_IUnknown || riid == kIID_Callback) {
-            *ppv = this;
-            AddRef();
-            return S_OK;
-        }
-        *ppv = nullptr;
-        return E_NOINTERFACE;
-    }
-    ULONG STDMETHODCALLTYPE AddRef() override { return ++refs; }
-    ULONG STDMETHODCALLTYPE Release() override {
-        const ULONG r = --refs;
-        if (r == 0) delete this;
-        return r;
-    }
-    // Slot 3: IMFSensorActivitiesReportCallback::OnActivitiesReport
-    virtual HRESULT STDMETHODCALLTYPE OnActivitiesReport(SensorActivitiesReport* rep) {
-        bool anyActive = false;
-        std::wstring appName;
-        if (rep) {
-            ULONG n = 0;
-            if (SUCCEEDED(rep->GetCount(&n))) {
-                for (ULONG i = 0; i < n; ++i) {
-                    ComPtr<SensorActivityReport> r;
-                    if (FAILED(rep->GetActivityReport(i, r.GetAddressOf())) || !r) continue;
-                    ULONG pc = 0;
-                    if (FAILED(r->GetProcessActivityCount(&pc))) continue;
-                    for (ULONG j = 0; j < pc; ++j) {
-                        ComPtr<SensorProcessActivity> a;
-                        if (FAILED(r->GetProcessActivity(j, a.GetAddressOf())) || !a) continue;
-                        ULONG pid = 0;
-                        BOOL streaming = FALSE;
-                        if (SUCCEEDED(a->GetStreamingState(&streaming)) && streaming &&
-                            SUCCEEDED(a->GetProcessId(&pid)) && pid != 0) {
-                            anyActive = true;
-                            if (appName.empty()) appName = AppNameFromProcessId(static_cast<DWORD>(pid));
-                        }
-                    }
-                }
-            }
-        }
-        bool changed = false;
-        {
-            std::lock_guard lock(g_mutex);
-            changed = (g_active.load(std::memory_order_relaxed) != anyActive) || (g_app != appName);
-            g_active.store(anyActive, std::memory_order_relaxed);
-            g_app = std::move(appName);
-        }
-        if (changed && g_privacyWake) SetEvent(g_privacyWake);
-        return S_OK;
-    }
-    // Slot 4: Windows 11 calls this state/error notification before OnActivitiesReport.
-    virtual HRESULT STDMETHODCALLTYPE OnState(HRESULT) { return S_OK; }
-};
-
-Callback* g_cb = nullptr;
-
-void Start() {
-    if (g_started.load()) return;
-    HMODULE mfplat = LoadLibraryW(L"mfplat.dll");
-    HMODULE mfsg = LoadLibraryW(L"mfsensorgroup.dll");
-    if (!mfplat || !mfsg) return;
-    auto pStartup = reinterpret_cast<MFStartup_t>(GetProcAddress(mfplat, "MFStartup"));
-    auto pCreate = reinterpret_cast<MFCreateSensorActivityMonitor_t>(GetProcAddress(mfsg, "MFCreateSensorActivityMonitor"));
-    if (!pStartup || !pCreate) return;
-    if (FAILED(pStartup(0x00020070, 0))) return;
-    g_mfStarted = true;
-    g_cb = new Callback();
-    if (FAILED(pCreate(g_cb, &g_monitor)) || !g_monitor) {
-        g_cb->Release();
-        g_cb = nullptr;
-        g_monitor = nullptr;
-        if (auto pShutdown = reinterpret_cast<MFShutdown_t>(GetProcAddress(mfplat, "MFShutdown"))) pShutdown();
-        g_mfStarted = false;
-        return;
-    }
-    if (FAILED(g_monitor->Start())) {
-        g_monitor->Release();
-        g_monitor = nullptr;
-        g_cb->Release();
-        g_cb = nullptr;
-        if (auto pShutdown = reinterpret_cast<MFShutdown_t>(GetProcAddress(mfplat, "MFShutdown"))) pShutdown();
-        g_mfStarted = false;
-        return;
-    }
-    g_started.store(true);
-    Wh_Log(L"Privacy indicator: IMFSensorActivityMonitor started for live camera detection.");
-}
-
-void Stop() {
-    g_started.store(false);
-    g_active.store(false);
-    if (g_monitor) {
-        g_monitor->Stop();
-        g_monitor->Release();
-        g_monitor = nullptr;
-    }
-    if (g_cb) {
-        g_cb->Release();
-        g_cb = nullptr;
-    }
-    if (g_mfStarted) {
-        if (HMODULE mfplat = GetModuleHandleW(L"mfplat.dll")) {
-            if (auto pShutdown = reinterpret_cast<MFShutdown_t>(GetProcAddress(mfplat, "MFShutdown"))) pShutdown();
-        }
-        g_mfStarted = false;
-    }
-    std::lock_guard lock(g_mutex);
-    g_app.clear();
-}
-}  // namespace CameraSensorMonitor
-
 bool IsCameraActive(std::wstring* outAppName = nullptr) {
-    if (CameraSensorMonitor::g_started.load(std::memory_order_relaxed)) {
-        const bool active = CameraSensorMonitor::g_active.load(std::memory_order_relaxed);
-        if (active && outAppName) {
-            std::lock_guard lock(CameraSensorMonitor::g_mutex);
-            *outAppName = CameraSensorMonitor::g_app;
-        }
-        return active;
-    }
     return IsDeviceActiveViaRegistry(L"webcam", outAppName);
 }
 
@@ -95735,7 +95574,6 @@ void PruneYesterday() {
 
 void DashboardWorker(HWND hwnd) {
     const HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
-    CameraSensorMonitor::Start();
     const HANDLE events[] = {g_stopEvent, g_historyWake, g_privacyWake};
     for (;;) {
         // Recompute the next local midnight after sleep, time zone changes and clock corrections.
@@ -95759,7 +95597,6 @@ void DashboardWorker(HWND hwnd) {
             Wh_Log(L"Skipped unavailable clipboard or privacy data");
         }
     }
-    CameraSensorMonitor::Stop();
     if (SUCCEEDED(hr)) CoUninitialize();
 }
 
