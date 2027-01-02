@@ -94938,9 +94938,11 @@ int UpdateDropZone(POINTL pt) {
 // Is something being dragged anywhere, by any app? Windows shows what is dragged in a window of its own.
 bool SomethingDragged() {
     if (!((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) return false;
+    static std::mutex s_mu;
     static double checkedAt = -1.0;
     static bool dragged = false;
     const double now = NowSeconds();
+    std::lock_guard lock(s_mu);
     if (now - checkedAt > 0.05 || now < checkedAt) {
         checkedAt = now;
         dragged = false;
@@ -121430,6 +121432,7 @@ struct ComeCard : Card {
     double overAt = 0.0;
     int chosen = -1;
     bool moved = false;
+    double lastDragAt = 0.0;
     ComeCard() { quick = true; }
     D2D1_SIZE_F Size() override { return D2D1::SizeF(24.0f + 66.0f * float(std::max<size_t>(all.size(), 2)), 84); }
     void Draw(Pen& p, double now) override {
@@ -121452,6 +121455,7 @@ struct ComeCard : Card {
     }
     // The file is over it: which window, and since when?
     void Over(POINT client, POINT screen, double now) {
+        lastDragAt = now;
         if (std::abs(screen.x - from.x) + std::abs(screen.y - from.y) > 14) moved = true;
         int is = -1;
         if (const DropSpot s = DropSpotAt(client.x, client.y); s.kind == DropSpotKind::BoxAct && s.key >= 1 && s.key <= all.size()) is = int(s.key) - 1;
@@ -121460,7 +121464,41 @@ struct ComeCard : Card {
         else if (over >= 0 && chosen < 0 && now - overAt > 0.45) chosen = over, overAt = now, after = [h = all[size_t(over)].h] { if (IsWindow(h)) g_desk->Forward(h); };
     }
     void Tick(double now) override {
-        if (!after && (chosen >= 0 ? now - overAt > 0.25 : now - since > 0.4 && !g_dragged())) after = [] { Leave(BoxQueue::End::Used); };      // its window has come, or the file was let go
+        if (after) return;
+        if (chosen >= 0) {
+            if (now - overAt > 0.25) {
+                Wh_Log(L"ComeCard close: chosen=%d", chosen);
+                after = [] { Leave(BoxQueue::End::Used); };
+            }
+            return;
+        }
+        if (now - since <= 0.4) return;
+        const bool holding = ((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000) != 0;
+        const bool dragged = g_dragged();
+        if (dragged) return;
+        if (holding) {
+            if (lastDragAt > 0.0 && now - lastDragAt < 0.35) return;
+            POINT cur = {};
+            if (GetCursorPos(&cur)) {
+                const bool nearFrom = std::abs(cur.x - from.x) <= 180 && std::abs(cur.y - from.y) <= 140;
+                bool nearPill = false;
+                if (g_hwnd && g_pillClientRect.valid) {
+                    POINT local = cur;
+                    if (ScreenToClient(g_hwnd, &local)) {
+                        const float pad = 90.0f;
+                        nearPill = float(local.x) >= g_pillClientRect.left - pad &&
+                                   float(local.x) <= g_pillClientRect.right + pad &&
+                                   float(local.y) >= g_pillClientRect.top - pad &&
+                                   float(local.y) <= g_pillClientRect.bottom + pad;
+                    }
+                }
+                if (nearFrom || nearPill) return;
+            }
+        }
+        Wh_Log(L"ComeCard close: holding=%d dragged=%d age=%.2f dragAge=%.2f",
+               holding ? 1 : 0, dragged ? 1 : 0, now - since,
+               lastDragAt > 0.0 ? now - lastDragAt : -1.0);
+        after = [] { Leave(BoxQueue::End::Used); };      // its window has come, or the file was let go
     }
     static inline bool (*g_dragged)() = SomethingDragged;
 };
@@ -121483,6 +121521,7 @@ void Start_WindowsCome(HWND hwnd, POINT from) {
     }
     if (c->all.empty()) return;
     c->from = from, c->tool = WindowsCome;
+    Wh_Log(L"ComeCard open: windows=%zu from=(%ld,%ld)", c->all.size(), from.x, from.y);
     Show(hwnd, c);
     Aside([c](Quietly&) {
         for (size_t i = 0; i < c->all.size() && !c->stop; ++i) {
