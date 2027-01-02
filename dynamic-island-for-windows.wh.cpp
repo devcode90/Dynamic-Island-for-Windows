@@ -48374,8 +48374,8 @@ struct Finger {
 class Edge {
 public:
     static constexpr float kZone = 0.10f;    // each edge strip, of the pad's width
-    static constexpr float kStart = 0.03f;   // travel before it is a slide, of the pad's height
-    static constexpr float kFull = 0.70f;    // travel for 0 to 100%
+    static constexpr float kStart = 0.045f;  // travel before it is a slide, of the pad's height
+    static constexpr float kFull = 1.20f;    // travel for 0 to 100% (lower sensitivity for finer control)
     enum class State { Idle, Waiting, Sliding, Ignored };
     struct Out {
         bool began = false, moved = false, ended = false;
@@ -55870,15 +55870,15 @@ void DecayAndPublishSpectrum() {
 }
 
 void PushWaveformSample(float amplitude) {
-    // Slow auto-gain so Classic Bars still animate at low system/app volume
-    // (matches SpectrumAnalyzer's behavior for led/plasma/orb without amplifying noise).
-    static float s_peak = 0.15f;
+    // Gentle auto-gain so Classic Bars still animate at low system/app volume
+    // without pegging quiet passages to full height.
+    static float s_peak = 0.18f;
     if (amplitude > s_peak) {
         s_peak = s_peak * 0.75f + amplitude * 0.25f;
     } else if (amplitude > 0.002f) {
-        s_peak = std::max(0.03f, s_peak * 0.9992f);
+        s_peak = std::max(0.06f, s_peak * 0.9992f);
     }
-    const float gain = Clamp(0.95f / std::max(s_peak, 0.03f), 1.0f, 12.0f);
+    const float gain = Clamp(0.78f / std::max(s_peak, 0.06f), 1.0f, 6.0f);
     const float scaled = amplitude <= 0.002f ? 0.0f : Clamp(amplitude * gain, 0.0f, 1.0f);
 
     std::lock_guard lock(g_stateMutex);
@@ -68633,9 +68633,22 @@ class Renderer {
         g_transferSpot = {};      // whoever draws it says where
 
         g_frameMicDots = {};
-        const float hoverScale = (settings.expandOnHover && (hover || pinned) && primary.kind != IslandKind::Quick) ? 1.025f : 1.0f;
-        const float scale = hoverScale;
-        hoverScale_ = scale;
+        const float hoverTarget = (settings.expandOnHover && (hover || pinned) && primary.kind != IslandKind::Quick) ? 1.025f : 1.0f;
+        const bool hoverFresh = hoverScaleLastAt_ >= 0.0 && now - hoverScaleLastAt_ < 0.25;
+        const float hoverDt = hoverFresh ? Clamp(static_cast<float>(now - hoverScaleLastAt_), 0.001f, 0.05f) : 0.016f;
+        hoverScaleLastAt_ = now;
+        if (TransferReducedMotion()) {
+            hoverScale_ = hoverTarget;
+        } else {
+            const float tau = hoverTarget > hoverScale_ ? 0.08f : 0.10f;
+            hoverScale_ += (hoverTarget - hoverScale_) * (1.0f - std::exp(-hoverDt / tau));
+            if (std::fabs(hoverTarget - hoverScale_) < 0.0005f) {
+                hoverScale_ = hoverTarget;
+            } else {
+                g_layoutDirty = true;
+            }
+        }
+        const float scale = hoverScale_;
 
 
         if (tuck.up) {
@@ -87408,6 +87421,7 @@ private:
     double lyricsWaveformFadeTime_ = -1.0;
     double lyricsLastDrawn_ = -1.0;  // last frame the lyrics tab was painted
     float  hoverScale_ = 1.0f;       // pill scale set by Render(); gives the resting expanded size
+    double hoverScaleLastAt_ = -1.0; // smooth easing timestamp for hoverScale_
     float  islandSizeLastW_ = 0.0f;  // island resize tracking (see DrawMedia)
     float  islandSizeLastH_ = 0.0f;
     double islandSizeMovedAt_ = -1e9;
@@ -127805,7 +127819,7 @@ DWORD WINAPI RenderThreadProc(void*) {
             if (g_privacyWake) SetEvent(g_privacyWake);
             Box::PhoneBeat(now);
             if (Box::AsksCamera()) Box::CameraIs(IsCameraActive());
-            nextPrivacyPoll = now + 2.0;
+            nextPrivacyPoll = now + 0.6;
         }
 
         bool timerJustCompleted = false;
