@@ -55870,16 +55870,16 @@ void DecayAndPublishSpectrum() {
 }
 
 void PushWaveformSample(float amplitude) {
-    // Gentle auto-gain so Classic Bars still animate at low system/app volume
-    // without pegging quiet passages to full height.
-    static float s_peak = 0.18f;
+    // Calm auto-gain so Classic Bars still animate at low system/app volume
+    // without pegging or jittering on quiet/mid passages.
+    static float s_peak = 0.22f;
     if (amplitude > s_peak) {
-        s_peak = s_peak * 0.75f + amplitude * 0.25f;
-    } else if (amplitude > 0.002f) {
-        s_peak = std::max(0.06f, s_peak * 0.9992f);
+        s_peak = s_peak * 0.80f + amplitude * 0.20f;
+    } else if (amplitude > 0.003f) {
+        s_peak = std::max(0.08f, s_peak * 0.9994f);
     }
-    const float gain = Clamp(0.78f / std::max(s_peak, 0.06f), 1.0f, 6.0f);
-    const float scaled = amplitude <= 0.002f ? 0.0f : Clamp(amplitude * gain, 0.0f, 1.0f);
+    const float gain = Clamp(0.62f / std::max(s_peak, 0.08f), 1.0f, 4.2f);
+    const float scaled = amplitude <= 0.003f ? 0.0f : Clamp(amplitude * gain, 0.0f, 1.0f);
 
     std::lock_guard lock(g_stateMutex);
 
@@ -55888,13 +55888,13 @@ void PushWaveformSample(float amplitude) {
         lastVal = g_state.waveform[(g_state.waveformWrite - 1) % g_state.waveform.size()];
     }
 
-    // Apply an attack/release envelope (Exponential Moving Average)
-    // Quick snappy attack (0.7) for beats, buttery smooth release (0.85) for decay.
+    // Smooth attack/release envelope (Exponential Moving Average)
+    // Gentle attack (0.35) and silky release (0.10) to avoid frantic jumping.
     float smoothed;
     if (scaled > lastVal) {
-        smoothed = lastVal * 0.3f + scaled * 0.7f;
+        smoothed = lastVal * 0.65f + scaled * 0.35f;
     } else {
-        smoothed = lastVal * 0.85f + scaled * 0.15f;
+        smoothed = lastVal * 0.90f + scaled * 0.10f;
     }
 
     g_state.waveform[g_state.waveformWrite % g_state.waveform.size()] = smoothed;
@@ -83764,6 +83764,7 @@ private:
             if (!recentlyDrawn) {
                 std::fill(std::begin(specPeak_), std::end(specPeak_), 0.0f);
                 std::fill(std::begin(specPeakVel_), std::end(specPeakVel_), 0.0f);
+                std::fill(std::begin(waveSmooth_), std::end(waveSmooth_), 0.0f);
                 specBassSlow_ = 0.0f;
                 specKick_ = 0.0f;
             }
@@ -83804,7 +83805,7 @@ private:
             case SpectrumStyle::Orb:    DrawSpectrumOrb(state, rect); break;
             case SpectrumStyle::Plasma: DrawSpectrumPlasma(state, rect); break;
             case SpectrumStyle::Led:    DrawSpectrumLed(state, rect, dt); break;
-            default:                    DrawWaveform(state, rect); break;
+            default:                    DrawWaveform(state, rect, dt); break;
         }
     }
 
@@ -84369,7 +84370,7 @@ private:
         }
     }
 
-    void DrawWaveform(const SharedState& state, D2D1_RECT_F rect) {
+    void DrawWaveform(const SharedState& state, D2D1_RECT_F rect, float dt) {
         const float gap = 2.5f;
         const float minBarWidth = 2.0f;
         const float availableW = rect.right - rect.left;
@@ -84380,15 +84381,25 @@ private:
         const float centerY = (rect.top + rect.bottom) * 0.5f;
         const float maxH = (rect.bottom - rect.top) * 0.86f;
 
-        // Use a step size of 4 samples (approx 40ms) so bars aren't identical
-        const size_t step = 4;
+        // Average a small window per bar and ease each bar over time so motion glides
+        // smoothly instead of snapping between ring-buffer slots every frame.
+        const size_t step = 3;
+        const float kAttack = 1.0f - std::exp(-dt / 0.065f);
+        const float kRelease = 1.0f - std::exp(-dt / 0.16f);
 
         const float t = specT_;
         for (size_t i = 0; i < count; ++i) {
-            const size_t offset = (count - i) * step;
-            const size_t source = (state.waveformWrite + state.waveform.size() - offset) %
-                                  state.waveform.size();
-            const float amp = Clamp(state.waveform[source], 0.03f, 1.0f);
+            const size_t baseOffset = (count - i) * step;
+            float sum = 0.0f;
+            for (size_t k = 0; k < 2; ++k) {
+                const size_t source = (state.waveformWrite + state.waveform.size() - baseOffset - k) %
+                                      state.waveform.size();
+                sum += Clamp(state.waveform[source], 0.0f, 1.0f);
+            }
+            const float target = Clamp(sum * 0.5f, 0.03f, 1.0f);
+            float& smooth = waveSmooth_[i];
+            smooth += (target - smooth) * (target > smooth ? kAttack : kRelease);
+            const float amp = Clamp(smooth, 0.03f, 1.0f);
             float h = std::max(3.0f, amp * maxH);
             float glow = 0.0f;
 
@@ -87549,6 +87560,7 @@ private:
     float        specBassSlow_ = 0.0f;
     float        specKick_ = 0.0f;
     float        specPeak_[kSpectrumBands] = {};
+    float        waveSmooth_[32] = {};
     float        specPeakVel_[kSpectrumBands] = {};
     float        progressAmp_ = 1.0f;   // wavy/squiggle bar: wave strength, eases to 0 while paused
     double       progressLastTime_ = -1.0;
