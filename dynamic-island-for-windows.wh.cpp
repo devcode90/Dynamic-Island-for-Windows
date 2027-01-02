@@ -69804,7 +69804,7 @@ class Renderer {
         // While a file is dragged near the island, draw a subtle outer catch ring with
         // non-zero alpha so UpdateLayeredWindow intercepts the drag instead of passing
         // through to an unsupported window (e.g. Terminal tab bar / Acrobat toolbar).
-        if (firstPill && lean_ > 0.02f && !DropTargetUp() && accentBrush_) {
+        if (firstPill && lean_ > 0.02f && !DropTargetUp() && activity.kind != IslandKind::Box && accentBrush_) {
             const float ringPadX = std::min(18.0f * settings.sizeScale, kRenderPadX - 4.0f);
             const float ringPadY = std::min(16.0f * settings.sizeScale, kRenderPadY - 4.0f);
             const D2D1_RECT_F ringRect = D2D1::RectF(
@@ -128605,13 +128605,15 @@ DWORD WINAPI RenderThreadProc(void*) {
             float want = 0.0f;
             const float s = std::max(0.1f, frameSettings->sizeScale), x = (float(cursor.x) - float(pillRect.left + pillRect.right) * 0.5f) / s,
                         up = (float(cursor.y) - float(pillRect.top + pillRect.bottom) * 0.5f) / s;
-            if (targetWidth > 1.0f && !g_tuck.on && !isHidden && !isFullscreen && !DropTargetUp() && !g_trayInternalDrag.load(std::memory_order_relaxed) &&
+            if (targetWidth > 1.0f && !g_tuck.on && !isHidden && !isFullscreen && !DropTargetUp() && primary.kind != IslandKind::Box && !g_trayInternalDrag.load(std::memory_order_relaxed) &&
                 (g_dropReady.load(std::memory_order_relaxed) || TrayModuleEnabled()) && SomethingDragged()) {
                 // By how far it is from the island's nearest edge, so its sides reach out as its bottom does.
                 const float dx = std::max(0.0f, std::fabs(x) - float(pillRect.right - pillRect.left) * 0.5f / s), dy = std::max(0.0f, std::fabs(up) - float(pillRect.bottom - pillRect.top) * 0.5f / s);
                 want = SmoothStep01(Clamp(1.0f - (std::hypot(dx, dy) - 60.0f) / 150.0f, 0.0f, 1.0f));
             }
-            if (lean > 0.0f || want > 0.0f) {
+            if (primary.kind == IslandKind::Box || DropTargetUp()) {
+                lean = 0.0f;
+            } else if (lean > 0.0f || want > 0.0f) {
                 lean += (want - lean) * (1.0f - std::exp(-gap * 18.0f));
                 if (std::fabs(want - lean) < 0.004f) lean = want;
                 g_dropMovingUntil = std::max(g_dropMovingUntil, now + 0.12);
