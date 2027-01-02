@@ -94972,16 +94972,17 @@ int UpdateDropZone(POINTL pt) {
 bool SomethingDragged() {
     static std::mutex s_mu;
     static double checkedAt = -1.0;
-    static double dragLatchUntil = -1.0;
+    static bool dragLatched = false;
     static bool dragged = false;
     if (!((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) {
         std::lock_guard lock(s_mu);
         dragged = false;
-        dragLatchUntil = -1.0;
+        dragLatched = false;
         return false;
     }
     const double now = NowSeconds();
     std::lock_guard lock(s_mu);
+    if (dragLatched) return true;
     if (now - checkedAt > 0.05 || now < checkedAt) {
         checkedAt = now;
         bool found = false;
@@ -94990,17 +94991,18 @@ bool SomethingDragged() {
         }
         // Windows 11 26H2 Explorer drags don't always expose a top-level SysDragImage window,
         // but dragging over an unsupported area shows IDC_NO (blocked cursor). Latch that
-        // for the remainder of the held button so moving between apps stays detected.
+        // for the entire held button so moving onto droppable areas (e.g. Explorer address bar)
+        // stays detected until the mouse button is released.
         if (!found) {
             static const HCURSOR kNoCursor = LoadCursorW(nullptr, IDC_NO);
             CURSORINFO ci = {};
             ci.cbSize = sizeof(ci);
             if (kNoCursor && GetCursorInfo(&ci) && (ci.flags & CURSOR_SHOWING) && ci.hCursor == kNoCursor) {
                 found = true;
-                dragLatchUntil = now + 1.5;
             }
         }
-        dragged = found || now < dragLatchUntil;
+        if (found) dragLatched = true;
+        dragged = found || dragLatched;
     }
     return dragged;
 }
