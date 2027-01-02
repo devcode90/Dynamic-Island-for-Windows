@@ -69801,6 +69801,28 @@ class Renderer {
             settingsOpacity_ = savedOpacity;
         }
 
+        // While a file is dragged near the island, draw a subtle outer catch ring with
+        // non-zero alpha so UpdateLayeredWindow intercepts the drag instead of passing
+        // through to an unsupported window (e.g. Terminal tab bar / Acrobat toolbar).
+        if (firstPill && lean_ > 0.02f && !DropTargetUp() && accentBrush_) {
+            const float ringPadX = std::min(18.0f * settings.sizeScale, kRenderPadX - 4.0f);
+            const float ringPadY = std::min(16.0f * settings.sizeScale, kRenderPadY - 4.0f);
+            const D2D1_RECT_F ringRect = D2D1::RectF(
+                std::max(1.0f, rect.left - ringPadX),
+                std::max(1.0f, rect.top - ringPadY),
+                rect.right + ringPadX,
+                rect.bottom + ringPadY);
+            const float ringRad = radius + std::min(ringPadX, ringPadY);
+            const D2D1_ROUNDED_RECT rr = D2D1::RoundedRect(ringRect, ringRad, ringRad);
+            // Tiny non-zero fill (alpha ~ 0.02) makes the ring hit-testable in DWM/OLE.
+            accentBrush_->SetOpacity(Clamp(0.025f * lean_, 0.01f, 0.03f));
+            target_->FillRoundedRectangle(rr, accentBrush_.Get());
+            // Subtle visible halo so you can see the catch zone light up while dragging.
+            accentBrush_->SetOpacity(Clamp(0.42f * lean_, 0.0f, 0.42f));
+            target_->DrawRoundedRectangle(rr, accentBrush_.Get(), 1.25f);
+            accentBrush_->SetOpacity(1.0f);
+        }
+
         const Neck neck = firstPill ? LeanNeck(rect, radius, settings) : Neck{};
         DrawPillSurface(rect, radius, activity.kind, settings, neck.around ? &neck : nullptr);
         rect = whole;
