@@ -1162,6 +1162,9 @@ We love community contributions! To ensure high-quality updates, please follow t
   - IslandDropAddToTray: true
     $name: Island Drop puts received files on the File Tray
     $description: Also adds every file from the phone to the File Tray shelf, ready to drag somewhere. Turn off if you only want them in the save folder. Shared text and links always go to the tray.
+  - DragCatchRing: true
+    $name: Drag-catch outer ring
+    $description: Shows a subtle translucent outer ring around the island while dragging a file nearby so it intercepts the drag instead of passing through to unsupported windows behind it. Turn off to hide the ring (hold Ctrl while hovering to pass through anytime).
   - ComeAlong: true
     $name: Island Drop comes along when you leave
     $description: "When you lock the PC or its screen goes off, what the island is watching hops onto your phone: the focus timer, downloads, copies and exports with their progress. The phone tells you when one is ready or got stuck. Back at the PC it leaves the phone again. Needs the Island app, paired. Nothing is sent while nothing is going on."
@@ -36165,6 +36168,7 @@ namespace ImmersiveLayout {
 }
 std::atomic<bool> g_immersiveLyrics{false};   // lyrics view requested
 std::atomic<bool> g_hoveredLyricsBtn{false};
+std::atomic<bool> g_hoveredPillLyricsBtn{false};
 std::atomic<float> g_immersiveMixPub{0.0f};   // eased 0..1 mix, published by DrawMedia for hit tests
 std::atomic<float> g_immersiveShiftPub{0.0f}; // how far the transport block sits lower (design px), ditto
 
@@ -37619,6 +37623,7 @@ struct Settings {
     bool islandDropClipboardSync = false; // Modules.IslandDropClipboardSync: copied text goes to the phone
     bool islandDropOpenLinks = false;  // Modules.IslandDropOpenLinks: links from the phone open right away
     bool islandDropCopyImages = true;  // Modules.IslandDropCopyImages: received images go onto the clipboard
+    bool dragCatchRing = true;         // Modules.DragCatchRing: outer drag-catch halo while dragging near island
 
     // ── Media auto-expand exclusions (#62) ───────────────────────────────────
     Lean::vector<std::wstring> mediaExpandBlocklist;
@@ -38529,7 +38534,7 @@ inline Lean::vector<std::wstring> Tokens(const std::wstring& text) {
         if (ch == L'(' || ch == L'[') { ++depth; continue; }
         if (ch == L')' || ch == L']') { depth = std::max(0, depth - 1); continue; }
         if (depth > 0) continue;
-        if (ch == L'\'' || ch == L'’') continue;  // "don't" and "dont" are the same word
+        if (ch == L'\'' || ch == L'\u2019') continue;  // "don't" and "dont" are the same word
         if (iswalnum(ch)) {
             cur.push_back(static_cast<wchar_t>(towlower(ch)));
         } else if (!cur.empty()) {
@@ -47999,7 +48004,7 @@ std::atomic<bool> g_fontsChanged{false};      // Windows said so: a font was ins
 
 // ── Sound tab: what the window thread asks of the audio sessions thread ──
 // The tab's sliders, mute buttons and output chips (content units, written each frame by the renderer).
-enum class SoundHitKind { Slider, Mute, Output, Route };
+enum class SoundHitKind { Slider, Mute, Output, Route, MoreOutputs };
 struct SoundHit {
     D2D1_RECT_F r = {};
     SoundHitKind kind = SoundHitKind::Slider;
@@ -48373,8 +48378,8 @@ struct Finger {
 class Edge {
 public:
     static constexpr float kZone = 0.10f;    // each edge strip, of the pad's width
-    static constexpr float kStart = 0.03f;   // travel before it is a slide, of the pad's height
-    static constexpr float kFull = 0.70f;    // travel for 0 to 100%
+    static constexpr float kStart = 0.045f;  // travel before it is a slide, of the pad's height
+    static constexpr float kFull = 1.20f;    // travel for 0 to 100% (lower sensitivity for finer control)
     enum class State { Idle, Waiting, Sliding, Ignored };
     struct Out {
         bool began = false, moved = false, ended = false;
@@ -48382,11 +48387,12 @@ public:
         float level = 0.0f;   // 0..1
     };
 
-    // Reports start arriving now: a finger that is already down isn't a fresh touch.
+    // Reports start arriving now: treat the next single-finger edge touch as fresh
+    // so sliding right after hovering does not get dropped waiting for a 40ms gap.
     void Listen(double now) {
         state_ = State::Idle;
         lastAt_ = now;
-        lifted_ = false;
+        lifted_ = true;
     }
     State Where() const { return state_; }
     int Side() const { return side_; }
@@ -50095,6 +50101,18 @@ bool MediaLyricsButtonHitTest(const MediaContentPoint& rawPt) {
            std::fabs(pt.y - MediaLayout::kControlsY) <= reach;
 }
 
+// Content-space center for the built-in "lyrics on collapsed island" toggle button.
+// When MediaTabLyrics is off, it sits in the right-aligned controls-row slot.
+// When MediaTabLyrics is on (occupying that slot), it sits at y=77 on the right edge,
+// stepping left if the Spotify Like heart or phone-carry button is shown there.
+inline D2D1_POINT_2F MediaPillLyricsButtonCenter(float contentWidth, bool mediaTabLyrics, bool sideSlotTaken) {
+    const float rightX = contentWidth - ImmersiveLayout::kBtnInsetRight - ImmersiveLayout::kBtnRadius;
+    if (!mediaTabLyrics) {
+        return D2D1::Point2F(rightX, MediaLayout::kControlsY);
+    }
+    return D2D1::Point2F(sideSlotTaken ? (rightX - 32.0f) : rightX, 77.0f);
+}
+
 // ── Source dock: slot layout + hit testing ──────────────────────────────────
 struct DockSlots {
     int count = 0;                      // slots drawn
@@ -51206,6 +51224,7 @@ void LoadSettings() {
         next.islandDropClipboardSync = Wh_GetIntSetting(L"Modules.IslandDropClipboardSync") != 0;
         next.islandDropOpenLinks = Wh_GetIntSetting(L"Modules.IslandDropOpenLinks") != 0;
         next.islandDropCopyImages = Wh_GetIntSetting(L"Modules.IslandDropCopyImages") != 0;
+        next.dragCatchRing = Wh_GetIntSetting(L"Modules.DragCatchRing") != 0;
     }
 
 
@@ -55856,6 +55875,17 @@ void DecayAndPublishSpectrum() {
 }
 
 void PushWaveformSample(float amplitude) {
+    // Adaptive auto-gain with soft knee (tanh) so Classic Bars never peg flat at max
+    // on loud tracks while still breathing clearly at low volume.
+    static float s_peak = 0.18f;
+    if (amplitude > s_peak) {
+        s_peak = s_peak * 0.60f + amplitude * 0.40f;
+    } else if (amplitude > 0.002f) {
+        s_peak = std::max(0.03f, s_peak * 0.9985f);
+    }
+    const float gain = Clamp(0.62f / std::max(s_peak, 0.03f), 1.0f, 8.0f);
+    const float scaled = amplitude <= 0.002f ? 0.0f : Clamp(std::tanh(amplitude * gain * 1.1f), 0.0f, 1.0f);
+
     std::lock_guard lock(g_stateMutex);
 
     float lastVal = 0.0f;
@@ -55863,13 +55893,12 @@ void PushWaveformSample(float amplitude) {
         lastVal = g_state.waveform[(g_state.waveformWrite - 1) % g_state.waveform.size()];
     }
 
-    // Apply an attack/release envelope (Exponential Moving Average)
-    // Quick snappy attack (0.7) for beats, buttery smooth release (0.85) for decay.
+    // Light envelope here; DrawWaveform handles smooth per-bar frame easing.
     float smoothed;
-    if (amplitude > lastVal) {
-        smoothed = lastVal * 0.3f + amplitude * 0.7f;
+    if (scaled > lastVal) {
+        smoothed = lastVal * 0.45f + scaled * 0.55f;
     } else {
-        smoothed = lastVal * 0.85f + amplitude * 0.15f;
+        smoothed = lastVal * 0.80f + scaled * 0.20f;
     }
 
     g_state.waveform[g_state.waveformWrite % g_state.waveform.size()] = smoothed;
@@ -60719,6 +60748,24 @@ bool LikeHeartHitTest(const MediaContentPoint& pt) {
     return std::fabs(pt.x - c.x) <= 13.0f && std::fabs(pt.y - c.y) <= 12.0f;
 }
 
+// True when the point is over the built-in mini-lyrics toggle button.
+bool MediaPillLyricsButtonHitTest(const MediaContentPoint& rawPt) {
+    if (!rawPt.valid || rawPt.height <= MediaLayout::kExpandedMinHeight) {
+        return false;
+    }
+    const bool mediaTabLyrics = CurrentSettings()->mediaTabLyrics;
+    if (mediaTabLyrics && g_immersiveMixPub.load(std::memory_order_relaxed) > 0.5f) {
+        return false;
+    }
+    const MediaContentPoint pt = mediaTabLyrics ? rawPt : MediaPlayerZonePoint(rawPt);
+    const bool sideSlotTaken = SpotifyLike::g_shownPub.load(std::memory_order_relaxed) ||
+                               Carry::g_shownPub.load(std::memory_order_relaxed);
+    const D2D1_POINT_2F c = MediaPillLyricsButtonCenter(pt.width, mediaTabLyrics, sideSlotTaken);
+    const float r = (mediaTabLyrics && sideSlotTaken) ? 12.0f : ImmersiveLayout::kBtnRadius;
+    const float reach = r + ((mediaTabLyrics && sideSlotTaken) ? 3.0f : ImmersiveLayout::kBtnHitPad);
+    return std::fabs(pt.x - c.x) <= reach && std::fabs(pt.y - c.y) <= reach;
+}
+
 // Asks NetEase for `title`/`artist` and keeps its lyrics in *pick when they beat what is there (word
 // timing over line timing). The best search hit must match the title, and the artist or the length.
 // Returns false when a request failed (network), so the answer can't be trusted as "nothing better".
@@ -62155,6 +62202,24 @@ bool IsDeviceActiveViaRegistry(const wchar_t* capability, std::wstring* outAppNa
     return isActive;
 }
 
+// True for Windows audio infrastructure processes (e.g. Audiosrv inside svchost.exe
+// or audiodg.exe) that can hold virtual capture sessions active even when no app is
+// actually recording from a microphone.
+bool IsSystemAudioProcess(DWORD pid) {
+    if (pid == 0) return false;
+    HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!process) return false;
+    wchar_t path[MAX_PATH * 2];
+    DWORD size = ARRAYSIZE(path);
+    const BOOL ok = QueryFullProcessImageNameW(process, 0, path, &size);
+    CloseHandle(process);
+    if (!ok || size == 0) return false;
+    std::wstring exe(path, size);
+    const size_t slash = exe.find_last_of(L"\\/");
+    const wchar_t* name = (slash == std::wstring::npos) ? exe.c_str() : exe.c_str() + slash + 1;
+    return _wcsicmp(name, L"svchost.exe") == 0 || _wcsicmp(name, L"audiodg.exe") == 0;
+}
+
 // Collects the process ids that have a capture session in the Active state on
 // any active recording device, i.e. a microphone stream that is open and
 // running right now. Returns false only when Core Audio itself can't be
@@ -62210,6 +62275,7 @@ bool GetActiveCaptureProcessIds(Lean::vector<DWORD>* outPids) {
             // still mean the microphone is open, just without a name to show.
             DWORD pid = 0;
             if (control2->GetProcessId(&pid) != S_OK) pid = 0;
+            if (IsSystemAudioProcess(pid)) continue;
             outPids->push_back(pid);
         }
     }
@@ -62233,12 +62299,10 @@ std::wstring AppNameFromProcessId(DWORD pid) {
     return CleanActiveAppName(raw);
 }
 
-// The ConsentStore timestamps only say when an app last started and stopped
-// using the microphone. When an app crashes or the PC loses power mid-use, the
-// stop is never written and the entry looks "in use" forever, so the registry
-// alone kept the orange dot lit for apps that weren't even running. The
-// microphone now counts as in use only while some process actually has a
-// running capture stream, and the name shown is that process's.
+// The ConsentStore timestamps do not reliably update for every app (e.g.
+// Windows Sound Recorder on some builds) and can get stuck on crash. Query
+// Core Audio capture sessions directly while skipping system audio service
+// processes (svchost.exe / audiodg.exe) that hold virtual capture devices open.
 bool IsMicrophoneActive(std::wstring* outAppName = nullptr) {
     Lean::vector<DWORD> capturePids;
     if (!GetActiveCaptureProcessIds(&capturePids)) {
@@ -62269,11 +62333,22 @@ void UpdatePrivacyIndicators() {
     std::wstring camApp;
     const bool mic = (CurrentSettings()->privacyDots && CurrentSettings()->privacyDotsMic) ? IsMicrophoneActive(&micApp) : false;
     const bool cam = (CurrentSettings()->privacyDots && CurrentSettings()->privacyDotsCam) ? IsCameraActive(&camApp) : false;
-    std::lock_guard lock(g_stateMutex);
-    g_state.system.micActive = mic;
-    g_state.system.cameraActive = cam;
-    g_state.system.micApp = micApp;
-    g_state.system.cameraApp = camApp;
+    bool changed = false;
+    {
+        std::lock_guard lock(g_stateMutex);
+        changed = (g_state.system.micActive != mic) || (g_state.system.cameraActive != cam) ||
+                  (g_state.system.micApp != micApp) || (g_state.system.cameraApp != camApp);
+        g_state.system.micActive = mic;
+        g_state.system.cameraActive = cam;
+        g_state.system.micApp = micApp;
+        g_state.system.cameraApp = camApp;
+    }
+    if (changed) {
+        Wh_Log(L"Privacy indicator: mic=%d (%s) cam=%d (%s)", mic ? 1 : 0, micApp.c_str(),
+               cam ? 1 : 0, camApp.c_str());
+        g_layoutDirty = true;
+        if (g_hwnd) PostMessageW(g_hwnd, WM_NULL, 0, 0);
+    }
 }
 
 // The clipboard must be open. True when the copying app asked clipboard tools to leave this content alone,
@@ -65906,6 +65981,56 @@ void ShowMediaSourcePopup(HWND hwnd, POINT screenPoint) {
     ApplyMediaSourceMenuCommand(cmd, items);
 }
 
+void ShowSoundOutputsPopup(HWND hwnd, POINT screenPoint, const std::wstring& askAppKey) {
+    Lean::vector<SoundOutput> outputs;
+    {
+        std::lock_guard lock(g_stateMutex);
+        outputs = g_state.sound.outputs;
+    }
+    if (outputs.empty()) return;
+    HMENU menu = CreatePopupMenu();
+    for (size_t i = 0; i < outputs.size(); ++i) {
+        const UINT flags = MF_STRING | (outputs[i].isDefault ? MF_CHECKED : 0);
+        AppendMenuW(menu, flags, static_cast<UINT_PTR>(i + 1), outputs[i].name.c_str());
+    }
+    SetForegroundWindow(hwnd);
+    DwmBackdrop::EnsureBehind(hwnd);
+    const UINT cmd = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON,
+                                    screenPoint.x, screenPoint.y, 0, hwnd, nullptr);
+    DestroyMenu(menu);
+    PostMessageW(hwnd, WM_NULL, 0, 0);
+    DwmBackdrop::EnsureBehind(hwnd);
+    if (cmd == 0 || cmd > outputs.size()) {
+        g_layoutDirty = true;
+        return;
+    }
+    const SoundOutput& chosen = outputs[cmd - 1];
+    if (!askAppKey.empty()) {
+        SoundRouteApp(askAppKey, chosen.id);
+        g_layoutDirty = true;
+        return;
+    }
+    if (!chosen.isDefault) {
+        {
+            std::lock_guard lock(g_soundCmdMutex);
+            g_soundSetOutput = chosen.id;
+        }
+        {
+            std::lock_guard lock(g_stateMutex);
+            for (SoundAppRow& row : g_state.sound.apps) {
+                if (!row.pinned) row.output = chosen.id;
+            }
+            for (SoundOutput& o : g_state.sound.outputs) {
+                o.isDefault = (o.id == chosen.id);
+                if (o.isDefault) g_state.sound.outputChangedTo = o.name;
+            }
+            g_state.sound.outputChangedAt = NowSeconds();
+        }
+        SoundWake();
+    }
+    g_layoutDirty = true;
+}
+
 // `trayPath` is the File Tray file under the cursor (empty if none), for "Send to phone".
 void ShowContextMenu(HWND hwnd, POINT screenPoint, const std::wstring& trayPath = std::wstring());
 void RunMenuCommand(HWND hwnd, UINT cmd, const Lean::vector<MediaSourceMenuItem>& mediaSourceItems = {},
@@ -68512,9 +68637,22 @@ class Renderer {
         g_transferSpot = {};      // whoever draws it says where
 
         g_frameMicDots = {};
-        const float hoverScale = (settings.expandOnHover && (hover || pinned)) ? 1.025f : 1.0f;
-        const float scale = hoverScale;
-        hoverScale_ = scale;
+        const float hoverTarget = (settings.expandOnHover && (hover || pinned) && primary.kind != IslandKind::Quick) ? 1.025f : 1.0f;
+        const bool hoverFresh = hoverScaleLastAt_ >= 0.0 && now - hoverScaleLastAt_ < 0.25;
+        const float hoverDt = hoverFresh ? Clamp(static_cast<float>(now - hoverScaleLastAt_), 0.001f, 0.05f) : 0.016f;
+        hoverScaleLastAt_ = now;
+        if (TransferReducedMotion()) {
+            hoverScale_ = hoverTarget;
+        } else {
+            const float tau = hoverTarget > hoverScale_ ? 0.08f : 0.10f;
+            hoverScale_ += (hoverTarget - hoverScale_) * (1.0f - std::exp(-hoverDt / tau));
+            if (std::fabs(hoverTarget - hoverScale_) < 0.0005f) {
+                hoverScale_ = hoverTarget;
+            } else {
+                g_layoutDirty = true;
+            }
+        }
+        const float scale = hoverScale_;
 
 
         if (tuck.up) {
@@ -69665,6 +69803,28 @@ class Renderer {
             settingsOpacity_ = savedOpacity * contentAlpha;
             DrawSoftShadow(rect, radius, settings);
             settingsOpacity_ = savedOpacity;
+        }
+
+        // While a file is dragged near the island, draw a subtle outer catch ring with
+        // non-zero alpha so UpdateLayeredWindow intercepts the drag instead of passing
+        // through to an unsupported window (e.g. Terminal tab bar / Acrobat toolbar).
+        if (firstPill && settings.dragCatchRing && lean_ > 0.02f && !DropTargetUp() && activity.kind != IslandKind::Box && accentBrush_) {
+            const float ringPadX = std::min(18.0f * settings.sizeScale, kRenderPadX - 4.0f);
+            const float ringPadY = std::min(16.0f * settings.sizeScale, kRenderPadY - 4.0f);
+            const D2D1_RECT_F ringRect = D2D1::RectF(
+                std::max(1.0f, rect.left - ringPadX),
+                std::max(1.0f, rect.top - ringPadY),
+                rect.right + ringPadX,
+                rect.bottom + ringPadY);
+            const float ringRad = radius + std::min(ringPadX, ringPadY);
+            const D2D1_ROUNDED_RECT rr = D2D1::RoundedRect(ringRect, ringRad, ringRad);
+            // Tiny non-zero fill (alpha ~ 0.02) makes the ring hit-testable in DWM/OLE.
+            accentBrush_->SetOpacity(Clamp(0.025f * lean_, 0.01f, 0.03f));
+            target_->FillRoundedRectangle(rr, accentBrush_.Get());
+            // Subtle visible halo so you can see the catch zone light up while dragging.
+            accentBrush_->SetOpacity(Clamp(0.42f * lean_, 0.0f, 0.42f));
+            target_->DrawRoundedRectangle(rr, accentBrush_.Get(), 1.25f);
+            accentBrush_->SetOpacity(1.0f);
         }
 
         const Neck neck = firstPill ? LeanNeck(rect, radius, settings) : Neck{};
@@ -79158,7 +79318,11 @@ private:
                                                    rect.top + 20.0f + (artSize + waveH) * 0.5f);
 
                 const float textLeft = artRect.right + 18.0f;
-                const float textRight = waveRect.left - 16.0f;
+                const bool pillLyricsSideLeft = settings.mediaTabLyrics &&
+                                                (SpotifyLike::g_shownPub.load(std::memory_order_relaxed) ||
+                                                 Carry::g_shownPub.load(std::memory_order_relaxed));
+                const float textRight = pillLyricsSideLeft ? std::min(waveRect.left - 16.0f, rect.right - 88.0f)
+                                                           : (waveRect.left - 16.0f);
 
                 songLayer = songSlides && BeginSongSlide(songBox, songDx, songAlpha);
                 // Title — bold, prominent.
@@ -79216,6 +79380,10 @@ private:
                     const D2D1_POINT_2F hc = LikeHeartCenter(rect.right - rect.left), pc = D2D1::Point2F(rect.left + hc.x, rect.top + hc.y);
                     FillCircle(pc, Carry::kButtonR, material_.accent);
                     UiGlyph(L"\xE8EA", pc, 13.0f, D2D1::ColorF(0x06212B));
+                }
+                if (settings.mediaTabLyrics) {
+                    DrawPillLyricsButton(rect, settings.collapsedLyrics, true,
+                                         SpotifyLike::g_shownPub.load(std::memory_order_relaxed) || carry);
                 }
 
                 // Source line, under the artist (or under the album when there is one). With lyrics on, the
@@ -79388,6 +79556,8 @@ private:
                 }
                 if (settings.mediaTabLyrics) {
                     DrawImmersiveLyricsButton(rect, immersiveMix);
+                } else {
+                    DrawPillLyricsButton(rect, settings.collapsedLyrics, false, false);
                 }
                 target_->SetTransform(playerZoneOldTransform);
                 if (sideLyricsExtra > 1.0f) {
@@ -79932,6 +80102,45 @@ private:
                           accentBrush_.Get(), 1.2f, st);
         target_->DrawLine(D2D1::Point2F(c.x - 3.8f, c.y - 0.2f), D2D1::Point2F(c.x + 1.4f, c.y - 0.2f),
                           accentBrush_.Get(), 1.2f, st);
+        accentBrush_->SetOpacity(1.0f);
+    }
+
+    // Mini-pill icon button. Toggles lyrics on the collapsed (mini) island.
+    void DrawPillLyricsButton(D2D1_RECT_F rect, bool on, bool mediaTabLyrics, bool sideSlotTaken) {
+        if (!EnsureRoundJoinStyle()) return;
+        const bool compact = mediaTabLyrics && sideSlotTaken;
+        const float r = compact ? 12.0f : ImmersiveLayout::kBtnRadius;
+        const D2D1_POINT_2F offset = MediaPillLyricsButtonCenter(rect.right - rect.left, mediaTabLyrics, sideSlotTaken);
+        const D2D1_POINT_2F c = D2D1::Point2F(rect.left + offset.x, rect.top + offset.y);
+        const bool hovered = g_hoveredPillLyricsBtn.load(std::memory_order_relaxed);
+        const float mix = on ? 1.0f : 0.0f;
+
+        const D2D1_COLOR_F restBg = D2D1::ColorF(1.0f, 1.0f, 1.0f, hovered ? 0.09f : 0.040f);
+        const D2D1_COLOR_F onBg = D2D1::ColorF(currentAccent_.r, currentAccent_.g, currentAccent_.b,
+                                               hovered ? 0.32f : 0.24f);
+        if (ID2D1SolidColorBrush* bg = AcquireBrush(MixColor(restBg, onBg, mix))) {
+            target_->FillEllipse(D2D1::Ellipse(c, r, r), bg);
+        }
+
+        const float restOpacity = hovered ? 0.92f : 0.62f;
+        const float opacity = Clamp(restOpacity + (1.0f - restOpacity) * mix, 0.0f, 1.0f);
+        const float sw = 1.4f;
+        const float sc = compact ? 0.86f : 1.0f;
+        ID2D1StrokeStyle* st = roundJoinStyle_.Get();
+        const D2D1_RECT_F pill = D2D1::RectF(c.x - 7.8f * sc, c.y - 4.4f * sc, c.x + 7.8f * sc, c.y + 4.4f * sc);
+        const D2D1_ROUNDED_RECT rr = D2D1::RoundedRect(pill, 4.4f * sc, 4.4f * sc);
+
+        if (on) {
+            accentBrush_->SetOpacity(0.28f);
+            target_->FillRoundedRectangle(rr, accentBrush_.Get());
+        }
+        accentBrush_->SetOpacity(opacity);
+        target_->DrawRoundedRectangle(rr, accentBrush_.Get(), sw, st);
+        // Two tiny lyric lines centered inside the mini pill
+        target_->DrawLine(D2D1::Point2F(c.x - 4.0f * sc, c.y - 1.3f * sc), D2D1::Point2F(c.x + 4.0f * sc, c.y - 1.3f * sc),
+                          accentBrush_.Get(), 1.15f, st);
+        target_->DrawLine(D2D1::Point2F(c.x - 4.0f * sc, c.y + 1.5f * sc), D2D1::Point2F(c.x + 1.6f * sc, c.y + 1.5f * sc),
+                          accentBrush_.Get(), 1.15f, st);
         accentBrush_->SetOpacity(1.0f);
     }
 
@@ -83581,6 +83790,7 @@ private:
             if (!recentlyDrawn) {
                 std::fill(std::begin(specPeak_), std::end(specPeak_), 0.0f);
                 std::fill(std::begin(specPeakVel_), std::end(specPeakVel_), 0.0f);
+                std::fill(std::begin(waveSmooth_), std::end(waveSmooth_), 0.0f);
                 specBassSlow_ = 0.0f;
                 specKick_ = 0.0f;
             }
@@ -83621,7 +83831,7 @@ private:
             case SpectrumStyle::Orb:    DrawSpectrumOrb(state, rect); break;
             case SpectrumStyle::Plasma: DrawSpectrumPlasma(state, rect); break;
             case SpectrumStyle::Led:    DrawSpectrumLed(state, rect, dt); break;
-            default:                    DrawWaveform(state, rect); break;
+            default:                    DrawWaveform(state, rect, dt); break;
         }
     }
 
@@ -84186,7 +84396,7 @@ private:
         }
     }
 
-    void DrawWaveform(const SharedState& state, D2D1_RECT_F rect) {
+    void DrawWaveform(const SharedState& state, D2D1_RECT_F rect, float dt) {
         const float gap = 2.5f;
         const float minBarWidth = 2.0f;
         const float availableW = rect.right - rect.left;
@@ -84197,15 +84407,20 @@ private:
         const float centerY = (rect.top + rect.bottom) * 0.5f;
         const float maxH = (rect.bottom - rect.top) * 0.86f;
 
-        // Use a step size of 4 samples (approx 40ms) so bars aren't identical
-        const size_t step = 4;
+        // Smooth per-bar easing so bars glide between frames without flattening peaks.
+        const size_t step = 3;
+        const float kAttack = 1.0f - std::exp(-dt / 0.035f);
+        const float kRelease = 1.0f - std::exp(-dt / 0.11f);
 
         const float t = specT_;
         for (size_t i = 0; i < count; ++i) {
-            const size_t offset = (count - i) * step;
-            const size_t source = (state.waveformWrite + state.waveform.size() - offset) %
+            const size_t source = (state.waveformWrite + state.waveform.size() - (count - i) * step) %
                                   state.waveform.size();
-            const float amp = Clamp(state.waveform[source], 0.03f, 1.0f);
+            const float raw = Clamp(state.waveform[source], 0.0f, 1.0f);
+            const float target = Clamp(std::pow(raw, 1.15f), 0.03f, 1.0f);
+            float& smooth = waveSmooth_[i];
+            smooth += (target - smooth) * (target > smooth ? kAttack : kRelease);
+            const float amp = Clamp(smooth, 0.03f, 1.0f);
             float h = std::max(3.0f, amp * maxH);
             float glow = 0.0f;
 
@@ -84400,20 +84615,28 @@ private:
 
         const auto outputGlyph = [](int kind) { return kind == 1 ? L"\xE7F6" : kind == 2 ? L"\xE7F4" : L"\xE7F5"; };
 
-        // Outputs: as many as fit, the default always among them.
+        // Outputs: keep chips readable; when not all fit, reserve a "+N" button that opens all devices.
         {
-            // Up to four long names share the width instead of one of them dropping out.
+            constexpr float kMinChip = 70.0f;
+            constexpr float kMoreW = 36.0f;
             float widest = W - 48.0f;
-            if (snd.outputs.size() <= 4) {
-                Lean::vector<float> widths;
-                for (const SoundOutput& o : snd.outputs) widths.push_back(UiTextWidth(o.name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
-                const auto total = [&](float cap) {
-                    float sum = -6.0f;
-                    for (float w : widths) sum += std::min(cap, w) + 6.0f;
-                    return sum;
-                };
-                while (widest > 70.0f && total(widest) > W - 48.0f) widest -= 2.0f;
+            Lean::vector<float> allWidths;
+            allWidths.reserve(snd.outputs.size());
+            for (const SoundOutput& o : snd.outputs) {
+                allWidths.push_back(UiTextWidth(o.name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
             }
+            const auto totalWith = [&](float cap) {
+                float sum = -6.0f;
+                for (float w : allWidths) sum += std::min(cap, w) + 6.0f;
+                return sum;
+            };
+            if (snd.outputs.size() >= 2) {
+                while (widest > kMinChip && totalWith(widest) > W - 48.0f) widest -= 2.0f;
+            }
+            const bool needMore = totalWith(widest) > W - 48.0f + 0.5f && snd.outputs.size() > 1;
+            const float rightEdge = needMore ? (W - 24.0f - kMoreW - 6.0f) : (W - 24.0f);
+            const float availW = rightEdge - 24.0f;
+
             Lean::vector<const SoundOutput*> outs;
             for (const SoundOutput& o : snd.outputs) {
                 if (o.isDefault) outs.insert(outs.begin(), &o);
@@ -84426,8 +84649,8 @@ private:
             Lean::vector<std::pair<const SoundOutput*, float>> placed;
             for (const SoundOutput* o : outs) {
                 const float w = std::min(widest, UiTextWidth(o->name, 11.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD) + 40.0f);
-                if (x + w > W - 24.0f) {
-                    if (placed.empty()) placed.push_back({o, W - 48.0f});
+                if (x + w > rightEdge) {
+                    if (placed.empty()) placed.push_back({o, std::max(kMinChip, availW)});
                     continue;
                 }
                 placed.push_back({o, w});
@@ -84436,7 +84659,7 @@ private:
             Steady::Sort(placed.begin(), placed.end(), [&](const auto& a, const auto& b) {
                 return std::distance(snd.outputs.data(), a.first) < std::distance(snd.outputs.data(), b.first);
             });
-            float spare = W - 24.0f - 24.0f + 6.0f;  // room for the small icons of the apps sent to an output
+            float spare = availW + 6.0f;  // room for the small icons of the apps sent to an output
             for (const auto& p : placed) spare -= p.second + 6.0f;
             x = 24.0f;
             for (const auto& [o, base] : placed) {
@@ -84477,6 +84700,22 @@ private:
                 }
                 if (!o->isDefault || askApp) g_soundHits.push_back({D2D1::RectF(x, 38, x + w, 62), SoundHitKind::Output, o->id});
                 x += w + 6.0f;
+            }
+            if (needMore && placed.size() < snd.outputs.size()) {
+                const int extra = static_cast<int>(snd.outputs.size() - placed.size());
+                const float mx0 = W - 24.0f - kMoreW;
+                const D2D1_RECT_F mr = Rc(mx0, 38, mx0 + kMoreW, 62);
+                FillRound(mr, 12.0f, faint);
+                if (asking > 0.01f) {
+                    const float pulse = TransferReducedMotion() ? 0.7f : 0.55f + 0.3f * std::sin(static_cast<float>(std::fmod(now * 7.0, 6.283185307)));
+                    const D2D1_ROUNDED_RECT ring = D2D1::RoundedRect(D2D1::RectF(mr.left + 0.75f, mr.top + 0.75f, mr.right - 0.75f, mr.bottom - 0.75f), 11.2f, 11.2f);
+                    if (ID2D1SolidColorBrush* b = AcquireBrush(WithAlpha(material_.textPrimary, asking * pulse))) target_->DrawRoundedRectangle(ring, b, 1.5f);
+                }
+                wchar_t label[16];
+                swprintf_s(label, L"+%d", extra);
+                UiText(label, (mr.left + mr.right) * 0.5f, (mr.top + mr.bottom) * 0.5f, 11.5f,
+                       DWRITE_FONT_WEIGHT_SEMI_BOLD, white, kMoreW - 4.0f, DWRITE_TEXT_ALIGNMENT_CENTER);
+                g_soundHits.push_back({D2D1::RectF(mx0, 38, mx0 + kMoreW, 62), SoundHitKind::MoreOutputs, L""});
             }
         }
 
@@ -87214,6 +87453,7 @@ private:
     double lyricsWaveformFadeTime_ = -1.0;
     double lyricsLastDrawn_ = -1.0;  // last frame the lyrics tab was painted
     float  hoverScale_ = 1.0f;       // pill scale set by Render(); gives the resting expanded size
+    double hoverScaleLastAt_ = -1.0; // smooth easing timestamp for hoverScale_
     float  islandSizeLastW_ = 0.0f;  // island resize tracking (see DrawMedia)
     float  islandSizeLastH_ = 0.0f;
     double islandSizeMovedAt_ = -1e9;
@@ -87341,6 +87581,7 @@ private:
     float        specBassSlow_ = 0.0f;
     float        specKick_ = 0.0f;
     float        specPeak_[kSpectrumBands] = {};
+    float        waveSmooth_[32] = {};
     float        specPeakVel_[kSpectrumBands] = {};
     float        progressAmp_ = 1.0f;   // wavy/squiggle bar: wave strength, eases to 0 while paused
     double       progressLastTime_ = -1.0;
@@ -88076,6 +88317,7 @@ void End(double now) {
 
 void Act(const GestureCore::Edge::Out& out, double now) {
     if (out.began) {
+        Wh_Log(L"Edge slide: began side=%d level=%.2f", out.side, out.level);
         // Again on the same side while the capsule is still there: it stays, without sliding in anew.
         const bool again = g_edgeSide == out.side && now - g_edgeEndedAt < 0.6 && g_edgeOnOpen == g_islandIsOpen;
         g_edgeBeganAt = again ? now - 1.0 : now;
@@ -88159,7 +88401,19 @@ void OnInput(HRAWINPUT handle) {
         }
         Lean::vector<GestureCore::Finger> down;
         if (!g_contacts.Add(static_cast<int>(count), seen, &down)) continue;
-        Act(g_edge.Frame(now, down, g_islandHovered.load(), pad.aspect, LevelNow), now);
+        const auto prevState = g_edge.Where();
+        const bool hoveredNow = g_islandHovered.load();
+        const auto out = g_edge.Frame(now, down, hoveredNow, pad.aspect, LevelNow);
+        const auto nextState = g_edge.Where();
+        if (nextState != prevState && !down.empty() &&
+            (nextState == GestureCore::Edge::State::Waiting ||
+             nextState == GestureCore::Edge::State::Sliding ||
+             (prevState == GestureCore::Edge::State::Idle && nextState == GestureCore::Edge::State::Ignored))) {
+            Wh_Log(L"Edge slide: state %d->%d hover=%d x=%.3f y=%.3f cnt=%lu",
+                   static_cast<int>(prevState), static_cast<int>(nextState), hoveredNow ? 1 : 0,
+                   down[0].x, down[0].y, count);
+        }
+        Act(out, now);
     }
     Hold();
 }
@@ -94716,14 +94970,39 @@ int UpdateDropZone(POINTL pt) {
 
 // Is something being dragged anywhere, by any app? Windows shows what is dragged in a window of its own.
 bool SomethingDragged() {
-    if (!((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) return false;
+    static std::mutex s_mu;
     static double checkedAt = -1.0;
+    static bool dragLatched = false;
     static bool dragged = false;
+    if (!((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) {
+        std::lock_guard lock(s_mu);
+        dragged = false;
+        dragLatched = false;
+        return false;
+    }
     const double now = NowSeconds();
+    std::lock_guard lock(s_mu);
+    if (dragLatched) return true;
     if (now - checkedAt > 0.05 || now < checkedAt) {
         checkedAt = now;
-        dragged = false;
-        for (HWND w = nullptr; !dragged && (w = FindWindowExW(nullptr, w, L"SysDragImage", nullptr)) != nullptr;) dragged = IsWindowVisible(w) != FALSE;
+        bool found = false;
+        for (HWND w = nullptr; !found && (w = FindWindowExW(nullptr, w, L"SysDragImage", nullptr)) != nullptr;) {
+            found = IsWindowVisible(w) != FALSE;
+        }
+        // Windows 11 26H2 Explorer drags don't always expose a top-level SysDragImage window,
+        // but dragging over an unsupported area shows IDC_NO (blocked cursor). Latch that
+        // for the entire held button so moving onto droppable areas (e.g. Explorer address bar)
+        // stays detected until the mouse button is released.
+        if (!found) {
+            static const HCURSOR kNoCursor = LoadCursorW(nullptr, IDC_NO);
+            CURSORINFO ci = {};
+            ci.cbSize = sizeof(ci);
+            if (kNoCursor && GetCursorInfo(&ci) && (ci.flags & CURSOR_SHOWING) && ci.hCursor == kNoCursor) {
+                found = true;
+            }
+        }
+        if (found) dragLatched = true;
+        dragged = found || dragLatched;
     }
     return dragged;
 }
@@ -94805,7 +95084,13 @@ class TrayDropTarget final : public IDropTarget {
     STDMETHODIMP DragEnter(IDataObject* data, DWORD, POINTL pt, DWORD* effect) override {
         accept_ = false;
         g_dragTools = 0;
-        if (Box::Coming({pt.x, pt.y})) return effect ? *effect &= DROPEFFECT_COPY | DROPEFFECT_LINK : 0, S_OK;
+        if (Box::Coming({pt.x, pt.y})) {
+            if (effect) {
+                const DWORD allow = *effect & (DROPEFFECT_COPY | DROPEFFECT_LINK);
+                *effect = allow ? allow : (*effect & DROPEFFECT_MOVE);
+            }
+            return S_OK;
+        }
         const bool places = TrayModuleEnabled() || g_dropReady.load(), handy = GetSettingsCopy().fileTools || GetSettingsCopy().toolbox;
         if (!g_trayInternalDrag.load() && (places || handy) && data) {
             FORMATETC fmt = {CF_HDROP, nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL};
@@ -94850,7 +95135,13 @@ class TrayDropTarget final : public IDropTarget {
     }
 
     STDMETHODIMP DragOver(DWORD, POINTL pt, DWORD* effect) override {
-        if (!accept_ && Box::Coming({pt.x, pt.y})) return effect ? *effect &= DROPEFFECT_COPY | DROPEFFECT_LINK : 0, S_OK;
+        if (!accept_ && Box::Coming({pt.x, pt.y})) {
+            if (effect) {
+                const DWORD allow = *effect & (DROPEFFECT_COPY | DROPEFFECT_LINK);
+                *effect = allow ? allow : (*effect & DROPEFFECT_MOVE);
+            }
+            return S_OK;
+        }
         if (accept_ && tab_ >= 0) {
             g_idleTab = tab_;  // stay on the tray while the island expands
         }
@@ -120745,8 +121036,14 @@ struct RealDesk : Desk8 {
         return ok;
     }
     void Forward(HWND h) override {
-        if (IsIconic(h)) Show(h, SW_SHOWNOACTIVATE, nullptr);
-        SetWindowPos(h, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS);
+        const bool wasIconic = IsIconic(h) != 0;
+        if (wasIconic) ShowWindowAsync(h, SW_SHOWNOACTIVATE);
+        const bool wasTop = (GetWindowLongPtrW(h, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0;
+        const BOOL ok1 = SetWindowPos(h, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        BOOL ok2 = TRUE;
+        if (!wasTop) ok2 = SetWindowPos(h, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+        Wh_Log(L"ComeCard forward: h=0x%p iconic=%d wasTop=%d ok1=%d ok2=%d err=%lu",
+               h, wasIconic ? 1 : 0, wasTop ? 1 : 0, ok1 ? 1 : 0, ok2 ? 1 : 0, GetLastError());
     }
 } g_realDesk;
 Desk8* g_desk = &g_realDesk;
@@ -121209,6 +121506,7 @@ struct ComeCard : Card {
     double overAt = 0.0;
     int chosen = -1;
     bool moved = false;
+    double lastDragAt = 0.0;
     ComeCard() { quick = true; }
     D2D1_SIZE_F Size() override { return D2D1::SizeF(24.0f + 66.0f * float(std::max<size_t>(all.size(), 2)), 84); }
     void Draw(Pen& p, double now) override {
@@ -121231,15 +121529,50 @@ struct ComeCard : Card {
     }
     // The file is over it: which window, and since when?
     void Over(POINT client, POINT screen, double now) {
+        lastDragAt = now;
         if (std::abs(screen.x - from.x) + std::abs(screen.y - from.y) > 14) moved = true;
         int is = -1;
         if (const DropSpot s = DropSpotAt(client.x, client.y); s.kind == DropSpotKind::BoxAct && s.key >= 1 && s.key <= all.size()) is = int(s.key) - 1;
         if (!moved) is = -1;
         if (is != over) over = is, overAt = now, g_layoutDirty = true;
-        else if (over >= 0 && chosen < 0 && now - overAt > 0.45) chosen = over, overAt = now, after = [h = all[size_t(over)].h] { if (IsWindow(h)) g_desk->Forward(h); };
+        else if (over >= 0 && chosen < 0 && now - overAt > 0.65) chosen = over, overAt = now, after = [h = all[size_t(over)].h] { if (IsWindow(h)) g_desk->Forward(h); };
     }
     void Tick(double now) override {
-        if (!after && (chosen >= 0 ? now - overAt > 0.25 : now - since > 0.4 && !g_dragged())) after = [] { Leave(BoxQueue::End::Used); };      // its window has come, or the file was let go
+        if (after) return;
+        if (chosen >= 0) {
+            if (now - overAt > 0.25) {
+                Wh_Log(L"ComeCard close: chosen=%d", chosen);
+                after = [] { Leave(BoxQueue::End::Used); };
+            }
+            return;
+        }
+        if (now - since <= 0.4) return;
+        const bool holding = ((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000) != 0;
+        const bool dragged = g_dragged();
+        if (dragged) return;
+        if (holding) {
+            if (lastDragAt > 0.0 && now - lastDragAt < 0.35) return;
+            POINT cur = {};
+            if (GetCursorPos(&cur)) {
+                const bool nearFrom = std::abs(cur.x - from.x) <= 180 && std::abs(cur.y - from.y) <= 140;
+                bool nearPill = false;
+                if (g_hwnd && g_pillClientRect.valid) {
+                    POINT local = cur;
+                    if (ScreenToClient(g_hwnd, &local)) {
+                        const float pad = 90.0f;
+                        nearPill = float(local.x) >= g_pillClientRect.left - pad &&
+                                   float(local.x) <= g_pillClientRect.right + pad &&
+                                   float(local.y) >= g_pillClientRect.top - pad &&
+                                   float(local.y) <= g_pillClientRect.bottom + pad;
+                    }
+                }
+                if (nearFrom || nearPill) return;
+            }
+        }
+        Wh_Log(L"ComeCard close: holding=%d dragged=%d age=%.2f dragAge=%.2f",
+               holding ? 1 : 0, dragged ? 1 : 0, now - since,
+               lastDragAt > 0.0 ? now - lastDragAt : -1.0);
+        after = [] { Leave(BoxQueue::End::Used); };      // its window has come, or the file was let go
     }
     static inline bool (*g_dragged)() = SomethingDragged;
 };
@@ -121262,6 +121595,7 @@ void Start_WindowsCome(HWND hwnd, POINT from) {
     }
     if (c->all.empty()) return;
     c->from = from, c->tool = WindowsCome;
+    Wh_Log(L"ComeCard open: windows=%zu from=(%ld,%ld)", c->all.size(), from.x, from.y);
     Show(hwnd, c);
     Aside([c](Quietly&) {
         for (size_t i = 0; i < c->all.size() && !c->stop; ++i) {
@@ -125582,6 +125916,7 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                                                ChorusChipHitTest(cp) ||
                                                g_hoveredSourceSlot.load(std::memory_order_relaxed) >= 0 ||
                                                (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp)) ||
+                                               MediaPillLyricsButtonHitTest(cp) ||
                                                LikeHeartHitTest(cp);
                     if (hoverClickable) {
                         SetCursor(LoadCursorW(nullptr, IDC_HAND));
@@ -125785,7 +126120,18 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                             s_trayPressActive = false;
                             if (!askKey.empty()) {
                                 if (h.kind == SoundHitKind::Output) SoundRouteApp(askKey, h.key);
+                                else if (h.kind == SoundHitKind::MoreOutputs) {
+                                    POINT sp = {xPos, yPos};
+                                    ClientToScreen(hwnd, &sp);
+                                    ShowSoundOutputsPopup(hwnd, sp, askKey);
+                                }
                                 else if (h.kind == SoundHitKind::Route && h.key != askKey) SoundRouteClick(h.key);
+                                return 0;
+                            }
+                            if (h.kind == SoundHitKind::MoreOutputs) {
+                                POINT sp = {xPos, yPos};
+                                ClientToScreen(hwnd, &sp);
+                                ShowSoundOutputsPopup(hwnd, sp, L"");
                                 return 0;
                             }
                             if (h.kind == SoundHitKind::Route) {
@@ -126048,6 +126394,13 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 if (g_hoveredLyricsBtn.exchange(onLyricsBtn) != onLyricsBtn) {
                     g_layoutDirty = true;
                 }
+                bool onPillLyricsBtn = false;
+                if (mediaActive && currentTab == MediaTabIndex(settings)) {
+                    onPillLyricsBtn = MediaPillLyricsButtonHitTest(MediaContentFromClient(xPos, yPos));
+                }
+                if (g_hoveredPillLyricsBtn.exchange(onPillLyricsBtn) != onPillLyricsBtn) {
+                    g_layoutDirty = true;
+                }
                 const bool onHeart = mediaActive && currentTab == MediaTabIndex(*CurrentSettings()) &&
                                      LikeHeartHitTest(MediaContentFromClient(xPos, yPos));
                 if (SpotifyLike::g_hovered.exchange(onHeart) != onHeart) {
@@ -126235,6 +126588,9 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                 g_layoutDirty = true;
             }
             if (g_hoveredLyricsBtn.exchange(false)) {
+                g_layoutDirty = true;
+            }
+            if (g_hoveredPillLyricsBtn.exchange(false)) {
                 g_layoutDirty = true;
             }
             if (SpotifyLike::g_hovered.exchange(false)) {
@@ -126842,6 +127198,14 @@ LRESULT CALLBACK OverlayWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
                     if (settings.mediaTabLyrics && MediaLyricsButtonHitTest(cp)) {
                         g_immersiveLyrics.store(!g_immersiveLyrics.load());
                         g_layoutDirty = true;
+                        return 0;
+                    }
+
+                    if (MediaPillLyricsButtonHitTest(cp)) {
+                        Wh_SetIntValue(L"CollapsedLyrics", Wh_GetIntValue(L"CollapsedLyrics", 0) ? 0 : 1);
+                        LoadSettings();
+                        g_layoutDirty = true;
+                        TriggerNudge();
                         return 0;
                     }
 
@@ -127568,7 +127932,7 @@ DWORD WINAPI RenderThreadProc(void*) {
             if (g_privacyWake) SetEvent(g_privacyWake);
             Box::PhoneBeat(now);
             if (Box::AsksCamera()) Box::CameraIs(IsCameraActive());
-            nextPrivacyPoll = now + 2.0;
+            nextPrivacyPoll = now + 0.6;
         }
 
         bool timerJustCompleted = false;
@@ -128212,7 +128576,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         // in hidden apps, don't let alerts or the mic/cam dots bring it back
         const bool appListSuppressed =
             fullscreenSuppressed && g_foregroundAppHidden.load(std::memory_order_relaxed);
-        if (((fullscreenSuppressed || (isHidden && !isHoverExpanded)) && (!privacyActive || appListSuppressed) &&
+        if (((fullscreenSuppressed || (isHidden && !isHoverExpanded)) && (!privacyActive || fullscreenSuppressed) &&
             !pinned && (!isTransientAlert || appListSuppressed || (fullscreenSuppressed && recentTrackChange))) || (g_tuck.on && fullscreenSuppressed)) {
             primary.width = 0.0f;
             primary.height = 0.0f;
@@ -128242,13 +128606,15 @@ DWORD WINAPI RenderThreadProc(void*) {
             float want = 0.0f;
             const float s = std::max(0.1f, frameSettings->sizeScale), x = (float(cursor.x) - float(pillRect.left + pillRect.right) * 0.5f) / s,
                         up = (float(cursor.y) - float(pillRect.top + pillRect.bottom) * 0.5f) / s;
-            if (targetWidth > 1.0f && !g_tuck.on && !isHidden && !isFullscreen && !DropTargetUp() && !g_trayInternalDrag.load(std::memory_order_relaxed) &&
+            if (targetWidth > 1.0f && !g_tuck.on && !isHidden && !isFullscreen && !DropTargetUp() && primary.kind != IslandKind::Box && !g_trayInternalDrag.load(std::memory_order_relaxed) &&
                 (g_dropReady.load(std::memory_order_relaxed) || TrayModuleEnabled()) && SomethingDragged()) {
                 // By how far it is from the island's nearest edge, so its sides reach out as its bottom does.
                 const float dx = std::max(0.0f, std::fabs(x) - float(pillRect.right - pillRect.left) * 0.5f / s), dy = std::max(0.0f, std::fabs(up) - float(pillRect.bottom - pillRect.top) * 0.5f / s);
                 want = SmoothStep01(Clamp(1.0f - (std::hypot(dx, dy) - 60.0f) / 150.0f, 0.0f, 1.0f));
             }
-            if (lean > 0.0f || want > 0.0f) {
+            if (primary.kind == IslandKind::Box || DropTargetUp()) {
+                lean = 0.0f;
+            } else if (lean > 0.0f || want > 0.0f) {
                 lean += (want - lean) * (1.0f - std::exp(-gap * 18.0f));
                 if (std::fabs(want - lean) < 0.004f) lean = want;
                 g_dropMovingUntil = std::max(g_dropMovingUntil, now + 0.12);
@@ -128384,7 +128750,13 @@ DWORD WINAPI RenderThreadProc(void*) {
         volumeBarSpring.Step(dt * speed, 520.0f, 46.0f);
         snapshot.volume.displayPercent = volumeBarSpring.value;
 
-        const bool draggingOrHover = hover || ((GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0 && PtInRect(&pillRect, cursor));
+        const bool lmbHeld = (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
+        const bool lmbInPill = lmbHeld && PtInRect(&pillRect, cursor);
+        const bool activeDrag = SomethingDragged();
+        const bool dragNearPill = (activeDrag || lmbHeld) && cursor.x >= pillRect.left - 28 && cursor.x <= pillRect.right + 28 &&
+                                  cursor.y >= pillRect.top - 28 && cursor.y <= pillRect.bottom + 28;
+        const bool draggingOrHover = hover || dragNearPill || lmbInPill;
+        const bool holdDragCatch = activeDrag || lmbInPill;
 
         // Ctrl+hover see-through: holding Ctrl while hovering makes the island
         // transparent and click-through in ANY state, so clicks pass through
@@ -128401,7 +128773,7 @@ DWORD WINAPI RenderThreadProc(void*) {
 
         // A click given on by the line: open until that is over.
         if (now < g_tuck.passUntil && ((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) g_tuck.passUntil = std::max(g_tuck.passUntil, now + 0.3);
-        SetClickThrough(hwnd, g_tuck.on ? now < g_tuck.passUntil : g_tuck.duck || (!g_tuck.down && !g_tuck.bridge && ((primary.kind == IslandKind::Idle && !draggingOrHover && !pinned) || ctrlHoverCT)));
+        SetClickThrough(hwnd, g_tuck.on ? now < g_tuck.passUntil : (g_tuck.duck && !holdDragCatch) || (!g_tuck.down && !g_tuck.bridge && ((primary.kind == IslandKind::Idle && !draggingOrHover && !pinned) || ctrlHoverCT)));
         RouteDashboardWheel(hover && !stripActive && !ctrlHoverCT && !fullscreenSuppressed &&
                             !g_lookupUi.open && (isHoverExpanded || pinned || g_clickExpanded.load()) &&
                             (primary.kind == IslandKind::Media || primary.kind == IslandKind::Idle));
@@ -128855,7 +129227,7 @@ DWORD WINAPI RenderThreadProc(void*) {
         const bool wantsAutoHiddenPark =
             !g_manuallyHidden.load() && !pinned && !isHoverExpanded && !tuckMoves &&
             (!isTransientAlert || appListSuppressed || (fullscreenSuppressed && recentTrackChange)) &&
-            (!privacyActive || appListSuppressed || g_tuck.on) && (isHidden || fullscreenSuppressed) &&
+            (!privacyActive || fullscreenSuppressed || g_tuck.on) && (isHidden || fullscreenSuppressed) &&
             widthSpring.value < 0.5f && heightSpring.value < 0.5f &&
             std::fabs(widthSpring.velocity) < 0.5f && std::fabs(heightSpring.velocity) < 0.5f;
 
@@ -129854,6 +130226,8 @@ DWORD WINAPI SoundThreadProc(void*) {
             if (!output.empty()) {
                 if (SetDefaultOutput(output)) {
                     Wh_Log(L"Sound tab: output switched");
+                    deviceId = output;
+                    for (SoundOutput& o : outputs) o.isDefault = (o.id == output);
                 } else {
                     Wh_Log(L"Sound tab: Windows refused to switch the output");
                 }
