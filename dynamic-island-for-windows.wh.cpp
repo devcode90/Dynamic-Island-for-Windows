@@ -62320,7 +62320,128 @@ bool IsMicrophoneActive(std::wstring* outAppName = nullptr) {
     return true;
 }
 
+// Out-of-process live camera watcher (cam-monitor.exe in mod storage).
+// Isolates mfsensorgroup.dll (IMFSensorActivityMonitor) from windhawk.exe so a
+// Windows 11 26H2 bug in mfsensorgroup.dll can never crash the host process.
+// Detects ANY process streaming from ANY camera; falls back to ConsentStore if absent.
+namespace CameraHelper {
+std::atomic<bool> g_alive{false};
+std::atomic<bool> g_active{false};
+std::mutex g_mutex;
+std::wstring g_app;
+HANDLE g_proc = nullptr;
+HANDLE g_inWrite = nullptr;
+HANDLE g_outRead = nullptr;
+std::thread g_reader;
+
+void Start() {
+    if (g_alive.load()) return;
+    wchar_t base[MAX_PATH * 2] = {};
+    if (!Wh_GetModStoragePath(base, ARRAYSIZE(base)) || !base[0]) return;
+    std::wstring exe = base;
+    if (exe.back() != L'\\' && exe.back() != L'/') exe.push_back(L'\\');
+    exe += L"cam-monitor.exe";
+    if (GetFileAttributesW(exe.c_str()) == INVALID_FILE_ATTRIBUTES) return;
+
+    SECURITY_ATTRIBUTES sa = {sizeof(sa), nullptr, TRUE};
+    HANDLE inRead = nullptr, inWrite = nullptr;
+    HANDLE outRead = nullptr, outWrite = nullptr;
+    if (!CreatePipe(&inRead, &inWrite, &sa, 0) || !CreatePipe(&outRead, &outWrite, &sa, 0)) {
+        if (inRead) CloseHandle(inRead);
+        if (inWrite) CloseHandle(inWrite);
+        if (outRead) CloseHandle(outRead);
+        if (outWrite) CloseHandle(outWrite);
+        return;
+    }
+    SetHandleInformation(inWrite, HANDLE_FLAG_INHERIT, 0);
+    SetHandleInformation(outRead, HANDLE_FLAG_INHERIT, 0);
+
+    STARTUPINFOW si = {sizeof(si)};
+    si.dwFlags = STARTF_USESTDHANDLES | STARTF_USESHOWWINDOW;
+    si.wShowWindow = SW_HIDE;
+    si.hStdInput = inRead;
+    si.hStdOutput = outWrite;
+    si.hStdError = outWrite;
+    PROCESS_INFORMATION pi = {};
+    std::wstring cmd = L"\"" + exe + L"\"";
+    const BOOL ok = CreateProcessW(exe.c_str(), cmd.data(), nullptr, nullptr, TRUE,
+                                   CREATE_NO_WINDOW, nullptr, base, &si, &pi);
+    CloseHandle(inRead);
+    CloseHandle(outWrite);
+    if (!ok) {
+        CloseHandle(inWrite);
+        CloseHandle(outRead);
+        Wh_Log(L"Privacy indicator: failed to start cam-monitor.exe (err %lu).", GetLastError());
+        return;
+    }
+    CloseHandle(pi.hThread);
+    g_proc = pi.hProcess;
+    g_inWrite = inWrite;
+    g_outRead = outRead;
+    g_alive.store(true);
+    Wh_Log(L"Privacy indicator: cam-monitor.exe started (pid %lu).", pi.dwProcessId);
+
+    g_reader = std::thread([] {
+        char buf[256];
+        std::string line;
+        DWORD n = 0;
+        while (g_outRead && ReadFile(g_outRead, buf, sizeof(buf), &n, nullptr) && n > 0) {
+            for (DWORD i = 0; i < n; ++i) {
+                if (buf[i] == '\n') {
+                    const DWORD pid = static_cast<DWORD>(strtoul(line.c_str(), nullptr, 10));
+                    line.clear();
+                    const bool active = pid != 0;
+                    std::wstring app = active ? AppNameFromProcessId(pid) : std::wstring();
+                    bool changed = false;
+                    {
+                        std::lock_guard lock(g_mutex);
+                        changed = (g_active.load(std::memory_order_relaxed) != active) || (g_app != app);
+                        g_active.store(active, std::memory_order_relaxed);
+                        g_app = std::move(app);
+                    }
+                    if (changed && g_privacyWake) SetEvent(g_privacyWake);
+                } else if (buf[i] != '\r' && line.size() < 32) {
+                    line.push_back(buf[i]);
+                }
+            }
+        }
+        g_alive.store(false);
+        g_active.store(false);
+        if (g_privacyWake) SetEvent(g_privacyWake);
+    });
+}
+
+void Stop() {
+    if (g_inWrite) {
+        CloseHandle(g_inWrite);
+        g_inWrite = nullptr;
+    }
+    if (g_proc) {
+        if (WaitForSingleObject(g_proc, 1000) == WAIT_TIMEOUT) TerminateProcess(g_proc, 0);
+        CloseHandle(g_proc);
+        g_proc = nullptr;
+    }
+    if (g_reader.joinable()) g_reader.join();
+    if (g_outRead) {
+        CloseHandle(g_outRead);
+        g_outRead = nullptr;
+    }
+    g_alive.store(false);
+    g_active.store(false);
+    std::lock_guard lock(g_mutex);
+    g_app.clear();
+}
+}  // namespace CameraHelper
+
 bool IsCameraActive(std::wstring* outAppName = nullptr) {
+    if (CameraHelper::g_alive.load(std::memory_order_relaxed)) {
+        const bool active = CameraHelper::g_active.load(std::memory_order_relaxed);
+        if (active && outAppName) {
+            std::lock_guard lock(CameraHelper::g_mutex);
+            *outAppName = CameraHelper::g_app;
+        }
+        return active;
+    }
     return IsDeviceActiveViaRegistry(L"webcam", outAppName);
 }
 
@@ -95574,6 +95695,7 @@ void PruneYesterday() {
 
 void DashboardWorker(HWND hwnd) {
     const HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    CameraHelper::Start();
     const HANDLE events[] = {g_stopEvent, g_historyWake, g_privacyWake};
     for (;;) {
         // Recompute the next local midnight after sleep, time zone changes and clock corrections.
@@ -95597,6 +95719,7 @@ void DashboardWorker(HWND hwnd) {
             Wh_Log(L"Skipped unavailable clipboard or privacy data");
         }
     }
+    CameraHelper::Stop();
     if (SUCCEEDED(hr)) CoUninitialize();
 }
 
