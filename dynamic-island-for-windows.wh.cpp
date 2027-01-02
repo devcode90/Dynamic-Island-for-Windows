@@ -94971,16 +94971,37 @@ int UpdateDropZone(POINTL pt) {
 
 // Is something being dragged anywhere, by any app? Windows shows what is dragged in a window of its own.
 bool SomethingDragged() {
-    if (!((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) return false;
     static std::mutex s_mu;
     static double checkedAt = -1.0;
+    static double dragLatchUntil = -1.0;
     static bool dragged = false;
+    if (!((GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON)) & 0x8000)) {
+        std::lock_guard lock(s_mu);
+        dragged = false;
+        dragLatchUntil = -1.0;
+        return false;
+    }
     const double now = NowSeconds();
     std::lock_guard lock(s_mu);
     if (now - checkedAt > 0.05 || now < checkedAt) {
         checkedAt = now;
-        dragged = false;
-        for (HWND w = nullptr; !dragged && (w = FindWindowExW(nullptr, w, L"SysDragImage", nullptr)) != nullptr;) dragged = IsWindowVisible(w) != FALSE;
+        bool found = false;
+        for (HWND w = nullptr; !found && (w = FindWindowExW(nullptr, w, L"SysDragImage", nullptr)) != nullptr;) {
+            found = IsWindowVisible(w) != FALSE;
+        }
+        // Windows 11 26H2 Explorer drags don't always expose a top-level SysDragImage window,
+        // but dragging over an unsupported area shows IDC_NO (blocked cursor). Latch that
+        // for the remainder of the held button so moving between apps stays detected.
+        if (!found) {
+            static const HCURSOR kNoCursor = LoadCursorW(nullptr, IDC_NO);
+            CURSORINFO ci = {};
+            ci.cbSize = sizeof(ci);
+            if (kNoCursor && GetCursorInfo(&ci) && (ci.flags & CURSOR_SHOWING) && ci.hCursor == kNoCursor) {
+                found = true;
+                dragLatchUntil = now + 1.5;
+            }
+        }
+        dragged = found || now < dragLatchUntil;
     }
     return dragged;
 }
